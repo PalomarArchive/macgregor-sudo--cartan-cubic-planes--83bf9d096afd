@@ -9,7 +9,7 @@ public import ThirteenPlanes.SignedSupport
 
 set_option backward.privateInPublic true
 
-/-! The real line in the actual compact Albert carrier and its ambient derivation subspace. -/
+/-! The real subalgebra J_ℓ of a projective line ℓ, and the derivations whose grades lie on ℓ. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -119,7 +119,7 @@ private theorem re_mem_lineAlgebra_of_mem_charSpace (g : L) {z : JC}
   · exact rep_has_mem ⟨⟨-g.val, neg_ne_zero.mpr hg⟩,
       (oppositeCharge_isRepresentative_iff ⟨g.val, hg⟩).mpr hrep⟩ (Or.inr rfl)
 
-/-- The real component of any vector with line support lies in the literal real line algebra. -/
+/-- The real part of any vector supported on the grades of ℓ lies in J_ℓ. -/
 theorem re_mem_lineAlgebra_of_mem_gradedLineSubspace {z : JC} (hz : z ∈ Qc) : z.re ∈ Q := by
   let S : Submodule ℂ JC :=
     { carrier := {z | z.re ∈ Q ∧ z.im ∈ Q}
@@ -140,7 +140,8 @@ theorem im_mem_lineAlgebra_of_mem_gradedLineSubspace {z : JC} (hz : z ∈ Qc) : 
   have h := re_mem_lineAlgebra_of_mem_gradedLineSubspace hρ l ((Qc).smul_mem (-Complex.I) hz)
   simpa using h
 
-/-- For vectors on the compact real form, membership agrees with the manuscript's line algebra. -/
+/-- A vector of the compact real form is supported on the grades of ℓ exactly when it lies in the
+companion's J_ℓ. -/
 theorem of_mem_gradedLineSubspace_iff (x : Glennie.Albert) : of x ∈ Qc ↔ x ∈ Q :=
   ⟨fun h => re_mem_lineAlgebra_of_mem_gradedLineSubspace hρ l h,
     of_mem_gradedLineSubspace_of_mem_lineAlgebra hρ l⟩

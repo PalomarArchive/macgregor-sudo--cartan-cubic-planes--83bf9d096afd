@@ -26,7 +26,7 @@ theorem closedPiece_mul_mem_orthogonal (closed : IsClosedPiece h U)
   rw [← h.L_isSymmetric (x : V) w z]
   exact Submodule.inner_right_of_mem_orthogonal (closed x.property hw) z.property
 
-/-- The multiplication slices of a closed subspace acting on its complement. -/
+/-- The multiplication operators of a closed subspace acting on its complement. -/
 def orthogonalSlice (closed : IsClosedPiece h U) : U →ₗ[ℝ] Module.End ℝ Uᗮ :=
   LinearMap.mk₂ ℝ
     (fun x z => ⟨h.L (x : V) (z : V), closedPiece_mul_mem_orthogonal closed x z⟩)
@@ -76,7 +76,8 @@ private theorem orthogonalSlice_commutes_square (round : IsRound h c)
   exact ((Commute.one_right (L x)).smul_right _).sub_right
     (((Commute.refl (L x)).pow_right 2).smul_right (2 : ℝ))
 
-/-- All multiplication slices of a closed round plane commute on its complement. -/
+/-- All multiplication operators of a plane of an eikonal cubic commute on its orthogonal
+complement. -/
 theorem closedPlane_slices_commute (round : IsRound h c) (closed : IsClosedPiece h U)
     (dim : Module.finrank ℝ U = 2) (x y : U) :
     Commute (orthogonalSlice closed x) (orthogonalSlice closed y) := by
@@ -131,7 +132,7 @@ theorem closedPlane_slices_commute (round : IsRound h c) (closed : IsClosedPiece
   rw [expand x, map_add, map_smul, map_smul]
   exact (((hz y).1).smul_left _).add_left (((hz y).2).smul_left _)
 
-/-- The mixed products of a closed round plane with an orthogonal closed subspace
+/-- The mixed products of a plane of an eikonal cubic with an orthogonal closed subspace
 have the tensor-product Gram form. -/
 theorem mixedProduct_gram (round : IsRound h c) (orth : U.IsOrtho U')
     (closed : IsClosedPiece h U) (closed' : IsClosedPiece h U')
@@ -155,7 +156,8 @@ theorem mixedProduct_gram (round : IsRound h c) (orth : U.IsOrtho U')
   change _ = (c / 2) * (⟪(x : V), (x' : V)⟫ * ⟪(y : V), (y' : V)⟫)
   linear_combination hp / 2
 
-/-- The mixed multiplication as a linear map on the real metric tensor product. -/
+/-- The mixed multiplication as a linear map on the real tensor product, with its tensor product
+inner product. -/
 def mixedTensorMap (h : SymmetricCubic V) (U U' : Submodule ℝ V) :
     U ⊗[ℝ] U' →ₗ[ℝ] V :=
   TensorProduct.lift (h.L.compl₁₂ U.subtype U'.subtype)
@@ -166,12 +168,13 @@ omit [FiniteDimensional ℝ V] in
   rw [mixedTensorMap, TensorProduct.lift.tmul]
   rfl
 
-/-- The span of mixed products, represented by the range of their linearization. -/
+/-- The product space: the span of the mixed products, given as the range of the linear map on the
+tensor product. -/
 def mixedProductSpace (h : SymmetricCubic V) (U U' : Submodule ℝ V) : Submodule ℝ V :=
   LinearMap.range (mixedTensorMap h U U')
 
 omit [FiniteDimensional ℝ V] in
-/-- The tensor range is the submodule spanned by the actual mixed products. -/
+/-- The product space is the submodule spanned by the mixed products. -/
 theorem mixedProductSpace_eq_span (h : SymmetricCubic V) (U U' : Submodule ℝ V) :
     mixedProductSpace h U U' = Submodule.map₂ h.L U U' := by
   rw [mixedProductSpace, TensorProduct.map₂_eq_range_lift_comp_mapIncl]
@@ -224,7 +227,7 @@ theorem mixedProductSpace_le_orthogonal (round : IsRound h c) (orth : U.IsOrtho 
     rw [map_add]
     exact Submodule.add_mem _ hx hy
 
-/-- The mixed Gram identity, at arbitrary positive round strength. -/
+/-- Lemma 3.10 of the paper, for any eikonal constant `c`. -/
 theorem mixedGram (round : IsRound h c) (orth : U.IsOrtho U')
     (closed : IsClosedPiece h U) (closed' : IsClosedPiece h U')
     (dim : Module.finrank ℝ U = 2) (dim' : Module.finrank ℝ U' = 2) :

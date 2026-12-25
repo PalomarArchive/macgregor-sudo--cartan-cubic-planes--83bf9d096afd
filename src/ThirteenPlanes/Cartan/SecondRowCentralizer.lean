@@ -7,7 +7,7 @@ public import ThirteenPlanes.Cartan.SecondRow
 
 set_option backward.privateInPublic true
 
-/-! The centralizer in the actual second-row operator space. -/
+/-! The centralizer in the second-row operator space. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -84,13 +84,13 @@ theorem secondRow_algebra_commutes (M : TraceJordanData J) (K : Submodule ℝ (S
   exact realImag_commute _ _ _ _ (hT ⟨p.1, hp.1⟩ ⟨q.1, hq.1⟩) hLy hLx.symm
     (frame_leftMul_commute M F (hF ▸ hp.2) (hF ▸ hq.2))
 
-/-- The second-row summand as a submodule of the actual real second row. -/
+/-- The second-row summand as a submodule of the real second row. -/
 def secondRowPieceInSpace (M : TraceJordanData J) {K : Submodule ℝ (SkewOperator J)}
     (T : Submodule ℝ K) : Submodule ℝ (secondRowSpace M K) :=
   (T.prod (representedFixedPlane M T)).map (secondRowCoordinates M K).toLinearMap
 
 omit [FiniteDimensional ℝ J] in
-/-- Proposition 7.9(a) on the literal complexified endomorphisms. -/
+/-- Proposition A.1(a) of the companion on the complexified endomorphisms. -/
 theorem secondRow_operatorCentralizer (M : TraceJordanData J) (K : Submodule ℝ (SkewOperator J))
     (hK : K ≤ M.skewDerivations) (T : Submodule ℝ K)
     (hT : ∀ A B : T, Commute A.val.val.val B.val.val.val)

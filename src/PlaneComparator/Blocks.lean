@@ -8,7 +8,7 @@ public import ThirteenPlanes.ClosedBlocks.AllRoundDecompositions
 
 @[expose] public section
 
-/-! The four decomposition patterns on the challenge's actual block spaces. -/
+/-! The four patterns of decomposition into closed subspaces, for the Challenge's definitions. -/
 
 open scoped RealInnerProductSpace
 
@@ -29,9 +29,10 @@ theorem Bridge.octet_form (d : Cubic V) (U : Submodule ℝ V) {c : ℝ}
   simpa only [SymmetricCubic.pullback_apply, Submodule.subtype_apply, Bridge.eval_toSymmetric] using
     Bridge.complex_form_of_cubic ((Bridge.toSymmetric d).pullback U.subtype) I heq
 
-/-- Theorem A(ii). Every proper closed decomposition has one of the four patterns. -/
-/- This transports the closed-decomposition classification to the standalone statement's
-cubic and block definitions. The native proof includes Vladimir Tkachev's nonharmonic
+/-- Theorem C of the companion. Every proper decomposition into closed subspaces has one of the four
+patterns. -/
+/- This transports the classification of decompositions into closed subspaces to the Challenge's
+definitions of the cubic and the summands. The proof library includes Vladimir Tkachev's nonharmonic
 eikonal alternative (arXiv:1001.2387v2, Theorem 1.1). -/
 theorem closed_decomposition_classification
     (d : Cubic V) (c : ℝ) (U : ι → Submodule ℝ V)

@@ -5,7 +5,8 @@ public import QutritMutuallyUnbiasedBases
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 
-/-! Ordered projector trace for the marked share in the plane-share energy formula (c).
+/-! The trace of the ordered product of three projections, for the energy of the equal split of
+three planes, a case of equation (7.3) in Theorem 7.5 of the companion.
 The Fourier bases and projections are from the Apache-2.0 package
 `albert-sequential-measurements` v2.0.0, commit 10e5ca8ce341a1cb3a812569d3081005a40007c8,
 `src/QutritFourierBases.lean` and `src/QutritMutuallyUnbiasedBases.lean`. -/
@@ -98,7 +99,7 @@ private theorem markedBasis_inner_second_third :
   simp
   ring
 
-/-- The complex trace in the order of the paper's three rays. -/
+/-- The complex trace of the product of the three projections, in this order. -/
 theorem markedProjection_orderedTrace :
     Matrix.trace (qutritMUBProjection 0 0 * qutritMUBProjection 1 0 *
       qutritMUBProjection 3 1) = (2 + qutritRoot) / 9 := by

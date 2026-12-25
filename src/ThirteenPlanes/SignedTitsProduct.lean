@@ -14,7 +14,7 @@ namespace ThirteenPlanes
 
 noncomputable section
 
-/-- The individual Weyl vector in its homogeneous Tits component. -/
+/-- The individual Weyl vector in its component of Tits's construction. -/
 def homogeneousTits (x : Charge) : FirstTits ℂ :=
   let D : Mat3 ℂ := weylMatrix (x 0, x 1)
   (if x 2 = 0 then D else 0,
@@ -143,7 +143,8 @@ private theorem evaluate_exactCoefficientDouble (x y : Charge) :
   · simp [exactCoefficientDouble, gradedProductCoefficient, h, exactPhase]
     ring
 
-/-- The homogeneous complex Weyl vectors multiply by the marked signed grade rule. -/
+/-- The homogeneous complex Weyl vectors multiply by the graded product rule
+`gradedProductCoefficient`. -/
 theorem homogeneousTits_product (x y : Charge) :
     polarProduct firstTitsSquare (homogeneousTits x) (homogeneousTits y) =
       gradedProductCoefficient x y • homogeneousTits (x + y) := by

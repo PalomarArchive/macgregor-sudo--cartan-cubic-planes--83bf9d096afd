@@ -7,12 +7,12 @@ public import Mathlib.Analysis.InnerProductSpace.Symmetric
 @[expose] public section
 
 /-!
-# Faithful real action of native quaternion matrices
+# Faithful real action of quaternion matrices
 
 The algebraic column action is wrapped from Mathlib's ordinary matrix-vector
-bilinear map. The real Hilbert carrier uses the existing Euclidean quaternion
+bilinear map. The real Hilbert space uses the existing Euclidean quaternion
 inner product. No real diagonalizer is presumed to be quaternion linear.
-The following declarations establish these native bridges.
+The following declarations prove these comparisons.
 -/
 
 noncomputable section
@@ -21,7 +21,7 @@ open scoped BigOperators Matrix
 
 namespace QuaternionicMUB
 
-/-- Literal quaternion matrix multiplication on columns, linear over the reals. -/
+/-- Quaternion matrix multiplication on columns, linear over the reals. -/
 def matrixAction (A : QMat) : QVec →ₗ[ℝ] QVec := Matrix.mulVecBilin ℝ ℝ A
 
 @[simp] lemma matrixAction_apply (A : QMat) (v : QVec) : matrixAction A v = A *ᵥ v := rfl
@@ -66,10 +66,10 @@ lemma qInner_matrixAction_adjoint (A : QMat) (u v : QVec) :
   intro j hj
   exact mul_assoc _ _ _
 
-/-- The genuine real Euclidean space of three quaternion columns. -/
+/-- The real Euclidean space of quaternion columns with three entries. -/
 abbrev QHilbert := PiLp 2 (fun _ : Outcome => Q)
 
-/-- Only the normed carrier changes; the entries and real vector operations do not. -/
+/-- Only the normed space changes; the entries and real vector operations do not. -/
 def columnEquiv : QHilbert ≃ₗ[ℝ] QVec := WithLp.linearEquiv 2 ℝ QVec
 
 /-- The faithful real operator used by the existing real spectral theory. -/
@@ -120,7 +120,7 @@ lemma hilbert_inner_eq_qInner_re (u v : QHilbert) :
   exact quaternion_inner_eq_qInner_re _ _
 
 /-- Taking the real part of the exact quaternion adjoint identity gives the
-correct real adjoint, with the source right-module convention retained. -/
+correct real adjoint, with the convention that scalars act on the right. -/
 lemma realAction_adjoint_identity (A : QMat) (u v : QHilbert) :
     inner ℝ (realAction A u) v = inner ℝ u (realAction Aᴴ v) := by
   rw [hilbert_inner_eq_qInner_re, hilbert_inner_eq_qInner_re,
@@ -136,7 +136,7 @@ lemma realAction_commute {A B : QMat} (hAB : Commute A B) :
   change (realAction A).comp (realAction B) = (realAction B).comp (realAction A)
   rw [← realAction_mul, ← realAction_mul, hAB.eq]
 
-/-- Literal independent right multiplication in each column entry. -/
+/-- Independent right multiplication in each column entry. -/
 def rightMultiply (q : Q) (v : QHilbert) : QHilbert :=
   WithLp.toLp 2 (fun i => v i * q)
 
@@ -146,7 +146,7 @@ lemma realAction_rightMultiply (A : QMat) (v : QHilbert) (q : Q) :
   change matrixAction A (fun i => v i * q) = fun i => matrixAction A (columnEquiv v) i * q
   exact matrixAction_right_mul A (columnEquiv v) q
 
-/-- A real subspace is stable under the actual right quaternion scalar action. -/
+/-- A real subspace is stable under the right quaternion scalar action. -/
 def RightStable (S : Submodule ℝ QHilbert) : Prop :=
   ∀ v ∈ S, ∀ q : Q, rightMultiply q v ∈ S
 

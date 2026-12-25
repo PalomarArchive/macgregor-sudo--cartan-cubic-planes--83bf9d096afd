@@ -8,7 +8,7 @@ public import ThirteenPlanes.Fields.RadialClassification
 
 set_option backward.privateInPublic true
 
-/-! Literal coordinate and trace-pairing comparisons for the Albert model. -/
+/-! Coordinate and trace-pairing comparisons for the Albert model. -/
 
 open scoped BigOperators InnerProductSpace
 

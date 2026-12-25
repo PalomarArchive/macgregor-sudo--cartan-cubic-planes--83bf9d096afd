@@ -5,7 +5,7 @@ public import ThirteenPlanes.FieldDefect.Main
 
 @[expose] public section
 
-/-! The defect proposition with the native field count supplied by its proved theorem. -/
+/-! Proposition 2.5 of the companion, with the number of fields supplied by its proved theorem. -/
 
 namespace ThirteenPlanes.AlbertGrading
 

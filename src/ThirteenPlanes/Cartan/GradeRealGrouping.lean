@@ -7,7 +7,7 @@ public import Mathlib.Algebra.DirectSum.Module
 
 set_option backward.privateInPublic true
 
-/-! Pairing the nonzero ternary grades and restricting the split to a faithful carrier. -/
+/-! Pairing the nonzero ternary grades and restricting the split along an injective map. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -16,7 +16,7 @@ noncomputable section
 variable {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
 
 /-- An independent family spanning the image of an injective map gives an internal split
-on the actual domain of that map. -/
+on the domain of that map. -/
 theorem isInternal_comap_of_range {ι : Type*} [DecidableEq ι] (P : ι → Submodule ℂ W)
     (f : V →ₗ[ℂ] W) (hf : Function.Injective f) (hI : iSupIndep P)
     (hP : (⨆ i, P i) = f.range) :
@@ -37,7 +37,7 @@ theorem isInternal_comap_of_range {ι : Type*} [DecidableEq ι] (P : ι → Subm
     rw [Submodule.map_iSup, Submodule.map_top, hP.symm]
     simp only [him]
 
-/-- The sum of the opposite complex degrees indexed by one projective plane. -/
+/-- The sum of the opposite complex degrees indexed by one projective point. -/
 def pairedGrade (U : Charge → Submodule ℂ V) (p : SignedPlaneIndex) : Submodule ℂ V :=
   U p.val.val ⊔ U (-p.val.val)
 
@@ -57,7 +57,7 @@ private theorem opposite_pair_index_injective :
   Subtype.val_injective.comp signedPlaneGradeEquiv.injective
 
 /-- Grouping the independent nonzero grades into their disjoint opposite pairs preserves
-independence. A zero degree equal to bottom then gives an internal split of the whole carrier. -/
+independence. A zero degree equal to bottom then gives an internal split of the whole space. -/
 theorem pairedGrade_isInternal (U : Charge → Submodule ℂ V)
     (hU : DirectSum.IsInternal U) (hz : U 0 = ⊥) :
     DirectSum.IsInternal (pairedGrade U) := by
@@ -113,7 +113,7 @@ theorem pairedGrade_finrank (U : Charge → Submodule ℂ V) [Module.Finite ℂ 
   rw [hd.eq_bot, finrank_bot, add_zero] at h
   exact h
 
-/-- Different representatives specify disjoint opposite-charge sets. -/
+/-- Different representatives specify disjoint pairs of opposite grades. -/
 theorem representatives_not_eq_or_neg {p q : SignedPlaneIndex} (hne : p ≠ q) :
     p.val.val ≠ q.val.val ∧ p.val.val ≠ -q.val.val := by
   refine ⟨fun h => hne (Subtype.ext (Subtype.ext h)), ?_⟩

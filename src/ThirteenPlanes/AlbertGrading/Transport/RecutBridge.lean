@@ -10,8 +10,8 @@ public import ThirteenPlanes.AlbertGrading.Transport.Qutrit
 
 The identity on the real and imaginary parts gives a complex-linear equivalence
 `Recut.JC ≃ Grading.JC` preserving the product, action and character spaces. The corresponding
-real planes, point planes and line algebras are equal submodules. The facts needed for rotating
-a projective line follow from `gradedSystem` and the qutrit generation theorem. -/
+real planes, point planes and subalgebras of projective lines are equal submodules. The facts needed
+for rotating a projective line follow from `gradedSystem` and the theorem `qutritGeneration`. -/
 
 noncomputable section
 
@@ -137,17 +137,18 @@ theorem gradedFacts_of (hQ : FrameProperties.QutritGeneration) : Recut.GradingDa
     simp only [lineAlgebraOf_eq]
     exact (hv l).1
 
-/-- `Recut.Section5.GradedFacts`, discharged inside the block. -/
+/-- `Recut.GradingData.GradedFacts`, proved. -/
 theorem gradedFacts : Recut.GradingData.GradedFacts := gradedFacts_of qutritGeneration
 
-/-- Ternary grading theorem, with its Section 3 hypothesis discharged by the generation by triples of closed planes (i). -/
+/-- Proposition 3.3 of the companion, with its hypothesis from Section 4 of the paper proved by
+Theorem 5.9(i) of the companion. -/
 theorem gradedSystem_fromFramePairs : Statements.GradedSystem := gradedSystem qutritGeneration
 
-/-- Rotation of four planes on a graded line, with no hypothesis. -/
+/-- Proposition 5.5 of the companion, with no hypothesis. -/
 theorem rotatedSystems_fromFramePairs : Recut.Statements.OtherSystems := Recut.otherSystems gradedFacts
 
 /-- Both predicates describe the same ternary gradings. The reference grading therefore
-also provides an instance of the hypothesis of `Recut.Targets.OtherSystems`. -/
+also provides an instance of the hypothesis of `Recut.Statements.OtherSystems`. -/
 theorem recut_isTernaryGrading_iff (ρ : Grading.TernaryAction) :
     Recut.IsTernaryGrading ρ ↔ Grading.IsTernaryGrading ρ := isTernaryGrading_iff ρ
 

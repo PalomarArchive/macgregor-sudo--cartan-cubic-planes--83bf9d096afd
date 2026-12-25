@@ -5,7 +5,7 @@ public import ThirteenPlanes.MinimumHessian.Coords
 
 @[expose] public section
 
-/-! The adjoint of the trace map, skew endomorphisms from skew matrices, and coordinate pairings.
+/-! The adjoint of the trace map, and coordinate pairings.
 
 `traceAdjoint u` is the cubic `τ*u (x,y,z) = ⅓(⟪x,y⟫⟪u,z⟫ + ⟪x,z⟫⟪u,y⟫ + ⟪y,z⟫⟪u,x⟫)`. In an orthonormal
 basis its trace vector is `(n+2)/3 · u`, it pairs with a cubic `k` as `⟪u, τk⟫`, and when the trace

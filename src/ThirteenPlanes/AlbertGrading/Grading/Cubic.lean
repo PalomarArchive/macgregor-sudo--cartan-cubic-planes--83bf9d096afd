@@ -4,13 +4,15 @@ public import ThirteenPlanes.AlbertGrading.Grading.Coefficients
 
 @[expose] public section
 
-/-! # statement and the parts proved here
+/-! # The cubic in thirteen coordinates: the statement and the parts proved here
 
-The target `Targets.ThirteenPlaneCubic` is the full display `(thirteen-field polynomial)` for every ternary grading
-group, every choice of representatives `g_p`, every normalized `u_{g_p}` and all coordinates. It is
-NOT proved in this file. Proved here: the diagonal (one-plane) terms `W = Re ζ³`, the vanishing of
-`d(u_g,u_h,u_k)` off `g+h+k=0`, and `|⟨u_g ∘ u_h, u_k⟩| = 3/2` for distinct collinear points. Open:
-the phase `⟨u_g ∘ u_h, u_k⟩ ∈ -(3/2)μ₃` and the regrouping of the expansion into the 52 triples. -/
+`Statements.ThirteenPlaneCubic` is equation (3.1) of the companion in full, for every ternary
+grading group, every choice of representatives `g_p`, every normalized `u_{g_p}` and all
+coordinates. It is NOT proved in this file. Proved here: the diagonal (one-plane) terms `W = Re ζ³`,
+the vanishing of `d(u_g,u_h,u_k)` off `g+h+k=0`, and `|⟨u_g ∘ u_h, u_k⟩| = 3/2` for distinct
+collinear points. The phase `⟨u_g ∘ u_h, u_k⟩ ∈ -(3/2)μ₃` is proved in Grading/PhaseCube.lean, the
+regrouping of the expansion into the 52 triples in Cubic/Expansion.lean and the full equation in
+Cubic/GradedCubic.lean. Here `∘` is the Jordan product, written • in the paper. -/
 
 namespace ThirteenPlanes.AlbertGrading
 
@@ -44,18 +46,18 @@ def tripleTerm (sgn : SignedPlaneIndex → Bool) (u : SignedPlaneIndex → JC) (
 
 open Classical in
 /-- The summand of a collinear triple, at a chosen representative (any choice gives the same value
-by the second clause of the target). -/
+by the second clause of the statement). -/
 def tripleValue (sgn : SignedPlaneIndex → Bool) (u : SignedPlaneIndex → JC) (ζ : SignedPlaneIndex → ℂ)
     (t : Finset SignedPlaneIndex) : ℝ :=
   if h : (tripleReps t).Nonempty then tripleTerm sgn u ζ h.some else 0
 
 end Grading
 
-/-- Graded cubic expansion (display thirteen-field polynomial), for every ternary grading group: in the coordinates `ζ_p`
-(with `X = (1/√6) Σ_p (ζ_p u_{g_p} + ζ̄_p u_{-g_p})`, `u_{-g_p} = ū_{g_p}`), for every collinear triple
-and every zero-sum representative `(g,h,k)` one has `⟨u_g ∘ u_h, u_k⟩ = -(3/2) ω^φ` for some
-`φ ∈ 𝔽₃`, the summand does not depend on the representative, and
-`√6 d(X,X,X) = Σ_p Re ζ_p³ - 3 Σ_{52 collinear triples} Re(ω^φ ζ_g ζ_h ζ_k)`. -/
+/-- Equation (3.1) of the companion (Proposition 3.5), for every ternary grading group: in the
+coordinates `ζ_p` (with `X = (1/√6) Σ_p (ζ_p u_{g_p} + ζ̄_p u_{-g_p})`, `u_{-g_p} = ū_{g_p}`), for
+every collinear triple and every zero-sum representative `(g,h,k)` one has
+`⟨u_g ∘ u_h, u_k⟩ = -(3/2) ω^φ` for some `φ ∈ 𝔽₃`, the summand does not depend on the
+representative, and `√6 d(X,X,X) = Σ_p Re ζ_p³ - 3 Σ_{52 collinear triples} Re(ω^φ ζ_g ζ_h ζ_k)`. -/
 def Statements.ThirteenPlaneCubic : Prop :=
   ∀ ρ : TernaryAction, IsTernaryGrading ρ →
     ∀ (sgn : SignedPlaneIndex → Bool) (u : SignedPlaneIndex → JC),
@@ -85,7 +87,8 @@ theorem cubic_grade (hρ : IsTernaryGrading ρ) {g h k : Charge} {a b c : JC} (h
     (hb : b ∈ charSpace ρ h) (hc : c ∈ charSpace ρ k) (hs : g + h + k ≠ 0) : ip (mul a b) c = 0 :=
   ip_eq_zero_of_charSpace hρ (mul_mem_charSpace hρ ha hb) hc hs
 
-/-- The one-plane terms of `(thirteen-field polynomial)`: `√6 d(X,X,X) = Re ζ³` on the plane of `u`. -/
+/-- The one-plane terms of equation (3.1) of the companion: `√6 d(X,X,X) = Re ζ³` on the plane of
+`u`. -/
 theorem cubic_one_plane (hρ : IsTernaryGrading ρ) {g : Charge} (hg : g ≠ 0) {u : JC}
     (hu : u ∈ charSpace ρ g) (hun : IsNormalized u) (ζ : ℂ) (X : NativeTraceless)
     (hX : of (X : Glennie.Albert) = ((Real.sqrt 6)⁻¹ : ℂ) • (ζ • u + star ζ • conj u)) :

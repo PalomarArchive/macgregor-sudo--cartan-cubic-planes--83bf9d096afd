@@ -11,7 +11,8 @@ public import ThirteenPlanes.FiniteGroup.CodeLifts
 
 set_option backward.privateInPublic true
 
-/-! Native lifts of the signed cubic symmetries and their character covariance. -/
+/-! Lifts of the symmetries of the graded cubic to automorphisms, and their covariance on
+characters. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -48,7 +49,8 @@ private theorem fullAlbertCubic_trace (x y z : RoundCubics.traceZero (1 : Glenni
   exact h.symm
 
 set_option maxHeartbeats 2000000 in
-/-- A signed cubic symmetry lifts to the actual full compact Albert algebra. -/
+/-- A symmetry of the graded cubic that permutes the grades and multiplies the coordinates by cube
+roots of unity lifts to an automorphism of the compact Albert algebra. -/
 theorem exists_albertSignedLift (R : Relabeling) (hR : R.PreservesCubic) :
     ∃ g : Glennie.CompactAutomorphism, ∀ x : SignedField,
       g.equiv (signedNativeEquiv x).val = (signedNativeEquiv (R.toIsometry x)).val := by
@@ -83,13 +85,13 @@ theorem exists_albertSignedLift (R : Relabeling) (hR : R.PreservesCubic) :
     change F (i x).val = (i (R.toIsometry x)).val
     rw [hF, hWi]
 
-/-- The contragredient parameter change for a relabeling of the grades. -/
+/-- The transposed parameter change for a relabelling of the grades. -/
 theorem chargeDot_transpose_mulVec (A : ChargeMatrix) (s q : Charge) :
     chargeDot s (A *ᵥ q) = chargeDot (Aᵀ *ᵥ s) q := by
   change s ⬝ᵥ (A *ᵥ q) = (Aᵀ *ᵥ s) ⬝ᵥ q
   rw [dotProduct_mulVec, Matrix.mulVec_transpose]
 
-/-- The signed lift intertwines the native charge actions with the contragredient action. -/
+/-- The lift intertwines the grading automorphisms with the transposed action. -/
 theorem albertSignedLift_character (A : SpecialLinearGroup (Fin 3) (ZMod 3))
     (F : Charge → ZMod 3) (hF : IsOddPhase F) (g : Glennie.CompactAutomorphism)
     (hg : ∀ x : SignedField,

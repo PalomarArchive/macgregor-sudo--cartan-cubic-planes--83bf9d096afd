@@ -77,7 +77,7 @@ private theorem nativeDiagonal_sum :
     nativeDiagonalUnit 0 + nativeDiagonalUnit 1 + nativeDiagonalUnit 2 = (1 : Glennie.Albert) := by
   apply Glennie.Albert.ext <;> norm_num [nativeDiagonalUnit, indicator]
 
-/-- Every native Jordan ideal is zero or the entire algebra. -/
+/-- Every Jordan ideal of the Albert algebra is zero or the entire algebra. -/
 theorem nativeAlbert_simple (I : Submodule ℝ Glennie.Albert)
     (hIdeal : ∀ a b : Glennie.Albert, b ∈ I → Glennie.jordan a b ∈ I) :
     I = ⊥ ∨ I = ⊤ := by
@@ -133,7 +133,7 @@ theorem nativeAlbert_simple (I : Submodule ℝ Glennie.Albert)
     by_contra hx₀
     exact h ⟨x, hx, hx₀⟩
 
-/-- The actual compact first Tits fixed algebra is simple. -/
+/-- The compact fixed algebra of Tits's first construction is simple. -/
 theorem compactTits_simple (I : Submodule ℝ Tits.CompactTits)
     (hIdeal : ∀ a b : Tits.CompactTits, b ∈ I → Tits.CompactTits.product a b ∈ I) :
     I = ⊥ ∨ I = ⊤ := by

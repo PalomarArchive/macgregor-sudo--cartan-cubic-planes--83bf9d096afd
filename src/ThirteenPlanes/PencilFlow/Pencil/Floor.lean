@@ -4,8 +4,8 @@ public import ThirteenPlanes.PencilFlow.Pencil.Contractions
 
 @[expose] public section
 
-/-! The spherical variance and potential, the pencil hypotheses of part (b): every member of the intrinsic
-pencil of a closed round plane system is harmonic and has scalar double contraction. -/
+/-! Proposition 8.5(b) of the companion, the hypotheses on the pencil: every member of the pencil of
+an eikonal cubic with a complete system of planes is harmonic and has scalar double contraction. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -17,7 +17,7 @@ open SymmetricCubic
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Both cubics of the intrinsic pencil are trace-free. -/
+/-- Both cubics of the pencil are harmonic. -/
 theorem closedPencil_traceFree {ι : Type*} [Fintype ι] {h : SymmetricCubic V} {c : ℝ}
     {planes : PlaneDecomposition V ι} (round : IsRound h c)
     (closed : IsClosedPlaneSystem h planes) :
@@ -40,8 +40,8 @@ namespace ThirteenPlanes.PencilFlow.Proofs
 
 open Statements
 
-/-- The spherical variance and potential: the harmonic and isotropic hypotheses of the two-term floor
-hold on the entire pencil. -/
+/-- The harmonic and isotropic hypotheses of Proposition 8.5(b) of the companion hold on the entire
+pencil. -/
 theorem pencilFloorConditions (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Statements.PencilFloorConditions V := by
   intro m _ h c planes round closed u

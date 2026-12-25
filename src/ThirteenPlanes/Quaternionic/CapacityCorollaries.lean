@@ -12,7 +12,7 @@ public import Lean.Elab.Tactic.Omega
 
 set_option backward.privateInPublic true
 
-/-! The quaternionic obstruction and five-basis bound on the actual carriers. -/
+/-! No seven pairwise unbiased quaternionic frames, and the bound of five bases. -/
 
 open scoped BigOperators
 
@@ -48,7 +48,7 @@ private theorem five_floors_gt_two : 2 < (5 : ℝ) * (1 - 1 / Real.sqrt 3) := by
   linarith only [hr, show (5 : ℝ) * (1 / Real.sqrt 3) = 5 / Real.sqrt 3 by ring]
 
 /-- Five third-plane shares of a hypothetical seven-frame family would sum to two,
-contradicting the geometric lower bound on every actual triple. -/
+contradicting the geometric lower bound on every triple. -/
 theorem no_seven_native_frames (F : Fin 7 → Frame) : ¬ IsMUBFrameFamily F := by
   intro hF
   let U := fun i => (F i).centeredPlane
@@ -86,13 +86,14 @@ theorem no_seven_native_frames (F : Fin 7 → Frame) : ¬ IsMUBFrameFamily F := 
   rw [hsum, Finset.sum_const, hcard, nsmul_eq_mul] at hle
   exact (not_le_of_gt five_floors_gt_two) hle
 
-/-- The native quaternionic basis version of no seven. -/
+/-- The same for seven quaternionic bases. -/
 theorem no_seven_native_bases (B : Fin 7 → QBasis) : ¬ IsMUBFamily B := by
   intro hB
   apply no_seven_native_frames (fun i => (B i).toFrame)
   exact fun i j hij => ((B i).mutuallyUnbiased_iff_toFrame (B j)).mp (hB hij)
 
-/-- Seven pairwise orthogonal native traceless two-planes cannot all be closed. -/
+/-- Seven pairwise orthogonal two-dimensional subspaces of the traceless matrices cannot all be
+closed. -/
 theorem no_seven_closedNativePlanes (U : Fin 7 → Submodule ℝ TracelessHilbert)
     (dim : ∀ i, Module.finrank ℝ (U i) = 2)
     (ortho : Pairwise fun i j => (U i).IsOrtho (U j)) :
@@ -105,7 +106,7 @@ theorem no_seven_closedNativePlanes (U : Fin 7 → Submodule ℝ TracelessHilber
   rw [← hF i, ← hF j]
   exact ortho hij
 
-/-- The actual native traceless quaternionic cubic has no orthogonal decomposition into closed planes. -/
+/-- The quaternionic trace cubic has no orthogonal decomposition into planes. -/
 theorem no_nativeQuaternionicPlaneDecomposition {ι : Type*} [Fintype ι]
     (P : PlaneDecomposition TracelessHilbert ι) : ¬ IsClosedPlaneSystem quaternionTraceCubic P := by
   intro hc
@@ -117,7 +118,8 @@ theorem no_nativeQuaternionicPlaneDecomposition {ι : Type*} [Fintype ι]
     (fun i j hij => P.pairwise_orthogonal (fun he => hij (e.injective he)))
   exact fun i => hc (e i)
 
-/-- All native domains of the obstruction to seven quaternionic bases. -/
+/-- Corollary 5.5 of the paper, for frames, for bases, for closed two-dimensional subspaces and for
+decompositions into planes. -/
 theorem quaternionicNoSeven :
     (∀ F : Fin 7 → Frame, ¬ IsMUBFrameFamily F) ∧
     (∀ B : Fin 7 → QBasis, ¬ IsMUBFamily B) ∧
@@ -129,13 +131,15 @@ theorem quaternionicNoSeven :
   ⟨no_seven_native_frames, no_seven_native_bases, no_seven_closedNativePlanes,
     no_nativeQuaternionicPlaneDecomposition⟩
 
-/-- Completion of six quaternionic frames, using the constructive complement-and-joint-eigenbasis proof. -/
+/-- Proposition 5.6 of the paper, completion of six quaternionic frames, using the constructive
+complement-and-joint-eigenbasis proof. -/
 theorem quaternionicSixFrameCompletion (F : Fin 6 → Frame) (hF : IsMUBFrameFamily F) :
     ∃ H : Frame, ∀ i, (F i).MutuallyUnbiased H := by
   obtain ⟨U, hU⟩ := six_frames_extend F hF
   exact ⟨U.toFrame, hU⟩
 
-/-- Quaternionic five-basis bound on arbitrary sets of native quaternionic bases. -/
+/-- Corollary 5.7 of the paper (Theorem B): the bound of five on arbitrary sets of quaternionic
+bases. -/
 theorem quaternionicFiveBound (S : Set QBasis) (hS : S.Pairwise QBasis.MutuallyUnbiased) :
     S.Finite ∧ S.ncard ≤ 5 :=
   set_finite_card_le_five_of_no_six

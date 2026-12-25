@@ -128,8 +128,8 @@ theorem descend_isInternal_of_stable {ι : Type*} [DecidableEq ι]
       rw [map_add]
       exact Submodule.add_mem _ ha hb
 
-/-- The actual Killing pairings vanish on the real pieces if they vanish on the
-corresponding complex pieces. -/
+/-- The Killing pairings vanish on the real summands if they vanish on the
+corresponding complex summands. -/
 theorem killing_orthogonal_descend [Module.Finite ℝ K] {ι : Type*}
     (H : ι → LieSubalgebra ℂ (LieComplex K))
     (h : Pairwise fun i j => ∀ x ∈ H i, ∀ y ∈ H j, killingForm ℂ (LieComplex K) x y = 0) :
@@ -140,7 +140,7 @@ theorem killing_orthogonal_descend [Module.Finite ℝ K] {ι : Type*}
 
 end LieComplex
 
-/-- An abelian self-centralizing real subalgebra is a Cartan in a Lie algebra with a
+/-- An abelian self-centralizing real subalgebra is a Cartan subalgebra of a Lie algebra with a
 definite invariant pairing. -/
 theorem cartan_of_definiteInvariant [Module.Finite ℝ K]
     (B : LinearMap.BilinForm ℝ K) (hdef : ∀ x, B x x = 0 → x = 0)

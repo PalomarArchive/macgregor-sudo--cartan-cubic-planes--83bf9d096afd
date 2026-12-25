@@ -6,7 +6,7 @@ public import ThirteenPlanes.FourPlaneFixedData
 
 set_option backward.privateInPublic true
 
-/-! Complete classification of the zeros of the homogeneous one-loop field.
+/-! Complete classification of the zeros of the one-loop vector field in the two couplings.
 
 The chart statements (`familyField_fixed_iff_of_ne_zero`, `eight_fixed_iff`,
 `twentySix_fixed_iff`) and the existence of both signs are in `FourPlaneFixedData`; here they are
@@ -16,7 +16,7 @@ namespace ThirteenPlanes
 
 noncomputable section
 
-/-- On the pure-mixing axis the field is never zero away from the origin. -/
+/-- On the axis `a = 0` the vector field is never zero away from the origin. -/
 theorem familyField_pureMixing_ne_zero {lam ε b : ℝ} (hlam : lam ≠ 0) (hb : b ≠ 0) :
     familyField lam ε (0, b) ≠ 0 := by
   intro h
@@ -31,8 +31,9 @@ private theorem strength_eq_iff {lam ε a t : ℝ} :
       a ^ 2 * strengthPolynomial lam t = flowScale * ε := by
   rw [div_mul_eq_mul_div, div_eq_iff flowScale_ne_zero, mul_comm ε]
 
-/-- Every zero of the field for positive `lam`: the origin, two antipodal points on the decoupled
-axis, on the equal-strength diagonal and on the line `a = -lam b`, with the stated strengths. -/
+/-- Every zero of the vector field for positive `lam`: the origin, two antipodal points on the
+decoupled axis, on the eikonal diagonal `b = a` and on the line `a = -lam b`, with the stated sizes.
+-/
 theorem familyField_eq_zero_iff_explicit {lam ε : ℝ} (hlam : 0 < lam) (u : ℝ × ℝ) :
     familyField lam ε u = 0 ↔
       u = 0 ∨
@@ -86,7 +87,7 @@ theorem familyField_eq_zero_iff_explicit {lam ε : ℝ} (hlam : 0 < lam) (u : �
       field_simp
       linear_combination hs
 
-/-- The zeros of the thirteen-plane field (`lam = 2`). -/
+/-- The zeros of the thirteen-plane vector field (`lam = 2`). -/
 theorem twentySix_zero_iff {ε : ℝ} (u : ℝ × ℝ) :
     familyField 2 ε u = 0 ↔
       u = 0 ∨
@@ -103,7 +104,7 @@ theorem twentySix_zero_iff {ε : ℝ} (u : ℝ × ℝ) :
   · refine and_congr_right fun h ↦ ?_
     rw [h, div_eq_iff hK]; constructor <;> intro h <;> nlinarith
 
-/-- The zeros of the four-plane field (`lam = 1/2`). -/
+/-- The zeros of the four-plane vector field (`lam = 1/2`). -/
 theorem eight_zero_iff {ε : ℝ} (u : ℝ × ℝ) :
     familyField (1 / 2) ε u = 0 ↔
       u = 0 ∨

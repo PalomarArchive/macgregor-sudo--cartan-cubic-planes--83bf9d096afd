@@ -7,10 +7,11 @@ public import ThirteenPlanes.Tits.TitsSquare
 
 set_option backward.privateInPublic true
 
-/-! The explicit first Tits Jordan product.
+/-! The explicit Jordan product of Tits's first construction.
 
-The term-by-term product `paperProduct` equals `polarProduct firstTitsSquare`.
-The compact real form inherits this product in first Tits coordinates. -/
+The term-by-term product `firstTitsJordanProduct` equals `polarProduct firstTitsSquare`.
+The compact real form inherits this product in the same coordinates.
+In this file `∘` is the Jordan product, written `•` in the paper. -/
 
 open scoped Matrix
 open AlbertLean.Generic.C1Coordinates

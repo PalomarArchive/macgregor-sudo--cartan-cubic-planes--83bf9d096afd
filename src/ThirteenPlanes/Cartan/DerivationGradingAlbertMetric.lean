@@ -5,7 +5,7 @@ public import ThirteenPlanes.Cartan.AlbertDerivationComplex
 
 @[expose] public section
 
-/-! The invariant positive trace form on the literal real Albert derivations. -/
+/-! The invariant positive trace form on the real Albert derivations. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -13,7 +13,7 @@ noncomputable section
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The paper's represented form on the actual Lie algebra of compact Albert derivations. -/
+/-- The operator trace metric of the paper, on the Lie algebra of real Albert derivations. -/
 def nativeAlbertTracePairing : LinearMap.BilinForm ℝ NativeAlbertDerivations :=
   endTracePairing nativeAlbertDerivations
 

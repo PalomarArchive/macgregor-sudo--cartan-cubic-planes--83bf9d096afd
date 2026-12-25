@@ -47,7 +47,8 @@ private theorem jcTensor_decompose (x : Complexified J) :
   | add x y hx hy =>
     rw [map_add, map_add, TensorProduct.tmul_add, TensorProduct.tmul_add, add_add_add_comm, hx, hy]
 
-/-- The pair carrier and the tensor-product carrier are the same complexification. -/
+/-- The complexification as pairs and the complexification as a tensor product are the same
+space. -/
 def jcTensorEquiv : Complexified J ≃ₗ[ℂ] JC :=
   LinearEquiv.ofBijective jcTensorMap ⟨by
     intro x y h

@@ -5,13 +5,15 @@ public import ThirteenPlanes.AlbertGrading.Grading.GradedLines
 
 @[expose] public section
 
-/-! # no admissible coordinates make the three-plane coefficients real
+/-! # No admissible coordinates make the coefficients of the three-field terms real
+
+Coordinates are admissible if `‖X‖² = Σ_p |ζ_p|²` and `W = Re ζ_p³` on each plane.
 
 For each isometry `ψ_p`, the coordinates have the form `ψ_p(ζ) = Re(ζ c_p)` with `c_p` a unit
 multiple of a normalized element of `A_{±g_p}`. This uses only the norm condition. Real
 coefficients force real structure constants `κ` with `κ² = 1/6` in this
 scaling (`|κ| = 1/2` for normalized elements, `Coefficients.lean`), and the quartic identity on the
-four grades `e₀, e₁, e₂, -(e₀+e₁+e₂)` gives `2(κκ' + κκ' + κκ') = 0`, impossible. 
+four grades `e₀, e₁, e₂, -(e₀+e₁+e₂)` gives `2(κκ' + κκ' + κκ') = 0`, impossible.
 -/
 
 namespace ThirteenPlanes.AlbertGrading.Grading

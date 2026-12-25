@@ -8,7 +8,7 @@ public import NativeRecoveredCoordinates
 
 set_option backward.privateInPublic true
 
-/-! Extending the actual metric product of a closed complex block over the unit. -/
+/-! Extending the cubic product of an octet over the unit. -/
 
 open scoped Matrix RealInnerProductSpace
 
@@ -225,8 +225,8 @@ private theorem embedHermitian_product {U : Submodule ℝ NativeTraceless}
     embedCenter_product closed I hI]
   abel
 
-/-- Restore the unit to an actual product-preserving octet isometry and obtain a
-native complex window whose traceless points are exactly the original block. -/
+/-- Adjoining the unit to an octet, by way of a product-preserving isometry, gives a unital
+subalgebra isomorphic to `H₃(ℂ)` whose traceless elements are exactly the octet. -/
 theorem complexWindow_of_closedBlock {U : Submodule ℝ NativeTraceless}
     (closed : IsClosedPiece nativeEqualCubic U)
     (I : U ≃ₗᵢ[ℝ] TracelessHermitian3)

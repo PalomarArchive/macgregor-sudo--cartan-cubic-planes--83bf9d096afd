@@ -15,7 +15,7 @@ noncomputable section
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ι : Type*} [Fintype ι] {h g : SymmetricCubic V} {planes : PlaneDecomposition V ι} {c t s : ℝ}
 
-/-- Equality of the energies on each sum of three distinct labeled planes. -/
+/-- Equality of the energies on each sum of three distinct labelled planes. -/
 def EqualPlaneTripleEnergies (h g : SymmetricCubic V) (planes : PlaneDecomposition V ι)
     (c t s : ℝ) : Prop :=
   ∀ (i j k : ι), i ≠ j → i ≠ k → j ≠ k → ∀ x : V,
@@ -48,7 +48,8 @@ private theorem quarticResponse_equal (eq : EqualPlaneTripleEnergies h g planes 
   simp only [Submodule.coe_neg] at en₁ en₂ en₃ en₄ en₅ en₆
   simp only [quarticResponse, e u y z, en₁, en₂, en₃, e0 y z, en₄, en₅, en₆]
 
-/-- The actual polarized response forms are equal whenever the labeled triple energies are equal. -/
+/-- The polarized response forms are equal whenever the energies on the labelled triples are
+equal. -/
 theorem planeResponseForms_equal (rh : IsRound h c) (rg : IsRound g c)
     (ch : IsClosedPlaneSystem h planes) (cg : IsClosedPlaneSystem g planes)
     (eq : EqualPlaneTripleEnergies h g planes c t s)
@@ -60,8 +61,8 @@ theorem planeResponseForms_equal (rh : IsRound h c) (rg : IsRound g c)
     quarticResponse_equal eq hij hik hjk (u + u') y z,
     quarticResponse_equal eq hij hik hjk u y z, quarticResponse_equal eq hij hik hjk u' y z]
 
-/-- The energy at the sum of two orthogonal unit fields is twice one plus twice the
-squared mixing parameter. -/
+/-- The normalized energy at the sum of two orthogonal unit vectors in different planes is
+`2 + 2t²`. -/
 theorem normalizedPencilEnergy_two_units (round : IsRound h c) (closed : IsClosedPlaneSystem h planes)
     (t : ℝ) {i j : ι} (hij : i ≠ j) (x : planes.plane i) (y : planes.plane j)
     (hx : ‖(x : V)‖ = 1) (hy : ‖(y : V)‖ = 1) :
@@ -109,7 +110,8 @@ private theorem response_norm_pair_sum (round : IsRound h c) (closed : IsClosedP
   rw [Finset.sum_congr rfl h, ← Finset.mul_sum, planeShare_pair_sum round closed hjk]
   ring
 
-/-- The signed parameter in energy recovery theorem (i), determined even at zero and one. -/
+/-- The ratio, with its sign, in Theorem 7.10(i) of the companion, determined even at zero and
+one. -/
 theorem planePencil_parameter_eq_of_triple_energies (rh : IsRound h c) (rg : IsRound g c)
     (ch : IsClosedPlaneSystem h planes) (cg : IsClosedPlaneSystem g planes)
     (m : 1 < Fintype.card ι) (eq : EqualPlaneTripleEnergies h g planes c t s) : t = s := by

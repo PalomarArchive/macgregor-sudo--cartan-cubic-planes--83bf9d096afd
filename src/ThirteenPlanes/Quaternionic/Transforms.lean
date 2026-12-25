@@ -5,11 +5,11 @@ public import ThirteenPlanes.Quaternionic.Quartic
 @[expose] public section
 
 /-!
-# Native changes of quaternionic basis and phase invariance
+# Changes of quaternionic basis and phase invariance
 
-Every operation below acts on the literal two-sided unitary matrix carrier.
+Every operation below acts on the two-sided unitary matrices.
 Common left unitary changes preserve all overlaps and the full centered cubic
-tensor. Right column phases preserve each actual rank-one projector.
+tensor. Right column phases preserve each rank-one projector.
 -/
 
 noncomputable section
@@ -22,7 +22,7 @@ lemma QBasis.eq_of_mat_eq {U V : QBasis} (h : U.mat = V.mat) : U=V := by
   cases h
   rfl
 
-/-- Apply the inverse of the same native unitary to all columns. -/
+/-- Apply the inverse of the same unitary to all columns. -/
 def QBasis.transport (U V : QBasis) : QBasis where
   mat := U.matᴴ * V.mat
   adjoint_mul := by
@@ -97,7 +97,7 @@ lemma centeredTensor_unitaryConjugate (U : QBasis) (F G H : Outcome → QMat)
       centeredTensor F G H a b c := by
   simp only [centeredTensor, ← unitaryConjugate_jordan, traceForm_unitaryConjugate]
 
-/-- The whole native triple weight is invariant, entry by entry. -/
+/-- The whole triple weight is invariant, entry by entry. -/
 theorem basisW_transport (U V W Z : QBasis) :
     basisW (U.transport V) (U.transport W) (U.transport Z) = basisW V W Z := by
   simp only [basisW, w, centeredTensor, QBasis.transport_point,
@@ -108,7 +108,7 @@ theorem basisS_transport (U V W Z : QBasis) :
   change 6*basisW (U.transport V) (U.transport W) (U.transport Z) = 6*basisW V W Z
   rw [basisW_transport]
 
-/-- A literal diagonal unitary from arbitrary unit quaternion phases. -/
+/-- A diagonal unitary from arbitrary unit quaternion phases. -/
 def diagonalBasis (p : Outcome → Q) (hp : ∀ i, Quaternion.normSq (p i)=1) : QBasis where
   mat := Matrix.diagonal p
   adjoint_mul := by
@@ -128,7 +128,8 @@ lemma projector_right_phase (u : QVec) (p : Q) (hp : Quaternion.normSq p=1) :
     (u i*p)*(star p*star (u j)) = u i*(p*star p)*star (u j) := by simp only [mul_assoc]
     _ = u i*star (u j) := by rw [h]; simp
 
-/-- Independent right column phases act on bases but fix their point frames. -/
+/-- Independent right column phases act on bases but do not change the frame of rank-one
+projectors. -/
 def QBasis.rightPhases (V : QBasis) (p : Outcome → Q)
     (hp : ∀ i, Quaternion.normSq (p i)=1) : QBasis := V.product (diagonalBasis p hp)
 

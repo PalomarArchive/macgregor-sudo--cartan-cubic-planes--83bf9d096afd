@@ -8,7 +8,7 @@ public import ThirteenPlanes.Shares.ThreePlanes
 
 set_option backward.privateInPublic true
 
-/-! The exact projection shares and mixed products of the native graded planes. -/
+/-! The shares and the product spaces of the planes of the graded system. -/
 
 namespace ThirteenPlanes.Graded
 
@@ -20,7 +20,7 @@ noncomputable section
 theorem nativeRound : IsRound nativeEqualCubic (1 / 6) :=
   ⟨by norm_num, fun x => by rw [nativeEqualCubic_squareLaw]; ring⟩
 
-/-- Nonzero cubic restriction is projective collinearity on distinct native planes. -/
+/-- The cubic does not vanish on three distinct planes exactly when their points are collinear. -/
 theorem native_plane_support_iff (p q r : SignedPlaneIndex)
     (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r) :
     (∃ (x : plane p) (y : plane q) (z : plane r),
@@ -48,7 +48,7 @@ private theorem pairLines_card (p q : SignedPlaneIndex) (hpq : p ≠ q) :
     fin_cases p <;> decide
   exact h q hpq
 
-/-- The actual unique projective line determined by two different grades up to sign. -/
+/-- The unique projective line determined by two different grades up to sign. -/
 theorem unique_joining_line (p q : SignedPlaneIndex) (hpq : p ≠ q) :
     ∃! l : SignedPlaneIndex, signedPointOnLine p l ∧ signedPointOnLine q l := by
   obtain ⟨l, hl⟩ := Finset.card_eq_one.mp (pairLines_card p q hpq)
@@ -74,7 +74,7 @@ private theorem planeShare_zero_of_not_collinear {p q r : SignedPlaneIndex}
   rw [real_inner_comm]
   exact hz'
 
-/-- The other two points on the unique projective line through (p,q). -/
+/-- The other two points on the unique projective line through `p` and `q`. -/
 private def otherLinePoints (p q l : SignedPlaneIndex) : Finset SignedPlaneIndex :=
   ((signedLinePoints l).erase p).erase q
 
@@ -86,7 +86,7 @@ private theorem otherLinePoints_card {p q l : SignedPlaneIndex} (hpq : p ≠ q)
   unfold otherLinePoints
   rw [Finset.card_erase_of_mem hq', Finset.card_erase_of_mem hp', signedLinePoints_card]
 
-/-- The native half-trace share is one on collinear triples and zero on the other triples. -/
+/-- The share is one on collinear triples and zero on the other triples. -/
 theorem share_eq_collinearity (p q r : SignedPlaneIndex)
     (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r) :
     planeShare nativeEqualCubic decomposition p q r = if signedCollinear p q r then 1 else 0 := by
@@ -127,7 +127,8 @@ theorem share_eq_collinearity (p q r : SignedPlaneIndex)
   · rw [ite_eq_right hcol]
     exact planeShare_zero_of_not_collinear hpq hpr hqr hcol
 
-/-- The native mixed-product span is exactly the sum of the two other line planes. -/
+/-- The product space of two planes is the sum of the planes of the other two points on their line.
+-/
 theorem mixedProduct_eq_two_line_planes {p q r s : SignedPlaneIndex}
     (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r) (hps : p ≠ s) (hqs : q ≠ s)
     (hrs : r ≠ s) (hr : signedCollinear p q r) (hs : signedCollinear p q s) :
@@ -147,7 +148,7 @@ theorem mixedProduct_eq_two_line_planes {p q r s : SignedPlaneIndex}
 private def pointLabels : Fin 13 ≃ SignedPlaneIndex :=
   (Fintype.equivFinOfCardEq signedPlaneIndex_card).symm
 
-/-- A labelled version of the native graded system for counting unordered shares. -/
+/-- A labelled version of the graded system for counting unordered shares. -/
 def labelledDecomposition : PlaneDecomposition NativeTraceless (Fin 13) :=
   nativeCode.decomposition
 
@@ -160,7 +161,7 @@ theorem labelledClosedPlanes : IsClosedPlaneSystem nativeEqualCubic labelledDeco
   rw [labelled_plane_eq]
   exact closedPlanes (pointLabels i)
 
-/-- The concrete graded native frames attain 52 positive shares. -/
+/-- The graded system has exactly 52 positive shares. -/
 theorem native_graded_support_fifty_two :
     (positivePlaneTriples nativeEqualCubic labelledDecomposition).card = 52 := by
   apply (thirteenPlane_positive_eq_fifty_two_iff nativeRound labelledClosedPlanes).mpr
@@ -176,12 +177,13 @@ theorem native_graded_support_fifty_two :
   · exact Or.inr rfl
   · exact Or.inl rfl
 
-/-- The minimum is attained by an actual family of thirteen native frames. -/
+/-- The minimum is attained by a family of thirteen frames. -/
 theorem native_frames_exist_fifty_two_shares :
     ∃ code : TightNativeCode, (positivePlaneTriples nativeEqualCubic code.decomposition).card = 52 :=
   ⟨nativeCode, native_graded_support_fifty_two⟩
 
-/-- The native Albert cubic has an actual orthogonal closed system with minimum share support. -/
+/-- The Albert cubic has a complete system of planes with exactly 52 positive shares, the minimum.
+-/
 theorem native_exists_fifty_two_shares :
     ∃ P : PlaneDecomposition NativeTraceless (Fin 13),
       IsClosedPlaneSystem nativeEqualCubic P ∧ (positivePlaneTriples nativeEqualCubic P).card = 52 :=

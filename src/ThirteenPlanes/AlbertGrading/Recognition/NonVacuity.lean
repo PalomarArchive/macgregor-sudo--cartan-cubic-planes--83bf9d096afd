@@ -5,10 +5,11 @@ public import ThirteenPlanes.AlbertGrading.Recognition.Main
 @[expose] public section
 
 /-!
-# Non-vacuity of the recognition of the graded frame system
+# Nonvacuity of Proposition 5.3 of the companion
 
-The graded system of the first-Tits grading and Weyl basis itself (one graded frame for each of the thirteen points)
-satisfies all hypotheses of `Targets.Recognition`; proved directly, not through the proposition.
+The graded system of Lemma 3.4 of the companion itself (one graded frame for each of the thirteen
+points) satisfies all hypotheses of `Statements.Recognition`; proved directly, not through the
+proposition.
 -/
 
 open scoped Matrix BigOperators

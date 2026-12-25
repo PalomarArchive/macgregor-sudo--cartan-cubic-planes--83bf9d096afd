@@ -17,7 +17,7 @@ noncomputable section
 
 set_option maxHeartbeats 800000
 
-/-- The literal Hermitian carrier in six matrix coordinates, with the raw trace metric. -/
+/-- The space of Hermitian matrices in six matrix coordinates, with the trace form, not rescaled. -/
 abbrev hermitianTraceCarrier (B : NativeJordanSubalgebra) :=
   ↥(B.carrier.map recoveredCoordinateEquiv.toLinearMap)
 
@@ -168,7 +168,7 @@ private theorem fromHermitianAutomorphism_eq (B : NativeJordanSubalgebra)
   simp only [hermitianAutomorphism, fromHermitianAutomorphism,
     LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply]
 
-/-- On each actual Hermitian matrix model, cubic symmetries are restrictions of the
+/-- On each Hermitian matrix model, cubic symmetries are restrictions of the
 unital Jordan automorphisms. These automorphisms preserve the matrix trace automatically. -/
 theorem hermitianCartan_stabilizer_iff (k : CDLevel)
     (g : OrthogonalMap (hermitianTraceZero (H3Subalgebra k))) :
@@ -191,7 +191,7 @@ theorem hermitianCartan_stabilizer_iff (k : CDLevel)
     exact ht.mpr ⟨hermitianAutomorphism B F, hu, hermitianAutomorphism_product B F,
       hermitianAutomorphism_trace (diagAtom_mem_H3Subalgebra k) F, hF⟩
 
-/-- Each unital Jordan automorphism acts isometrically on the actual trace kernel. -/
+/-- Each unital Jordan automorphism acts isometrically on the traceless elements. -/
 theorem hermitianAutomorphism_restricts (k : CDLevel)
     (F : JordanSubalgebraIso (H3Subalgebra k) (H3Subalgebra k)) :
     ∃ g : OrthogonalMap (hermitianTraceZero (H3Subalgebra k)),

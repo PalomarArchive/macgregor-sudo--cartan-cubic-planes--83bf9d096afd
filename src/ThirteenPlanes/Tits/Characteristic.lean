@@ -11,7 +11,7 @@ namespace ThirteenPlanes
 open AlbertLean.Generic.C1Coordinates AlbertLean.Generic.TitsLinear AlbertLean.Generic.TitsSquare
 open TauCeti.AlbertAlgebra
 
-/-- The complex first Tits construction in matrix coordinates satisfies the cubic
+/-- Tits's first construction over `ℂ`, in matrix coordinates, satisfies the cubic
 characteristic identity for its named unit and Jordan product. -/
 theorem titsCubicIdentity (x : FirstTits ℂ) :
     polarProduct firstTitsSquare x (firstTitsSquare x) =

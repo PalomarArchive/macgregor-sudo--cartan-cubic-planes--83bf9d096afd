@@ -67,7 +67,8 @@ def nativeCenteredTraceFrame {p : Fin 3 → Glennie.Albert} (hp : Glennie.Frame 
 theorem nativeFullCubic_apply (x y z : Glennie.Albert) :
     nativeFullCubic.apply x y z = Glennie.trace (Glennie.jordan (Glennie.jordan x y) z) := rfl
 
-/-- The literal trace-of-three-points formula for arbitrary standalone compact-Albert frame planes. -/
+/-- The share of the planes of three frames of the compact Albert algebra, in terms of the traces of
+products of three frame idempotents. -/
 theorem native_shareOfThreePlanes_eq_frame_trace
     {p q r : Fin 3 → Glennie.Albert} (hp : Glennie.Frame p) (hq : Glennie.Frame q)
     (hr : Glennie.Frame r) (orth : (nativeFramePlane p).IsOrtho (nativeFramePlane q))

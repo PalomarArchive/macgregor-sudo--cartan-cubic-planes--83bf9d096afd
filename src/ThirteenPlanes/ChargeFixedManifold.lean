@@ -8,7 +8,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 set_option backward.privateInPublic true
 
-/-! The normal equations and a smooth chart for the purely exterior sector of the chamber. -/
+/-! The normal equations and a smooth chart for cubics supported on the exterior planes. -/
 
 open scoped ContDiff
 
@@ -23,11 +23,12 @@ abbrev OutsideDiagonal := OutsidePlane → ℂ
 abbrev OutsideMixing := OutsideTriple → ℂ
 abbrev OutsidePhases := OutsidePlane → ℝ
 
-/-- Each exterior plane sees one unit of diagonal strength and half a unit per incident triple,
-with the mass normalized to one third for a single exterior super-Ising plane. -/
+/-- The sum of `|b_T|²` over the triples `T` that contain `p`. -/
 def outsideMixingSq (b : OutsideMixing) (p : OutsidePlane) : ℝ :=
   ∑ T : OutsideTriple, if p.val ∈ T.val then Complex.normSq (b T) else 0
 
+/-- The value `|a_p|²/3` plus one sixth of `outsideMixingSq b p`. For a single exterior plane with
+unit coefficient the value is one third. -/
 def outsideMass (a : OutsideDiagonal) (b : OutsideMixing) (p : OutsidePlane) : ℝ :=
   Complex.normSq (a p) / 3 + outsideMixingSq b p / 6
 
@@ -55,7 +56,8 @@ def exteriorNormalEquations (a : OutsideDiagonal) (b : OutsideMixing) :
   (fun p => ((3 * outsideMass a b p - 1) / 2 : ℝ) • a p,
    fun T => (((∑ p : ↥T.val, outsideMass a b (triplePlane T p)) - 1) / 2 : ℝ) • b T)
 
-/-- Near the exterior product point, the nonzero diagonal entries force each mass separately. -/
+/-- When all diagonal entries are nonzero, the equations say that `outsideMass` is 1/3 at every
+plane. -/
 theorem exteriorNormalEquations_zero_iff (a : OutsideDiagonal) (b : OutsideMixing)
     (ha : ∀ p, a p ≠ 0) :
     exteriorNormalEquations a b = 0 ↔ ∀ p, outsideMass a b p = 1 / 3 := by
@@ -192,7 +194,7 @@ theorem exteriorFixedChart_finrank : Module.finrank ℝ (OutsidePhases × Outsid
     Fintype.card_coe, outsidePlanes_card, outsideTriples_card]
   decide
 
-/-- The exterior product of the nine unit-strength scalar cubics. -/
+/-- The product point: all nine diagonal coefficients are one and there are no mixed terms. -/
 def exteriorProduct : OutsideDiagonal × OutsideMixing := (fun _ => 1,0)
 
 private theorem exteriorRadiusSq_zero (p : OutsidePlane) : exteriorRadiusSq 0 p = 1 := by
@@ -224,7 +226,7 @@ theorem exteriorRead_smooth : ContDiff ℝ ∞ exteriorFixedRead := by
       ((contDiff_apply ℝ (fun _ : OutsidePlane => ℂ) p).comp contDiff_fst)
   · exact contDiff_snd
 
-/-- The differential of the exterior mass constraints in the diagonal real directions. -/
+/-- The differential of the constraints `outsideMass = 1/3` in the diagonal real directions. -/
 def exteriorRadialDifferential : (OutsideDiagonal × OutsideMixing) →ₗ[ℝ] OutsidePhases where
   toFun q p := (2 / 3 : ℝ) * (q.1 p).re
   map_add' a b := by funext p; simp [mul_add]
@@ -264,8 +266,8 @@ private theorem exteriorPath_mass (s : ℝ) (v : OutsideDiagonal × OutsideMixin
     Complex.smul_im, zero_add]
   ring
 
-/-- The nine exterior mass constraints have the indicated full-rank directional derivative at
- the exterior product point. -/
+/-- The nine constraints `outsideMass = 1/3` have the indicated full-rank directional derivative at
+ the product point. -/
 theorem exteriorMass_hasDerivAt (v : OutsideDiagonal × OutsideMixing) (p : OutsidePlane) :
     HasDerivAt (fun s : ℝ => outsideMass (exteriorProduct + s • v).1 (exteriorProduct + s • v).2 p)
       (exteriorRadialDifferential v p) 0 := by
@@ -281,7 +283,7 @@ theorem exteriorMass_hasDerivAt (v : OutsideDiagonal × OutsideMixing) (p : Outs
     norm_num
     ring
 
-/-- The rescaled potential for the exterior block when its triangle term vanishes. -/
+/-- The rescaled potential for the exterior part when its triangle term vanishes. -/
 def exteriorPotential (a : OutsideDiagonal) (b : OutsideMixing) : ℝ :=
   ∑ p : OutsidePlane, 2 * (-(1 / 4) * outsideMass a b p + 3 / 8 * outsideMass a b p ^ 2)
 

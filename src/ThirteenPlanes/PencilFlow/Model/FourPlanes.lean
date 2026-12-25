@@ -6,11 +6,11 @@ public import ThirteenPlanes.PilotContractions
 
 @[expose] public section
 
-/-! A concrete model of the geometric hypotheses in Section 9.
+/-! A concrete model of the geometric hypotheses in Section 8 of the companion.
 
-The field space is the eight-dimensional real space of traceless Hermitian three-by-three complex
-matrices with the trace metric. The cubic is given by the trace-free Jordan product. The four
-planes consist of traceless matrices diagonal in the four mutually unbiased qutrit bases.
+The space is the eight-dimensional real space of traceless Hermitian three-by-three complex
+matrices with the trace form. The cubic is given by the traceless part of the Jordan product. The
+four planes consist of the traceless matrices diagonal in the four mutually unbiased bases of `ℂ³`.
 The model satisfies `IsRound`, `IsClosedPlaneSystem` and `SymmetricCubic.TraceFree`. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
@@ -26,8 +26,8 @@ section General
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 variable {ι : Type*} [Fintype ι]
 
-/-- A cubic whose plane restrictions are trace-free and which satisfies the repeated-plane rule is
-trace-free. -/
+/-- A cubic is harmonic if its restrictions to the planes are harmonic and it vanishes on two
+arguments in a plane and one orthogonal to it. -/
 theorem traceFree_of_planes (planes : PlaneDecomposition V ι) (d : SymmetricCubic V)
     (hrep : ∀ i (x y : planes.plane i) (z : (planes.plane i)ᗮ), d.apply x y z = 0)
     (htf : ∀ i, (planes.restriction i d).TraceFree) : d.TraceFree := by
@@ -47,13 +47,14 @@ theorem traceFree_of_planes (planes : PlaneDecomposition V ι) (d : SymmetricCub
 
 end General
 
-/-- The field space of the four-plane model: traceless Hermitian `3 × 3` complex matrices. -/
+/-- The space of the four-plane model: traceless Hermitian `3 × 3` complex matrices. -/
 abbrev FourPlaneSpace : Type := TracelessHermitian3
 
-/-- The round cubic of the four-plane model: the trace-free Jordan product. -/
+/-- The eikonal cubic of the four-plane model: the traceless part of the Jordan
+product. -/
 abbrev fourPlaneCubic : SymmetricCubic FourPlaneSpace := matrixEqualCubic
 
-/-- The four trace-free diagonal planes. -/
+/-- The four planes of traceless matrices diagonal in one of the bases. -/
 abbrev fourPlanes : PlaneDecomposition FourPlaneSpace (Fin 4) := fourPlaneDecomposition
 
 theorem fourPlaneCubic_isRound : IsRound fourPlaneCubic (1 / 6) where
@@ -81,8 +82,8 @@ theorem fourPlaneSpace_finrank : Module.finrank ℝ FourPlaneSpace = 8 := fourPl
 instance fourPlaneSpace_nontrivial : Nontrivial FourPlaneSpace :=
   Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [fourPlaneSpace_finrank]; norm_num)
 
-/-- Non-vacuity of the Section 9 geometric inputs: a Euclidean field space with an exhaustive
-orthogonal system of at least two closed two-planes for a round cubic. -/
+/-- The geometric hypotheses of Section 8 of the companion are not vacuous: a Euclidean space with a
+complete orthogonal system of at least two planes of an eikonal cubic. -/
 theorem exists_closedPlaneModel :
     ∃ (m : ℕ) (_ : 2 ≤ m) (h : SymmetricCubic FourPlaneSpace) (c : ℝ)
       (planes : PlaneDecomposition FourPlaneSpace (Fin m)),
@@ -90,8 +91,8 @@ theorem exists_closedPlaneModel :
   ⟨4, by norm_num, fourPlaneCubic, 1 / 6, fourPlanes, fourPlaneCubic_isRound,
     fourPlaneCubic_isClosedPlaneSystem⟩
 
-/-- The same model also satisfies the `HessianA/B/C` inputs: the field space is nontrivial and the
-cubic is trace-free and round. -/
+/-- The same model also satisfies the `HessianA/B/C` inputs: the space is nontrivial and the
+cubic is harmonic and eikonal. -/
 theorem exists_closedPlaneModel_traceFree :
     ∃ (m : ℕ) (_ : 2 ≤ m) (h : SymmetricCubic FourPlaneSpace) (c : ℝ)
       (planes : PlaneDecomposition FourPlaneSpace (Fin m)),

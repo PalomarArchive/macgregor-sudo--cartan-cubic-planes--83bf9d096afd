@@ -4,7 +4,7 @@ public import ThirteenPlanes.FiniteGroup.Lifts
 
 @[expose] public section
 
-/-! Lifts of the special linear group of the ternary charges to symmetries of the signed cubic. -/
+/-! Lifts of the special linear group of `(ℤ/3)³` to symmetries of the cubic of the graded model. -/
 
 open Matrix
 
@@ -14,21 +14,21 @@ noncomputable section
 
 namespace FiniteGroup
 
-/-- The relabeling of an odd phase function preserves the equal-strength cubic exactly when the phase
+/-- The relabelling of an odd phase function preserves the eikonal cubic exactly when the phase
 function satisfies the lifting condition on independent pairs. -/
 theorem codeRelabeling_preserves_iff (A : SpecialLinearGroup (Fin 3) (ZMod 3))
     (F : Charge → ZMod 3) (hF : IsOddPhase F) :
     (codeRelabeling A F hF).PreservesCubic ↔ LiftCondition A F :=
   ((codeRelabeling A F hF).preservesCubic_iff).trans (tableInvariant_iff A F hF)
 
-/-- Every determinant-one relabeling of the charges lifts, with an odd phase, to an isometry
-preserving the equal-strength cubic. -/
+/-- Every determinant-one relabelling of the grades lifts, with an odd phase, to an isometry
+preserving the eikonal cubic. -/
 theorem codeLift_exists (A : SpecialLinearGroup (Fin 3) (ZMod 3)) :
     ∃ (F : Charge → ZMod 3) (hF : IsOddPhase F), (codeRelabeling A F hF).PreservesCubic := by
   obtain ⟨F, hF, h⟩ := exists_lift A
   exact ⟨F, hF, (codeRelabeling_preserves_iff A F hF).mpr h⟩
 
-/-- Two odd phase lifts of the same relabeling differ by a linear function. -/
+/-- Two odd phase lifts of the same relabelling differ by a linear function. -/
 theorem codeLift_unique (A : SpecialLinearGroup (Fin 3) (ZMod 3)) {F F' : Charge → ZMod 3}
     (hF : IsOddPhase F) (hF' : IsOddPhase F')
     (h : (codeRelabeling A F hF).PreservesCubic) (h' : (codeRelabeling A F' hF').PreservesCubic) :
@@ -36,7 +36,8 @@ theorem codeLift_unique (A : SpecialLinearGroup (Fin 3) (ZMod 3)) {F F' : Charge
   lift_unique hF hF' ((codeRelabeling_preserves_iff A F hF).mp h)
     ((codeRelabeling_preserves_iff A F' hF').mp h')
 
-/-- A lift of the identity relabeling is one of the charge phase maps. -/
+/-- A lift of the identity relabelling multiplies each coordinate by the phase of a linear function
+of its grade. -/
 theorem codeLift_one_eq_chargeAction {F : Charge → ZMod 3} (hF : IsOddPhase F)
     (h : (codeRelabeling 1 F hF).PreservesCubic) :
     ∃ χ : Charge, (codeRelabeling 1 F hF).toIsometry = chargeAction χ := by

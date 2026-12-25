@@ -6,10 +6,10 @@ public import ThirteenPlanes.Potential
 @[expose] public section
 
 /-!
-# Coordinate algebra for the floor identity
+# Coordinate algebra for the identity for `A - A*`
 
 Contractions of the symmetrized quartic array `S` of a cubic with the pairing array `Π`, under the
-hypotheses that the cubic is trace-free and its double contraction is scalar.
+hypotheses that the cubic is harmonic and its double contraction is scalar.
 -/
 
 open scoped RealInnerProductSpace BigOperators

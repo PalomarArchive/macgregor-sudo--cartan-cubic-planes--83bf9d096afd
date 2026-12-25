@@ -182,7 +182,7 @@ private theorem gradedLine_homogeneous_lift (hdim : Module.finrank (ZMod 3) L = 
     change u.val (M.basis (B 1).val) = c • M.basis ((B 1).val + γ.val)
     rw [M.derivationGrade_apply u.property, hcoef]
 
-/-- The actual complex restriction to a projective line is onto all derivations of that line. -/
+/-- The complex restriction to a projective line is onto all derivations of that line. -/
 theorem gradedLineRestriction_surjective (hdim : Module.finrank (ZMod 3) L = 2)
     (ranks : ∀ γ : Charge, γ ≠ 0 → Module.finrank ℂ (M.derivationGrade γ) = 2) :
     Function.Surjective (M.gradedLineRestriction L) := by

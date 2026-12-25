@@ -6,7 +6,7 @@ public import ThirteenPlanes.SphereMoments
 @[expose] public section
 
 /-!
-# Sphere variance of the field energy of an arbitrary cubic
+# Sphere variance of the potential of an arbitrary cubic
 
 For every real symmetric cubic `h` in `n ≥ 1` variables, with `Σ̊` the traceless part of the
 contraction `S_ijkk` of the symmetrized quartic tensor and `H` its totally traceless part, the
@@ -35,7 +35,7 @@ omit [Nontrivial V] [DecidableEq ι] [FiniteDimensional ℝ V] in
 theorem continuous_quadraticForm (B : ι → ι → ℝ) : Continuous (quadraticForm e B) := by
   unfold quadraticForm; fun_prop
 
-/-- On the unit sphere the field energy is `σ/(8n(n+2)) + Σ̊(x,x)/(4(n+4)) + H(x⁴)/24`. -/
+/-- On the unit sphere the potential `‖Q_h‖²/8` is `σ/(8n(n+2)) + Σ̊(x,x)/(4(n+4)) + H(x⁴)/24`. -/
 theorem energy_on_sphere_decomp (h : SymmetricCubic V) (y : V) (hy : ‖y‖ = 1) :
     ‖h.squareMap y‖ ^ 2 / 8 =
       (2 * h.tensorPairing h + vinner (h.traceVec e) (h.traceVec e)) /
@@ -47,7 +47,7 @@ theorem energy_on_sphere_decomp (h : SymmetricCubic V) (y : V) (hy : ‖y‖ = 1
   change _ = _ + (_ * form2 (h.sigTraceless e) (fun i => ⟪e i, y⟫) + _ * form4 _ _)
   ring
 
-/-- **Mean of the field energy** of any cubic: `σ/(8n(n+2))`, `σ = 2⟨h,h⟩ + |v|²`. -/
+/-- **Mean of the potential** of any cubic: `σ/(8n(n+2))`, `σ = 2⟨h,h⟩ + |v|²`. -/
 theorem sphereAverage_energy (h : SymmetricCubic V) :
     sphereAverage (fun y => ‖h.squareMap y‖ ^ 2 / 8) =
       (2 * h.tensorPairing h + vinner (h.traceVec e) (h.traceVec e)) /
@@ -77,10 +77,10 @@ theorem sphereAverage_energy (h : SymmetricCubic V) :
     sphereAverage_quadraticForm, hBt, sphereAverage_quarticForm_traceFree e hHs hH0]
   ring
 
-/-- **Variance of the field energy** of any cubic over the unit sphere:
+/-- **Variance of the potential** of any cubic over the unit sphere:
 `Var(‖Q_h‖²/8) = |Σ̊|²/(8n(n+2)(n+4)²) + |H|²/(24n(n+2)(n+4)(n+6))`. -/
-/- The quartic tensor splitting used in the paper is described by Matthijs Hogervorst
-and Chiara Toldo (arXiv:2010.16222, Eqs. (3.12)–(3.16)). The variance formula
+/- The quartic tensor splitting used in the companion is described by Matthijs Hogervorst
+and Chiara Toldo (arXiv:2010.16222, Eqs. (3.11)–(3.16)). The variance formula
 here follows from the sphere moment identities for the explicit harmonic parts. -/
 theorem sphereVariance_energy (h : SymmetricCubic V) :
     sphereVariance (fun y => ‖h.squareMap y‖ ^ 2 / 8) =

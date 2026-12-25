@@ -7,7 +7,8 @@ public import ThirteenPlanes.Qutrit.Native
 
 set_option backward.privateInPublic true
 
-/-! The actual Section 3 input to the native Albert grading theorem. -/
+/-! The input from Section 4 of the paper to the ternary grading theorem, Proposition 3.3 of the
+companion. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -62,7 +63,7 @@ private theorem inverseHermitianIso {A : Submodule ℝ Glennie.Albert}
     change (I.symm (H (fullHermitianProduct X Y))).val = z.val
     exact congrArg (fun a : A => a.val) (I.symm_apply_eq.mpr hz.symm)
 
-/-- Two actual orthogonal Albert frame planes supply the grading theorem's unital qutrit input. -/
+/-- Two frames with orthogonal planes generate a copy of H₃(ℂ), as the grading theorem requires. -/
 theorem nativeQutritGeneration : AlbertGrading.FrameProperties.QutritGeneration := by
   intro F G hF hG orth
   rw [generatedFrameSubalgebra_eq]

@@ -170,7 +170,7 @@ private theorem diagonalizeWithColumns {ι : Type*} (A : ι → QMat)
     exact congrArg (fun x : QHilbert => x k) (he j)
   rw [mul_assoc, hm, ← mul_assoc, U.adjoint_mul, one_mul]
 
-/-- Every commuting family of actual quaternionic skew-Hermitian 3-by-3 matrices is
+/-- Every commuting family of quaternionic skew-Hermitian 3-by-3 matrices is
 diagonal in one quaternionic orthonormal basis, with all diagonal entries real
 multiples of the prescribed i. -/
 theorem quaternionicSkew_simultaneousDiagonalization {ι : Type*} (A : ι → QMat)

@@ -7,11 +7,11 @@ public import Mathlib.Tactic.Linarith
 @[expose] public section
 
 /-!
-# Native pair-product identities
+# Pair-product identities
 
-The associative quaternion matrix Jordan product has its exact trace form.
-These internal identities are proved on that carrier; rank-one hypotheses are
-discharged for actual basis projectors rather than supplied to a headline bound.
+Identities for the trace form of the Jordan product of quaternionic matrices.
+The rank-one hypotheses are proved for the projectors of a basis, not assumed
+in the bounds that use these identities.
 -/
 
 noncomputable section

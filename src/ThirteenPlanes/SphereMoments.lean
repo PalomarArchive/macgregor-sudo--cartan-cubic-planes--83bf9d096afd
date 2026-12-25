@@ -13,7 +13,7 @@ public import ThirteenPlanes.SphereMoments.Energy
 * `SphereMoments.Polar`: polar coordinates for homogeneous functions.
 * `SphereMoments.Average`: `sphereAverage`, `sphereVariance`, moments of products of linear forms.
 * `SphereMoments.Pairings`, `SphereMoments.Tensor`: averages of quadratic and quartic forms.
-* `SphereMoments.Energy`: mean and variance of the field energy of a symmetric cubic.
+* `SphereMoments.Energy`: mean and variance of the potential of a symmetric cubic.
 
 Everything except `Energy` uses Mathlib only; `Energy` imports `ThirteenPlanes.Cubic`.
 -/

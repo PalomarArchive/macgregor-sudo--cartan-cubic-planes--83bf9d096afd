@@ -21,7 +21,7 @@ private theorem matrix_real_smul (r : ℝ) (A : ComplexMatrix3) :
   ext i j
   simp only [Matrix.smul_apply, Complex.real_smul, smul_eq_mul]
 
-/-- The traceless and scalar coordinates are equivalent to literal Hermitian matrices. -/
+/-- The traceless and scalar coordinates are equivalent to Hermitian matrices. -/
 def complexQutritJoin : (TracelessHermitian3 × ℝ) ≃ₗ[ℝ] Hermitian3 where
   toFun u := ⟨TracelessHermitian3.toMatrix u.1 + u.2 • (1 : ComplexMatrix3),
     u.1.isHermitian.add (Matrix.isHermitian_one.smul (show IsSelfAdjoint u.2 from star_trivial _))⟩

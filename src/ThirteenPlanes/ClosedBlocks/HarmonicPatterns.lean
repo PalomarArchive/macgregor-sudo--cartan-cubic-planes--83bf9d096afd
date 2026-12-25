@@ -7,7 +7,7 @@ public import ThirteenPlanes.ClosedBlocks.ModelDimensions
 
 set_option backward.privateInPublic true
 
-/-! Transport the native orthogonality obstructions back to arbitrary harmonic round forms. -/
+/-! From the orthogonality exclusions in the Albert model to arbitrary harmonic eikonal cubics. -/
 
 namespace ThirteenPlanes.ClosedBlocks
 
@@ -15,7 +15,7 @@ open RoundCubics Peirce
 
 noncomputable section
 
-/-- Two real Cartan blocks in the native Albert model cannot be orthogonal. -/
+/-- Two harmonic closed subspaces of dimension five in the Albert model cannot be orthogonal. -/
 def NativeNoTwoFives : Prop :=
   ∀ U S : Submodule ℝ NativeTraceless, IsClosedPiece nativeEqualCubic U →
     IsClosedPiece nativeEqualCubic S → U.IsOrtho S →
@@ -50,7 +50,8 @@ private theorem map_closed_harmonic_block
     (traceFree_smul_iff _ ht).mp htf
   exact (traceFree_pullback_iff (V := ↥U) (W := ↥A) B J).mp htf'
 
-/-- The allowed proper harmonic round decomposition patterns on the actual block spaces. -/
+/-- The allowed patterns of a proper decomposition of a harmonic eikonal cubic into closed
+subspaces. -/
 def HarmonicBlockDecompositionPattern (c : ℝ) (d : Decomposition h ι) : Prop :=
     (Module.finrank ℝ V = 8 ∧ Fintype.card ι = 4 ∧ ∀ i, Module.finrank ℝ (d.piece i) = 2) ∨
       (Module.finrank ℝ V = 26 ∧
@@ -61,8 +62,8 @@ def HarmonicBlockDecompositionPattern (c : ℝ) (d : Decomposition h ι) : Prop 
              h.pullback (d.piece i).subtype =
                Real.sqrt c • complexCartanCubic.pullback (W := ↥(d.piece i)) I.toLinearMap)))
 
-/-- The harmonic classification follows on the actual original block spaces
-from excluding an orthogonal pair of real Cartan blocks in the native model. -/
+/-- The classification for harmonic eikonal cubics follows from excluding an orthogonal pair of
+harmonic closed subspaces of dimension five in the Albert model. -/
 theorem classifyHarmonicRoundDecompositions_of_noTwoFives
     (hno : NativeNoTwoFives) (d : Decomposition h ι)
     (round : IsRound h c) (tf : h.TraceFree) (proper : 1 < Fintype.card ι) :
@@ -90,7 +91,8 @@ theorem classifyHarmonicRoundDecompositions_of_noTwoFives
 
 end
 
-/-- The abstract classification imposes the exact patterns on the given native decomposition. -/
+/-- The general classification, applied to a given proper decomposition of the Albert trace cubic.
+-/
 theorem nativeModel_closedBlocks_of_noTwoFives {ι : Type*} [Fintype ι]
     (hno : NativeNoTwoFives) (d : Decomposition nativeEqualCubic ι) (hp : 1 < Fintype.card ι) :
     (Fintype.card ι = 13 ∧ ∀ i, Module.finrank ℝ (d.piece i) = 2) ∨
@@ -110,7 +112,8 @@ theorem nativeModel_closedBlocks_of_noTwoFives {ι : Type*} [Fintype ι]
   · have hti := (closedPieces_traceFree_iff d.orthogonal d.exhaustive d.closed).mp htf i
     exact Or.inr ⟨hc, i, hi, hj, nativeOctet_matrixEqualCubic (d.closed i) hti hi⟩
 
-/-- The no-real-or-quaternionic conclusion for any proper actual Albert decomposition. -/
+/-- A proper decomposition of the Albert model into closed subspaces has no summand of dimension 5
+or 14, the dimensions of the real and quaternionic models. -/
 theorem noRealOrQuaternionicBlock_of_noTwoFives {ι : Type*} [Fintype ι]
     (hno : NativeNoTwoFives) (d : Decomposition nativeEqualCubic ι)
     (proper : 1 < Fintype.card ι) (i : ι) :

@@ -8,7 +8,7 @@ public import SubalgebraCoordsAndLine
 
 set_option backward.privateInPublic true
 
-/-! The standard compact real form in the literal complex symplectic matrix algebra. -/
+/-! The standard compact real form in the complex symplectic matrix algebra. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -161,7 +161,7 @@ private theorem qMatrixComplex_symplectic (A : compactSp3) : qMatrixComplex A.va
     · simpa [qMatrixFront] using congrArg (fun q : QuaternionicMUB.Q => q.re) (h j i)
     · simpa [qMatrixFront] using congrArg (fun q : QuaternionicMUB.Q => q.imI) (h j i)
 
-/-- The native quaternionic skew-Hermitian model in the complex symplectic algebra. -/
+/-- The quaternionic skew-Hermitian model in the complex symplectic algebra. -/
 def compactSp3ComplexEmbed (X : compactSp3) : complexSp6 :=
   ⟨qMatrixComplex X.val, qMatrixComplex_symplectic X⟩
 

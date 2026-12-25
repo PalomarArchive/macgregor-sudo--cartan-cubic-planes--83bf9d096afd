@@ -24,7 +24,7 @@ theorem tauTrace_compact_pairing (x y : CompactTits) :
 
 namespace CompactTitsTraceless
 
-/-- The trace-free Jordan square has squared kinetic norm `‖x‖⁴/6`. -/
+/-- The traceless part of the Jordan square has squared norm `‖x‖⁴/6`. -/
 theorem square_norm_sq (x : CompactTitsTraceless) : ‖square x‖ ^ 2 = ‖x‖ ^ 4 / 6 := by
   let a := toTau (coordinates x)
   have hzero : TauCeti.AlbertAlgebra.trace a = 0 := by

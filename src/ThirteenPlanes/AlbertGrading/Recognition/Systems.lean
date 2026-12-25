@@ -7,11 +7,13 @@ public import ThirteenPlanes.AlbertGrading.Recognition.CoreLemmas
 /-!
 # Systems of thirteen frames of `J_T`
 
-`TitsSystem P` records what the proof of the recognition of systems with 52 positive shares uses about a sparsest system after
-transport to `J_T`: frames, pairwise unbiasedness, and every pair lying in a quartet whose other two
-planes lie in the product space (proof of the thirteen-plane support and incidence theorem, (c)⇒(b), through plane-share sum rule).
+`TitsSystem P` records what the proof of Theorem 5.4 of the companion uses about a sparsest system
+after transport to `J_T`: frames, pairwise unbiasedness, and every pair lying in a quartet whose
+other two planes lie in the product space (proof of Theorem 5.1 of the companion, (c)⇒(b), through
+Theorem 4.8 of the paper). In this file `∘` is the Jordan product, written `•` in the paper, and `*`
+is the cubic product, written `∘` there.
 The product space is taken with the unit adjoined, `span_ℝ({e} ∪ U ∘ U')`, which contains the
-centered products `x*y = x∘y − ⅓⟨x,y⟩e`.
+cubic products `x*y = x∘y − ⅓⟨x,y⟩e`.
 -/
 
 open scoped Matrix BigOperators RealInnerProductSpace

@@ -11,7 +11,8 @@ public import Mathlib.Tactic.Ring
 
 set_option backward.privateInPublic true
 
-/-! Transport of the first Tits square and polarized product to Tau Ceti coordinates. -/
+/-! Transport of the square of Tits's first construction and polarized product to Tau Ceti
+coordinates. -/
 
 noncomputable section
 namespace AlbertLean.Generic.TitsSquare
@@ -29,7 +30,7 @@ private theorem invOf_two_smul_add_self
     ⅟(2 : R) • (v + v) = v := by
   rw [← two_smul R v, smul_smul, invOf_mul_self, one_smul]
 
-/-- Tau's off-diagonal square has no half coefficients after its duplicated
+/-- The Tau Ceti algebra's off-diagonal square has no half coefficients after its duplicated
 summands are combined. -/
 private theorem square_offDiag (x : Albert R) (i : Fin 3) :
     (x * x).offDiag i =
@@ -45,7 +46,7 @@ private theorem matrix_sub_apply (M N : Mat3 R) (i j : Fin 3) :
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
 set_option maxHeartbeats 1000000 in
-/-- The exported first-Tits square agrees coordinatewise with Tau's square. -/
+/-- The square of Tits's first construction agrees coordinatewise with the Tau Ceti square. -/
 theorem toTau_firstTitsSquare (z : FirstTits R) :
     toTau (R := R) (firstTitsSquare z) = toTau z * toTau z := by
   rcases z with ⟨A, B, C⟩
@@ -68,7 +69,8 @@ theorem toTau_firstTitsSquare (z : FirstTits R) :
         Fin.sum_univ_succ, dotProduct] <;> ring
 
 
-/-- Any square-preserving linear map transports polarization to Tau product. -/
+/-- If `toTau` carries a squaring function to the square of the Tau Ceti algebra, it carries its
+polarization to the product. -/
 theorem map_polarProduct
     (square : FirstTits R → FirstTits R)
     (hSquare : ∀ z, toTau (R := R) (square z) = toTau z * toTau z)

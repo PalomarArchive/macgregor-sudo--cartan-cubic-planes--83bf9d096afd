@@ -9,11 +9,11 @@ public import ThirteenPlanes.FiniteGroup.Lifts
 set_option backward.privateInPublic true
 
 /-!
-# first-Tits grading and Weyl basis (iii), first half: the character action of `𝔽₃³` on `J_T`
+# Lemma 3.4(iii) of the companion, first half: the character action of `𝔽₃³` on `J_T`
 
-`charLin s` multiplies the Weyl vector `u_q` by `ω^{s·q}`. It is complex linear, commutes with `σ`
+`charLin s` multiplies the Weyl vector `u_q` by `ω^{s·q}`. It is complex-linear, commutes with `σ`
 and preserves the square, so it restricts to an automorphism `charAut s` of `J_T`. The three
-printed generators `Ad_Z`, `Ad_{X⁻¹}`, `φ` are `charLin` of the three unit vectors.
+generators in that lemma, `Ad_Z`, `Ad_{X⁻¹}`, `φ`, are `charLin` of the three unit vectors.
 -/
 
 open scoped Matrix BigOperators
@@ -152,7 +152,7 @@ theorem complexify_charAut (s : Charge) (z : FirstTits ℂ) :
     complexify (charAut s).toLinearMap z = charLin s z :=
   complexify_of_coordinates _ (charLin s) (charLin_involution s) (fun _ => rfl) z
 
-/-! ## The three printed generators -/
+/-! ## The three generators of the companion lemma -/
 
 private theorem linear_ext_on_basis (M N : FirstTits ℂ →ₗ[ℂ] FirstTits ℂ)
     (h : ∀ q, M (titsBasis q) = N (titsBasis q)) : M = N := by

@@ -8,7 +8,8 @@ public import ThirteenPlanes.Cartan.QuaternionRepresentation
 
 set_option backward.privateInPublic true
 
-/-! The Killing and representation trace metrics of compact sp(3). -/
+/-! The Killing form and the operator trace metric of the traceless representation of compact
+sp(3). -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -19,8 +20,8 @@ noncomputable section
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- Every compact Cartan is conjugate under an actual quaternionic unitary matrix
-to the standard diagonal torus, with no rank assumption. -/
+/-- Every Cartan subalgebra is conjugate under a quaternionic unitary matrix
+to the standard diagonal one, with no rank assumption. -/
 theorem compactSp3_cartan_conjugateStandard (T : LieSubalgebra ℝ compactSp3)
     (hT : IsCompactCartan T) :
     ∃ U : QBasis,
@@ -55,7 +56,7 @@ theorem compactSp3_cartan_finrank (T : LieSubalgebra ℝ compactSp3)
   change Module.finrank ℝ S = Module.finrank ℝ (S.map (quaternionicPullback U).toLinearMap) at h₂
   rw [h₁, h₂, hU, quaternionicStandardDiagonal_dim]
 
-/-- The represented action of the compact Lie algebra on the actual traceless carrier. -/
+/-- The represented action of the compact Lie algebra on the traceless Hermitian matrices. -/
 abbrev compactSp3TraceRepresentation : compactSp3 →ₗ[ℝ]
     SkewOperator quaternionJordan.traceFree := quaternionTraceRepresentation
 
@@ -127,7 +128,8 @@ theorem compactSp3_compactKilling : CompactKilling compactSp3 := by
   rw [compactSp3_killing_trace_ratio]
   exact mul_neg_of_neg_of_pos (by norm_num) (real_inner_self_pos.mpr hne)
 
-/-- The number of summands in a compact sp(3) Cartan decomposition is forced by the ranks. -/
+/-- The number of summands in an orthogonal decomposition of compact sp(3) into Cartan subalgebras
+is forced by the ranks. -/
 theorem compactSp3_cartanOD_card {ι : Type*} [Fintype ι] [DecidableEq ι]
     (T : ι → LieSubalgebra ℝ compactSp3) (hT : IsKillingCartanOD T) :
     Fintype.card ι = 7 := by

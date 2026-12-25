@@ -6,7 +6,7 @@ public import ThirteenPlanes.Cartan.ComplexOperators
 
 @[expose] public section
 
-/-! Fixed Jordan subalgebras and multiplication operators on the trace-free representation. -/
+/-! Fixed Jordan subalgebras and multiplication operators on the traceless representation. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -16,7 +16,7 @@ noncomputable section
 
 variable {J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℝ J]
 
-/-- The real unital Jordan product and its associative positive trace metric. -/
+/-- The real unital Jordan product and its associative positive trace form. -/
 structure TraceJordanData (J : Type*) [NormedAddCommGroup J] [InnerProductSpace ℝ J] where
   L : J →ₗ[ℝ] Module.End ℝ J
   unit : J
@@ -41,7 +41,7 @@ theorem L_injective : Function.Injective M.L := by
   intro x y h
   simpa only [L_unit_right] using LinearMap.congr_fun h M.unit
 
-/-- The real trace functional (operatorname{tr}(x)=\langle e,x\rangle). -/
+/-- The real trace functional `tr x = ⟨e, x⟩`. -/
 def trace : J →ₗ[ℝ] ℝ where
   toFun x := ⟪M.unit, x⟫
   map_add' _ _ := inner_add_right ..
@@ -49,17 +49,17 @@ def trace : J →ₗ[ℝ] ℝ where
 
 @[simp] theorem trace_unit : M.trace M.unit = 3 := M.unit_trace
 
-/-- The literal trace-free subspace. -/
+/-- The traceless subspace. -/
 abbrev traceFree : Submodule ℝ J := LinearMap.ker M.trace
 
-/-- The trace-free part of any element of the unital Jordan algebra. -/
+/-- The traceless part of any element of the unital Jordan algebra. -/
 def center (x : J) : M.traceFree :=
   ⟨x - (M.trace x / 3) • M.unit, by
     change M.trace (x - (M.trace x / 3) • M.unit) = 0
     rw [map_sub, map_smul, M.trace_unit, smul_eq_mul]
     ring⟩
 
-/-- The ordinary Leibniz law on the native unital product. -/
+/-- The ordinary Leibniz law on the unital product. -/
 def IsDerivation (D : Module.End ℝ J) : Prop :=
   ∀ x y, D (M.L x y) = M.L (D x) y + M.L x (D y)
 
@@ -88,7 +88,7 @@ theorem derivation_preserves_traceFree {D : SkewOperator J} (hD : M.IsDerivation
   change ⟪M.unit, D.val x.val⟫ = 0
   rw [← neg_inj, ← D.property, M.derivation_unit_zero hD, inner_zero_left, neg_zero]
 
-/-- The common kernel of the same derivations on the actual traceless representation. -/
+/-- The common kernel of the same derivations on the traceless representation. -/
 def fixedTraceless (T : Submodule ℝ (SkewOperator J)) : Submodule ℝ M.traceFree :=
   (fixedSpace T).comap M.traceFree.subtype
 
@@ -96,7 +96,7 @@ def fixedTraceless (T : Submodule ℝ (SkewOperator J)) : Submodule ℝ M.traceF
     x ∈ M.fixedTraceless T ↔ ∀ D : T, D.val.val x.val = 0 :=
   mem_fixedSpace T x.val
 
-/-- The common kernel of any derivation space is an actual unital Jordan subalgebra. -/
+/-- The common kernel of any derivation space is a unital Jordan subalgebra. -/
 theorem fixedAlgebra_unital_closed {T : Submodule ℝ (SkewOperator J)} (hT : T ≤ M.skewDerivations) :
     M.unit ∈ fixedSpace T ∧
       ∀ x y, x ∈ fixedSpace T → y ∈ fixedSpace T → M.L x y ∈ fixedSpace T := by
@@ -131,7 +131,8 @@ theorem fixedAlgebra_eq_unit_sup {T : Submodule ℝ (SkewOperator J)} (hT : T �
     · rintro x ⟨y, hy, rfl⟩
       exact hy
 
-/-- The traceless common kernel is closed under the centered Jordan product. -/
+/-- The traceless common kernel is closed under the cubic product, which is the centered Jordan
+product. -/
 theorem fixedTraceless_closed {T : Submodule ℝ (SkewOperator J)} (hT : T ≤ M.skewDerivations)
     {x y : M.traceFree} (hx : x ∈ M.fixedTraceless T) (hy : y ∈ M.fixedTraceless T) :
     M.center (M.L x.val y.val) ∈ M.fixedTraceless T := by
@@ -139,7 +140,7 @@ theorem fixedTraceless_closed {T : Submodule ℝ (SkewOperator J)} (hT : T ≤ M
   have h := M.fixedAlgebra_unital_closed hT
   exact (fixedSpace T).sub_mem (h.2 _ _ hx hy) ((fixedSpace T).smul_mem _ h.1)
 
-/-- Bracketing a derivation with multiplication by (x) gives multiplication by (Dx). -/
+/-- Bracketing a derivation with multiplication by `x` gives multiplication by `D x`. -/
 theorem bracket_leftMul {D : Module.End ℝ J} (hD : M.IsDerivation D) (x : J) :
     operatorBracket D (M.L x) = M.L (D x) := by
   ext y

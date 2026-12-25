@@ -5,7 +5,7 @@ public import Mathlib.Tactic.FinCases
 
 @[expose] public section
 
-/-! Exact real trace formulas for the literal centered cubic tensor. -/
+/-! Exact real trace formulas for the centered cubic tensor. -/
 noncomputable section
 open scoped BigOperators Matrix
 namespace QuaternionicMUB
@@ -32,8 +32,8 @@ lemma rtrace_coordinate_mul (A : QMat) (a : Outcome) :
     simp [QBasis.point, QBasis.column, QBasis.coordinate, projector, rtrace,
       Matrix.mul_apply, Fin.sum_univ_succ, Matrix.one_apply]
 
-/-- No unbiasedness assumption is used: this is the actual cubic entry for
-arbitrary quaternion columns in the last two slots. -/
+/-- No unbiasedness assumption is used: this is the cubic entry for
+arbitrary quaternion columns in the last two arguments. -/
 lemma coordinate_tensor_projectors (g h : Outcome → QVec) (a b c : Outcome) :
     centeredTensor QBasis.coordinate.point (fun j => projector (g j))
       (fun j => projector (h j)) a b c =

@@ -136,7 +136,7 @@ private theorem compactSp3ComplexHom_surjective : Function.Surjective compactSp3
   rw [show x + τ x + (x - τ x) = x + x by abel, ← two_smul ℂ, smul_smul]
   norm_num
 
-/-- The actual complex symplectic matrices have the stated quaternionic compact real form. -/
+/-- The complex symplectic matrices have the stated quaternionic compact real form. -/
 def compactSp3ComplexEquiv : LieComplex compactSp3 ≃ₗ⁅ℂ⁆ complexSp6 :=
   { LinearEquiv.ofBijective compactSp3ComplexHom.toLinearMap
       ⟨compactSp3ComplexHom_injective, compactSp3ComplexHom_surjective⟩ with

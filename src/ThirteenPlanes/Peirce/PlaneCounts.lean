@@ -23,7 +23,7 @@ variable {ι : Type*} [Fintype ι] {planes : PlaneDecomposition V ι}
 variable {h : SymmetricCubic V} {c : ℝ}
 
 omit [Fintype ι] in
-/-- A closed plane supplies the actual unit idempotent and a unit minus field. -/
+/-- Each plane contains a unit idempotent `a` and a unit vector `b` of its minus space. -/
 theorem markedPair_of_closed_plane (round : IsRound h 1) (closed : IsClosedPlaneSystem h planes)
     (i : ι) :
     ∃ (a : V) (b : minusSpace h a),
@@ -121,7 +121,7 @@ private theorem plane_count_from_slot_count {m k : ℕ}
     (hc : k = 1 ∨ k = 2 ∨ k = 4 ∨ k = 8) : m = 4 ∨ m = 7 ∨ m = 13 := by
   rcases hc with he | he | he | he <;> omega
 
-/-- Corollary 2b-four-seven, at arbitrary positive original round strength. -/
+/-- Corollary 3.5 of the paper, for any eikonal constant. -/
 theorem planeCount_one_four_seven_thirteen (round : IsRound h c) (closed : IsClosedPlaneSystem h planes)
     (hm : 1 ≤ Fintype.card ι) :
     Fintype.card ι = 1 ∨ Fintype.card ι = 4 ∨ Fintype.card ι = 7 ∨ Fintype.card ι = 13 := by
@@ -141,7 +141,8 @@ theorem planeCount_one_four_seven_thirteen (round : IsRound h c) (closed : IsClo
   exact Or.inr (plane_count_from_slot_count hmod hmk.1 hproper hclass)
 
 
-/-- The four matrix planes realize the slot hypotheses with all three slot dimensions equal to two. -/
+/-- The four matrix planes satisfy the hypotheses, and all three joint eigenspaces have
+dimension two. -/
 theorem fourPlane_slotWitness :
     ∃ (g : SymmetricCubic TracelessHermitian3) (gr : IsRound g 1)
         (a : TracelessHermitian3) (ha : IsUnitIdempotent g a) (b : minusSpace g a),

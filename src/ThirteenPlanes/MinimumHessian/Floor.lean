@@ -5,7 +5,7 @@ public import ThirteenPlanes.MinimumHessian.Coords
 
 @[expose] public section
 
-/-! The Hessian and the gradient at algebraic floor data, in coordinates.
+/-! The Hessian and the gradient under the algebraic conditions `FloorData`, in coordinates.
 
 If `c` has zero trace vector, `M = m δ` and `S = λ Π`, then
 `hessC c d k = (-½ + 3m/2 + 6λ)⟨d,k⟩ + 3λ τd·τk - ¾ Σ(K(d)-K(d)ᵀ)(K(k)-K(k)ᵀ)` and the first variation is
@@ -47,7 +47,7 @@ theorem two_tetSum_floor {c : ι → ι → ι → ℝ} {m lam : ℝ} (F : Floor
   rw [hS, sContract_piT hd hk] at h1
   linarith
 
-/-- The Hessian at algebraic floor data. -/
+/-- The Hessian under the conditions `FloorData`. -/
 theorem hessC_floor {c : ι → ι → ι → ℝ} {m lam : ℝ} (F : FloorData c m lam)
     {d k : ι → ι → ι → ℝ} (hd : Symm d) (hk : Symm k) :
     hessC c d k = (-(1 / 2) + 3 / 2 * m + 6 * lam) * cinner d k +
@@ -62,7 +62,7 @@ theorem hessC_floor {c : ι → ι → ι → ℝ} {m lam : ℝ} (F : FloorData 
   rw [hessC, quadSum_kdcc F.hM, quadSum_kcdc, quadSum_kccd, r1, r2, skewPair_eq, hkd]
   linarith
 
-/-- The first variation at algebraic floor data. -/
+/-- The first variation under the conditions `FloorData`. -/
 theorem gradC_floor {c : ι → ι → ι → ℝ} {m lam : ℝ} (F : FloorData c m lam)
     {k : ι → ι → ι → ℝ} (hk : Symm k) :
     -(1 / 2) * cinner k c + 3 / 2 * quadSum k c c c + 2 * tetSum k c c c =

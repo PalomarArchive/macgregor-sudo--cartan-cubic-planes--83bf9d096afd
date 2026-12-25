@@ -8,15 +8,15 @@ public import Mathlib.Topology.Order.Compact
 
 @[expose] public section
 
-/-! Radial field defect (iii): six frames of `H₃(ℍ)` miss pairwise unbiasedness by an attained positive
-minimum `ε₆` of `μ`, and `μ ≥ ε₆` on any `k ≥ 6` frames.
+/-! Proposition 2.5(iii) of the companion: six frames of `H₃(ℍ)` miss pairwise unbiasedness by an
+attained positive minimum `ε₆` of `μ`, and `μ ≥ ε₆` on any `k ≥ 6` frames.
 
-Route: as printed. The frame axioms are closed and force `‖p_{rc}‖ ≤ 1` (since
+Route: as in the companion. The frame axioms are closed and force `‖p_{rc}‖ ≤ 1` (since
 `tr(p • p) = tr p = 1` is the Frobenius square), so the frame tuples form a compact subset of
 `(Fin 6 → Fin 3 → H₃(ℍ))`; `μ` is a maximum of finitely many continuous functions. A minimizer
-with `μ = 0` would be six pairwise unbiased frames; quaternionic spectral theorem (iii) (`spectralTheorem`, last
-clause) gives six bases with the same points, pairwise unbiased and distinct, contradicting
-quaternionic five-basis bound (`quaternionicFiveBound`). -/
+with `μ = 0` would be six pairwise unbiased frames; Lemma 5.1(iii) of the paper (`spectralTheorem`,
+last clause) gives six bases with the same points, pairwise unbiased and distinct, contradicting
+Corollary 5.7 (Theorem B) of the paper (`quaternionicFiveBound`). -/
 
 noncomputable section
 
@@ -148,7 +148,8 @@ lemma isCompact_frameSet : IsCompact frameSet := by
   intro i a r c
   exact entry_norm_le (x i) (hx i) a r c
 
-/-- No six pairwise unbiased frames, from the quaternionic spectral theorem (iii) and quaternionic five-basis bound. -/
+/-- No six pairwise unbiased frames, from Lemma 5.1(iii) and Corollary 5.7 (Theorem B) of the paper.
+-/
 lemma no_six_unbiased_frames (F : Fin 6 → Frame)
     (h : ∀ i j : Fin 6, i < j → ∀ a b, traceForm ((F i).point a) ((F j).point b) = 1 / 3) :
     False := by
@@ -178,7 +179,7 @@ lemma no_six_unbiased_frames (F : Fin 6 → Frame)
   rw [hcard, Nat.card_eq_fintype_card, Fintype.card_fin] at hfive
   omega
 
-/-- Radial field defect (iii). -/
+/-- Proposition 2.5(iii) of the companion. -/
 theorem sixFramesGap : Statements.SixFramesGap := by
   have hne : frameSet.Nonempty :=
     ⟨fun _ => QBasis.coordinate.toFrame.point, fun _ => Frame.isFrameData _⟩

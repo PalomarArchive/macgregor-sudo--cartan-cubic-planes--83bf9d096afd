@@ -13,7 +13,7 @@ namespace ThirteenPlanes
 
 noncomputable section
 
-/-- All 27 charge coordinates in the real form, including the real zero grade. -/
+/-- All 27 graded coordinates in the real form, including the real zero grade. -/
 def signedUnitalSubspace : Submodule ℝ (Charge → ℂ) where
   carrier := {z | ∀ q, z (-q) = star (z q)}
   zero_mem' := by intro q; simp
@@ -42,7 +42,7 @@ private theorem signedUnital_iff_fixed (z : Charge → ℂ) :
     have h := gradedTitsComplexEquiv.injective hz
     simpa only [neg_neg] using (congrFun h (-q)).symm
 
-/-- Real signed coefficients synthesize to the compact first Tits coordinates. -/
+/-- The real coefficient vectors give elements of the compact real form of Tits's construction. -/
 def signedUnitalToTits : SignedUnital →ₗ[ℝ] Tits.CompactTits where
   toFun x := Tits.CompactTits.ofFixed (gradedTitsCoordinates x.val)
     ((signedUnital_iff_fixed x.val).mp x.property)
@@ -56,7 +56,7 @@ def signedUnitalToTits : SignedUnital →ₗ[ℝ] Tits.CompactTits where
 @[simp] theorem signedUnitalToTits_coordinates (x : SignedUnital) :
     Tits.CompactTits.coordinates (signedUnitalToTits x) = gradedTitsCoordinates x.val := rfl
 
-/-- The full compact algebra has exactly the real signed charge coordinates. -/
+/-- The compact algebra is identified with the space of real coefficient vectors. -/
 def signedUnitalEquiv : SignedUnital ≃ₗ[ℝ] Tits.CompactTits := by
   refine LinearEquiv.ofBijective signedUnitalToTits ⟨?_, ?_⟩
   · intro x y h
@@ -73,7 +73,7 @@ def signedUnitalEquiv : SignedUnital ≃ₗ[ℝ] Tits.CompactTits := by
 theorem signedUnital_finrank : Module.finrank ℝ SignedUnital = 27 :=
   signedUnitalEquiv.finrank_eq.trans compactTits_finrank
 
-/-- The same charge-additive product restricts to the real signed locus. -/
+/-- The graded product restricts to the real coefficient vectors. -/
 def signedUnitalProduct (x y : SignedUnital) : SignedUnital :=
   ⟨gradedProduct x.val y.val, (signedUnital_iff_fixed _).mpr (by
     change Tits.compactInvolution (gradedTitsComplexEquiv (gradedProduct x.val y.val)) =
@@ -90,7 +90,7 @@ theorem signedUnitalProduct_coordinates (x y : SignedUnital) (q : Charge) :
   change gradedProduct x.val y.val q = _
   simp [gradedProduct, chargeBasisVector, mul_ite, Pi.smul_apply, smul_eq_mul]
 
-/-- The grade-zero coefficient vector is the real signed unit. -/
+/-- The grade-zero coefficient vector is the unit. -/
 def signedUnitalOne : SignedUnital :=
   ⟨chargeBasisVector 0, (signedUnital_iff_fixed _).mpr (by
     rw [gradedTitsCoordinates_unit, ← Tits.CompactTits.coordinates_one, Tits.CompactTits.fixed])⟩
@@ -121,7 +121,7 @@ theorem signedUnitalEquiv_product (x y : SignedUnital) :
   rw [← hy, ← nativeCompactTitsEquiv_one, ← nativeCompactTitsEquiv_product, Glennie.jordan_comm]
   simp
 
-/-- The original real fields are the zero coefficient subspace of the unital presentation. -/
+/-- A vector of the graded model as a coefficient vector with zero coefficient at grade zero. -/
 def signedUnitalExtend (x : SignedField) : SignedUnital :=
   ⟨signedExtend x, signedExtend_neg x⟩
 

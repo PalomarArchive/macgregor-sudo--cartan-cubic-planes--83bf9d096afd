@@ -7,10 +7,10 @@ public import ThirteenPlanes.AlbertGrading.Tits.ExteriorMain
 set_option backward.privateInPublic true
 
 /-!
-# Non-vacuity of the exterior frame normal form
+# Nonvacuity of Lemma 5.2 of the companion
 
-The frame `(1, ω^a, ω^{-a})/3` is proved directly (without exterior frame normal form) to be a frame of
-`J_T` whose plane is orthogonal to `Q₀⁰`, so the hypotheses of `Targets.ExteriorFrame` are
+The frame `(1, ω^a, ω^{-a})/3` is proved directly (without that lemma) to be a frame of
+`J_T` whose plane is orthogonal to `Q₀⁰`, so the hypotheses of `Statements.ExteriorFrame` are
 satisfiable. Triples of scalar matrices multiply like the group algebra of `ℤ/3`.
 -/
 
@@ -132,7 +132,7 @@ theorem exteriorPoint_plane_orthogonal :
   rw [CompactTits.inner_eq_tracePairing, CompactTits.tracePairing, hw, hu]
   simp
 
-/-- The hypotheses of the exterior frame normal form are satisfiable. -/
+/-- The hypotheses of Lemma 5.2 of the companion are satisfiable. -/
 theorem exteriorFrame_hypotheses_satisfiable :
     ∃ p : ZMod 3 → CompactTits, IsTitsFrame p ∧ (titsFramePlane p).IsOrtho visibleTraceless :=
   ⟨exteriorPoint, exteriorPoint_isFrame, exteriorPoint_plane_orthogonal⟩

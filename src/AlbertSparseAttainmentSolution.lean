@@ -22,7 +22,8 @@ private def independentFrameFamily (c : TightNativeCode) (i : Fin 13) (a : Fin 3
     glennieAlbertEquiv (independentFrameFamily c i a) = c.point i a :=
   glennieAlbertEquiv.apply_symm_apply _
 
-/-- The share used by the independent statement is the projection share on each distinct triple. -/
+/-- On three distinct planes the trace formula for the share in the Challenge agrees with the proof
+library's share, defined by projections. -/
 theorem albertFrameShare_eq_nativeProjection (c : TightNativeCode) {i j k : Fin 13}
     (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
     albertFrameShare (independentFrameFamily c i) (independentFrameFamily c j)

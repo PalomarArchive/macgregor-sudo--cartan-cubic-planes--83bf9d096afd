@@ -6,7 +6,7 @@ public import ThirteenPlanes.AlbertGrading.Contrast.WeylFrames
 @[expose] public section
 
 /-!
-# Transporting a complexified qutrit to `M₃(ℂ)`
+# Transporting a complexified copy of `H₃(ℂ)` to `M₃(ℂ)`
 
 For a Jordan isomorphism `E : Herm₃(ℂ) → Q ⊆ J` and a unitary `U`, the map
 `x ↦ U E⁻¹(x) U*` on `Q`, extended complex-linearly to `Q_ℂ ⊆ J_ℂ`, is injective and carries the

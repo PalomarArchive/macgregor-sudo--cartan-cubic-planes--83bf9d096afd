@@ -6,12 +6,13 @@ public import ThirteenPlanes.ChargeFixedAttractionChart
 
 @[expose] public section
 
-/-! Forward existence, uniqueness and convergence to a point in the round orbit for
-the rescaled flow starting near that orbit (Proposition 9-hessian(c)).
+/-! Forward existence, uniqueness and convergence to a point in the orbit of the
+normalized eikonal cubic, for the rescaled flow starting near that orbit (Proposition A.5(c) of the
+companion).
 
 The Hessian has eigenvalues at least one on the normal space to the rotation orbit.
 The contracting chart `ChargeFixed.smooth_chart_has_attracting_neighborhood` gives local
-convergence at a floor cubic. Orthogonal pullback transports the chart and Mathlib's
+convergence at a cubic attaining the minimum. Orthogonal pullback transports the chart and Mathlib's
 Lipschitz ODE theorem gives uniqueness. -/
 
 open Filter Set
@@ -25,7 +26,8 @@ open SymmetricCubic Statements
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Off the rotation tangent the Hessian form dominates the squared norm. -/
+/-- On the orthogonal complement of the tangent space of the rotation orbit the Hessian form is at
+least the squared norm. -/
 theorem floor_normal_hessian (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
     (hfloor : aFunction C = floorValue (Module.finrank ℝ V)) (y : rotationNormal C) :
     ‖y‖ ^ 2 ≤ aHessian C y y := by
@@ -176,7 +178,7 @@ namespace ThirteenPlanes.PencilFlow.Proofs
 
 open Statements HessianBridge
 
-/-- Proposition 9-hessian (c). -/
+/-- Proposition A.5(c) of the companion. -/
 theorem roundOrbitLocalConvergence (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [Nontrivial V] : Statements.HessianC V := by
   intro h c hT hR

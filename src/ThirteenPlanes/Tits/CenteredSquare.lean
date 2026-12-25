@@ -10,7 +10,7 @@ namespace ThirteenPlanes.Tits
 
 open TauCeti TauCeti.AlbertAlgebra
 
-/-- The trace norm of the fourth Jordan power at a traceless point. -/
+/-- The trace of the fourth Jordan power of a traceless element. -/
 theorem trace_square_square (x : AlbertAlgebra ℂ) (hx : trace x = 0) :
     trace ((x * x) * (x * x)) = (trace (x * x)) ^ 2 / 2 := by
   rw [trace_mul_assoc, mul_mul_self, mul_add, mul_sub]
@@ -18,7 +18,8 @@ theorem trace_square_square (x : AlbertAlgebra ℂ) (hx : trace x = 0) :
     hx, zero_mul, mul_zero, add_zero, zero_sub, spur_eq_invOf_two_mul, invOf_eq_inv]
   ring
 
-/-- Centering the square removes precisely its component along the trace-three unit. -/
+/-- For traceless `x`, the centered square `q = x² - (tr x² / 3) 1` satisfies
+`tr q² = (tr x²)² / 6`. -/
 theorem centeredSquare_trace_norm (x : AlbertAlgebra ℂ) (hx : trace x = 0) :
     let q := x * x - (trace (x * x) / 3) • (1 : AlbertAlgebra ℂ)
     trace (q * q) = trace (x * x) ^ 2 / 6 := by

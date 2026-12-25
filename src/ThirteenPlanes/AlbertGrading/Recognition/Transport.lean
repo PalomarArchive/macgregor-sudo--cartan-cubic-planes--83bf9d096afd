@@ -8,12 +8,12 @@ public import ThirteenPlanes.NativeTits
 @[expose] public section
 
 /-!
-# Transport of a sparsest native system to `J_T`
+# Transport of a sparsest system of the Albert algebra to `J_T`
 
-The accepted isomorphism `nativeCompactTitsEquiv : 𝔸 ≃ J_T` (product, trace and unit preserving;
-the quoted theorem of Tits in the paper) carries a thirteen-plane system with 52 positive shares
-to a `TitsSystem`. The quartets come from the thirteen-plane support and incidence theorem
-(`thirteenPlane_shareSupport_and_incidence`) and the equality case of the plane-share sum rule.
+The isomorphism `nativeCompactTitsEquiv : 𝔸 ≃ J_T` (product, trace and unit preserving;
+Theorem 6.1 of the paper, quoted there from Tits) carries a thirteen-plane system with 52 positive
+shares to a `TitsSystem`. The quartets come from Theorem 5.1 of the companion
+(`thirteenPlane_shareSupport_and_incidence`) and the equality case of Theorem 4.8 of the paper.
 -/
 
 open scoped Matrix BigOperators RealInnerProductSpace
@@ -25,7 +25,7 @@ noncomputable section
 
 open Tits RoundCubics
 
-/-- The frames of a native system, in `J_T`. -/
+/-- The frames of a thirteen-plane system of the Albert algebra, in `J_T`. -/
 def toTits (c : TightNativeCode) : Fin 13 → ZMod 3 → CompactTits :=
   fun i a => nativeCompactTitsEquiv (c.point i a)
 
@@ -84,7 +84,7 @@ theorem center_mem_framePlane {p : Fin 3 → Glennie.Albert} (hp : Glennie.Frame
       Finset.sum_ite_eq', Finset.mem_univ, if_true, Finset.smul_sum]
   rw [h1, Fin.sum_univ_three, hp.sum_unit]
 
-/-- A native system with 52 positive shares becomes a `TitsSystem`. -/
+/-- A thirteen-plane system with 52 positive shares becomes a `TitsSystem`. -/
 theorem toTits_system (c : TightNativeCode)
     (h52 : (positivePlaneTriples nativeEqualCubic c.decomposition).card = 52) :
     TitsSystem (toTits c) := by

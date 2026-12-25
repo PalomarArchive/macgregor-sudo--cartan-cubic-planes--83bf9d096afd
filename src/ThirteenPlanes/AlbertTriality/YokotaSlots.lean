@@ -7,7 +7,7 @@ public import Glennie.Compactness
 
 set_option backward.privateInPublic true
 
-/-! The three cyclic slots in Yokota's Hermitian matrix convention. -/
+/-! The three off-diagonal entries, in cyclic order, in Yokota's Hermitian matrix convention. -/
 
 namespace ThirteenPlanes.AlbertTriality
 
@@ -24,7 +24,7 @@ def yokotaSlot (i : Fin 3) : Octonion →ₗ[ℝ] Albert where
   map_smul' r a := by
     fin_cases i <;> apply Albert.ext <;> simp [octConj_smul]
 
-/-- Recover the actual cyclic entry of a native matrix. -/
+/-- Recover the cyclic entry of an Albert matrix. -/
 def yokotaSlotCoord (i : Fin 3) : Albert →ₗ[ℝ] Octonion where
   toFun x := ![x.o12, octConj x.o02, x.o01] i
   map_add' x y := by fin_cases i <;> simp [octConj_add]
@@ -79,7 +79,7 @@ theorem albert_yokotaSlot_sum (x : Albert) :
 @[simp] private theorem octMul_right_zero (x : Octonion) : octMul x 0 = 0 := by
   simp [octMul]
 
-/-- The product of the first two cyclic slots uses the conjugate of their octonion product. -/
+/-- The product of the first two cyclic entries uses the conjugate of their octonion product. -/
 theorem yokotaSlotProduct12 (a b : Octonion) :
     (2 : ℝ) • jordan (yokotaSlot 0 a) (yokotaSlot 1 b) =
       yokotaSlot 2 (octConj (octMul a b)) := by
@@ -88,7 +88,7 @@ theorem yokotaSlotProduct12 (a b : Octonion) :
   apply Albert.ext <;> simp [jordan_d0, jordan_d1, jordan_d2, jordan_o01,
     jordan_o02, jordan_o12, hc, smul_smul]
 
-/-- A product-preserving map acting on the literal cyclic slots must satisfy the
+/-- A product-preserving map acting on each of the cyclic entries must satisfy the
 conjugated third-component relation. -/
 theorem cyclicSlotMaps_relation
     (e : Albert ≃ₗ[ℝ] Albert)

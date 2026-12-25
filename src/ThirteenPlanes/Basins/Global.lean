@@ -8,7 +8,7 @@ public import ThirteenPlanes.Basins.Fixed
 /-! Every forward solution away from the origin converges to a nonzero fixed point.
 
 The plane minus the origin is the union of the invariant region `b (lam b + a) > 0` (limit: the
-equal-strength point), the third line `a = -lam b` (its own fixed point), and the region of ratio
+eikonal fixed point), the third line `a = -lam b` (its own fixed point), and the region of ratio
 `-1/lam < b/a ≤ 0` (limit: the decoupled point). -/
 
 open Set Filter Topology
@@ -75,7 +75,7 @@ theorem thirdLine_fixed (hlam : 0 < lam) (hε : 0 < ε) (σ : ℝ) (hσ : σ ^ 2
   field_simp
 
 /-- Every forward solution that starts away from the origin converges to a nonzero zero of the
-field (`lam ≥ 1/2`, `ε > 0`). -/
+vector field (`lam ≥ 1/2`, `ε > 0`). -/
 theorem exists_tendsto_fixedPoint (hlam : 1 / 2 ≤ lam) (hε : 0 < ε)
     (hx : IsIntegralCurveOn x (fun _ ↦ familyField lam ε) (Ici 0)) (h0 : x 0 ≠ 0) :
     ∃ p : ℝ × ℝ, p ≠ 0 ∧ familyField lam ε p = 0 ∧ Tendsto x atTop (𝓝 p) := by

@@ -6,7 +6,8 @@ public import ThirteenPlanes.Graded.Frames
 
 @[expose] public section
 
-/-! Positive-mixing flow on the actual native Albert pencil of thirteen complementary frames. -/
+/-! The one-loop flow with positive initial ratio on the pencil of a complete system of thirteen
+planes of the Albert algebra. -/
 
 open Filter Set
 open scoped Topology
@@ -15,29 +16,30 @@ namespace ThirteenPlanes
 
 noncomputable section
 
-/-- The native trace-free Albert cubic has round strength `1/6`. -/
+/-- The cubic of the traceless Albert algebra is eikonal with eikonal constant `1/6`. -/
 theorem nativeEqualCubic_isRound : IsRound nativeEqualCubic (1 / 6) := by
   refine ⟨by norm_num, fun x => ?_⟩
   rw [nativeEqualCubic_squareLaw x]
   ring
 
-/-- The planes of an actual tight native code are closed under the centered Jordan product. -/
+/-- The planes of a thirteen-plane system are closed under the cubic product. -/
 theorem TightNativeCode.closedPlaneSystem (code : TightNativeCode) :
     IsClosedPlaneSystem nativeEqualCubic code.decomposition := by
   intro i x y hx hy
   change nativeCenteredJordan x y ∈ nativeFramePlane (code.point i)
   exact nativeFramePlane_closed (code.frame i) hx hy
 
-/-- The flow pencil uses exactly the cubic pair assembled from the actual frame planes. -/
+/-- The pencil of the flow uses exactly the cubic pair assembled from the planes of the frames. -/
 theorem TightNativeCode.planePencil_eq_cubicPair (code : TightNativeCode) :
     planePencil nativeEqualCubic code.decomposition = code.cubicPair := rfl
 
-/-- The flow parameter `(N-2)/12` of the trace-free native Albert space is two. -/
+/-- The flow parameter `(N-2)/12` of the traceless Albert algebra is two. -/
 theorem nativeAlbert_pencilLambda : PencilFlow.Statements.pencilLambda NativeTraceless = 2 := by
   norm_num [PencilFlow.Statements.pencilLambda, nativeTraceless_finrank]
 
-/-- Positive mixing on any native tight-code pencil has the full forward limit at the actual
-round member. The coefficient and field solutions are in physical time. -/
+/-- For `ε > 0`, a nonzero initial diagonal coupling `g₀` and a positive initial ratio `t₀`, the
+one-loop flow on the pencil of a thirteen-plane system exists for all `ℓ ≥ 0`, where
+`ℓ = log (μ₀ / μ)`, and its ratio tends to one, the ratio of the eikonal cubic. -/
 theorem TightNativeCode.positiveMixing_tendsToRound (code : TightNativeCode)
     (ε g₀ t₀ : ℝ) (hε : 0 < ε) (hg₀ : g₀ ≠ 0) (ht₀ : 0 < t₀) :
     let initial := (g₀, g₀ * t₀)
@@ -61,7 +63,7 @@ theorem TightNativeCode.positiveMixing_tendsToRound (code : TightNativeCode)
   simpa only [code.planePencil_eq_cubicPair, nativeTraceless_finrank, Nat.cast_ofNat,
     code.interaction_one, hscale] using h
 
-/-- The ternary-graded frames realize the native flow from mixing ratio `1/2`. -/
+/-- The frames of the graded system realize this flow from the ratio `1/2`. -/
 theorem exists_nativeAlbert_positiveMixing (ε : ℝ) (hε : 0 < ε) :
     ∃ (code : TightNativeCode) (u : ℝ → ℝ × ℝ),
       u 0 = (1, 1 / 2) ∧

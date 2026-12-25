@@ -8,7 +8,7 @@ public import ThirteenPlanes.Peirce.SlotComplexModel
 
 set_option backward.privateInPublic true
 
-/-! Literal coordinate and trace-pairing comparisons for the complex Cartan model. -/
+/-! Coordinate and trace-pairing comparisons for the complex Cartan model. -/
 
 open scoped BigOperators InnerProductSpace
 

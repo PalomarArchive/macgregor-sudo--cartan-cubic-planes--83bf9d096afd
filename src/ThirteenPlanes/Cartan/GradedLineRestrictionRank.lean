@@ -134,7 +134,7 @@ theorem gradedLineDerivationCoefficients_surjective
   simp
 
 include hdim in
-/-- The rank of restriction and the dimension of the actual line derivations are both eight. -/
+/-- The rank of restriction and the dimension of the line derivations are both eight. -/
 theorem gradedLineRestriction_finrank
     (ranks : ∀ γ : Charge, γ ≠ 0 → Module.finrank ℂ (M.derivationGrade γ) = 2) :
     Module.finrank ℂ (M.gradedLineRestriction L).range = 8 ∧

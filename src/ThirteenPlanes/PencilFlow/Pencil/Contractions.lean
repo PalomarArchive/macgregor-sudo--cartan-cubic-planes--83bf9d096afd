@@ -5,11 +5,12 @@ public import ThirteenPlanes.PencilFlow.TensorStatements
 
 @[expose] public section
 
-/-! The one-loop invariance of the pencil, first half: the double and triangle contractions on the
-intrinsic pencil of a round cubic with a closed plane system, at arbitrary strength `c`.
+/-! Proposition 8.3 of the companion, first half: the double and triangle contractions on the
+pencil of an eikonal cubic with a complete system of planes, for any eikonal constant `c`.
 
-Route: rescale `h = s • g` with `s² = 6c`, so that `g` has the normalized square law for the normalized model; apply the plane theorem `planeContractionLaws` to the pencil of `g`; and
-transport the laws back through `planePencil h = s • planePencil g`. -/
+Route: rescale `h = s • g` with `s² = 6c`, so that `g` has eikonal constant 1/6 (`HasSquareLaw`);
+apply the plane theorem `planeContractionLaws` to the pencil of `g`; and transport the laws back
+through `planePencil h = s • planePencil g`. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -39,7 +40,7 @@ theorem planePencil_smul {ι : Type*} [Fintype ι] (s : ℝ) (g : SymmetricCubic
     s • (g - (planePencil g planes).diagonalCubic)
   rw [hd, smul_sub]
 
-/-- The contraction laws of the actual pencil, in physical strength `c`. -/
+/-- The contraction laws of the pencil, for eikonal constant `c`. -/
 theorem closedPencil_contractions {m : ℕ} (h : SymmetricCubic V) (c : ℝ)
     (planes : PlaneDecomposition V (Fin m)) (round : IsRound h c)
     (closed : IsClosedPlaneSystem h planes) (a b : ℝ) :
@@ -94,7 +95,7 @@ namespace ThirteenPlanes.PencilFlow.Proofs
 
 open Statements
 
-/-- The one-loop invariance of the pencil, the two contraction formulas. -/
+/-- Proposition 8.3 of the companion, the two contraction formulas. -/
 theorem pencilContractions (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Statements.PencilContractions V := by
   intro m _ h c planes round closed a b

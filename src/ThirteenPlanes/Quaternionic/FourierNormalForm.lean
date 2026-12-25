@@ -12,7 +12,7 @@ open scoped BigOperators Matrix
 
 noncomputable section
 
-/-- Reindex the columns of a native quaternionic orthonormal basis. -/
+/-- Reindex the columns of a quaternionic orthonormal basis. -/
 def QBasis.permuteOutcomes (U : QBasis) (e : Equiv.Perm Outcome) : QBasis where
   mat i j := U.mat i (e j)
   adjoint_mul := by
@@ -48,14 +48,15 @@ theorem basisS_permuteOutcomes (U V W : QBasis) (e f g : Equiv.Perm Outcome) :
     _ = ∑ a, ∑ b, ∑ c, T a b (g c) := Finset.sum_congr rfl fun a _ => Equiv.sum_comp f (fun b => ∑ c, T a b (g c))
     _ = _ := Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => Equiv.sum_comp g (fun c => T a b c)
 
-/-- The printed equivalence permits a common left unitary, with independent right phases
+/-- The equivalence of the paper permits a common left unitary, with independent right phases
 and independent column reorderings for each of the three bases. -/
 def IsPermutedFourierNormalForm (U V W : QBasis) (p : Outcome → Q)
     (hp : ∀ i, Quaternion.normSq (p i) = 1) : Prop :=
   ∃ e f g : Equiv.Perm Outcome,
     IsFourierNormalForm (U.permuteOutcomes e) (V.permuteOutcomes f) (W.permuteOutcomes g) p hp
 
-/-- Quaternionic Fourier normal form with the full basis-equivalence relation. -/
+/-- The normal form of Lemma 5.2 of the paper, for the equivalence that includes column
+permutations. -/
 /- The order-three quaternionic Hadamard and unbiased-triple normal forms are due to
 Oleg Chterental and Dragomir Ž. Đoković (arXiv:0708.4051v1, §4, p. 15, and the proof
 of Theorem 5.4, pp. 24–25). This theorem combines the formal Fourier normalization
@@ -72,7 +73,8 @@ theorem quaternionicNormalForm_withPermutations :
   obtain ⟨p, hp, hform⟩ := exists_fourierNormalForm U V W h
   exact ⟨p, hp, Equiv.refl _, Equiv.refl _, Equiv.refl _, by simpa only [QBasis.permuteOutcomes_refl]⟩
 
-/-- The equality condition of the sharp quaternionic triple-share bound in every allowed Fourier normal form. -/
+/-- The equality condition of Theorem 5.4 of the paper, in every normal form that the equivalence
+with permutations allows. -/
 theorem quaternionicFloor_equality_withPermutations {U V W : QBasis}
     (h : IsUnbiasedTriple U V W) {p : Outcome → Q} {hp : ∀ i, Quaternion.normSq (p i) = 1}
     (hform : IsPermutedFourierNormalForm U V W p hp) :

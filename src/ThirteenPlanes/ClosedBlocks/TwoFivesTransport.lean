@@ -9,7 +9,8 @@ public import SubalgebraCoordsAndLine
 
 set_option backward.privateInPublic true
 
-/-! Transport the standard real-complement calculation using an actual Albert automorphism. -/
+/-! Transport of the calculation for the standard real matrices by an automorphism of the Albert
+algebra. -/
 
 open scoped RealInnerProductSpace
 
@@ -83,7 +84,8 @@ private theorem real_zero_of_ortho_real {S : Submodule ℝ NativeTraceless}
   rw [tracePairing_eq_coords] at hh
   fin_cases i <;> simp [upperSlot, octDot_zero_right, hr] at hh <;> exact hh
 
-/-- Normalization of the actual embedded real Cartan subalgebra. -/
+/-- For every closed subspace carrying Cartan's real cubic, some automorphism of the Albert algebra
+carries it onto the traceless real symmetric matrices. -/
 def NativeRealBlockNormalization : Prop :=
   ∀ U : Submodule ℝ NativeTraceless, IsClosedPiece nativeEqualCubic U →
     ∀ I : U ≃ₗᵢ[ℝ] RealTracelessSymmetric3,
@@ -92,8 +94,8 @@ def NativeRealBlockNormalization : Prop :=
       ∃ g : NativeAlbertAutomorphism, ∀ x : NativeTraceless,
         g.linearEquiv (recoveredCoordinateEquiv.symm x.val) ∈ (H3Subalgebra .R).carrier ↔ x ∈ U
 
-/-- Assemble the native exclusion of two orthogonal real Cartan blocks from
-the real block normal form and the Gram multiplicity bound for real derivations. -/
+/-- The exclusion of two orthogonal harmonic closed subspaces of dimension five in the Albert model,
+from this normal form and the eigenvalue multiplicity bound for real derivations. -/
 theorem nativeNoTwoFives_of_normalization_and_derivation_bound
     (normalize : NativeRealBlockNormalization)
     (derivation_bound : ∀ D : Module.End ℝ RealTracelessSymmetric3,

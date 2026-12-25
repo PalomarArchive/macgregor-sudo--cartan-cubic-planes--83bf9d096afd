@@ -6,9 +6,10 @@ public import ThirteenPlanes.FamilyVariance.Descent
 
 @[expose] public section
 
-/-! The spherical variance and potential (c): the relative variance is invariant under rescaling, and it
-decreases strictly along the flow off the fixed ratios. The pencil `P` at strength `c`, rescaled
-by `σ⁻¹`, `σ² = 6c`, satisfies the contraction laws `HasContractionLaws`, so the explicit variance formula and descent rate apply. -/
+/-! Proposition 8.5(c) of the companion: the relative variance is invariant under rescaling, and it
+decreases strictly along the flow off the fixed ratios. The pencil `P` for eikonal constant `c`,
+rescaled by `σ⁻¹`, `σ² = 6c`, satisfies the contraction laws `HasContractionLaws`, so the explicit
+variance formula and descent rate apply. -/
 
 open Filter Set
 open scoped Topology
@@ -51,7 +52,7 @@ theorem coupling_scaledPair (σ : ℝ) (P : CubicPair V) (u : ℝ × ℝ) :
 
 variable {m : ℕ} {h : SymmetricCubic V} {c : ℝ} {planes : PlaneDecomposition V (Fin m)}
 
-/-- The rescaled closed pencil satisfies the contraction laws. -/
+/-- The rescaled pencil satisfies the contraction laws. -/
 theorem scaledPair_laws {σ : ℝ} (hσ0 : σ ≠ 0) (hσ : σ ^ 2 = 6 * c) (hround : IsRound h c)
     (hclosed : IsClosedPlaneSystem h planes) :
     HasContractionLaws (scaledPair σ (planePencil h planes)) (pencilLambda V) := by
@@ -99,7 +100,7 @@ namespace ThirteenPlanes.PencilFlow.Proofs
 
 open Statements Dynamics ThirteenPlanes
 
-/-- The spherical variance and potential (c), invariance under rescaling and strict descent. -/
+/-- Proposition 8.5(c) of the companion, invariance under rescaling and strict descent. -/
 theorem relativeVarianceDescent (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Statements.VarianceC V := by
   intro m hm h c planes hround hclosed ε hε u s hg hd

@@ -14,22 +14,22 @@ namespace ThirteenPlanes.AlbertGrading
 
 open Defect
 
-/-- Radial field defect (i), from the count clause of the radial field classification. -/
+/-- Proposition 2.5(i) of the companion, from the count clause of Theorem 7.2 of the paper. -/
 theorem defectAttained (hcount : FieldClassification.FieldsCount) : Statements.DefectAttained :=
   Defect.defectAttained_of hcount
 
-/-- Radial field defect (ii). -/
+/-- Proposition 2.5(ii) of the companion. -/
 theorem defectSeven : Statements.DefectSeven := Defect.defectSeven
 
-/-- Radial field defect (iii). -/
+/-- Proposition 2.5(iii) of the companion. -/
 theorem sixFramesGap : Statements.SixFramesGap := Defect.sixFramesGap
 
-/-- Radial field defect, all three parts. -/
+/-- Proposition 2.5 of the companion, all three parts. -/
 theorem propDefect (hcount : FieldClassification.FieldsCount) :
     Statements.DefectAttained ∧ Statements.DefectSeven ∧ Statements.SixFramesGap :=
   ⟨defectAttained hcount, defectSeven, sixFramesGap⟩
 
-/-- Non-vacuity: the unit sphere of `ℂ^m` is nonempty for `m ≥ 1`. -/
+/-- Nonvacuity: the unit sphere of `ℂ^m` is nonempty for `m ≥ 1`. -/
 lemma Defect.sphere_nonempty (m : ℕ) (hm : 1 ≤ m) : (Metric.sphere (0 : Field m) 1).Nonempty := by
   let e : Field m := WithLp.toLp 2 fun i => if i = ⟨0, hm⟩ then 1 else 0
   refine ⟨e, ?_⟩
@@ -45,8 +45,8 @@ lemma Defect.sphere_nonempty (m : ℕ) (hm : 1 ≤ m) : (Metric.sphere (0 : Fiel
   have h0 : 0 ≤ ‖e‖ := norm_nonneg _
   nlinarith
 
-/-- Junk-value check: for `m ≥ 1` every `W ∈ 𝒲_m` attains its defect at a point of the sphere,
-and the defect bounds the integrand there; so `defect` is the manuscript's maximum. -/
+/-- The supremum is attained: for `m ≥ 1` every `W ∈ 𝒲_m` attains its defect at a point of the
+sphere, and the defect bounds the integrand there; so `defect` is the companion's maximum. -/
 theorem Defect.defect_isMax (m : ℕ) (hm : 1 ≤ m) (W : Field m → ℝ) (hW : W ∈ cubicClass m) :
     ∃ z ∈ Metric.sphere (0 : Field m) 1,
       |(1 / 9 : ℝ) * gradNorm W z ^ 2 - 1| = defect W ∧

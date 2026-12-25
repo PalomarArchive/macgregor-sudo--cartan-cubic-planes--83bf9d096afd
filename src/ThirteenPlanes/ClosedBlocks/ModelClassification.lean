@@ -4,7 +4,8 @@ public import ThirteenPlanes.ClosedBlocks.HarmonicPatterns
 
 @[expose] public section
 
-/-! Concrete raw-trace versions of the closed decomposition classification. -/
+/-! The classification of decompositions into closed subspaces for the trace cubics, without
+rescaling. -/
 
 namespace ThirteenPlanes.ClosedBlocks
 
@@ -15,7 +16,7 @@ noncomputable section
 abbrev realTraceCubic : SymmetricCubic RealTracelessSymmetric3 :=
   (Real.sqrt 6)⁻¹ • realCartanCubic
 
-/-- Closed decompositions of the four actual Hermitian trace cubics, with
+/-- Decompositions into closed subspaces of the four Hermitian trace cubics, with
 explicit realizations for the complex and Albert cases. -/
 def HermitianBlockClassification : Prop :=
     (∀ {ι : Type*} [Fintype ι] (d : Decomposition realTraceCubic ι),

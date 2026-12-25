@@ -7,7 +7,7 @@ public import ThirteenPlanes.SignedSupport
 
 set_option backward.privateInPublic true
 
-/-! Coefficient equations for a skew infinitesimal symmetry of the signed interaction cubic,
+/-! Coefficient equations for a skew infinitesimal symmetry of the cubic `c_t` of the graded model,
 written in the complex matrix of the endomorphism. -/
 
 open scoped BigOperators RealInnerProductSpace
@@ -20,7 +20,7 @@ namespace SignedStabilizer
 
 local notation "z" => signedCoordinates
 
-/-- Coefficient table of the interaction cubic `c_t` in the charge coordinates. -/
+/-- Coefficient table of the cubic `c_t` in the graded coordinates. -/
 def ctCoeff (t : ℝ) (i j k : NonzeroCharge) : ℂ :=
   ((1 - t : ℝ) : ℂ) * signedDiagonalCoefficient i j k + (t : ℂ) * signedCoefficient i j k
 
@@ -31,7 +31,7 @@ private theorem apply_sub (h g : SymmetricCubic SignedField) (x y w : SignedFiel
   rw [e] at this
   linarith
 
-/-- The complex coefficient sum of the interaction cubic on three fields. -/
+/-- The complex coefficient sum of the cubic `c_t` on three vectors. -/
 def ctSum (t : ℝ) (a b c : SignedField) : ℂ :=
   ∑ i, ∑ j, ∑ k, ctCoeff t i j k * z a i * z b j * z c k
 
@@ -65,7 +65,7 @@ theorem ctCoeff_opposite (t : ℝ) (i j k : NonzeroCharge) :
   simp only [ctCoeff, diag_opposite, signedCoefficient_opposite, star_add, star_mul',
     diag_star, Complex.star_def, Complex.conj_ofReal]
 
-/-- The complex coefficient sum is real on real fields. -/
+/-- The complex coefficient sum is real on vectors of the graded model. -/
 theorem ctSum_real (t : ℝ) (a b c : SignedField) : ctSum t a b c = ((ctSum t a b c).re : ℂ) := by
   rw [eq_comm, ← Complex.conj_eq_iff_re]
   set F : NonzeroCharge → NonzeroCharge → NonzeroCharge → ℂ :=
@@ -103,7 +103,7 @@ theorem triForm_apply (c : NonzeroCharge → NonzeroCharge → NonzeroCharge →
     Finset.sum_congr rfl fun k _ => ?_
   ring
 
-/-- Insertion of a complex matrix into the three slots of a complex-trilinear form. -/
+/-- Insertion of a complex matrix into the three arguments of a complex-trilinear form. -/
 def insertForm (c : NonzeroCharge → NonzeroCharge → NonzeroCharge → ℂ)
     (M : Matrix NonzeroCharge NonzeroCharge ℂ) :
     (NonzeroCharge → ℂ) →ₗ[ℂ] (NonzeroCharge → ℂ) →ₗ[ℂ] (NonzeroCharge → ℂ) →ₗ[ℂ] ℂ :=
@@ -166,7 +166,7 @@ theorem insert_coefficient_eq (t : ℝ) (A : SignedField →ₗ[ℝ] SignedField
   rw [triForm_single] at this
   simpa using this
 
-/-- The real inner product in charge coordinates. -/
+/-- The real inner product in the graded coordinates. -/
 theorem inner_eq (a b : SignedField) :
     ⟪a, b⟫ = 3 * (∑ i, star (z a i) * z b i).re := by
   change ⟪signedFieldEmbedding a, signedFieldEmbedding b⟫ = _
@@ -214,7 +214,7 @@ theorem biForm_real (a b : SignedField) :
   rw [show ((3 * P.re / 3 : ℝ) : ℂ) = (P.re : ℂ) by push_cast; ring]
   exact hreal.symm
 
-/-- Insertion of a complex matrix into both slots of the bilinear form. -/
+/-- Insertion of a complex matrix into both arguments of the bilinear form. -/
 def skewForm (M : Matrix NonzeroCharge NonzeroCharge ℂ) :
     (NonzeroCharge → ℂ) →ₗ[ℂ] (NonzeroCharge → ℂ) →ₗ[ℂ] ℂ :=
   biForm ∘ₗ M.mulVecLin + (biForm.flip ∘ₗ M.mulVecLin).flip

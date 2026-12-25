@@ -7,7 +7,8 @@ public import ThirteenPlanes.SignedFloorHessian
 
 set_option backward.privateInPublic true
 
-/-! Local coordinates around the orthogonal orbit of the actual signed floor cubic. -/
+/-! Local coordinates around the orthogonal orbit of the cubic of the graded model that attains the
+minimum of the A-function. -/
 
 open scoped ContDiff RealInnerProductSpace
 
@@ -55,7 +56,7 @@ def rotationChart (C : SymmetricCubic V) (p : rotationSpace C × rotationNormal 
 @[simp] theorem rotationChart_zero (C : SymmetricCubic V) : rotationChart C 0 = C := by
   simp [rotationChart]
 
-/-- The zero-normal slice is an actual orthogonal orbit of the cubic. -/
+/-- The points of the chart with zero normal coordinate lie in the orthogonal orbit of the cubic. -/
 theorem rotationChart_slice (C : SymmetricCubic V) (p : rotationSpace C) :
     ∃ U : V ≃ₗᵢ[ℝ] V, rotationChart C (p,0) = C.pullback U.toLinearMap := by
   let A := skewSection C p
@@ -102,7 +103,8 @@ theorem rotationChart_hasFDerivAt (C : SymmetricCubic V) :
     C.insert ((skewSection C p.1 : skewEnd V) : V →ₗ[ℝ] V) + (p.2 : SymmetricCubic V)
   rw [insert_skewSection]
 
-/-- At the actual signed floor, the A-Hessian bounds the full square norm orthogonal to rotations. -/
+/-- At the minimizing cubic of the graded model, the Hessian of the A-function is at least the
+squared norm on the directions orthogonal to the rotations. -/
 theorem signedFloorCubic_normal_hessian (y : rotationNormal signedFloorCubic) :
     ‖y‖^2 ≤ aHessian signedFloorCubic y y := by
   let C := signedFloorCubic

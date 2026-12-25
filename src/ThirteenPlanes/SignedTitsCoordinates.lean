@@ -14,7 +14,7 @@ namespace ThirteenPlanes
 
 noncomputable section
 
-/-- Assemble a grade from its two Weyl labels and its Tits component. -/
+/-- Assemble a grade from its two Weyl labels and its component in Tits's construction. -/
 def chargeFrom (v : WeylLabel) (k : ZMod 3) : Charge := ![v.1, v.2, k]
 
 @[simp] theorem chargeFrom_first (v : WeylLabel) (k : ZMod 3) :
@@ -51,7 +51,7 @@ def chargeComponentEquiv : ZMod 3 × WeylLabel ≃ Charge where
   left_inv := by rintro ⟨k,v⟩; cases v; rfl
   right_inv := chargeFrom_components
 
-/-- Evaluate one of the three complex matrix coordinates by its charge. -/
+/-- Evaluate one of the three complex matrix coordinates by its grade. -/
 def titsComponent (x : FirstTits ℂ) (k : ZMod 3) : Mat3 ℂ := ![x.1, x.2.1, x.2.2] k
 
 theorem titsComponent_injective : Function.Injective
@@ -67,7 +67,7 @@ private def componentCoefficients (k : ZMod 3) : (Charge → ℂ) →ₗ[ℂ] We
 private def synthesisAt (k : ZMod 3) : (Charge → ℂ) →ₗ[ℂ] Mat3 ℂ :=
   weylSynthesis.comp (componentCoefficients k)
 
-/-- Use the clock-and-shift basis separately in the three Tits components. -/
+/-- Use the clock-and-shift basis separately in the three components of Tits's construction. -/
 def gradedTitsCoordinates : (Charge → ℂ) →ₗ[ℂ] FirstTits ℂ :=
   (synthesisAt 0).prod ((synthesisAt 1).prod (synthesisAt 2))
 
@@ -75,7 +75,7 @@ def gradedTitsCoordinates : (Charge → ℂ) →ₗ[ℂ] FirstTits ℂ :=
     titsComponent (gradedTitsCoordinates z) k = weylSynthesis (fun v => z (chargeFrom v k)) := by
   fin_cases k <;> rfl
 
-/-- The 27 Weyl vectors give a complex linear coordinate equivalence. -/
+/-- The 27 Weyl vectors give a complex-linear coordinate equivalence. -/
 def gradedTitsComplexEquiv : (Charge → ℂ) ≃ₗ[ℂ] FirstTits ℂ := by
   refine LinearEquiv.ofBijective gradedTitsCoordinates ⟨?_, ?_⟩
   · intro z w h

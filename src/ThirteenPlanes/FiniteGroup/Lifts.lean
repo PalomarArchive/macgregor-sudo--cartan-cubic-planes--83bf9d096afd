@@ -7,8 +7,8 @@ public import ThirteenPlanes.FiniteGroup.LiftCondition
 
 set_option backward.privateInPublic true
 
-/-! The relabeling attached to a determinant-one matrix and an odd phase function, and the
-equivalence between preserving the coupling table and the lifting condition. -/
+/-! The relabelling attached to a determinant-one matrix and an odd phase function, and the
+equivalence between preserving the coefficient table of the cubic and the lifting condition. -/
 
 open Matrix
 
@@ -69,7 +69,8 @@ def chargeAct : NonzeroCharge ≃ NonzeroCharge where
 @[simp] theorem chargeAct_val (x : NonzeroCharge) :
     (chargeAct A x).val = (A : ChargeMatrix) *ᵥ x.val := rfl
 
-/-- The relabeling `u_x ↦ ω^{F(x)} u_{Ax}` of a determinant-one matrix and an odd phase function. -/
+/-- The relabelling `u_x ↦ ω^{F(x)} u_{Ax}` of a determinant-one matrix and an odd phase function.
+-/
 def codeRelabeling (F : Charge → ZMod 3) (hF : IsOddPhase F) : Relabeling where
   perm := chargeAct A
   perm_opposite x := Subtype.ext (by
@@ -99,7 +100,7 @@ private theorem signedCoefficient_independent {x y w : NonzeroCharge}
     chargePhase]
   ring
 
-/-- Preserving the coupling table is the lifting condition. -/
+/-- Preserving the coefficient table of the cubic is the lifting condition. -/
 theorem tableInvariant_iff (F : Charge → ZMod 3) (hF : IsOddPhase F) :
     (codeRelabeling A F hF).TableInvariant ↔ LiftCondition A F := by
   constructor

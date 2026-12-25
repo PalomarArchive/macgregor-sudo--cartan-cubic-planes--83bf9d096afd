@@ -9,13 +9,13 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 @[expose] public section
 
-/-! Coefficient coordinates on `𝒲_m` for radial field defect (i).
+/-! Coefficient coordinates on `𝒲_m` for Proposition 2.5(i) of the companion.
 
 A real trilinear form on `ℂ³` is fixed by its eight values on the real basis `{1, i}`; the space
 `𝒯` of families `(T_{ijk})_{i<j<k}` is identified with `Triple m → (Fin 3 → Fin 2) → ℝ`, and
 `T ↦ W_T` with `c ↦ coefCubic c`. This file proves `cubicClass m = range coefCubic`, joint
-smoothness in `(c, z)`, cubic homogeneity, Euler's identity and the evaluation of the coupling part
-at the points with entries in `{1, i}` on one triple. -/
+smoothness in `(c, z)`, cubic homogeneity, Euler's identity and the evaluation of the three-field
+terms at the points with entries in `{1, i}` on one triple. -/
 
 noncomputable section
 
@@ -37,7 +37,7 @@ lemma fb_eb (α β : Fin 2) : fb α (eb β) = if α = β then 1 else 0 := by
 lemma sum_fb_smul_eb (a : ℂ) : ∑ α, fb α a • eb α = a := by
   simp [fb, eb, Fin.sum_univ_two]
 
-/-- Coefficient space of the couplings. -/
+/-- Coefficient space of the three-field terms. -/
 abbrev Coef (m : ℕ) := Triple m → (Fin 3 → Fin 2) → ℝ
 
 /-- The monomial `∏ᵢ f_{rᵢ}(vᵢ)`. -/

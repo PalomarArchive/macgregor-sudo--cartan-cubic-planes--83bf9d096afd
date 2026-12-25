@@ -5,7 +5,7 @@ public import ThirteenPlanes.RoundContractions
 
 @[expose] public section
 
-/-! Arithmetic and metric transport for the closed-block classification. -/
+/-! Dimension counts and transport along isometries for the classification of closed summands. -/
 
 open scoped BigOperators InnerProductSpace
 
@@ -19,7 +19,8 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
   {h : SymmetricCubic V} {g : SymmetricCubic W} {c : ℝ} {ι : Type*}
 
-/-- A proper split can be transported without changing its indexing or block dimensions. -/
+/-- A decomposition into closed subspaces is carried along an isometry, with the same index set and
+dimensions. -/
 def Decomposition.mapIsometry (d : Decomposition h ι) (I : V ≃ₗᵢ[ℝ] W)
     (hI : h = g.pullback I.toLinearMap) : Decomposition g ι where
   piece i := (d.piece i).map I.toLinearMap
@@ -41,12 +42,12 @@ theorem Decomposition.mapIsometry_finrank (d : Decomposition h ι) (I : V ≃ₗ
     Module.finrank ℝ ((d.mapIsometry I hI).piece i) = Module.finrank ℝ (d.piece i) :=
   (mapBlockIsometry I (d.piece i)).toLinearEquiv.finrank_eq.symm
 
-/-- Multiplication of the ambient cubic by a nonzero scalar preserves every member of the split. -/
+/-- Multiplication of the cubic by a nonzero scalar keeps every summand of the decomposition. -/
 def Decomposition.smul (d : Decomposition h ι) {s : ℝ} (hs : s ≠ 0) : Decomposition (s • h) ι :=
   ⟨d.piece, d.nonzero, d.orthogonal, d.exhaustive,
     fun i => (isClosedPiece_smul_iff hs (d.piece i)).mpr (d.closed i)⟩
 
-/-- The four actual matrix planes give an exhaustive decomposition of the complex trace cubic. -/
+/-- The four matrix planes decompose Cartan's complex cubic into closed subspaces. -/
 theorem exists_complex_four_plane_decomposition :
     ∃ d : Decomposition complexCartanCubic (Fin 4),
       ∀ i, Module.finrank ℝ (d.piece i) = 2 := by
@@ -66,7 +67,7 @@ theorem exists_complex_four_plane_decomposition :
     rw [hz, finrank_bot] at hd
     omega, P.pairwise_orthogonal, P.exhaustive, hC⟩, P.dimension⟩
 
-/-- The thirteen explicit graded planes are a decomposition of the native Albert trace cubic. -/
+/-- The thirteen explicit graded planes decompose the Albert trace cubic into closed subspaces. -/
 theorem exists_nativeAlbert_thirteen_plane_decomposition :
     ∃ d : Decomposition nativeEqualCubic (Fin 13),
       ∀ i, Module.finrank ℝ (d.piece i) = 2 := by
@@ -81,8 +82,8 @@ section Finite
 
 variable [Fintype ι]
 
-/-- If a block differs from two dimensions and all the others are planes, it
-contributes its dimension in addition to two per remaining index. -/
+/-- If all summands but one are planes, the total dimension is the dimension of that one plus two
+for each of the others. -/
 theorem Decomposition.finrank_eq_piece_add_twice_card_sub_one (d : Decomposition h ι)
     (i : ι) (hothers : ∀ j, j ≠ i → Module.finrank ℝ (d.piece j) = 2) :
     Module.finrank ℝ V = Module.finrank ℝ (d.piece i) + 2 * (Fintype.card ι - 1) := by
@@ -97,7 +98,8 @@ theorem Decomposition.finrank_eq_piece_add_twice_card_sub_one (d : Decomposition
     rfl
   rw [hsum, add_comm]
 
-/-- A decomposition containing an octet with only planes orthogonal to it has nine other pieces. -/
+/-- For a harmonic eikonal cubic in dimension 26, if every closed subspace orthogonal to an octet
+summand has dimension at most two, the other summands are nine planes. -/
 theorem Decomposition.octet_has_nine_other_planes (d : Decomposition h ι)
     (round : IsRound h c) (tf : h.TraceFree) (hV : Module.finrank ℝ V = 26)
     (i : ι) (hi : Module.finrank ℝ (d.piece i) = 8)
@@ -111,8 +113,8 @@ theorem Decomposition.octet_has_nine_other_planes (d : Decomposition h ι)
   have hd := d.finrank_eq_piece_add_twice_card_sub_one i hothers
   exact ⟨by omega, hothers⟩
 
-/-- The ambient and individual Cartan dimensions together imply the three
-harmonic patterns once the two orthogonal exclusions in dimension 26 are known. -/
+/-- The dimensions of the space and of its summands leave only the three harmonic patterns once the
+two exclusions for orthogonal closed subspaces in dimension 26 are known. -/
 theorem classifyHarmonicRoundDecompositions_of_orthogonal_exclusions (d : Decomposition h ι)
     (round : IsRound h c) (tf : h.TraceFree) (proper : 1 < Fintype.card ι)
     (octetBound : Module.finrank ℝ V = 26 → ∀ U S : Submodule ℝ V,

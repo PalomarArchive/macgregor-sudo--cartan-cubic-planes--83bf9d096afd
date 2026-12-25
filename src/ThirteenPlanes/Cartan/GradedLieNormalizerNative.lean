@@ -5,7 +5,7 @@ public import ThirteenPlanes.Cartan.GradedRecutAction
 
 @[expose] public section
 
-/-! The native Lie-algebra action of an actual Albert exponential on a real operator subspace. -/
+/-! The Lie-algebra action of an Albert exponential on a real operator subspace. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -13,7 +13,7 @@ noncomputable section
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- Exponential normalization in the actual native Albert derivation Lie algebra. -/
+/-- Exponential normalization in the Albert derivation Lie algebra. -/
 theorem nativeAlbertExp_normalizes_comap (D : NativeAlbertDerivations)
     (S : Submodule ℝ (Module.End ℝ Glennie.Albert))
     (closed : ∀ X ∈ S, operatorBracket D.val X ∈ S) :

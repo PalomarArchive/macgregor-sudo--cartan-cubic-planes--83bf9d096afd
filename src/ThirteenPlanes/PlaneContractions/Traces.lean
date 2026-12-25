@@ -4,7 +4,7 @@ public import ThirteenPlanes.PlaneContractions.Planes
 
 @[expose] public section
 
-/-! Trace identities for the diagonal cubic and the equal-strength cubic under the plane hypotheses
+/-! Trace identities for the diagonal cubic and the cubic `d = D + M` under the plane hypotheses
 and the square law. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
@@ -20,7 +20,8 @@ open SymmetricCubic
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 variable {ι : Type*} {planes : PlaneDecomposition V ι} {d : SymmetricCubic V}
 
-/-- The square law restricts to each plane under the repeated-plane rule. -/
+/-- The square law restricts to each plane, when the cubic vanishes on two arguments in a plane and
+one orthogonal to it. -/
 theorem restriction_squareLaw
     (hrep : ∀ i (x y : planes.plane i) (z : (planes.plane i)ᗮ), d.apply x y z = 0)
     (hsq : HasSquareLaw d) (i : ι) : HasSquareLaw (planes.restriction i d) := by

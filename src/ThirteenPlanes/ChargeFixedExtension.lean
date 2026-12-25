@@ -109,7 +109,8 @@ private theorem apply_sub_cubic {Y : Type*} [NormedAddCommGroup Y] [InnerProduct
     (a-b).apply x y z = a.apply x y z - b.apply x y z := by
   simp [SymmetricCubic.apply, SymmetricCubic.L, inner_sub_left]
 
-/-- One-loop beta commutes with isometric extension of a factor. -/
+/-- The one-loop vector field dh/dℓ, which is minus the beta function of the companion, commutes
+with isometric extension of a factor. -/
 theorem extendCubic_oneLoopBeta (f : U →ₗᵢ[ℝ] V) (ε : ℝ) (h : SymmetricCubic U) :
     oneLoopBeta ε (extendCubic f h) = extendCubic f (oneLoopBeta ε h) := by
   apply SymmetricCubic.ext
@@ -135,7 +136,7 @@ private theorem extendEndomorphism_mul_orthogonal (f : U →ₗᵢ[ℝ] V) (g : 
   simp only [mul_apply_eq_comp, extendEndomorphism_apply, adjoint_orthogonal_apply f g orthogonal,
     map_zero, LinearMap.zero_apply]
 
-/-- There are no cross-sector contributions to the double contraction of two orthogonal factors. -/
+/-- There are no cross terms in the double contraction of two orthogonal factors. -/
 theorem extendCubic_add_doubleContraction (f : U →ₗᵢ[ℝ] V) (g : W →ₗᵢ[ℝ] V)
     (orthogonal : ∀ u w, ⟪f u,g w⟫ = 0) (h : SymmetricCubic U) (k : SymmetricCubic W) :
     (extendCubic f h+extendCubic g k).doubleContraction =
@@ -149,7 +150,7 @@ theorem extendCubic_add_doubleContraction (f : U →ₗᵢ[ℝ] V) (g : W →ₗ
     add_mul, mul_add, extendEndomorphism_mul_orthogonal f g orthogonal,
     extendEndomorphism_mul_orthogonal g f orthogonal', zero_add, add_zero]
 
-/-- There are no cross-sector contributions to the triangle of two orthogonal factors. -/
+/-- There are no cross terms in the triangle of two orthogonal factors. -/
 theorem extendCubic_add_triangleContraction (f : U →ₗᵢ[ℝ] V) (g : W →ₗᵢ[ℝ] V)
     (orthogonal : ∀ u w, ⟪f u,g w⟫ = 0) (h : SymmetricCubic U) (k : SymmetricCubic W) :
     (extendCubic f h+extendCubic g k).triangleContraction =
@@ -178,7 +179,7 @@ private theorem extendCubic_add_insert (f : U →ₗᵢ[ℝ] V) (g : W →ₗᵢ
     adjoint_orthogonal_apply g f orthogonal',add_zero,zero_add]
   ring
 
-/-- The actual tensor beta splits across two orthogonal, decoupled factors. -/
+/-- The one-loop vector field dh/dℓ splits across two orthogonal, decoupled factors. -/
 theorem extendCubic_add_oneLoopBeta (f : U →ₗᵢ[ℝ] V) (g : W →ₗᵢ[ℝ] V)
     (orthogonal : ∀ u w, ⟪f u,g w⟫ = 0) (ε : ℝ) (h : SymmetricCubic U) (k : SymmetricCubic W) :
     oneLoopBeta ε (extendCubic f h+extendCubic g k) =

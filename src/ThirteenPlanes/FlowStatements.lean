@@ -5,13 +5,14 @@ public import ThirteenPlanes.PencilFlow.TensorStatements
 
 @[expose] public section
 
-/-! Proposition types for the five numbered results on the one-loop flow in Section 9. -/
+/-! Proposition types for the five numbered results on the one-loop flow in Section 8 and
+Appendix A.3 of the companion. -/
 
 namespace ThirteenPlanes.PencilFlow
 
 open Statements
 
-/-- The unrestricted gradient lemma and the closed-plane part of the flow theorem. -/
+/-- The gradient lemma for all cubics, and the flow results for a complete system of planes. -/
 structure FlowResults (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Prop where
   gradientScaling : GradientScaling V
@@ -28,7 +29,8 @@ structure FlowResults (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ 
   pencilFloorConditions : PencilFloorConditions V
   relativeVarianceDescent : VarianceC V
 
-/-- The sphere floor and the round-orbit Hessian on a nonzero Euclidean space. -/
+/-- The minimum of the A-function, and its Hessian on the orbit of an eikonal cubic, on a nonzero
+Euclidean space. -/
 structure PotentialResults (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [Nontrivial V] : Prop where
   potentialFloor : VarianceA V

@@ -17,7 +17,8 @@ noncomputable section
 variable {J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℝ J] [FiniteDimensional ℝ J]
   {M : TraceJordanData J} {K : Submodule ℝ (SkewOperator J)} (H : SecondRowCompactRealization M K)
 
-/-- The fixed algebra, ranks, unique Cartan extension, and labelled OD bijection for one row. -/
+/-- The fixed algebra, ranks, unique extension of Cartan subalgebras, and bijection of labelled
+orthogonal decompositions for one row. -/
 structure SecondRowLieCase (rank : ℕ) (ι : Type*) [DecidableEq ι] : Prop where
   compact : CompactKilling H.operators
   conjugation : ∃ σ : H.operators ≃ₗ⁅ℝ⁆ H.operators, (∀ X, σ X = H.theta X) ∧
@@ -52,8 +53,9 @@ private theorem secondRow_lie_involution :
     exact ⟨fun ⟨D, h⟩ => ⟨D, congrArg H.coordinates h⟩, fun ⟨D, h⟩ => ⟨D, H.coordinates.injective h⟩⟩
 
 set_option maxHeartbeats 1000000 in
-/-- Transport the computed centralizer and native decomposition correspondence to compact
-Lie subalgebras. Equal Cartan dimensions and proportional invariant metrics are used here. -/
+/-- Transport the computed centralizer and decomposition correspondence to compact
+Lie subalgebras. Equal dimensions of Cartan subalgebras and proportional invariant metrics are used
+here. -/
 theorem secondRowLieCase_of_native {rank : ℕ} {ι : Type*} [DecidableEq ι]
     (ext : ∀ T : Submodule ℝ K, IsRepresentedOperatorCartan T → SecondRowCartanExtension M K T rank)
     (uniform : ∀ C D : LieSubalgebra ℝ H.operators, C.IsCartanSubalgebra → D.IsCartanSubalgebra →

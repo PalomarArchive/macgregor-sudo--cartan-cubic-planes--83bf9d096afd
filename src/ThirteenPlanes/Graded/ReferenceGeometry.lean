@@ -5,7 +5,7 @@ public import ThirteenPlanes.Graded.Frames
 
 @[expose] public section
 
-/-! The native frame planes are the compact real loci of their opposite character spaces. -/
+/-! The frame planes are the real parts of the sums of two opposite character spaces. -/
 
 namespace ThirteenPlanes.Graded
 
@@ -13,8 +13,8 @@ open scoped BigOperators
 
 noncomputable section
 
-/-- A native traceless field lies in the real character plane exactly when
-its complex charge coordinates vanish off the two opposite grades. -/
+/-- A traceless element lies in the plane of a point exactly when
+its complex coordinates vanish off the two opposite grades. -/
 theorem plane_iff_character_support (p : SignedPlaneIndex) (x : NativeTraceless) :
     x ∈ plane p ↔ ∀ q : Charge, q ≠ p.val.val → q ≠ -p.val.val →
       (nativeSignedCoordinates (x : Glennie.Albert)).val q = 0 := by
@@ -57,13 +57,13 @@ theorem plane_iff_character_support (p : SignedPlaneIndex) (x : NativeTraceless)
     rw [signedPlaneCoordinates_apply, ← signedExtend_nonzero]
     exact h _ hpos hneg
 
-/-- The frame plane of the explicit Fourier frame is the real opposite-character plane. -/
+/-- The same criterion for the plane of the explicit Fourier frame. -/
 theorem nativeFramePlane_iff_character_support (p : SignedPlaneIndex) (x : NativeTraceless) :
     x ∈ nativeFramePlane (point p) ↔ ∀ q : Charge, q ≠ p.val.val → q ≠ -p.val.val →
       (nativeSignedCoordinates (x : Glennie.Albert)).val q = 0 := by
   rw [nativeFramePlane_point, plane_iff_character_support]
 
-/-- In the actual signed coordinates of the full native algebra, the projectors are the
+/-- In the graded coordinates of the full Albert algebra, the frame idempotents are the
 unit plus the two conjugate Fourier coefficients, all divided by three. -/
 theorem nativePoint_fourier (p : SignedPlaneIndex) (a : Fin 3) :
     nativeSignedCoordinates (point p a) =

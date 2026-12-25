@@ -5,7 +5,7 @@ public import NativeIdempotentClassification
 
 @[expose] public section
 
-/-! # Re-cut frames are frames, and they are pairwise unbiased (rotation of four planes on a graded line (i))
+/-! # Rotated frames are frames, pairwise unbiased (Proposition 5.5(i) of the companion)
 
 Generic layer: thirteen graded frames `P p` (one per point of `PG(2,3)`), pairwise unbiased, a line
 `l`, the subspace `Q = span ({e} ∪ ⋃_{p ∈ l} plane(P p))` of `J`, closed under the Jordan product,
@@ -90,9 +90,9 @@ theorem trace_eq_one_of_split (x : Fin 3 → Glennie.Albert)
   have h2 := one_le_trace_of_idempotent (hid 2) (hne 2)
   fin_cases a <;> simp <;> linarith
 
-/-! ## The generic re-cut -/
+/-! ## The rotated system, for arbitrary frames -/
 
-/-- The generic re-cut of thirteen frames along the line `l` by a map `φ` of `Q`. -/
+/-- The rotated system: of thirteen frames, those on the line `l` are moved by a map `φ` of `Q`. -/
 def recutG (Q : Submodule ℝ Glennie.Albert) (φ : Q ≃ₗ[ℝ] Q)
     (P : SignedPlaneIndex → Fin 3 → Glennie.Albert) (l : SignedPlaneIndex)
     (p : SignedPlaneIndex) (a : Fin 3) : Glennie.Albert :=
@@ -269,7 +269,8 @@ theorem phi_trace {x : Glennie.Albert} (hx : x ∈ lineQ P l) :
   linarith
 
 include hF hU hclosed hφ in
-/-- Rotation of four planes on a graded line (i): the re-cut frames are frames of `J` and pairwise unbiased. -/
+/-- Proposition 5.5(i) of the companion: the rotated frames are frames of `J` and pairwise unbiased.
+-/
 theorem recutG_frames :
     (∀ p, Glennie.Frame (recutG (lineQ P l) φ P l p)) ∧
     ∀ p q, p ≠ q → ∀ a b, Glennie.inner (recutG (lineQ P l) φ P l p a)
@@ -282,7 +283,7 @@ theorem recutG_frames :
   have off_eq {p} (hp : ¬ signedPointOnLine p l) : recutG (lineQ P l) φ P l p = P p := by
     funext a
     simp only [recutG, if_neg hp]
-  -- an image point against an untouched point
+  -- an idempotent of an image frame against one of an unmoved frame
   have mixed {p q} (hp : signedPointOnLine p l) (hq : ¬ signedPointOnLine q l) (a b : Fin 3) :
       Glennie.inner (φ ⟨P p a, hQ hp a⟩ : Glennie.Albert) (P q b) = 1 / 3 := by
     have hd := centered_mem_planeA (hF q) b

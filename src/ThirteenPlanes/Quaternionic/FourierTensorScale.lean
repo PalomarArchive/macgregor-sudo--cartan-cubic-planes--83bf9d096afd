@@ -5,7 +5,7 @@ public import ThirteenPlanes.Quaternionic.FourierScale
 
 @[expose] public section
 
-/-! The native tensor scaling bridge; the spectral geometry import stays here. -/
+/-! The scaling of the tensor; the spectral geometry import stays here. -/
 noncomputable section
 open scoped BigOperators Matrix
 namespace QuaternionicMUB

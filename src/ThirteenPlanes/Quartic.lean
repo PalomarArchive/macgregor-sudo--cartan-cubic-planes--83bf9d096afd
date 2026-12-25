@@ -10,7 +10,8 @@ public import ThirteenPlanes.SphereMoments.Energy
 
 For `h : SymmetricCubic V` with coefficient array `c = h.coefficient e`:
 `⟨h,h⟩ = x`, `tr M_h² = ⟨M, M⟩`, `P(h) = tetSum`, `|S|² = 3 tr M² + 6P`, and hence
-`A(h) = -x/4 + tr M²/8 + |S|²/12`. The field energy `‖Q_h(x)‖²` is one third of the quartic form of `S`.
+`A(h) = -x/4 + tr M²/8 + |S|²/12`. The squared norm `‖Q_h(x)‖²` (the energy of the
+paper is 9 times it) is one third of the quartic form of `S`.
 The coordinate arrays agree with those of `ThirteenPlanes.SphereMoments.Energy`:
 `h.symmetrizedArray e = sq4 c` and `pairingArray = Π`. -/
 
@@ -63,7 +64,8 @@ theorem aFunction_eq_quartic (h : SymmetricCubic V) :
   rw [qinner_sq4_coefficient, aFunction]
   ring
 
-/-- The field energy is one third of the quartic form of `S`, in the coordinates `⟪e i, x⟫`. -/
+/-- The squared norm of `Q_h(x)` is one third of the quartic form of `S`, in the coordinates
+`⟪e i, x⟫`. -/
 theorem norm_squareMap_sq_eq_form4 (h : SymmetricCubic V) (x : V) :
     ‖h.squareMap x‖ ^ 2 = 1 / 3 * form4 (sq4 (h.coefficient e)) (fun i => ⟪e i, x⟫) := by
   have := quarticForm_symmetrizedArray e h x

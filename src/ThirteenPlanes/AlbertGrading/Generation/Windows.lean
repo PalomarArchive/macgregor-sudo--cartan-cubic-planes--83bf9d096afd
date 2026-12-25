@@ -8,12 +8,13 @@ public import ThirteenPlanes.Quaternionic.FrameDictionary
 
 set_option backward.privateInPublic true
 
-/-! Two inputs for generation by triples of closed planes.
+/-! Two inputs for Theorem 5.9 of the companion.
 
-* Two unbiased frames never lie in a line subalgebra of the dichotomy `lem_five_sub`.
-* Three pairwise unbiased frames inside a quaternionic window (a trace-preserving unital Jordan
-  embedding of `H₃(ℍ)`) satisfy the quaternionic lower bound
-  `QuaternionicMUB.triple_lower_bound` (the sharp quaternionic triple-share bound), written with the literal 27 Albert
+* Two unbiased frames never lie in a line subalgebra of the dichotomy `lem_five_sub`, the set of all
+  `x` whose Jordan product with a fixed trace-one idempotent `q` is a multiple of `q`.
+* Three pairwise unbiased frames inside a copy of `H₃(ℍ)` (the image of a trace-preserving unital
+  Jordan embedding of `H₃(ℍ)`) satisfy the quaternionic lower bound
+  `QuaternionicMUB.triple_lower_bound` (Theorem 5.4 of the paper), written with the 27 Albert
   triple traces. -/
 
 noncomputable section
@@ -87,7 +88,8 @@ theorem QEmb.map_qjordan {ι : QuaternionHermitian3 →ₗ[ℝ] Glennie.Albert} 
     (x y : QuaternionHermitian3) : ι (qjordan x y) = Glennie.jordan (ι x) (ι y) :=
   hι.product x y _ rfl
 
-/-- The coordinate image of a quaternionic window is a quaternionic embedding. -/
+/-- The embedding of a copy of `H₃(ℍ)`, followed by the coordinate equivalence, is a quaternionic
+embedding. -/
 theorem window_qemb (W : QuaternionicWindow) :
     QEmb ((coordEquiv : Albert →ₗ[ℝ] Glennie.Albert) ∘ₗ W.embedding) where
   injective := coordEquiv.injective.comp W.injective

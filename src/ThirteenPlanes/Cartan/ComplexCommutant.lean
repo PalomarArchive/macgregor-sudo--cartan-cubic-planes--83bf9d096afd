@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Matrix.Permutation
 
 set_option backward.privateInPublic true
 
-/-! The scalar commutant in the actual complex traceless representation. -/
+/-! The scalar commutant in the complex traceless representation. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -215,7 +215,7 @@ theorem complex_unitary_diagonal_orbit (x : V) :
     rw [complexUnitaryAction_trace_matrix, tracelessDiagonal_matrix]
     exact hspec
 
-/-- The commutant of the actual special-unitary traceless action consists of real scalars. -/
+/-- The commutant of the special-unitary traceless action consists of real scalars. -/
 theorem complex_scalar_commutant (S : Module.End ℝ complexJordan.traceFree)
     (hS : ∀ U : ComplexSpecialUnitary3, ∀ x,
       S ((complexSU3Action U).traceAction complexJordan x) =

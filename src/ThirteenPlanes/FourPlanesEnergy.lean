@@ -8,7 +8,8 @@ public import Mathlib.Tactic.FinCases
 
 @[expose] public section
 
-/-! Energy on fields in one or two planes and on the marked three-plane share. -/
+/-! Normalized energy of unit vectors in one plane, and of equal splits of two and of three planes.
+-/
 
 noncomputable section
 
@@ -56,7 +57,8 @@ def matrixCornerCoeff (b c : Fin 3) : ℝ := if c = b then 2 else -1
 theorem matrixCornerCoeff_sum (b : Fin 3) : ∑ c, matrixCornerCoeff b c = 0 := by
   fin_cases b <;> norm_num [matrixCornerCoeff, Fin.sum_univ_three]
 
-/-- The vector (3q-I) for the selected rank-one projection. It has squared norm six. -/
+/-- The centered projection `3q - I` of the selected rank-one projection `q`. It has squared norm
+six. -/
 def matrixCorner (k : Fin 4) (b : Fin 3) : TracelessHermitian3 :=
   ofMatrix (matrixFrameSynthesis k (matrixCornerCoeff b))
     (matrixFrameSynthesis_hermitian _ _) (by simp [matrixCornerCoeff_sum])
@@ -92,7 +94,8 @@ theorem toMatrix_matrixCorner (k : Fin 4) (b : Fin 3) :
 
 def markedCornerTriple : TracelessHermitian3 := matrixCorner 0 0 + matrixCorner 1 0 + matrixCorner 3 1
 
-/-- The unit equal share of the three specified corners in the paper. -/
+/-- The equal split of three planes: the unit vector along the sum of three centered projections
+`3q - I`, one in each plane. -/
 def fourPlaneMarkedThree : TracelessHermitian3 := (Real.sqrt 18)⁻¹ • markedCornerTriple
 
 theorem markedCornerTriple_norm_sq : ‖markedCornerTriple‖ ^ 2 = 18 := by

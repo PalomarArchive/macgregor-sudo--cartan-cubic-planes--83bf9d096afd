@@ -15,7 +15,7 @@ noncomputable section
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {c : ℝ} {h : SymmetricCubic V} {system : PlaneDecomposition V (Fin 13)}
 
-/-- A choice of two points at infinity and a labeling of their three parallel lines. -/
+/-- A choice of two points at infinity and a labelling of their three parallel lines. -/
 structure QuartetAffineAxes (lInf : PlaneQuartetLine h system) where
   rowInf : Fin 13
   colInf : Fin 13
@@ -221,7 +221,7 @@ theorem affineQuartetGraph_different_directions
   exact hpq (affineQuartet_infinityPoint_unique round closed L.property.2
     hp hq L.property.1 (hl ▸ M.property.1))
 
-/-- The lines of either non-axis direction are labeled bijectively by their constant term. -/
+/-- The lines of either non-axis direction are labelled bijectively by their constant term. -/
 def affineQuartetOffsetEquiv (A : QuartetAffineAxes (h := h) (system := system) lInf)
     {p : Fin 13} (hp : p ∈ lInf) (hpr : p ≠ A.rowInf) (hpc : p ≠ A.colInf) :
     AffineQuartetDirection (h := h) (system := system) lInf p ≃ ZMod 3 := by

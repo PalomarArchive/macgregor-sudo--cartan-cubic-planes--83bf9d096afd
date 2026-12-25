@@ -5,13 +5,14 @@ public import Mathlib.Analysis.Calculus.Deriv.Prod
 
 @[expose] public section
 
-/-! Restriction of the tensor one-loop field to the homogeneous coupling family.
+/-! Restriction of the one-loop vector field on cubics to a pencil.
 
-Under the two contraction laws, the tensor one-loop field evaluated on `aD + bC` is again in the
-plane, with coefficients given by the scalar field `familyField`. When the two cubics are linearly
-independent the coefficients are unique, and integral curves of the scalar field are exactly the
-curves whose cubics solve the tensor equation, the latter read through every linear functional on
-the space of cubics. -/
+Here `D` is the diagonal part and `C` the mixed part, written `M` in the companion. Under the two
+contraction laws, the one-loop vector field at `aD + bC` is again in the pencil, with coefficients
+given by the vector field `familyField` on the two couplings `(a, b)`. When the two cubics are
+linearly independent the coefficients are unique, and the integral curves of `familyField` are
+exactly the curves whose cubics solve the one-loop equation, the latter read through every linear
+functional on the space of cubics. -/
 
 namespace ThirteenPlanes
 
@@ -25,7 +26,8 @@ theorem SymmetricCubic.apply_sub' (h g : SymmetricCubic V) (x y z : V) :
     (h - g).apply x y z = h.apply x y z - g.apply x y z := by
   simp [SymmetricCubic.apply, SymmetricCubic.L, inner_sub_left]
 
-/-- The tensor one-loop field on `a D + b C` is `a' D + b' C` with `(a', b')` the scalar field. -/
+/-- The one-loop vector field at `a D + b C` is `a' D + b' C`, with `(a', b')` the value of
+`familyField`. -/
 theorem oneLoop_restricts_to_familyField (P : CubicPair V) {lam ε : ℝ}
     (h : HasContractionLaws P lam) (u : ℝ × ℝ) :
     oneLoopBeta ε (coupling P u) = coupling P (familyField lam ε u) := by
@@ -41,7 +43,7 @@ theorem oneLoop_restricts_to_familyField (P : CubicPair V) {lam ε : ℝ}
   ring
 
 omit [FiniteDimensional ℝ V] in
-/-- If the diagonal and mixing cubics are linearly independent, the pencil map is injective. -/
+/-- If the diagonal and mixed parts are linearly independent, the pencil map is injective. -/
 theorem coupling_injective (P : CubicPair V)
     (hli : LinearIndependent ℝ ![P.diagonalCubic, P.mixingCubic]) :
     Function.Injective (coupling P) := by
@@ -50,7 +52,7 @@ theorem coupling_injective (P : CubicPair V)
   obtain ⟨h1, h2⟩ := (LinearIndependent.pair_iff (R := ℝ) (M := SymmetricCubic V) |>.mp hli) u.1 u.2 hu
   exact Prod.ext h1 h2
 
-/-- Uniqueness of the coefficients of the restricted one-loop field. -/
+/-- Uniqueness of the coefficients of the restricted one-loop vector field. -/
 theorem oneLoop_coefficients_unique (P : CubicPair V) {lam ε : ℝ}
     (h : HasContractionLaws P lam)
     (hli : LinearIndependent ℝ ![P.diagonalCubic, P.mixingCubic]) (u v : ℝ × ℝ)
@@ -89,7 +91,8 @@ theorem hasDerivAt_reading (P : CubicPair V) (φ : SymmetricCubic V →ₗ[ℝ] 
   have hψ := ψ.hasFDerivAt.comp_hasDerivAt s hu
   exact hψ
 
-/-- Along a scalar integral curve, every linear reading of the cubic solves the tensor equation. -/
+/-- Along an integral curve of `familyField`, every linear reading of the cubic solves the tensor
+equation. -/
 theorem tensorFlow_of_familyFlow (P : CubicPair V) {lam ε : ℝ}
     (h : HasContractionLaws P lam) {u : ℝ → ℝ × ℝ} {s : ℝ}
     (hu : HasDerivAt u (familyField lam ε (u s)) s) (φ : SymmetricCubic V →ₗ[ℝ] ℝ) :
@@ -97,8 +100,8 @@ theorem tensorFlow_of_familyFlow (P : CubicPair V) {lam ε : ℝ}
   rw [oneLoop_restricts_to_familyField P h]
   exact hasDerivAt_reading P φ hu
 
-/-- For independent cubics, a curve of coefficients is a scalar integral curve iff every linear
-reading of the corresponding cubic solves the tensor one-loop equation. -/
+/-- For independent cubics, a curve of coefficients is an integral curve of `familyField` iff every
+linear reading of the corresponding cubic solves the tensor one-loop equation. -/
 theorem familyFlow_iff_tensorFlow (P : CubicPair V) {lam ε : ℝ}
     (h : HasContractionLaws P lam)
     (hli : LinearIndependent ℝ ![P.diagonalCubic, P.mixingCubic]) (u : ℝ → ℝ × ℝ) (s : ℝ) :
@@ -126,8 +129,8 @@ theorem familyFlow_iff_tensorFlow (P : CubicPair V) {lam ε : ℝ}
   rw [e2] at h2
   exact h1.prodMk h2
 
-/-- Componentwise form: along a scalar integral curve, every coefficient of the cubic solves the
-tensor one-loop equation. -/
+/-- Componentwise form: along an integral curve of `familyField`, every coefficient of the cubic
+solves the tensor one-loop equation. -/
 theorem tensorFlow_apply_of_familyFlow (P : CubicPair V) {lam ε : ℝ}
     (h : HasContractionLaws P lam) {u : ℝ → ℝ × ℝ} {s : ℝ}
     (hu : HasDerivAt u (familyField lam ε (u s)) s) (x y z : V) :

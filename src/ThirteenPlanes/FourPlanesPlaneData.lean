@@ -6,7 +6,7 @@ public import ThirteenPlanes.FourPlanesDecomposition
 
 @[expose] public section
 
-/-! The trace-free plane restrictions required by the common contraction proof. -/
+/-! The harmonic restrictions to the planes, required by the common contraction proof. -/
 
 noncomputable section
 

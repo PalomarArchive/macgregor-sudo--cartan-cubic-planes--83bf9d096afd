@@ -6,13 +6,13 @@ public import ThirteenPlanes.JordanFrames.AlbertNormal
 
 set_option backward.privateInPublic true
 
-/-! The normalized compact Albert frame in the manuscript's matrix-entry convention. -/
+/-! The normalized compact Albert frame in the paper's matrix-entry convention. -/
 
 namespace ThirteenPlanes.JordanFrames
 
 noncomputable section
 
-/-- The primitive cube root in the complex slice with imaginary unit `u`. -/
+/-- The primitive cube root in the complex subalgebra with imaginary unit `u`. -/
 def nativeCubeRoot (u : Glennie.Octonion) : Glennie.Octonion :=
   (-1 / 2 : ℝ) • Glennie.octScalar 1 + (Real.sqrt 3 / 2) • u
 
@@ -60,7 +60,7 @@ private theorem native_scalar_third :
   AlbertSequential.octonionScalar_eq_smul _
 
 set_option maxHeartbeats 800000 in
-/-- The literal entry of the Fourier frame is `ω_u ^ (k(i-j)) / 3`,
+/-- The entry of the Fourier frame is `ω_u ^ (k(i-j)) / 3`,
 with the exponent reduced modulo three. -/
 theorem nativeFourier_matrix_entry (u : Glennie.Octonion)
     (hu : Glennie.octRe u = 0) (hn : Glennie.octNormSq u = 1) (k i j : Fin 3) :
@@ -81,7 +81,7 @@ theorem nativeFourier_matrix_entry (u : Glennie.Octonion)
       nativeCubeRoot_sq u hu hn, hpow1, hpow2]
   all_goals exact native_scalar_third
 
-/-- Every entry of the normalized Fourier matrix belongs to the real plane spanned by (1,u). -/
+/-- Every entry of the normalized Fourier matrix belongs to the real span of `1` and `u`. -/
 theorem nativeFourier_entry_in_complex_slice (u : Glennie.Octonion)
     (hu : Glennie.octRe u = 0) (hn : Glennie.octNormSq u = 1) (k i j : Fin 3) :
     ∃ a b : ℝ, Glennie.toMatrix (nativeFourierFrame u k) i j =

@@ -47,7 +47,7 @@ private theorem trace_proj (S : Submodule ℝ V) :
   simp only [LinearMap.id_apply, he]
   simp
 
-/-- Half the trace of the projection onto the mixed product space followed by the
+/-- Half the trace of the projection onto the product space followed by the
 projection onto the third plane. The geometric assertions concern distinct indices. -/
 def planeShare {ι : Type*} (h : SymmetricCubic V) (planes : PlaneDecomposition V ι)
     (i j k : ι) : ℝ :=
@@ -76,7 +76,7 @@ private theorem mixedTensorMap_norm (round : IsRound h c) (orth : U.IsOrtho U')
         (congrArg ((c / 2) * ·) (real_inner_self_eq_norm_sq t))
 
 /-- Dividing the mixed-product map by the square root of the Gram scalar
-gives an onto isometry from the metric tensor product to its actual image. -/
+gives an onto isometry from the tensor product to the product space. -/
 def mixedTensorIsometry (round : IsRound h c) (orth : U.IsOrtho U')
     (closed : IsClosedPiece h U) (closed' : IsClosedPiece h U')
     (dim : Module.finrank ℝ U = 2) :
@@ -127,8 +127,8 @@ theorem planeShare_eq_sum_projected_sq (round : IsRound h c) (closed : IsClosedP
   rw [inv_pow, Real.sq_sqrt (div_nonneg round.positive.le (by norm_num : (0 : ℝ) ≤ 2))]
   field_simp [round.positive.ne']
 
-/-- The projection-trace share is the sum of squares of the cubic coefficients
-in any three orthonormal bases, divided by the round strength. -/
+/-- The share is the sum of squares of the cubic coefficients
+in any three orthonormal bases, divided by the eikonal constant. -/
 theorem planeShare_eq_sum_cubic_sq (round : IsRound h c) (closed : IsClosedPlaneSystem h planes)
     {i j : ι} (hij : i ≠ j) (k : ι)
     {α β γ : Type*} [Fintype α] [Fintype β] [Fintype γ]
@@ -203,7 +203,7 @@ private theorem trace_proj_comp_proj_add_complement (S W : Submodule ℝ V) :
     exact W.starProjection_add_starProjection_orthogonal x
   rw [← map_add, ← LinearMap.comp_add, hsum, LinearMap.comp_id, trace_proj]
 
-/-- Projection-trace shares lie in the unit interval. Their two extremes
+/-- Shares lie in the unit interval. Their two extremes
 are exactly orthogonality and containment of the third plane. -/
 theorem planeShare_bounds (h : SymmetricCubic V) (planes : PlaneDecomposition V ι) (i j k : ι) :
     planeShare h planes i j k ∈ Set.Icc (0 : ℝ) 1 ∧
@@ -228,7 +228,10 @@ theorem planeShare_bounds (h : SymmetricCubic V) (planes : PlaneDecomposition V 
     rw [← hzero]
     constructor <;> intro hEq <;> linarith
 
-/-- The plane-system isometry criterion for an arbitrary closed round plane system. -/
+/-- Lemma 7.2 of the companion, for any eikonal cubic with a system of planes. The products of
+vectors from two planes satisfy the Gram identity; the mixed product map is `√(c/2)` times an
+isometry of the tensor product onto the product space; that space has dimension four and is
+orthogonal to the two planes; and each share is a sum of squared projections, divided by `c`. -/
 theorem planeShare_tensor_isometry (round : IsRound h c) (closed : IsClosedPlaneSystem h planes)
     {j k : ι} (hjk : j ≠ k) :
     (∀ (x x' : planes.plane j) (y y' : planes.plane k),
@@ -423,7 +426,7 @@ theorem planeShare_total (round : IsRound h c) (closed : IsClosedPlaneSystem h s
   change (∑ t : IncreasingPlaneTriple m, S t.val.1 t.val.2.1 t.val.2.2) = _
   linarith
 
-/-- The projection bounds and both sum rules for a complete orthogonal system of closed planes. -/
+/-- Theorem 4.8 of the paper: the bounds and both sum rules for a complete system of planes. -/
 theorem planeShare_sum_rule (round : IsRound h c) (closed : IsClosedPlaneSystem h system) :
     (∀ i j k : Fin m, i ≠ j → k ≠ i → k ≠ j →
       planeShare h system i j k ∈ Set.Icc (0 : ℝ) 1 ∧

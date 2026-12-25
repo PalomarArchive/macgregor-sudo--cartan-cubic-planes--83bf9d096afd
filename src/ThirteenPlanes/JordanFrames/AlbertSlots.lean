@@ -6,7 +6,8 @@ public import AcceptedRootAtomAdapter
 
 set_option backward.privateInPublic true
 
-/-! Simultaneous normalization of the two specified slots by a compact Albert automorphism. -/
+/-! Simultaneous normalization of the two specified off-diagonal entries by a compact Albert
+automorphism. -/
 
 namespace ThirteenPlanes.JordanFrames
 
@@ -54,7 +55,7 @@ private theorem scalar_eq_one_of_unit_nonneg {r : ℝ} (hr : 0 ≤ r)
   nlinarith
 
 /-- The two unit off-diagonal entries can be sent simultaneously to one by an
-automorphism fixing each diagonal atom. -/
+automorphism fixing each diagonal idempotent. -/
 theorem normalize_two_slots (x y : Octonion) (hx : octNormSq x = 1) (hy : octNormSq y = 1) :
     ∃ g : NativeAlbertAutomorphism,
       (∀ i, g.linearEquiv (diagAtom i) = diagAtom i) ∧
@@ -92,10 +93,10 @@ theorem recovered_diagonalAtom (i : Fin 3) :
     recoveredCoordinateEquiv (diagAtom i) = Glennie.standardFrame i := by
   fin_cases i <;> rfl
 
-/-- Lemma 3-normal(ii) on the compact trace carrier. -/
-/- This two-slot normalization corresponds to Yokota's triality transitivity
+/-- Lemma 4.4(ii) of the paper, for the compact Albert algebra. -/
+/- This normalization of two entries corresponds to Yokota's triality transitivity
 (arXiv:0902.0431, Proposition 1.16.1 and §1.15, Theorem 1.15.1). The proof here uses
-explicit frame-fixing automorphisms and then automorphisms fixing the first normalized slot. -/
+explicit frame-fixing automorphisms and then automorphisms fixing the first normalized entry. -/
 theorem native_normalize_two_slots (x y : Glennie.Octonion)
     (hx : Glennie.octNormSq x = 1) (hy : Glennie.octNormSq y = 1) :
     ∃ g : Glennie.CompactAutomorphism,

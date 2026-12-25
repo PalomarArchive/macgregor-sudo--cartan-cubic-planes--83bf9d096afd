@@ -4,7 +4,7 @@ public import ThirteenPlanes.JordanFrames.Complex
 
 @[expose] public section
 
-/-! Dimension count for closed planes and unbiased frames on the complex trace carrier. -/
+/-! Dimension count for planes and unbiased frames in the traceless complex Hermitian matrices. -/
 
 open scoped BigOperators
 
@@ -57,7 +57,7 @@ theorem complex_frameSet_capacity (S : Set ComplexTraceFrame3)
     rw [hfin, hcard, fourPlane_dimension]
 
 set_option maxHeartbeats 800000 in
-/-- A complete system of complex closed planes has four planes. -/
+/-- A complete system of complex planes has four planes. -/
 theorem complex_completePlane_count {ι : Type*} [Fintype ι]
     (P : PlaneDecomposition TracelessHermitian3 ι) :
     Fintype.card ι = 4 := by

@@ -8,8 +8,8 @@ public import ThirteenPlanes.Quaternionic.DephasedHadamard
 /-!
 # Dephasing every coordinate-unbiased quaternionic basis
 
-The two diagonal phase witnesses are constructed from actual matrix entries.
-The resulting native unitary has constant positive first row and column and
+The two diagonal phase witnesses are constructed from matrix entries.
+The resulting unitary has constant positive first row and column and
 retains all nine equal entry norms. No Hadamard normal form is assumed.
 -/
 noncomputable section
@@ -40,7 +40,7 @@ lemma sqrt_three_mul_star (v : Q) (hv : Quaternion.normSq v = (1/3:ℝ)) :
   dsimp [fourierScale]
   ring
 
-/-- Every native coordinate-unbiased basis admits actual unit left and right
+/-- Every coordinate-unbiased basis admits unit left and right
 phases making its first row and column positive constants. -/
 theorem exists_dephased_basis (V : QBasis)
     (hV : QBasis.coordinate.MutuallyUnbiased V) :

@@ -8,7 +8,7 @@ public import ThirteenPlanes.Cartan.AlbertOperators
 
 set_option backward.privateInPublic true
 
-/-! The normalized basis grades are the actual conjugation characters and native planes. -/
+/-! The grades of the normalized basis: their conjugation characters and their planes. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -19,7 +19,7 @@ noncomputable section
 
 variable {ρ : TernaryAction} (hρ : IsTernaryGrading ρ)
 
-/-- Every original eigenline is spanned by the chosen normalized vector. -/
+/-- Every character space is spanned by the chosen normalized vector. -/
 theorem albertGradingBasis_charSpace_eq (g : Charge) :
     charSpace ρ g = Submodule.span ℂ {(albertGradingBasis hρ).basis g} := by
   have hv := albertGradingBasis_mem_charSpace hρ g
@@ -49,7 +49,7 @@ private theorem grading_act_zero (ρ : TernaryAction) (z : JC) : act ρ 0 z = z 
     rw [map_one]
     rfl
 
-/-- The complexified grading automorphism, with the actual inverse action. -/
+/-- The complexified grading automorphism, together with its inverse. -/
 def albertGradingActEquiv (ρ : TernaryAction) (s : Charge) : JC ≃ₗ[ℂ] JC :=
   { act ρ s with
     invFun := act ρ (-s)
@@ -66,7 +66,8 @@ def albertGradingActEquiv (ρ : TernaryAction) (s : Charge) : JC ≃ₗ[ℂ] JC 
 @[simp] theorem albertGradingActEquiv_symm_apply (ρ : TernaryAction) (s : Charge) (z : JC) :
     (albertGradingActEquiv ρ s).symm z = act ρ (-s) z := rfl
 
-/-- The native real compact Jordan isometry underlying one element of the grading action. -/
+/-- The real Jordan isometry of the compact Albert algebra underlying one element of the grading
+action. -/
 def albertGradingNativeAction (s : Charge) : albertJordan.Automorphism := by
   let f := ρ (Multiplicative.ofAdd s)
   have hf := hρ.automorphism (Multiplicative.ofAdd s)
@@ -81,7 +82,7 @@ private theorem grading_act_on_basis (s g : Charge) :
       gradeCharacter s g • (albertGradingBasis hρ).basis g :=
   albertGradingBasis_mem_charSpace hρ g s
 
-/-- Shifting the actual character spaces by γ is equivalent to having conjugation character γ. -/
+/-- Shifting the character spaces by γ is equivalent to having conjugation character γ. -/
 theorem albertGrading_hasDegree_iff_character (D : Module.End ℂ JC) (γ : Charge) :
     (albertGradingBasis hρ).HasDegree D γ ↔
       ∀ s, (albertGradingActEquiv ρ s).conj D = gradeCharacter s γ • D := by
@@ -118,7 +119,7 @@ theorem albertGrading_hasDegree_iff_character (D : Module.End ℂ JC) (γ : Char
     exact exists_smul_of_mem hρ (albertGradingBasis_mem_charSpace hρ (g + γ))
       (M.basis.ne_zero (g + γ)) hm
 
-/-- The code's homogeneous derivation space is the actual character eigenspace inside derivations. -/
+/-- The space of derivations of degree γ is the eigenspace of the character γ in the derivations. -/
 theorem albertGrading_derivationGrade_iff_character (D : Module.End ℂ JC) (γ : Charge) :
     D ∈ (albertGradingBasis hρ).derivationGrade γ ↔
       (albertGradingBasis hρ).IsDerivation D ∧
@@ -131,14 +132,15 @@ private def gradingTrace : JC →ₗ[ℂ] ℂ where
   map_smul' c z := by
     apply Complex.ext <;> simp [tr, Complex.mul_re, Complex.mul_im, Glennie.trace_sub, Glennie.trace_smul]
 
-/-- The unital axis is the actual sum of the three indicated character lines. -/
+/-- The subspace `gradeAxis g` is the sum of the unit line and the character spaces of `g` and
+`-g`. -/
 theorem albertGrading_gradeAxis_eq (g : Charge) : (albertGradingBasis hρ).gradeAxis g =
     charSpace ρ 0 ⊔ (charSpace ρ g ⊔ charSpace ρ (-g)) := by
   rw [NormalizedTernaryBasis.gradeAxis, Submodule.span_insert, Submodule.span_insert,
     albertGradingBasis_charSpace_eq hρ 0, albertGradingBasis_charSpace_eq hρ g,
     albertGradingBasis_charSpace_eq hρ (-g)]
 
-/-- Deleting the unit component of the native real axis leaves its original graded plane. -/
+/-- The real traceless elements of `gradeAxis g` form the graded plane of `g`. -/
 theorem albertGrading_of_mem_gradeAxis_iff (g : Charge) (hg : g ≠ 0) (x : NativeTraceless) :
     of (x : Glennie.Albert) ∈ (albertGradingBasis hρ).gradeAxis g ↔ x ∈ gradedPlane ρ g := by
   rw [albertGrading_gradeAxis_eq]
@@ -169,7 +171,8 @@ theorem albertGrading_of_mem_gradeAxis_iff (g : Charge) (hg : g ≠ 0) (x : Nati
   · intro hx
     exact Submodule.mem_sup.mpr ⟨0, (charSpace ρ 0).zero_mem, _, hx, zero_add _⟩
 
-/-- The real traceless fixed axis is exactly the projective grading plane from §5. -/
+/-- The real traceless part of `gradeAxis` is exactly the graded plane of the point `p`, as in
+Section 3 of the companion (Proposition 3.3(ii)). -/
 theorem albertGrading_of_mem_pointAxis_iff (p : SignedPlaneIndex) (x : NativeTraceless) :
     of (x : Glennie.Albert) ∈ (albertGradingBasis hρ).gradeAxis p.val.val ↔ x ∈ pointPlane ρ p :=
   albertGrading_of_mem_gradeAxis_iff hρ p.val.val p.val.property x

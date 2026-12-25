@@ -30,10 +30,10 @@ private theorem component_homogeneous (x : Charge) (k : ZMod 3) :
       if x 2 = k then (weylMatrix (x 0, x 1) : Mat3 ℂ) else 0 := by
   fin_cases k <;> rfl
 
-/-- The complex charge coordinate vector with coefficient one at grade x. -/
+/-- The complex coordinate vector with coefficient one at grade x. -/
 def chargeBasisVector (x : Charge) : Charge → ℂ := fun y => if y = x then 1 else 0
 
-/-- A single charge coefficient synthesizes to its homogeneous Weyl vector. -/
+/-- A single coefficient synthesizes to its homogeneous Weyl vector. -/
 theorem gradedTitsCoordinates_single (x : Charge) :
     gradedTitsCoordinates (chargeBasisVector x) = homogeneousTits x := by
   apply titsComponent_injective
@@ -51,7 +51,7 @@ private theorem weylMatrix_zero : weylMatrix 0 = (1 : WeylMatrixSpace) := by
   ext i j
   simp [weylMatrix, Matrix.one_apply]
 
-/-- The zero Weyl grade gives the named Tits unit. -/
+/-- The zero Weyl grade gives the unit of Tits's construction. -/
 @[simp] theorem gradedTitsCoordinates_unit :
     gradedTitsCoordinates (chargeBasisVector 0) = firstTitsOne := by
   rw [gradedTitsCoordinates_single]
@@ -132,7 +132,7 @@ private theorem reverse_three_sums {A : Type*} [AddCommMonoid A] (f : Charge →
     _ = ∑ j, ∑ k, ∑ i, f i j k := Finset.sum_congr rfl fun _ _ => Finset.sum_comm
     _ = _ := Finset.sum_comm
 
-/-- The trace tensor of the complex product in its marked Weyl basis. -/
+/-- The trace tensor of the complex product in its Weyl basis. -/
 theorem gradedTits_traceTensor (x y z : Charge → ℂ) :
     titsTraceForm (polarProduct firstTitsSquare (gradedTitsCoordinates x) (gradedTitsCoordinates y))
       (gradedTitsCoordinates z) =
@@ -177,7 +177,7 @@ private theorem extendedCharge_traceTensor (x y z : SignedField) :
   rw [charge_sum_nonzero _ (by simp)]
   simp only [signedExtend_nonzero, signedCoefficient]
 
-/-- The real signed cubic is the compact trace of the Jordan product. -/
+/-- The graded cubic is the compact trace of the Jordan product. -/
 theorem signedEqualCubic_tits (x y z : SignedField) :
     signedEqualCubic.apply x y z =
       ⟪Tits.CompactTits.product (gradedTitsEquiv x).val (gradedTitsEquiv y).val,
@@ -226,7 +226,7 @@ theorem compactTitsProduct_self (x : Tits.CompactTits) :
   rw [Tits.CompactTits.coordinates_product_eq_polar, Tits.CompactTits.coordinates_square]
   exact toTau.injective (by rw [toTau_polarProduct, toTau_firstTitsSquare])
 
-/-- Raising an index of the signed tensor gives the compact traceless Jordan product. -/
+/-- Raising an index of the graded cubic gives the compact traceless Jordan product. -/
 theorem gradedTitsEquiv_signedProduct (x y : SignedField) :
     gradedTitsEquiv (signedEqualCubic.L x y) =
       Tits.CompactTits.center
@@ -243,7 +243,7 @@ theorem gradedTitsEquiv_signedProduct (x y : SignedField) :
   rw [inner_sub_left, real_inner_smul_left, real_inner_comm (gradedTitsEquiv z).val Tits.CompactTits.one,
     Tits.CompactTits.inner_one_right, Tits.CompactTitsTraceless.trace_zero, mul_zero, sub_zero]
 
-/-- The raised square of the signed tensor is the full centered Jordan square. -/
+/-- The raised square of the graded cubic is the full centered Jordan square. -/
 theorem gradedTitsEquiv_signedSquare (x : SignedField) :
     gradedTitsEquiv (signedEqualCubic.squareMap x) =
       Tits.CompactTitsTraceless.square (gradedTitsEquiv x) := by
@@ -255,7 +255,7 @@ theorem signedEqualCubic_hasSquareLaw : HasSquareLaw signedEqualCubic := by
   rw [← gradedTitsEquiv.norm_map (signedEqualCubic.squareMap x), gradedTitsEquiv_signedSquare,
     Tits.CompactTitsTraceless.square_norm_sq, gradedTitsEquiv.norm_map]
 
-/-- The equal-strength signed pencil satisfies the normalized square law. -/
+/-- The graded cubic satisfies the eikonal condition with constant `1/6`. -/
 theorem signedPair_hasSquareLaw : HasSquareLaw (interactionCubic signedPair 1) := by
   rw [signedPair_at_one]
   exact signedEqualCubic_hasSquareLaw

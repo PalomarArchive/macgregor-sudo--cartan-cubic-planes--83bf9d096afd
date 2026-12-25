@@ -11,7 +11,7 @@ public import ThirteenPlanes.Cartan.F4.CartanInterfaces
 
 set_option backward.privateInPublic true
 
-/-! Every ordinary Cartan in the native compact Albert derivations is of frame type. -/
+/-! Every Cartan subalgebra of the compact Albert derivations is of frame type. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -54,7 +54,7 @@ private theorem nativeGradedCasimir_uniform (p : SignedPlaneIndex) :
     exact hy0 (e.injective (h.trans e.map_zero.symm))
   exact (smul_left_injective ℝ hne hab).symm ▸ hb x hx
 
-/-- Each reference graded Cartan has the exact frame-type trace Casimir. -/
+/-- Each Cartan subalgebra of the reference grading is of frame type. -/
 theorem nativeGradedCartan_frameType (p : SignedPlaneIndex) :
     IsFrameType (nativeAlbertRestrictedCartan (nativeGradedCartan p)) 4 (1 / 6) := by
   obtain ⟨a, ha⟩ := nativeGradedCasimir_uniform p
@@ -62,11 +62,12 @@ theorem nativeGradedCartan_frameType (p : SignedPlaneIndex) :
     (nativeGradedCartan_commutative p) (nativeGradedCartan_finrank p)
     (nativeGradedCartan_fixedSpace p) a ha
 
-/-- The paper's frame-type conclusion for every actual ordinary compact Albert Cartan. -/
+/-- The paper's frame-type conclusion for every Cartan subalgebra of the compact Albert
+derivations. -/
 /- The paper uses Yokota's descriptions of the rank-four compact F₄ and diagonal
 Spin(8) action (arXiv:0902.0431, Theorems 2.6.1, 1.14.2, 2.7.1, and Proposition 2.3.7).
-This proof transports the computed frame-type Casimir of a reference graded Cartan
-under an actual compact Albert automorphism. -/
+This proof transports the computed frame-type Casimir of a Cartan subalgebra of the
+reference grading under a compact Albert automorphism. -/
 theorem nativeAlbertCartan_frameType (T : LieSubalgebra ℝ NativeAlbertDerivations)
     (hT : T.IsCartanSubalgebra) :
     IsFrameType (nativeAlbertRestrictedCartan T) 4 (1 / 6) := by
@@ -77,13 +78,14 @@ theorem nativeAlbertCartan_frameType (T : LieSubalgebra ℝ NativeAlbertDerivati
   rw [← h]
   exact nativeAlbertCartan_frameType_map g _ (nativeGradedCartan_frameType p)
 
-/-- The represented Cartan form of the frame-type theorem, used by the second-row correspondence. -/
+/-- The frame-type theorem for self-centralizing spaces of skew derivations, used for the second
+row. -/
 theorem albertCartans_frameType : AlbertCartansFrameType :=
   albertCartansFrameType_of_native
     (nativeAlbert_compactKilling_of_grading nativeGradingHom_isTernaryGrading)
     nativeAlbertCartan_frameType
 
-/-- The frame type of compact F₄ Cartans on maximal commutative spaces of the actual Albert derivations. -/
+/-- The frame-type theorem for maximal commutative spaces of Albert derivations. -/
 theorem compactF4Tori_frameType : CompactF4ToriFrameType :=
   compactF4ToriFrameType_iff_albertCartansFrameType.mpr albertCartans_frameType
 

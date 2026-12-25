@@ -17,7 +17,7 @@ noncomputable section
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ι : Type*} {h : SymmetricCubic V} {planes : PlaneDecomposition V ι} {c : ℝ}
 
-/-- The symmetric polarization, in both repeated-plane slots, of the degree (2,1,1)
+/-- The symmetric polarization, in both arguments from the repeated plane, of the degree (2,1,1)
 response of the normalized pencil energy. -/
 def planeResponseForm (h : SymmetricCubic V) (c t : ℝ) (u u' y z : V) : ℝ :=
   (4 * t * (1 - t) / c) * ⟪h.L u u', h.L y z⟫
@@ -72,7 +72,7 @@ private theorem plane_products_coefficient_sum (round : IsRound h c) (closed : I
 variable [Fintype ι]
 
 omit [Fintype ι] in
-/-- The squared polarized response is (32t^2(1-t)^2) times the actual projection share. -/
+/-- The squared polarized response is (32t^2(1-t)^2) times the share. -/
 theorem planeResponseNormSq_eq_share (round : IsRound h c) (closed : IsClosedPlaneSystem h planes)
     (e : (i : ι) → OrthonormalBasis (Fin 2) ℝ (planes.plane i))
     (t : ℝ) {i j k : ι} (hij : i ≠ j) (hjk : j ≠ k) :
@@ -180,7 +180,7 @@ theorem pencil_product_distinct (t : ℝ) {i j : ι} (hij : i ≠ j)
       rw [map_zero, LinearMap.zero_apply, inner_zero_left]
   rw [pencil_product_expansion, hd, sub_zero, zero_add]
 
-/-- Formula (8-response) for the actual normalized quartic of the plane pencil. -/
+/-- Equation (7.5) of the companion for the normalized energy of the pencil. -/
 theorem quarticResponse_normalizedPencilEnergy (round : IsRound h c)
     (closed : IsClosedPlaneSystem h planes) (t : ℝ) {i j k : ι}
     (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
@@ -215,7 +215,7 @@ theorem quarticResponse_normalizedPencilEnergy (round : IsRound h c)
   unfold planeResponseForm
   linear_combination (4 * t ^ 2 / c) * p
 
-/-- The four-input form is the polarization of the actual energy response in the repeated slot. -/
+/-- The four-input form is the polarization of the energy response in the repeated argument. -/
 theorem planeResponseForm_eq_quartic_polarization (round : IsRound h c)
     (closed : IsClosedPlaneSystem h planes) (t : ℝ) {i j k : ι}
     (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)

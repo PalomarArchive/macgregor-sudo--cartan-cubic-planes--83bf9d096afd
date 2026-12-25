@@ -4,7 +4,7 @@ public import ThirteenPlanes.AlbertGrading.Recognition.Core
 
 @[expose] public section
 
-/-! Recognition of the sparsest plane systems in first Tits coordinates. -/
+/-! Recognition of the sparsest systems in the coordinates of Tits's first construction. -/
 
 open scoped Matrix BigOperators RealInnerProductSpace
 open AlbertLean.Generic.C1Coordinates
@@ -39,7 +39,7 @@ theorem fix_visible {f : CompactTits ≃ₗ[ℝ] CompactTits}
   rw [← hb]
   exact eigen_hidden_zero v b
 
-/-- The `J_T` core of the recognition of systems with 52 positive shares, given the pair normalization. -/
+/-- The `J_T` core of the proof of Theorem 5.4 of the companion, given the pair normalization. -/
 theorem core_normalize (hN : OrbitHypotheses.PairNormalization) {P : Fin 13 → ZMod 3 → CompactTits}
     (hS : TitsSystem P) :
     ∃ f : CompactTits ≃ₗ[ℝ] CompactTits, IsTraceAut f ∧ ∃ σ : Fin 13 ≃ Fin 13,
@@ -58,7 +58,7 @@ theorem core_normalize (hN : OrbitHypotheses.PairNormalization) {P : Fin 13 → 
   obtain ⟨⟨s2, hs2⟩, ⟨s3, hs3⟩⟩ := quartet_step hQ h01 (not_dep_pointRep 0 1 (by decide)) hQ0 hQ1
   rw [show pointRep 0 + pointRep 1 = pointRep 2 by decide] at hs2
   rw [show pointRep 0 + -pointRep 1 = pointRep 3 by decide] at hs3
-  -- an exterior frame
+  -- a frame outside the quartet
   obtain ⟨H, hH⟩ := exists_not_mem' (B := {0, 1, s2, s3})
     (lt_of_le_of_lt (Finset.card_le_four) (by decide))
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hH

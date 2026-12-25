@@ -9,7 +9,7 @@ public import ThirteenPlanes.FourPlanesPlaneData
 
 set_option backward.privateInPublic true
 
-/-! The contractions of harmonic round cubics in Lemma 8-contractions. -/
+/-! The contractions of harmonic eikonal cubics in Lemma 7.3 of the companion. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -22,7 +22,7 @@ open SymmetricCubic PlaneContractions
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 variable {h : SymmetricCubic V} {c : ℝ}
 
-/-- The basis-index form of the polarized round identity. -/
+/-- The basis-index form of the polarized eikonal identity. -/
 theorem polarized_coefficients (round : IsRound h c) {ι : Type*} [Fintype ι] [DecidableEq ι]
     (e : OrthonormalBasis ι ℝ V) (i j k l : ι) :
     Quartic.sq4 (h.coefficient e) i j k l = c * Quartic.piT i j k l := by
@@ -62,7 +62,7 @@ private theorem traceFree_of_smul (s : ℝ) (hs : s ≠ 0) (g : SymmetricCubic V
 
 variable [FiniteDimensional ℝ V]
 
-/-- The double contraction of a harmonic round cubic is `c (N + 2) / 2` times the identity. -/
+/-- The double contraction of a harmonic eikonal cubic is `c (N + 2) / 2` times the identity. -/
 theorem doubleContraction_of_round (round : IsRound h c) (tf : h.TraceFree) :
     h.doubleContraction =
       (c * ((Module.finrank ℝ V : ℝ) + 2) / 2) • (LinearMap.id : V →ₗ[ℝ] V) := by
@@ -78,7 +78,7 @@ theorem doubleContraction_of_round (round : IsRound h c) (tf : h.TraceFree) :
     LinearMap.smul_apply, LinearMap.id_apply, real_inner_smul_left]
   ring
 
-/-- The triangle contraction of a harmonic round cubic is `-c (N - 2) / 4` times the cubic. -/
+/-- The triangle contraction of a harmonic eikonal cubic is `-c (N - 2) / 4` times the cubic. -/
 theorem triangleContraction_of_round (round : IsRound h c) (tf : h.TraceFree) :
     h.triangleContraction =
       (-(c * ((Module.finrank ℝ V : ℝ) - 2) / 4)) • h := by
@@ -100,7 +100,7 @@ theorem triangleContraction_of_round (round : IsRound h c) (tf : h.TraceFree) :
     _ = _ := by rw [hs2, ht]; ring
 
 
-/-- A round cubic in dimension two is harmonic. -/
+/-- An eikonal cubic in dimension two is harmonic. -/
 theorem traceFree_of_round_finrank_two (round : IsRound h c) (hdim : Module.finrank ℝ V = 2) :
     h.TraceFree := by
   let e := (stdOrthonormalBasis ℝ V).reindex (finCongr hdim)
@@ -165,7 +165,7 @@ theorem traceFree_of_round_finrank_two (round : IsRound h c) (hdim : Module.finr
 
 variable {ι : Type*} {planes : PlaneDecomposition V ι}
 
-/-- Closed plane restrictions inherit the round identity at the same strength. -/
+/-- The restrictions to the planes are eikonal with the same constant. -/
 theorem restriction_isRound (round : IsRound h c) (closed : IsClosedPlaneSystem h planes)
     (i : ι) : IsRound (planes.restriction i h) c := by
   refine ⟨round.positive, fun x => ?_⟩
@@ -180,7 +180,9 @@ theorem restriction_isRound (round : IsRound h c) (closed : IsClosedPlaneSystem 
 
 variable [Fintype ι]
 
-/-- The intrinsic pencil of a closed round plane system has the geometric plane data. -/
+/-- The pencil of an eikonal cubic along a complete system of planes has the plane data: the
+diagonal part is the sum of the restrictions to the planes, each restriction is harmonic, and the
+cubic vanishes on two arguments in a plane and one orthogonal to it. -/
 theorem planePencil_hasPlaneData (round : IsRound h c) (closed : IsClosedPlaneSystem h planes) :
     HasPlaneData (planePencil h planes) planes := by
   refine ⟨?_, ?_, ?_⟩
@@ -193,15 +195,15 @@ theorem planePencil_hasPlaneData (round : IsRound h c) (closed : IsClosedPlaneSy
     rw [planePencil_at_one]
     exact Submodule.inner_right_of_mem_orthogonal (closed i x.property y.property) z.property
 
-/-- In a closed round plane system, the ambient cubic is harmonic. -/
+/-- An eikonal cubic with a complete system of planes is harmonic. -/
 theorem traceFree_of_isClosedPlaneSystem (round : IsRound h c)
     (closed : IsClosedPlaneSystem h planes) : h.TraceFree := by
   have ht := traceFree_interaction (planePencil_hasPlaneData round closed)
   rwa [planePencil_at_one] at ht
 
 
-/-- The diagonal cubic of a closed round plane system has double contraction `2c I`
-and zero triangle contraction. -/
+/-- The diagonal cubic of an eikonal cubic with a complete system of planes has double contraction
+`2c I` and zero triangle contraction. -/
 theorem planePencil_diagonal_contractions (round : IsRound h c)
     (closed : IsClosedPlaneSystem h planes) :
     let D := (planePencil h planes).diagonalCubic
@@ -263,7 +265,7 @@ open RoundCubics
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 variable {h : SymmetricCubic V} {c : ℝ}
 
-/-- Lemma 8-contractions, including the diagonal cubic of any closed round plane system. -/
+/-- Lemma 7.3 of the companion, including the diagonal cubic of any complete system of planes. -/
 theorem roundContractions (round : IsRound h c) (tf : h.TraceFree) :
     (∀ {ι : Type*} [Fintype ι] [DecidableEq ι] (e : OrthonormalBasis ι ℝ V) (i j k l : ι),
       Quartic.sq4 (h.coefficient e) i j k l = c * Quartic.piT i j k l) ∧
@@ -277,7 +279,8 @@ theorem roundContractions (round : IsRound h c) (tf : h.TraceFree) :
   refine ⟨fun e => polarized_coefficients round e, doubleContraction_of_round round tf,
     triangleContraction_of_round round tf, fun _ closed => planePencil_diagonal_contractions round closed⟩
 
-/-- The four matrix planes give a closed harmonic round system at every positive strength. -/
+/-- For every positive constant `c` there is a harmonic eikonal cubic with a complete system of four
+planes, the matrix planes. -/
 theorem fourPlane_roundWitness (c : ℝ) (hc : 0 < c) :
     ∃ h : SymmetricCubic TracelessHermitian3,
       IsRound h c ∧ h.TraceFree ∧ IsClosedPlaneSystem h fourPlaneDecomposition := by

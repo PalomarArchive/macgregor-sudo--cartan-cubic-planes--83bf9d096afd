@@ -11,7 +11,8 @@ public import ThirteenPlanes.AlbertGrading.Completion.Statements
 
 `Grading.JC` and `Contrast.AlbertC` both represent the complexification by pairs `x + i y`.
 The equivalence preserves the real inclusion, conjugation, Jordan product, complex trace form
-and frame contrasts. The first Tits model gives a third realization of the same algebra.
+and clock elements of frames. Tits's first construction gives a third realization of the same
+algebra.
 
 The centered spans `Recut.planeA` and `Contrast.framePlane` agree. The unbiasedness conditions
 used in the frame models are all the overlap equality `inner (p a) (q b) = 1/3` for every outcome
@@ -66,7 +67,7 @@ theorem complexEquiv_ip (z w : Grading.JC) :
     rw [map_add]
     rfl
 
-/-- Both complexifications give the same frame contrast `Σ_a ω^a p_a`. -/
+/-- Both complexifications give the same clock element `Σ_a ω^a p_a`. -/
 theorem complexEquiv_contrast (p : Fin 3 → Glennie.Albert) :
     complexEquiv (Grading.contrast p) = Contrast.contrast p := by
   unfold Grading.contrast Contrast.contrast
@@ -75,7 +76,7 @@ theorem complexEquiv_contrast (p : Fin 3 → Glennie.Albert) :
 
 /-! ## Frame planes, unbiasedness, thirteen-plane systems -/
 
-/-- Recut's plane of a frame in `J` is Contrast's `framePlane`. -/
+/-- The two definitions of the plane of a frame agree. -/
 theorem planeA_eq_framePlane {p : Fin 3 → Glennie.Albert} (hp : Glennie.Frame p) :
     Recut.planeA p = Contrast.framePlane p :=
   (Contrast.framePlane_eq_native hp).symm

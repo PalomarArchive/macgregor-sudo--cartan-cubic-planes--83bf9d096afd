@@ -6,12 +6,13 @@ public import Mathlib.Algebra.QuadraticAlgebra.Basic
 public import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Exact rational-square-root coefficients and the native Albert bridge
+# Exact coefficients `r+s√3` and the comparison with the Albert algebra
 
 The coefficient algebra is the computable pair model r+s√3. Its evaluation
-homomorphism is proved using √3²=3. The coefficient six-slot product is linked
-to the native Jordan product by its coordinate formulas;
-the finite coefficient checks give literal native equations.
+homomorphism is proved using √3²=3. The product of elements given by six
+coefficient entries (three diagonal, three off-diagonal) is linked
+to the Jordan product by its coordinate formulas;
+the finite coefficient checks give equations in the Albert algebra.
 Mathlib's QuadraticAlgebra is imported at the pinned revision, Apache-2.0.
 -/
 
@@ -116,7 +117,8 @@ def octDot (x y : ExactOctonion) : Coeff := (octMul x (octConj y)).1.re
   rw [evaluate_octConj] at h
   exact congrArg (fun z : Glennie.Octonion => z.1.re) h
 
-/-- Exact six-slot coordinate data; the native carrier remains Glennie.Albert. -/
+/-- Exact coordinates: three diagonal and three off-diagonal entries. The Albert algebra itself
+is `Glennie.Albert`. -/
 structure Element where
   d0 : Coeff
   d1 : Coeff
@@ -158,7 +160,7 @@ noncomputable def evaluateElement (x : Element) : Glennie.Albert :=
 
 def trace (x : Element) : Coeff := x.d0+x.d1+x.d2
 
-/-- Literal coordinate polynomial for the same half Jordan product. -/
+/-- Coordinate polynomial for the same half Jordan product. -/
 def jordan (x y : Element) : Element :=
   ⟨x.d0*y.d0+octDot x.o01 y.o01+octDot x.o02 y.o02,
    x.d1*y.d1+octDot x.o01 y.o01+octDot x.o12 y.o12,
@@ -186,14 +188,15 @@ def inner (x y : Element) : Coeff := trace (jordan x y)
     evaluate (trace x) = Glennie.trace (evaluateElement x) := by
   simp [trace,Glennie.trace,evaluateElement]
 
-/-- Coefficient multiplication evaluates to the native Jordan product. -/
+/-- Coefficient multiplication evaluates to the Jordan product. -/
 theorem evaluate_jordan (x y : Element) :
     evaluateElement (jordan x y) = Glennie.jordan (evaluateElement x) (evaluateElement y) := by
   apply Glennie.Albert.ext <;>
     simp [evaluateElement,jordan,Glennie.jordan_d0,Glennie.jordan_d1,Glennie.jordan_d2,
       Glennie.jordan_o01,Glennie.jordan_o02,Glennie.jordan_o12]
 
-/-- Every exact coefficient pairing equation is a literal native trace-pairing equation. -/
+/-- Every exact pairing equation between coefficients is a trace-pairing equation in the
+Albert algebra. -/
 theorem evaluate_inner (x y : Element) :
     evaluate (inner x y) = Glennie.inner (evaluateElement x) (evaluateElement y) := by
   unfold inner Glennie.inner

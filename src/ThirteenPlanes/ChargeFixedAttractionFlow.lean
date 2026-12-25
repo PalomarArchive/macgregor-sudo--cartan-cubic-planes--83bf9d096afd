@@ -81,7 +81,8 @@ private theorem chart_control_on_interval {u du : ℝ → E × N} {K δ T : ℝ}
       ‖(u t).1‖ ≤ ‖(u t).1-(u 0).1‖+‖(u 0).1‖ := (congrArg norm he).le.trans (norm_add_le _ _)
       _ ≤ _ := by linarith only [htangent]
 
-/-- A forward trajectory subject to local chamber bounds cannot leave the chart ball from a sufficiently close starting point. -/
+/-- A forward trajectory subject to the local bounds of the chart cannot leave the chart ball from a
+sufficiently close starting point. -/
 theorem chamber_stays_in_chart {F : E × N → E × N} {r K δ : ℝ} (hK : 0 ≤ K) (hδ : 0 < δ)
     (hest : ∀ x y, ‖x‖ ≤ r → ‖y‖ ≤ r →
       ⟪y,(F (x,y)).2⟫ ≤ -δ*‖y‖^2 ∧ ‖(F (x,y)).1‖ ≤ K*‖y‖)

@@ -7,7 +7,8 @@ public import ThirteenPlanes.Peirce.Clifford
 
 set_option backward.privateInPublic true
 
-/-! Contract the normalized round pair identity in the half Peirce space. -/
+/-! Contraction, in the half Peirce space, of the polarized eikonal identity for pairs of vectors,
+with eikonal constant one. -/
 
 namespace ThirteenPlanes.Nonharmonic
 

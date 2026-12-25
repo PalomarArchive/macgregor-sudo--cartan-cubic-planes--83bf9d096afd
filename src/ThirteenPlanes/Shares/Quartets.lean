@@ -16,7 +16,7 @@ noncomputable section
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {m : ℕ} {c : ℝ} {h : SymmetricCubic V} {system : PlaneDecomposition V (Fin m)}
 
-/-- A quartet in the manuscript is a set of four planes whose sum is closed. -/
+/-- A quartet in the companion is a set of four planes whose sum is closed. -/
 def IsPlaneQuartet (h : SymmetricCubic V) (system : PlaneDecomposition V (Fin m))
     (B : Finset (Fin m)) : Prop :=
   B.card = 4 ∧ IsClosedPiece h (⨆ i ∈ B, system.plane i)
@@ -104,7 +104,8 @@ private theorem mixed_space_of_closed_four (round : IsRound h c) (closed : IsClo
     mixedProductSpace_finrank round (system.pairwise_orthogonal hij) (closed i) (closed j)
       (system.dimension i) (system.dimension j)]
 
-/-- Within any actual closed quartet, each fixed pair shares one with exactly the other two planes. -/
+/-- For each pair of planes in a quartet, the share is one for exactly the other two planes of the
+quartet. -/
 theorem planeShare_eq_one_iff_mem_quartet (round : IsRound h c) (closed : IsClosedPlaneSystem h system)
     {B : Finset (Fin m)} (quartet : IsPlaneQuartet h system B)
     {i j t : Fin m} (hij : i ≠ j) (hi : i ∈ B) (hj : j ∈ B) (hti : t ≠ i) (htj : t ≠ j) :
@@ -127,7 +128,7 @@ theorem planeShare_eq_one_iff_mem_quartet (round : IsRound h c) (closed : IsClos
     exact Submodule.isOrtho_sup_right.mpr
       ⟨system.pairwise_orthogonal htk, system.pairwise_orthogonal htl⟩)
 
-/-- Two actual closed quartets containing a common pair coincide. -/
+/-- Two quartets containing a common pair coincide. -/
 theorem planeQuartet_unique_through_pair (round : IsRound h c) (closed : IsClosedPlaneSystem h system)
     {B D : Finset (Fin m)} (hB : IsPlaneQuartet h system B) (hD : IsPlaneQuartet h system D)
     {i j : Fin m} (hij : i ≠ j) (hiB : i ∈ B) (hjB : j ∈ B) (hiD : i ∈ D) (hjD : j ∈ D) :
@@ -141,9 +142,9 @@ theorem planeQuartet_unique_through_pair (round : IsRound h c) (closed : IsClose
       (planeShare_eq_one_iff_mem_quartet round closed hD hij hiD hjD hti htj)
     by_cases htB : t ∈ B <;> by_cases htD : t ∈ D <;> simp_all
 
-/-- If every pair lies in a quartet, shares are binary and positive precisely on triples
-contained in a quartet. This proves the thirteen-plane support and incidence theorem (ii)(c) implies (b), as well as its
-collinear-triple formula under (c). -/
+/-- If every pair of planes lies in a quartet, every share is 0 or 1, and it is positive precisely
+on triples contained in a quartet. This proves that (c) implies (b) in Theorem 5.1(ii) of the
+companion, as well as its formula for collinear triples under (c). -/
 theorem planeShare_binary_of_quartet_cover (round : IsRound h c) (closed : IsClosedPlaneSystem h system)
     (cover : ∀ i j : Fin m, i ≠ j → ∃ B, IsPlaneQuartet h system B ∧ i ∈ B ∧ j ∈ B)
     {i j t : Fin m} (hij : i ≠ j) (hti : t ≠ i) (htj : t ≠ j) :
@@ -159,8 +160,9 @@ theorem planeShare_binary_of_quartet_cover (round : IsRound h c) (closed : IsClo
     · exact fun ht => ⟨B, hB, hi, hj, ht⟩
   simp only [he]
 
-/-- A geometric closure theorem for the pair and its product space supplies the missing implication
-from binary shares to genuine quartet coverage, as in the thirteen-plane support and incidence theorem (ii)(b) implies (c). -/
+/-- If the sum of each pair of planes and their product space is closed and every share is 0 or 1,
+every pair of planes lies in a quartet, as in the step from (b) to (c) in Theorem 5.1(ii) of the
+companion. -/
 theorem planeQuartet_cover_of_binary_shares (round : IsRound h c) (closed : IsClosedPlaneSystem h system)
     (octet_closed : ∀ i j : Fin m, i ≠ j →
       IsClosedPiece h ((system.plane i ⊔ system.plane j) ⊔

@@ -7,7 +7,7 @@ public import ThirteenPlanes.Cartan.GradedLineRestrictionRank
 
 set_option backward.privateInPublic true
 
-/-! Restriction as a surjective real linear map between the actual derivation spaces. -/
+/-! Restriction as a surjective real-linear map between the derivation spaces. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -23,7 +23,7 @@ local notation "Q" => lineAlgebraOf ρ l
 local notation "K" => NormalizedTernaryBasis.realLineDerivations (albertGradingBasis hρ) (signedProjectiveLine l)
 
 set_option maxHeartbeats 950000 in
-/-- The literal real Albert product, with both arguments and values in the graded line. -/
+/-- The real Albert product on the subalgebra J_ℓ of a projective line ℓ. -/
 def realGradedLineProductLinear : Q →ₗ[ℝ] Q →ₗ[ℝ] Q :=
   LinearMap.mk₂ ℝ (realLineProduct hρ l)
     (fun x y z => Subtype.ext (Glennie.jordan_add_left x.val y.val z.val))
@@ -31,7 +31,7 @@ def realGradedLineProductLinear : Q →ₗ[ℝ] Q →ₗ[ℝ] Q :=
     (fun x y z => Subtype.ext (Glennie.jordan_add_right x.val y.val z.val))
     (fun r x y => Subtype.ext (Glennie.jordan_smul_right r x.val y.val))
 
-/-- All real derivations of the actual line algebra. -/
+/-- All real derivations of J_ℓ. -/
 def nativeGradedLineDerivations : Submodule ℝ (Module.End ℝ Q) :=
   (productDerivations (realGradedLineProductLinear hρ l)).toSubmodule
 
@@ -63,7 +63,7 @@ def nativeGradedLineRestriction : K →ₗ[ℝ] nativeGradedLineDerivations hρ 
 @[simp] theorem nativeGradedLineRestriction_apply (D : K) (x : Q) :
     ((nativeGradedLineRestriction hρ l D).val x).val = D.val x.val := rfl
 
-/-- Restriction is onto all derivations of the literal real grade-line algebra. -/
+/-- Restriction is onto all derivations of J_ℓ. -/
 theorem nativeGradedLineRestriction_onto : Function.Surjective (nativeGradedLineRestriction hρ l) := by
   intro B
   obtain ⟨D, hD, h⟩ := nativeGradedLineRestriction_surjective hρ l B.val
@@ -72,8 +72,8 @@ theorem nativeGradedLineRestriction_onto : Function.Surjective (nativeGradedLine
   rw [nativeGradedLineRestriction_apply]
   exact (h x).symm
 
-/-- For the actual native grading, the complex restriction image and all complex line derivations
-both have dimension eight. -/
+/-- The image of the complex restriction and the space of all complex derivations of the
+complexified J_ℓ both have dimension eight. -/
 theorem nativeGradedLineRestriction_complex_finrank :
     Module.finrank ℂ ((albertGradingBasis hρ).gradedLineRestriction (signedProjectiveLine l)).range = 8 ∧
       Module.finrank ℂ ((albertGradingBasis hρ).gradedLineDerivations (signedProjectiveLine l)) = 8 := by

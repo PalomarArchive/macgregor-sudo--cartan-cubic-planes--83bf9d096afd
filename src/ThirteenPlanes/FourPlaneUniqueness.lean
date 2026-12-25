@@ -13,7 +13,7 @@ open scoped RealInnerProductSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {h : SymmetricCubic V} {c : ℝ}
 
-/-- A closed piece in the sum of two orthogonal closed pieces lies in one summand. -/
+/-- A closed subspace of the sum of two orthogonal closed subspaces lies in one summand. -/
 theorem closedPiece_le_one_of_le_sup {C D S : Submodule ℝ V}
     (round : IsRound h c) (orth : C.IsOrtho D)
     (cC : IsClosedPiece h C) (cD : IsClosedPiece h D) (cS : IsClosedPiece h S)
@@ -50,7 +50,7 @@ theorem closedPiece_le_one_of_le_sup {C D S : Submodule ℝ V}
     · exact hnC ((C.add_mem_iff_left hyC).mp hs)
     · exact hnD ((D.add_mem_iff_right hxD).mp hs)
 
-/-- Two complete systems of four closed planes agreeing on an ordered pair differ
+/-- Two complete systems of four planes agreeing on an ordered pair differ
 only by a permutation fixing that pair. -/
 theorem fourPlane_completion_unique (round : IsRound h c)
     {P Q : PlaneDecomposition V (Fin 4)} (cP : IsClosedPlaneSystem h P)

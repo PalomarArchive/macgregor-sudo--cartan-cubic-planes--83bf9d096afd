@@ -6,12 +6,12 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 
 @[expose] public section
 
-/-! A strictly positive attained defect for disallowed field counts.
+/-! A strictly positive attained defect for the excluded numbers of fields.
 
 Euler's identity bounds `W²` on the unit sphere by `‖∇W‖²/9`. Homogeneity extends the bound to
-all fields. Evaluating at the eight choices of entries `1,i` on each triple then bounds
-every mixed coefficient and makes the relevant sublevel set compact. The field-count theorem
-excludes a zero minimum when `m ≥ 1` and `m ∉ {1,4,13}`. -/
+all vectors. Evaluating at the eight choices of entries `1,i` on each triple then bounds
+every coefficient of the three-field terms and makes the relevant sublevel set compact. The theorem
+on the number of fields excludes a zero minimum when `m ≥ 1` and `m ∉ {1,4,13}`. -/
 
 noncomputable section
 
@@ -175,7 +175,7 @@ lemma gradNorm_of_defFun_zero (c : Coef m) (h0 : defFun c = 0) (y : Field m) :
       norm_norm]
     ring
 
-/-- Radial field defect (i), from the count clause of the radial field classification. -/
+/-- Proposition 2.5(i) of the companion, from the count clause of Theorem 7.2 of the paper. -/
 theorem defectAttained_of (hcount : FieldClassification.FieldsCount) : Statements.DefectAttained := by
   intro m hm h1 h4 h13
   set B := defFun (0 : Coef m) with hBdef

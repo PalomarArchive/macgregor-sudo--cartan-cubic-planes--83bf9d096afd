@@ -9,7 +9,8 @@ public import ThirteenPlanes.Peirce.Count
 
 set_option backward.privateInPublic true
 
-/-! Dimension constraints for proper exhaustive closed decompositions of harmonic round cubics. -/
+/-! Dimension constraints for proper decompositions of harmonic eikonal cubics into closed
+subspaces. -/
 
 open scoped BigOperators InnerProductSpace
 
@@ -22,7 +23,8 @@ open RoundCubics Peirce
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 variable {h : SymmetricCubic V} {c : ℝ}
 
-/-- A closed decomposition has nonzero all closed pieces, pairwise orthogonality and exhaustiveness. -/
+/-- A decomposition into closed subspaces: all pieces are nonzero and closed, pairwise orthogonal,
+and their sum is the whole space. -/
 structure Decomposition (h : SymmetricCubic V) (ι : Type*) where
   piece : ι → Submodule ℝ V
   nonzero : ∀ i, piece i ≠ ⊥
@@ -30,7 +32,7 @@ structure Decomposition (h : SymmetricCubic V) (ι : Type*) where
   exhaustive : ⨆ i, piece i = ⊤
   closed : ∀ i, IsClosedPiece h (piece i)
 
-/-- An exhaustive orthogonal decomposition has the sum of its actual dimensions. -/
+/-- The dimension of the space is the sum of the dimensions of the summands. -/
 theorem Decomposition.finrank_eq_sum {ι : Type*} [Fintype ι] (d : Decomposition h ι) :
     Module.finrank ℝ V = ∑ i, Module.finrank ℝ (d.piece i) := by
   classical
@@ -43,7 +45,7 @@ theorem Decomposition.finrank_eq_sum {ι : Type*} [Fintype ι] (d : Decompositio
     rw [Module.finrank_directSum]
   rwa [d.exhaustive, finrank_top] at hh
 
-/-- The checked harmonic Cartan dimensions, with the binary case included. -/
+/-- The dimension of a nonzero harmonic eikonal cubic is one of 2, 5, 8, 14, 26. -/
 theorem harmonicRound_dim_cases (round : IsRound h c) (tf : h.TraceFree) (hn : 0 < Module.finrank ℝ V) :
     let n := Module.finrank ℝ V
     n = 2 ∨ n = 5 ∨ n = 8 ∨ n = 14 ∨ n = 26 := by
@@ -63,7 +65,8 @@ private theorem Decomposition.dim_pos {ι : Type*} (d : Decomposition h ι) (i :
   by_contra! hz
   exact d.nonzero i (Submodule.finrank_eq_zero.mp (by omega))
 
-/-- In a harmonic closed decomposition each block has one of the checked Cartan dimensions. -/
+/-- In a decomposition of a harmonic eikonal cubic into closed subspaces each summand has one of the
+dimensions 2, 5, 8, 14, 26. -/
 theorem Decomposition.piece_dim_cases {ι : Type*} [Fintype ι] (d : Decomposition h ι)
     (round : IsRound h c) (tf : h.TraceFree) (i : ι) :
     let n := Module.finrank ℝ (d.piece i)
@@ -71,7 +74,7 @@ theorem Decomposition.piece_dim_cases {ι : Type*} [Fintype ι] (d : Decompositi
   have ht := (closedPieces_traceFree_iff d.orthogonal d.exhaustive d.closed).mp tf i
   exact harmonicRound_dim_cases (closedSubspace_restriction_isRound round (d.closed i)) ht (d.dim_pos i)
 
-/-- A nonzero block in a proper decomposition has an actual distinct nonzero block. -/
+/-- For each index of a proper decomposition there is a different one. -/
 private theorem other_index_of_proper {ι : Type*} [Fintype ι] (hp : 1 < Fintype.card ι) (i : ι) :
     ∃ j : ι, i ≠ j := by
   classical
@@ -79,7 +82,8 @@ private theorem other_index_of_proper {ι : Type*} [Fintype ι] (hp : 1 < Fintyp
   have hs : Subsingleton ι := ⟨fun x y => (h x).symm.trans (h y)⟩
   exact (not_lt_of_ge (Fintype.card_le_one_iff_subsingleton.mpr hs)) hp
 
-/-- The general mixed dimension bound for any two distinct blocks. -/
+/-- For two distinct summands of dimensions `x` and `y`, `x + y + max x y` is at most the dimension
+of the space. -/
 theorem Decomposition.mixed_dim_bound {ι : Type*} (d : Decomposition h ι) (round : IsRound h c)
     {i j : ι} (hij : i ≠ j) :
     let x := Module.finrank ℝ (d.piece i)
@@ -104,7 +108,8 @@ private theorem Decomposition.all_two_card {ι : Type*} [Fintype ι] (d : Decomp
   rw [d.finrank_eq_sum]
   simp [hh, Nat.mul_comm]
 
-/-- The full low-dimensional part of the harmonic closed decomposition classification. -/
+/-- The dimensions in a proper decomposition of a harmonic eikonal cubic into closed subspaces: four
+planes in dimension 8, or dimension 26 with summands of dimension 2, 5 or 8. -/
 theorem harmonic_decomposition_dim_eight_or_twentySix {ι : Type*} [Fintype ι] (d : Decomposition h ι)
     (round : IsRound h c) (tf : h.TraceFree) (proper : 1 < Fintype.card ι) :
     (Module.finrank ℝ V = 8 ∧ Fintype.card ι = 4 ∧ ∀ i, Module.finrank ℝ (d.piece i) = 2) ∨

@@ -4,7 +4,7 @@ public import ThirteenPlanes.SignedSupport
 
 @[expose] public section
 
-/-! # Three incidence facts of `PG(2,3)` used by the re-cut argument
+/-! # Three incidence facts of `PG(2,3)` used for the rotated systems
 
 Points and lines are the `SignedPlaneIndex` labels, incidence `signedPointOnLine`. -/
 

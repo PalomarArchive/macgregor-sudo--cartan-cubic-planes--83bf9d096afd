@@ -58,7 +58,7 @@ private theorem mixed_finrank_le (round : IsRound h c) (orth : U.IsOrtho U')
   rw [hzero, norm_zero] at hn
   linarith
 
-/-- The mixed product law in mixed product law. -/
+/-- Lemma 2.10 of the paper, the mixed product law. -/
 theorem mixedProductLaw (round : IsRound h c) (orth : U.IsOrtho U')
     (closed : IsClosedPiece h U) (closed' : IsClosedPiece h U') :
     (∀ ⦃x y : V⦄, x ∈ U → y ∈ U' →

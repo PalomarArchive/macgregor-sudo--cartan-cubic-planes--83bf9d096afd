@@ -9,7 +9,8 @@ public import ThirteenPlanes.SignedEnergyBasic
 
 set_option backward.privateInPublic true
 
-/-! Native frames obtained by Fourier inversion on the opposite nonzero grades. -/
+/-! The frames of the graded system, obtained by Fourier inversion on the opposite nonzero grades.
+-/
 
 namespace ThirteenPlanes.Graded
 
@@ -17,11 +18,11 @@ open scoped BigOperators RealInnerProductSpace
 
 noncomputable section
 
-/-- The native traceless realization of the coordinates supported on two opposite grades. -/
+/-- The traceless elements with coordinates supported on two opposite grades. -/
 def planeChart (p : SignedPlaneIndex) : ℂ →ₗ[ℝ] NativeTraceless :=
   signedNativeEquiv.toLinearMap.comp (signedPlaneInclusion p)
 
-/-- The real plane of the projective point represented by the grade of (p). -/
+/-- The real plane of the projective point represented by the grade of `p`. -/
 def plane (p : SignedPlaneIndex) : Submodule ℝ NativeTraceless :=
   (signedPlane p).map signedNativeEquiv.toLinearMap
 
@@ -61,7 +62,7 @@ private def chartInAlbert (p : SignedPlaneIndex) : ℂ →ₗ[ℝ] Glennie.Alber
 
 private def outcomeGrade (a : Fin 3) : ZMod 3 := a
 
-/-- The point with outcome (a) has Fourier coefficient (omega^{-a}/3) at the chosen grade. -/
+/-- The frame idempotent with outcome `a` has Fourier coefficient `ω^{-a}/3` at the chosen grade. -/
 def point (p : SignedPlaneIndex) (a : Fin 3) : Glennie.Albert :=
   (1 / 3 : ℝ) • ((1 : Glennie.Albert) + chartInAlbert p (chargePhase (-(outcomeGrade a))))
 
@@ -181,7 +182,7 @@ private theorem point_jordan (p : SignedPlaneIndex) (a b : Fin 3) :
     rw [ite_eq_right hn, ite_eq_right hn, ite_eq_right hab, map_zero]
     norm_num
 
-/-- The first-Tits construction gives an actual native Jordan frame at each projective point. -/
+/-- Tits's first construction gives a Jordan frame at each projective point. -/
 theorem isFrame (p : SignedPlaneIndex) : Glennie.Frame (point p) where
   idempotent a := by simp [point_jordan]
   orthogonal a b hab := by simp [point_jordan, hab]
@@ -216,7 +217,7 @@ theorem nativeFramePlane_point (p : SignedPlaneIndex) : nativeFramePlane (point 
     exact (plane p).smul_mem _ ((plane p).smul_mem _ (chart_mem p _))
   · rw [nativeFramePlane_dimension (isFrame p), plane_finrank]
 
-/-- Distinct projective points yield pairwise unbiased native frames. -/
+/-- Distinct projective points yield pairwise unbiased frames. -/
 theorem point_unbiased {p q : SignedPlaneIndex} (hpq : p ≠ q) (a b : Fin 3) :
     Glennie.inner (point p a) (point q b) = 1 / 3 := by
   have hh := Submodule.isOrtho_iff_inner_eq.mp (plane_orthogonal hpq)
@@ -229,7 +230,7 @@ theorem point_unbiased {p q : SignedPlaneIndex} (hpq : p ≠ q) (a b : Fin 3) :
     nativeInner_one_left, nativeInner_one_right, hh]
   simp [Glennie.trace_unit]
 
-/-- The thirteen native frame planes form the actual orthogonal decomposition of the traceless part. -/
+/-- The thirteen frame planes form the orthogonal decomposition of the traceless part. -/
 def decomposition : PlaneDecomposition NativeTraceless SignedPlaneIndex :=
   ⟨plane, plane_finrank, plane_orthogonal, plane_exhaustive⟩
 
@@ -240,7 +241,7 @@ theorem closedPlanes : IsClosedPlaneSystem nativeEqualCubic decomposition := by
   intro x y hx hy
   exact nativeFramePlane_closed (isFrame p) hx hy
 
-/-- The concrete thirteen native frames, labelled by the finite projective points. -/
+/-- The thirteen frames of the graded system, labelled by the points of the projective plane. -/
 def nativeCode : TightNativeCode := by
   let e := Fintype.equivFinOfCardEq signedPlaneIndex_card
   exact ⟨fun p => point (e.symm p), fun p => isFrame (e.symm p),

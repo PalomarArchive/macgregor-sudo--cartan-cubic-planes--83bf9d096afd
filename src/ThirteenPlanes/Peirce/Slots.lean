@@ -7,7 +7,8 @@ public import ThirteenPlanes.PeirceDimensions
 
 set_option backward.privateInPublic true
 
-/-! The three Peirce slots at a unit idempotent and a unit minus field. -/
+/-! The three joint eigenspaces `S₁`, `S₂`, `S₃` of Lemma 3.3 of the paper, for a unit idempotent
+`a` and a unit vector `b` of its minus space. -/
 
 open scoped InnerProductSpace RealInnerProductSpace
 
@@ -21,23 +22,23 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 variable {h : SymmetricCubic V} {a : V}
 variable (round : IsRound h 1) (ha : IsUnitIdempotent h a)
 
-/-- The perpendicular complement of the marked minus field inside the minus space. -/
+/-- `S₁`: the orthogonal complement of `b` inside the minus space. -/
 abbrev slotOne (b : minusSpace h a) : Submodule ℝ V :=
   minusSpace h a ⊓ (ℝ ∙ (b : V))ᗮ
 
-/-- The minus-one eigenspace of the marked scaled action on the half space. -/
+/-- `S₂`: the minus-one eigenspace of the scaled action of `b` on the half space. -/
 abbrev slotTwo (b : minusSpace h a) : Submodule ℝ (halfSpace h a) :=
   eigenspace (scaledHalfAction round ha b) (-1)
 
-/-- The plus-one eigenspace of the marked scaled action on the half space. -/
+/-- `S₃`: the plus-one eigenspace of the scaled action of `b` on the half space. -/
 abbrev slotThree (b : minusSpace h a) : Submodule ℝ (halfSpace h a) :=
   eigenspace (scaledHalfAction round ha b) 1
 
-/-- The second slot viewed as a subspace of the ambient fields. -/
+/-- `S₂` as a subspace of the whole space. -/
 abbrev slotTwoAmbient (b : minusSpace h a) : Submodule ℝ V :=
   (slotTwo round ha b).map (halfSpace h a).subtype
 
-/-- The third slot viewed as a subspace of the ambient fields. -/
+/-- `S₃` as a subspace of the whole space. -/
 abbrev slotThreeAmbient (b : minusSpace h a) : Submodule ℝ V :=
   (slotThree round ha b).map (halfSpace h a).subtype
 
@@ -49,7 +50,7 @@ private theorem line_le_minus : (ℝ ∙ (b : V)) ≤ minusSpace h a := by
   obtain rfl : v = (b : V) := Set.mem_singleton_iff.mp hv
   exact b.property
 
-/-- The marked minus field and its perpendicular slot span the minus space. -/
+/-- The vector `b` and the space `S₁` span the minus space. -/
 theorem line_slotOne_sup (hb : ‖b‖ = 1) :
     (ℝ ∙ (b : V)) ⊔ slotOne b = minusSpace h a := by
   apply le_antisymm (sup_le line_le_minus inf_le_left)
@@ -69,7 +70,7 @@ theorem marked_action_involution (hb : ‖b‖ = 1) :
     (scaledHalfAction round ha b) ^ 2 = 1 := by
   rw [scaledHalfAction_square round ha b, hb, one_pow, one_smul]
 
-/-- The two eigenspaces of the marked action exhaust the half space. -/
+/-- The two eigenspaces of the action of `b` exhaust the half space. -/
 theorem slotTwo_slotThree_sup (hb : ‖b‖ = 1) :
     slotTwo round ha b ⊔ slotThree round ha b = ⊤ := by
   apply eq_top_iff.mpr
@@ -103,7 +104,8 @@ theorem slotTwo_slotThree_orthogonal :
     real_inner_smul_left, real_inner_smul_right] at h
   linarith
 
-/-- The three ambient slots span precisely the perpendicular space of the marked plane. -/
+/-- The three joint eigenspaces span precisely the orthogonal complement of the plane of `a`
+and `b`. -/
 theorem slots_span_perp (hb : ‖b‖ = 1) :
     slotOne b ⊔ (slotTwoAmbient round ha b ⊔ slotThreeAmbient round ha b) =
       ((ℝ ∙ a) ⊔ (ℝ ∙ (b : V)))ᗮ := by
@@ -126,7 +128,7 @@ theorem slots_span_perp (hb : ‖b‖ = 1) :
       simpa using ((ℝ ∙ (b : V))ᗮ).sub_mem hy.2 (hbperp hv)
     exact Submodule.mem_sup.mpr ⟨u, ⟨hu, huperp⟩, v, hv, rfl⟩
 
-/-- Pairwise orthogonality of the three ambient slots. -/
+/-- Pairwise orthogonality of the three joint eigenspaces. -/
 theorem slots_orthogonal :
     (slotOne b).IsOrtho (slotTwoAmbient round ha b) ∧
     (slotOne b).IsOrtho (slotThreeAmbient round ha b) ∧
@@ -146,7 +148,7 @@ theorem slots_orthogonal :
   exact (slotTwo_slotThree_orthogonal round ha).inner_eq hu hv
 
 include round ha in
-/-- The two original multiplication operators on the first slot. -/
+/-- Multiplication by `a` and by `b` on `S₁`. -/
 theorem slotOne_actions {u : V} (hu : u ∈ slotOne b) :
     h.L a u = -u ∧ h.L (b : V) u = 0 := by
   refine ⟨by simpa using mem_eigenspace_iff.mp hu.1, ?_⟩
@@ -161,7 +163,7 @@ private theorem restore_scale (u : minusSpace h a) (y : halfSpace h a) :
     field_simp
   rw [hscale, one_smul]
 
-/-- The two original multiplication operators on the second slot. -/
+/-- Multiplication by `a` and by `b` on `S₂`. -/
 theorem slotTwo_actions {y : halfSpace h a} (hy : y ∈ slotTwo round ha b) :
     h.L a (y : V) = (1 / 2 : ℝ) • (y : V) ∧
       h.L (b : V) (y : V) = (-(Real.sqrt 3 / 2)) • (y : V) := by
@@ -171,7 +173,7 @@ theorem slotTwo_actions {y : halfSpace h a} (hy : y ∈ slotTwo round ha b) :
   rw [restore_scale round ha b y, hB, smul_smul]
   module
 
-/-- The two original multiplication operators on the third slot. -/
+/-- Multiplication by `a` and by `b` on `S₃`. -/
 theorem slotThree_actions {y : halfSpace h a} (hy : y ∈ slotThree round ha b) :
     h.L a (y : V) = (1 / 2 : ℝ) • (y : V) ∧
       h.L (b : V) (y : V) = (Real.sqrt 3 / 2) • (y : V) := by
@@ -182,7 +184,7 @@ theorem slotThree_actions {y : halfSpace h a} (hy : y ∈ slotThree round ha b) 
 
 
 include round ha in
-/-- The two multiplication operators commute on the perpendicular space of the marked plane. -/
+/-- Multiplication by `a` and by `b` commute on the orthogonal complement of their plane. -/
 theorem slots_commute (hb : ‖b‖ = 1) {x : V}
     (hx : x ∈ ((ℝ ∙ a) ⊔ (ℝ ∙ (b : V)))ᗮ) :
     h.L a (h.L (b : V) x) = h.L (b : V) (h.L a x) := by
@@ -229,7 +231,7 @@ private theorem scaledHalfAction_slotThree (u : slotOne b) {y : halfSpace h a}
     scaledHalfAction round ha (slotOneToMinus u) y ∈ slotTwo round ha b :=
   scaled_exchange round ha u hy
 
-/-- The unscaled multiplication by a first-slot field sends the second slot into the third. -/
+/-- Unscaled multiplication by a vector of `S₁` sends `S₂` into `S₃`. -/
 theorem slotOne_mul_slotTwo (u : slotOne b) (y : slotTwo round ha b) :
     h.L (u : V) ((y : halfSpace h a) : V) ∈ slotThreeAmbient round ha b := by
   change h.L (slotOneToMinus u : V) ((y : halfSpace h a) : V) ∈ slotThreeAmbient round ha b
@@ -237,7 +239,7 @@ theorem slotOne_mul_slotTwo (u : slotOne b) (y : slotTwo round ha b) :
   exact (slotThreeAmbient round ha b).smul_mem _ (Submodule.mem_map_of_mem
     (scaledHalfAction_slotTwo round ha u y.property))
 
-/-- The unscaled multiplication by a first-slot field sends the third slot into the second. -/
+/-- Unscaled multiplication by a vector of `S₁` sends `S₃` into `S₂`. -/
 theorem slotOne_mul_slotThree (u : slotOne b) (y : slotThree round ha b) :
     h.L (u : V) ((y : halfSpace h a) : V) ∈ slotTwoAmbient round ha b := by
   change h.L (slotOneToMinus u : V) ((y : halfSpace h a) : V) ∈ slotTwoAmbient round ha b
@@ -245,7 +247,7 @@ theorem slotOne_mul_slotThree (u : slotOne b) (y : slotThree round ha b) :
   exact (slotTwoAmbient round ha b).smul_mem _ (Submodule.mem_map_of_mem
     (scaledHalfAction_slotThree round ha u y.property))
 
-/-- The genuine bilinear slot product, scaled by `2/√3`. -/
+/-- The orthogonal multiplication `S₁ × S₂ → S₃`, scaled by `2/√3`. -/
 def slotProduct : slotOne b →ₗ[ℝ] slotTwo round ha b →ₗ[ℝ] slotThree round ha b :=
   let B := (scaledHalfAction round ha).comp (slotOneToMinus (b := b))
   LinearMap.mk₂ ℝ
@@ -275,7 +277,8 @@ private theorem marked_product_formula (hab : h.L a (b : V) = -(b : V))
   module
 
 include round ha in
-/-- Lemma 2b-slots (i). The marked plane is closed and has the binary cubic normal form. -/
+/-- Lemma 3.3(i) of the paper. The span of `a` and `b` is a plane and has the binary cubic normal
+form. -/
 theorem markedPlane_normalForm (hb : ‖b‖ = 1) :
     h.L a (b : V) = -(b : V) ∧ h.L (b : V) (b : V) = -a ∧
       IsClosedPiece h ((ℝ ∙ a) ⊔ (ℝ ∙ (b : V))) ∧
@@ -325,7 +328,7 @@ theorem markedPlane_normalForm (hb : ‖b‖ = 1) :
 variable [FiniteDimensional ℝ V]
 
 include round ha in
-/-- With trace zero the first slot has exactly one dimension fewer than the minus space. -/
+/-- With trace zero, `S₁` has exactly one dimension fewer than the minus space. -/
 theorem slotOne_finrank (hb : ‖b‖ = 1) (hz : LinearMap.trace ℝ V (h.L a) = 0) :
     Module.finrank ℝ (slotOne b) = (Module.finrank ℝ V - 2) / 3 := by
   have hb' : ‖(b : V)‖ = 1 := hb
@@ -351,7 +354,8 @@ private theorem scaledHalfAction_injective {u : minusSpace h a} (hu : u ≠ 0) :
   exact norm_eq_zero.mp ((mul_eq_zero.mp hn.symm).resolve_left
     (fun he => hu (norm_eq_zero.mp he)))
 
-/-- With trace zero and positive first-slot dimension all three slots have that dimension. -/
+/-- With trace zero and `S₁` of positive dimension, all three joint eigenspaces have the same
+dimension. -/
 theorem slot_finranks (hb : ‖b‖ = 1) (hz : LinearMap.trace ℝ V (h.L a) = 0)
     (hk : 0 < (Module.finrank ℝ V - 2) / 3) :
     Module.finrank ℝ (slotOne b) = (Module.finrank ℝ V - 2) / 3 ∧
@@ -389,7 +393,8 @@ theorem slot_finranks (hb : ‖b‖ = 1) (hz : LinearMap.trace ℝ V (h.L a) = 0
   omega
 
 include round ha in
-/-- The slot dimension for a proper closed plane system with a marked unit idempotent. -/
+/-- The dimension of the joint eigenspaces for a complete system of planes, one of which contains
+the unit idempotent. -/
 theorem slot_dimension_of_closed_planes {ι : Type*} [Fintype ι] {planes : PlaneDecomposition V ι}
     (closed : IsClosedPlaneSystem h planes) (i : ι) (hi : a ∈ planes.plane i)
     (hm : 1 < Fintype.card ι) :

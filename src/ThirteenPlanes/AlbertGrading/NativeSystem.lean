@@ -5,14 +5,15 @@ public import ThirteenPlanes.AlbertGrading.Grading.GradedSystem
 
 @[expose] public section
 
-/-! Native geometric inputs for graded Albert systems. -/
+/-! Geometric inputs for graded Albert systems. -/
 
 namespace ThirteenPlanes.AlbertGrading
 
-/-- The native marked qutrit proof supplies the unmarked generation interface. -/
+/-- Two frames with orthogonal planes generate a copy of `H₃(ℂ)` (from
+`Cartan.nativeQutritGeneration`). -/
 theorem nativeQutritGeneration : FrameProperties.QutritGeneration := Cartan.nativeQutritGeneration
 
-/-- The graded system for every actual ternary grading. -/
+/-- The graded system for every ternary grading. -/
 theorem nativeGradedSystem : Statements.GradedSystem := gradedSystem nativeQutritGeneration
 
 end ThirteenPlanes.AlbertGrading

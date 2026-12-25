@@ -61,7 +61,7 @@ private theorem sum_pair {ι : Type*} (s : Finset ι) (a b : ι → ℂ) :
   | empty => simp only [Finset.sum_empty]; rfl
   | insert i s hi ih => simp only [Finset.sum_insert hi, ih, pair_add]
 
-/-- Both components of the native quaternionic column Gram entry. -/
+/-- Both components of the quaternionic column Gram entry. -/
 theorem quaternionicColumn_inner (u v : ComplexSix) :
     qInner (quaternionicColumn u) (quaternionicColumn v) =
       quaternionOfComplexPair (inner ℂ u v) (-inner ℂ u (quaternionicJ v)) := by
@@ -72,7 +72,7 @@ theorem quaternionicColumn_inner (u v : ComplexSix) :
     star_star]
   congr 1 <;> dsimp [quaternionicJ] <;> ring
 
-/-- Equation (7.1) for the ordinary complex and quaternionic inner products. -/
+/-- Equation (6.1) of the companion, for the ordinary complex and quaternionic inner products. -/
 theorem quaternionicOverlap_eq_complexPair (u v : ComplexSix) :
     Quaternion.normSq (qInner (quaternionicColumn u) (quaternionicColumn v)) =
       Complex.normSq (inner ℂ u v) + Complex.normSq (inner ℂ u (quaternionicJ v)) := by
@@ -155,8 +155,8 @@ private theorem noSixInvariantBases (B : Fin 6 → ComplexSixBasis)
   rw [hJ, inner_smul_right, map_mul, hz, hmut hij, hmut hij]
   norm_num
 
-/-- Corollary 7. Every set of pairwise unbiased complex bases whose rays are preserved by
-the fixed quaternionic antiunitary is finite and has at most five elements. -/
+/-- Corollary 6.2 of the companion. Every set of pairwise unbiased complex bases whose rays are
+preserved by the fixed quaternionic antiunitary is finite and has at most five elements. -/
 theorem atMostFiveQuaternionicInvariantBases (S : Set ComplexSixBasis)
     (hinv : ∀ B ∈ S, IsProjectivelyJInvariant B) (hmut : S.Pairwise ComplexSixUnbiased) :
     S.Finite ∧ S.ncard ≤ 5 := by

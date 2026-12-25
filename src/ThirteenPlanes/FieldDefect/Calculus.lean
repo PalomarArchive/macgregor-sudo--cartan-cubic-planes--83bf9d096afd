@@ -6,8 +6,9 @@ public import Mathlib.Analysis.Calculus.FDeriv.Add
 
 @[expose] public section
 
-/-! Calculus helpers for radial field defect: real derivatives of sums of real parts of triple products
-of real-linear coordinate functions on `ℂ^m`, and the gradient length through `toDual`. -/
+/-! Calculus helpers for Proposition 2.5 of the companion: real derivatives of sums of real parts of
+triple products of real-linear coordinate functions on `ℂ^m`, and the gradient length through
+`toDual`. -/
 
 noncomputable section
 

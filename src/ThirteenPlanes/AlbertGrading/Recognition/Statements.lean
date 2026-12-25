@@ -10,24 +10,26 @@ public import Glennie.Diagonalization
 @[expose] public section
 
 /-!
-# Targets for recognition of the graded frame system (Section 5)
+# Statements of Proposition 5.3 and Theorem 5.4 (Section 5 of the companion)
 
-The compact first Tits carrier `J_T` is
+The compact real form `J_T` of Tits's first construction is
 `Tits.CompactTits`, `J_T ⊗ ℂ` is `FirstTits ℂ` with the conjugation `σ = Tits.compactInvolution`,
-the product `(5-tits)` is `paperProduct`, `u_g = ι_k(D_v)` is `titsBasis g`, frames are
-`IsTitsFrame`, contrasts are `titsContrast` and the exterior frame is `exteriorPoint`.
+the product (6.3) of the paper is `firstTitsJordanProduct`, `u_g = ι_k(D_v)` is `titsBasis g`,
+frames are `IsTitsFrame`, clock elements are `titsContrast` and the frame orthogonal to the
+octet is `exteriorPoint` (its plane is orthogonal to the octet `Q₀⁰`, the span of the
+planes of the four eigenframes below).
 
-The graded frames of the first-Tits grading and Weyl basis are `p_{g,a} = (e + ω^{-a} u_g + ω^a u_{-g})/3`
-(the display after the proof of the first-Tits grading and Weyl basis); `gradedFrame g a` is this element of `J_T`.
+The graded frames of Lemma 3.4 of the companion are `p_{g,a} = (e + ω^{-a} u_g + ω^a u_{-g})/3`
+(the display after the proof of that lemma); `gradedFrame g a` is this element of `J_T`.
 The eigenframe of `ι₀(D_v)`, labelled by the exponent of the eigenvalue, is `gradedFrame (v,0)`
 (`weylEigenframe`).
 
-recognition of systems with 52 positive shares is stated on the native Albert algebra `Glennie.Albert` (the paper's `𝔸`): a
+Theorem 5.4 of the companion is stated on the Albert algebra `Glennie.Albert` (`𝔸` below): a
 thirteen-plane system is a `TightNativeCode` (thirteen frames, pairwise unbiased:
 `tr(p_a ∘ q_b) = 1/3`), its shares are `planeShare nativeEqualCubic` of its planes, and an
 automorphism is a `Glennie.CompactAutomorphism` (a real-linear bijection preserving the Jordan
 product and the trace; the trace condition is automatic for Jordan automorphisms and only
-strengthens the conclusion).
+strengthens the conclusion). In this file `∘` is the Jordan product, written `•` in the paper.
 -/
 
 open scoped Matrix
@@ -71,12 +73,12 @@ def titsContrastLines (F : Fin 13 → ZMod 3 → CompactTits) : Set (FirstTits �
   {firstTitsOne} ∪ Set.range (fun i => titsContrast (F i)) ∪
     Set.range (fun i => compactInvolution (titsContrast (F i)))
 
-/-- Recognition of the graded frame system. Thirteen frames `F i` of `J_T` (indexed; a frame is identified with its
-set of idempotents, so "contains" and "`f ≠ g`" refer to `Set.range`). If the family contains the
-four eigenframes of the `ι₀(D_v)` and the exterior frame, and for any two different frames every
-product of `u_f` or `σ u_f` with `u_g` or `σ u_g` is a nonzero multiple of `e` or of a contrast or
-conjugate contrast of a frame of the family, then every frame of the family is, as a set, the
-graded frame `{p_{g,a}}` of one point `{±g}`. -/
+/-- Proposition 5.3 of the companion. Thirteen frames `F i` of `J_T` (indexed; a frame is identified
+with its set of idempotents, so "contains" and "`f ≠ g`" refer to `Set.range`). If the family
+contains the four eigenframes of the `ι₀(D_v)` and the frame `exteriorPoint`, and for any two different
+frames every product of `u_f` or `σ u_f` with `u_g` or `σ u_g` is a nonzero multiple of `e` or of a
+clock element or conjugate clock element of a frame of the family, then every frame of the family
+is, as a set, the graded frame `{p_{g,a}}` of one point `{±g}`. -/
 def Statements.Recognition : Prop :=
   ∀ F : Fin 13 → ZMod 3 → CompactTits, (∀ i, IsTitsFrame (F i)) →
     (∀ v : WeylLabel, v ≠ 0 → ∃ i, Set.range (F i) = Set.range (weylEigenframe v)) →
@@ -87,10 +89,10 @@ def Statements.Recognition : Prop :=
       ∃ c : ℂ, c ≠ 0 ∧ ∃ m ∈ titsContrastLines F, firstTitsJordanProduct x y = c • m) →
     ∀ i, ∃ g : Charge, g ≠ 0 ∧ Set.range (F i) = Set.range (gradedFrame g)
 
-/-- Recognition of systems with 52 positive shares. The Albert algebra has a thirteen-plane system with exactly 52 positive shares,
-and for any two such systems there are an automorphism `φ` of `𝔸`, a relabelling `σ` of the frames
-and relabellings `τ i` of the outcomes of each frame with `φ(p_{i,a}) = p'_{σ i, τ_i a}` for all
-39 idempotents. -/
+/-- Theorem 5.4 of the companion. The Albert algebra has a thirteen-plane system with exactly 52
+positive shares, and for any two such systems there are an automorphism `φ` of `𝔸`, a relabelling
+`σ` of the frames and relabellings `τ i` of the outcomes of each frame with
+`φ(p_{i,a}) = p'_{σ i, τ_i a}` for all 39 idempotents. -/
 def Statements.Sparsest : Prop :=
   (∃ c : TightNativeCode,
       (RoundCubics.positivePlaneTriples nativeEqualCubic c.decomposition).card = 52) ∧
@@ -105,17 +107,19 @@ def Statements.Sparsest : Prop :=
 def omegaU (u : Glennie.Octonion) (m : ZMod 3) : Glennie.Octonion :=
   (((chargePhase m).re : Quaternion ℝ), 0) + (chargePhase m).im • u
 
-/-- The Fourier frame `{P_0, P_1, P_2}` of the unbiased-pair and slot normal forms (i), `(P_k)_{ij} = ω_u^{k(i-j)}/3`, in the
-native coordinates (diagonal entries, then the upper entries `(0,1)`, `(0,2)`, `(1,2)`). -/
+/-- The Fourier frame `{P_0, P_1, P_2}` of Lemma 4.4(i) of the paper, `(P_k)_{ij} = ω_u^{k(i-j)}/3`,
+in the coordinates of `Glennie.Albert` (diagonal entries, then the upper entries `(0,1)`, `(0,2)`,
+`(1,2)`). -/
 def fourierFrameU (u : Glennie.Octonion) (k : ZMod 3) : Glennie.Albert :=
   ⟨1 / 3, 1 / 3, 1 / 3, (1 / 3 : ℝ) • omegaU u (k * (0 - 1)),
     (1 / 3 : ℝ) • omegaU u (k * (0 - 2)), (1 / 3 : ℝ) • omegaU u (k * (1 - 2))⟩
 
-/-- Unbiased-pair and slot normal forms (i) for `𝕂 = 𝕆`. For
+/-- Lemma 4.4(i) of the paper for `𝕂 = 𝕆`. For
 unbiased frames `F, G` of `𝔸` there are an automorphism `φ` and a unit imaginary `u ∈ 𝕆` with
 `φ(F)` the diagonal frame and `φ(G)` the Fourier frame `{P_k}`, as sets. The automorphism is a
 `Glennie.CompactAutomorphism` (product and trace preserving; Jordan automorphisms of `𝔸` preserve
-the trace). The clause "all these matrices lie in `H₃(ℂ_u)`" is not used and not assumed. -/
+the trace). The sentence "All these matrices lie in the subalgebra `H₃(ℂ_u)`" is not used and not
+assumed. -/
 def FrameProperties.NormalFormOctonion : Prop :=
   ∀ F G : Fin 3 → Glennie.Albert, Glennie.Frame F → Glennie.Frame G →
     (∀ a b, Glennie.inner (F a) (G b) = 1 / 3) →
@@ -125,10 +129,10 @@ def FrameProperties.NormalFormOctonion : Prop :=
       Set.range (fun a => φ.equiv (G a)) = Set.range (fourierFrameU u)
 
 /-- The sentence "the automorphism group of `J_T` is transitive on unbiased pairs, up to labels"
-in the proof of the recognition of systems with 52 positive shares (step *Normalizing a quartet*): any ordered pair of unbiased frames
-of `J_T` is carried by a trace-preserving automorphism to the eigenframes of `ι₀(Z) = ι₀(D_{(0,1)})`
-and `ι₀(X) = ι₀(D_{(1,0)})`, as sets. The paper derives it from the unbiased-pair and slot normal forms (i) and the
-transitivity of `Aut(𝕆)` on unit imaginary octonions. -/
+in the proof of Theorem 5.4 of the companion (step *Normalizing a quartet*): any ordered pair of
+unbiased frames of `J_T` is carried by a trace-preserving automorphism to the eigenframes of
+`ι₀(Z) = ι₀(D_{(0,1)})` and `ι₀(X) = ι₀(D_{(1,0)})`, as sets. The companion derives it from Lemma
+4.4(i) of the paper and the transitivity of `Aut(𝕆)` on unit imaginary octonions. -/
 def OrbitHypotheses.PairNormalization : Prop :=
   ∀ P Q : ZMod 3 → CompactTits, IsTitsFrame P → IsTitsFrame Q →
     (∀ a b, CompactTits.trace (CompactTits.product (P a) (Q b)) = 1 / 3) →

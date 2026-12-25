@@ -7,7 +7,8 @@ public import ThirteenPlanes.Weyl
 
 set_option backward.privateInPublic true
 
-/-! The marked signed three-plane share and the concrete energy test fields. -/
+/-! The equal split of three chosen planes of the graded model, and the vectors on which the
+normalized energy is tested. -/
 
 open scoped RealInnerProductSpace InnerProductSpace BigOperators
 
@@ -17,13 +18,13 @@ noncomputable section
 
 local notation "d" => signedEqualCubic
 
-/-- The standard-basis corner has grade `(0,1,0)` and representative coordinate `1`. -/
+/-- The plane of the standard-basis frame element, of grade `(0,1,0)`. -/
 def signedMarkedPlaneOne : SignedPlaneIndex := ⟨⟨![0, 1, 0], by decide⟩, by decide⟩
 
-/-- The flat corner has grade `(1,0,0)` and representative coordinate `1`. -/
+/-- The plane of the Fourier frame element, of grade `(1,0,0)`. -/
 def signedMarkedPlaneTwo : SignedPlaneIndex := ⟨⟨![1, 0, 0], by decide⟩, by decide⟩
 
-/-- The third corner has grade `(1,1,0)` and representative coordinate `chargeRoot`. -/
+/-- The plane of the third frame element, of grade `(1,1,0)`. -/
 def signedMarkedPlaneThree : SignedPlaneIndex := ⟨⟨![1, 1, 0], by decide⟩, by decide⟩
 
 def signedMarkedCornerOne : SignedField := signedPlaneInclusion signedMarkedPlaneOne 1
@@ -32,7 +33,8 @@ def signedMarkedCornerTwo : SignedField := signedPlaneInclusion signedMarkedPlan
 
 def signedMarkedCornerThree : SignedField := signedPlaneInclusion signedMarkedPlaneThree chargeRoot
 
-/-- The signed raw corners corresponding to `3qᵢ-I` under the marked Weyl-line identification. -/
+/-- The sum of three vectors of the graded model corresponding to the centered projections
+`3qᵢ - I`, with coordinates `1`, `1` and `chargeRoot` in the three planes above. -/
 def signedMarkedCornerTriple : SignedField :=
   signedMarkedCornerOne + signedMarkedCornerTwo + signedMarkedCornerThree
 
@@ -121,7 +123,7 @@ private theorem signedCubic_apply_triple_sum (h : SymmetricCubic SignedField) (x
     h.apply_swap₂₃ _ y x, h.apply_swap₂₃ _ z x, h.apply_swap₂₃ _ z y]
   ring
 
-/-- The signed raw three-corner sum has cubic value 27. -/
+/-- The sum of the three centered projections has cubic value 27. -/
 theorem signedMarkedCornerTriple_cubic :
     signedEqualCubic.apply signedMarkedCornerTriple signedMarkedCornerTriple signedMarkedCornerTriple = 27 := by
   have hmixed := signedMarked_mixed_cubic
@@ -172,7 +174,8 @@ private theorem signedMarkedCornerTriple_diagonalSquare :
   exact squareMap_sum_three_fixed signedDiagonalCubic signedMarkedCornerOne signedMarkedCornerTwo
     signedMarkedCornerThree h₁ h₂ h₃ h₁₂ h₁₃ h₂₃
 
-/-- The signed marked three-plane share has the normalized homogeneous energy from Proposition 3.1. -/
+/-- The equal split of the three chosen planes has the normalized energy `(a² + ab + b²)/3`, a case
+of equation (7.3) in Theorem 7.5 of the companion. -/
 theorem signedMarkedThree_energy (law : HasSquareLaw d) (a b : ℝ) :
     unitEnergy (coupling signedPair (a, b)) signedMarkedThree = (a^2 + a*b + b^2) / 3 := by
   have hs : ((Real.sqrt 18)⁻¹)^2 = (1 / 18 : ℝ) := by
@@ -196,7 +199,8 @@ theorem signedMarkedThree_energy (law : HasSquareLaw d) (a b : ℝ) :
   rw [signedEnergy_expand, hDn, hdn, hin]
   ring
 
-/-- The actual signed single-, two-, and marked three-plane fields supply the energy contract. -/
+/-- The three chosen unit vectors, in one, two and three planes, have normalized energies `a²`,
+`(a² + b²)/2` and `(a² + ab + b²)/3`. -/
 theorem signedEnergyTests (law : HasSquareLaw d) :
     EnergyTests signedPair signedMarkedOne signedMarkedTwo signedMarkedThree := by
   have hx : signedMarkedOne ∈ signedPlane signedMarkedPlaneOne :=

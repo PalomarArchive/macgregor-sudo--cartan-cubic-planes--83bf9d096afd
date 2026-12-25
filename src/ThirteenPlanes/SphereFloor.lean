@@ -6,16 +6,15 @@ public import ThirteenPlanes.Quartic
 @[expose] public section
 
 /-!
-# The floor identity for the A-function
+# The identity for `A - A*`, with `A*` the lower bound of the A-function
 
 For a real symmetric cubic `κ` in `N ≥ 1` variables with vanishing trace vector and scalar double
 contraction, with `x = ⟨κ, κ⟩`, `x* = N(N+2)/(N+10)` and `A* = -x*/8`,
 
   `A(κ) - A* = (N+10)/(8N(N+2)) (x - x*)² + 2N(N+2)(N+4)(N+6) Var(U_κ)`,
 
-where `U_κ(φ) = ‖Q_κ(φ)‖²/8` and `Var` is the variance over the unit sphere with the uniform
-probability measure.
--/
+where `U_κ(φ) = ‖Q_κ(φ)‖²/8` is the potential and `Var` is the variance over the unit sphere with
+the uniform probability measure. -/
 
 open scoped RealInnerProductSpace BigOperators
 
@@ -29,7 +28,8 @@ namespace SymmetricCubic
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (e : OrthonormalBasis ι ℝ V)
 
-/-- `|S|² = 3 tr M² + 6 P` for the symmetrized quartic array `S` of a cubic (proved in the quartic
+/-- `|S|² = 3 tr M² + 6 P` for the symmetrized quartic array `S` of a cubic, with
+`M` the double contraction and `P` the tetrahedral contraction of the cubic (proved in the quartic
 toolkit, `ThirteenPlanes.Quartic`). -/
 theorem sum_sq_symmetrizedArray (h : SymmetricCubic V) :
     ∑ a, ∑ b, ∑ c, ∑ d, h.symmetrizedArray e a b c d ^ 2 =
@@ -40,7 +40,7 @@ end SymmetricCubic
 
 open SymmetricCubic
 
-/-- **Floor identity.**  For a trace-free real symmetric cubic with scalar double contraction,
+/-- **Identity for `A - A*`.**  For a harmonic real symmetric cubic with scalar double contraction,
 `A(κ) - A* = (N+10)/(8N(N+2)) (x - x*)² + 2N(N+2)(N+4)(N+6) Var(U_κ)`, with `x = ⟨κ,κ⟩`,
 `x* = N(N+2)/(N+10)`, `A* = -x*/8` and `U_κ = ‖Q_κ‖²/8`. -/
 theorem aFunction_floor_identity [Nontrivial V] (κ : SymmetricCubic V) (hv : κ.TraceFree)

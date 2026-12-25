@@ -5,7 +5,7 @@ public import ThirteenPlanes.Quaternionic.CapacityCorollaries
 
 @[expose] public section
 
-/-! The exact number of closed planes in a round orthogonal decomposition. -/
+/-! The exact number of planes in an orthogonal decomposition into planes of an eikonal cubic. -/
 
 open scoped InnerProductSpace
 
@@ -16,8 +16,8 @@ open RoundCubics
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 variable {ι : Type*} [Fintype ι] {h : SymmetricCubic V} {c : ℝ} {planes : PlaneDecomposition V ι}
 
-/-- Theorem count, at arbitrary positive strength. The seven-plane branch
-would give seven actual orthogonal closed quaternionic trace planes. -/
+/-- Theorem 3.9 of the paper, for any eikonal constant. The seven-plane case
+would give seven pairwise orthogonal planes of traceless quaternionic Hermitian matrices. -/
 theorem planeCount_one_four_thirteen (round : IsRound h c) (closed : IsClosedPlaneSystem h planes)
     (hm : 1 ≤ Fintype.card ι) : Fintype.card ι = 1 ∨ Fintype.card ι = 4 ∨ Fintype.card ι = 13 := by
   rcases planeCount_one_four_seven_thirteen round closed hm with h | h | hseven | h

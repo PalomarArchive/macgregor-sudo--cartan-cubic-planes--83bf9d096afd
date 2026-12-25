@@ -15,7 +15,7 @@ noncomputable section
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The normalized square identity of the equal-strength interaction. -/
+/-- The eikonal condition with eikonal constant 1/6. -/
 def HasSquareLaw (h : SymmetricCubic V) : Prop :=
   ∀ x : V, ‖h.squareMap x‖ ^ 2 = ‖x‖ ^ 4 / 6
 
@@ -43,7 +43,7 @@ private theorem polarizeFirst {h : SymmetricCubic V} (law : HasSquareLaw h) (w x
     real_inner_comm w x, real_inner_comm (h.L w y) (h.L x y)] at hp
   linear_combination (hp - law.pair w y - law.pair x y) / 2
 
-/-- The symmetric four-linear form determined by the square law. -/
+/-- The symmetric four-linear form determined by this eikonal condition. -/
 theorem polarized {h : SymmetricCubic V} (law : HasSquareLaw h) (w x y z : V) :
     ⟪h.L w x, h.L y z⟫ + ⟪h.L w y, h.L x z⟫ + ⟪h.L w z, h.L x y⟫ =
       (⟪w, x⟫ * ⟪y, z⟫ + ⟪w, y⟫ * ⟪x, z⟫ + ⟪w, z⟫ * ⟪x, y⟫) / 6 := by
@@ -54,18 +54,20 @@ theorem polarized {h : SymmetricCubic V} (law : HasSquareLaw h) (w x y z : V) :
 
 end HasSquareLaw
 
-/-- Six times the squared norm of the metric-raised cubic square. -/
+/-- The normalized energy for eikonal constant 1/6: six times the squared norm of the square of `x`
+in the cubic product. -/
 def unitEnergy (h : SymmetricCubic V) (x : V) : ℝ :=
   6 * ‖h.squareMap x‖ ^ 2
 
-/-- The two trace contractions on the homogeneous coupling family. -/
+/-- The double contraction and the triangle contraction on the pencil. -/
 structure HasContractionLaws [FiniteDimensional ℝ V] (P : CubicPair V) (lam : ℝ) : Prop where
   double : ∀ u : ℝ × ℝ,
     (coupling P u).doubleContraction = familyM lam u • (LinearMap.id : V →ₗ[ℝ] V)
   triangle : ∀ u : ℝ × ℝ,
     (coupling P u).triangleContraction = coupling P (familyP lam u, familyQ lam u)
 
-/-- Three marked unit fields and the equal-strength square law. -/
+/-- Three unit vectors with the stated normalized energies, and the eikonal condition at ratio one.
+-/
 structure EnergyTests (P : CubicPair V) (n₁ n₂ n₃ : V) : Prop where
   unit₁ : ‖n₁‖ = 1
   unit₂ : ‖n₂‖ = 1
@@ -75,7 +77,7 @@ structure EnergyTests (P : CubicPair V) (n₁ n₂ n₃ : V) : Prop where
   energy₃ : ∀ u : ℝ × ℝ, unitEnergy (coupling P u) n₃ = (u.1 ^ 2 + u.1 * u.2 + u.2 ^ 2) / 3
   squareLaw : HasSquareLaw (interactionCubic P 1)
 
-/-- An indexed exhaustive orthogonal sum of real two-planes. -/
+/-- An indexed orthogonal decomposition of the space into two-dimensional subspaces. -/
 structure PlaneDecomposition (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (ι : Type*) where
   plane : ι → Submodule ℝ V
@@ -100,7 +102,8 @@ def PlaneDecomposition.restriction {ι : Type*} (planes : PlaneDecomposition V �
     (planes.restriction i h).apply x y z = h.apply x y z :=
   SymmetricCubic.pullback_apply h _ x y z
 
-/-- A cubic whose diagonal part is assembled from its traceless plane restrictions. -/
+/-- The diagonal part is the sum of the restrictions to the planes, these are harmonic, and the
+cubic vanishes on two arguments in a plane and one orthogonal to it. -/
 structure HasPlaneData {ι : Type*} [Fintype ι] (P : CubicPair V)
     (planes : PlaneDecomposition V ι) : Prop where
   diagonal_eq : P.diagonalCubic = ∑ i, (interactionCubic P 1).pullback (planes.proj i)

@@ -9,7 +9,8 @@ public import NativeRecoveredCoordinates
 
 set_option backward.privateInPublic true
 
-/-! The literal Albert rotation used for compression to a second real block. -/
+/-! The infinitesimal rotation of the Albert algebra that is compressed to a second closed subspace
+carrying Cartan's real cubic. -/
 
 open scoped RealInnerProductSpace
 
@@ -19,7 +20,7 @@ open AlbertSequential AlbertSequential.NativeAnalysis
 
 noncomputable section
 
-/-- Recover the native matrix coordinates from the Hilbert trace carrier. -/
+/-- The matrix coordinates of a traceless element of the Albert algebra. -/
 def nativeCoordinates : NativeTraceless →ₗ[ℝ] Albert :=
   recoveredCoordinateEquiv.symm.toLinearMap.comp Glennie.traceLinear.ker.subtype
 
@@ -70,7 +71,7 @@ private theorem fullRotation_skew (x y : Glennie.Albert) :
 private theorem fullRotation_trace_zero (x : Glennie.Albert) : Glennie.trace (fullRotation x) = 0 := by
   rw [← nativeInner_one_right, fullRotation_skew, fullRotation_unit, Glennie.inner_zero_right, neg_zero]
 
-/-- The infinitesimal first-two-coordinate rotation on the actual traceless Albert space. -/
+/-- The infinitesimal first-two-coordinate rotation on the traceless Albert space. -/
 def nativeRotation : Module.End ℝ NativeTraceless :=
   (fullRotation.comp Glennie.traceLinear.ker.subtype).codRestrict _
     (fun x => fullRotation_trace_zero x.val)
@@ -118,8 +119,8 @@ private theorem rawSlot12 (x : Albert) :
     octonionMul (octonionConj octOne) (x.2 1) + octonionMul (octonionConj (x.2 0)) 0) = _
   simp [octOne, octonionConj_scalar, octonionMul_scalar_left, octonionMul_zero_right]
 
-/-- On the zero-diagonal space the rotation fixes the first slot at zero speed
-and exchanges the two remaining upper slots with opposing unit speeds. -/
+/-- On the zero-diagonal space the rotation sends the first off-diagonal entry to zero and exchanges
+the other two, one of them with a minus sign. -/
 theorem nativeRotation_upper_slots (x : NativeTraceless)
     (hd : ∀ i, (nativeCoordinates x).1 i = 0) :
     (nativeCoordinates (nativeRotation x)).2 0 = 0 ∧

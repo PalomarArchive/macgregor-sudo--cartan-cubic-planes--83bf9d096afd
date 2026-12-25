@@ -7,7 +7,7 @@ public import Mathlib.Algebra.Lie.Prod
 
 @[expose] public section
 
-/-! The quoted compact Lie identifications use the actual second-row commutators. -/
+/-! The quoted compact Lie identifications use the second-row commutators. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -21,7 +21,8 @@ section Associative
 
 variable {A : Type*} [Ring A] [Algebra ℝ A]
 
-/-- Inside a compact operator Lie algebra, self-centralizing commuting spaces are Lie Cartans. -/
+/-- Inside a compact operator Lie algebra, self-centralizing commuting spaces are Cartan
+subalgebras. -/
 theorem isOperatorCartanFor_iff_lieCartan (S : LieSubalgebra ℝ A) [Module.Finite ℝ S]
     (hS : CompactKilling S) (C : LieSubalgebra ℝ S) :
     IsOperatorCartanFor S.toSubmodule.subtype C.toSubmodule ↔ C.IsCartanSubalgebra := by
@@ -64,7 +65,7 @@ def secondRowCompactSU (n : ℕ) : LieSubalgebra ℝ (Matrix (Fin n) (Fin n) ℂ
 
 variable {J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℝ J]
 
-/-- The actual second-row operators are closed under commutators and have compact Killing form.
+/-- The second-row operators are closed under commutators and have compact Killing form.
 These are the real operator and compactness clauses of the quoted identification. -/
 structure SecondRowCompactRealization (M : TraceJordanData J)
     (K : Submodule ℝ (SkewOperator J)) where
@@ -97,7 +98,7 @@ namespace SecondRowCompactRealization
 variable {M : TraceJordanData J} {K : Submodule ℝ (SkewOperator J)}
   (H : SecondRowCompactRealization M K)
 
-/-- The linear map identifies the same literal operators with their Lie-algebra carrier. -/
+/-- The linear identification of the second-row space with the same operators as a Lie algebra. -/
 def coordinates : secondRowSpace M K ≃ₗ[ℝ] H.operators :=
   LinearEquiv.ofEq _ _ H.carrier_eq.symm
 
@@ -111,7 +112,7 @@ def theta : H.operators ≃ₗ[ℝ] H.operators :=
     H.theta (H.coordinates X) = H.coordinates (secondRowTheta M K X) := by
   simp only [theta, LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply]
 
-/-- The commutative extension as a Lie subalgebra carrying the literal operator bracket. -/
+/-- The commutative extension as a Lie subalgebra carrying the operator bracket. -/
 def liftCartan (T : Submodule ℝ K) {rank : ℕ} (h : SecondRowCartanExtension M K T rank) :
     LieSubalgebra ℝ H.operators where
   toSubmodule := (secondRowPieceInSpace M T).map H.coordinates.toLinearMap
@@ -127,8 +128,8 @@ def liftCartan (T : Submodule ℝ K) {rank : ℕ} (h : SecondRowCartanExtension 
 
 variable [FiniteDimensional ℝ J]
 
-/-- Pulling back a Cartan in the quoted compact Lie algebra gives exactly the intrinsic
-maximal commuting subspace of the same complex operators. -/
+/-- Under pull-back, the Cartan subalgebras of the quoted compact Lie algebra are exactly the
+maximal commuting subspaces of the same complex operators. -/
 theorem operatorCartan_iff (C : LieSubalgebra ℝ H.operators) :
     IsSecondRowOperatorCartan M K (C.toSubmodule.comap H.coordinates.toLinearMap) ↔
       C.IsCartanSubalgebra := by
@@ -158,8 +159,8 @@ theorem operatorCartan_iff (C : LieSubalgebra ℝ H.operators) :
       rintro ⟨Y, hY⟩
       exact ((h (H.coordinates x)).mpr hx) ⟨H.coordinates Y, hY⟩
 
-/-- The lifted Lie Cartan is stable by conjugation, has dimension `rank + 2`, and is the
-unique Lie Cartan containing the original real Cartan. -/
+/-- The lifted Cartan subalgebra is stable by conjugation, has dimension `rank + 2`, and is the
+unique Cartan subalgebra containing the original real one. -/
 theorem liftCartan_spec (T : Submodule ℝ K) {rank : ℕ} (h : SecondRowCartanExtension M K T rank) :
     (H.liftCartan T h).IsCartanSubalgebra ∧
     Module.finrank ℝ (H.liftCartan T h) = rank + 2 ∧
@@ -191,8 +192,8 @@ theorem liftCartan_spec (T : Submodule ℝ K) {rank : ℕ} (h : SecondRowCartanE
     apply LieSubalgebra.toSubmodule_injective
     rw [he, ← hp, Submodule.map_comap_eq_of_surjective H.coordinates.surjective]
 
-/-- The common dimension of any compact Lie Cartans follows from that of a constructed lift.
-The uniformity premise is the equal-dimension consequence of compact Cartan conjugacy. -/
+/-- The common dimension of all Cartan subalgebras follows from that of a constructed lift.
+The uniformity premise is the equal-dimension consequence of the conjugacy of Cartan subalgebras. -/
 theorem ambient_rank_of_conjugacy
     (uniform : ∀ C D : LieSubalgebra ℝ H.operators, C.IsCartanSubalgebra →
       D.IsCartanSubalgebra → Module.finrank ℝ C = Module.finrank ℝ D)

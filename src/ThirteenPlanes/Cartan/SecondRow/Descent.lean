@@ -161,7 +161,7 @@ theorem secondRowRealIntersection_commutes (C : Submodule ℝ (secondRowSpace M 
 
 omit [FiniteDimensional ℝ J] in
 /-- Every maximal abelian stable summand is the lift of its real intersection if the
-centralizer of that real Cartan is precisely the abelian second-row piece. -/
+centralizer of that real Cartan subalgebra is precisely the abelian second-row summand. -/
 theorem secondRowRealIntersection_lift (C : Submodule ℝ (secondRowSpace M K))
     (comm : ∀ X Y : C, Commute X.val.val Y.val.val)
     (maximal : ∀ B : Submodule ℝ (secondRowSpace M K), C ≤ B →
@@ -176,7 +176,8 @@ theorem secondRowRealIntersection_lift (C : Submodule ℝ (secondRowSpace M K))
   subst T
   exact fun H => H.property
 
-/-- Maximality among commutative real subspaces is the compact Cartan criterion. -/
+/-- Maximality among commutative real subspaces, the criterion for a Cartan subalgebra of a compact
+Lie algebra. -/
 def MaximalCommutativeSubspace {α : Type*} [LE α] (comm : α → Prop) (S : α) : Prop :=
   comm S ∧ ∀ U, S ≤ U → comm U → S = U
 
@@ -186,12 +187,13 @@ def RealOperatorCommutative (T : Submodule ℝ K) : Prop :=
 def SecondRowOperatorCommutative (C : Submodule ℝ (secondRowSpace M K)) : Prop :=
   ∀ X Y : C, Commute X.val.val Y.val.val
 
-/-- A splitting of the real algebra by represented compact Cartans. -/
+/-- A splitting of the real algebra into represented Cartan subalgebras. -/
 structure RealOperatorCartanOD {ι : Type*} [DecidableEq ι] (T : ι → Submodule ℝ K) : Prop where
   orthogonalSplit : OrthogonalSplit T
   cartan : ∀ i, MaximalCommutativeSubspace (RealOperatorCommutative K) (T i)
 
-/-- Trace-orthogonal decomposition of the full second row by individually invariant Cartans. -/
+/-- Trace-orthogonal decomposition of the full second row into individually invariant Cartan
+subalgebras. -/
 structure StableSecondRowCartanOD {ι : Type*} (C : ι → Submodule ℝ (secondRowSpace M K)) : Prop where
   cartan : ∀ i, MaximalCommutativeSubspace (SecondRowOperatorCommutative M K) (C i)
   stable : ∀ i, (C i).map (secondRowTheta M K).toLinearMap = C i
@@ -200,8 +202,9 @@ structure StableSecondRowCartanOD {ι : Type*} (C : ι → Submodule ℝ (second
   orthogonal : ∀ i j, i ≠ j → ∀ X ∈ C i, ∀ Y ∈ C j, complexTraceForm X.val Y.val = 0
 
 set_option maxHeartbeats 800000 in
-/-- The extension and its inverse on the actual second-row coordinates. The inputs are
-the rank of the real Cartans, their computed centralizers, and the forward trace splitting. -/
+/-- The extension and its inverse on the second-row coordinates. The inputs are
+the rank of the real Cartan subalgebras, their computed centralizers, and the forward trace
+splitting. -/
 theorem secondRowCartanOD_equivalence {m rank : ℕ} (dimension : Module.finrank ℝ K = m * rank)
     (realRank : ∀ T, MaximalCommutativeSubspace (RealOperatorCommutative K) T →
       Module.finrank ℝ T = rank)

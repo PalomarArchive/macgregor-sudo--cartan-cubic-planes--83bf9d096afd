@@ -6,7 +6,7 @@ public import ThirteenPlanes.FiniteGroup.Lifts
 
 set_option backward.privateInPublic true
 
-/-! The special linear group of the ternary charges is transitive on nonzero charges and on ordered
+/-! The special linear group of `(ℤ/3)³` is transitive on nonzero grades and on ordered
 independent pairs. -/
 
 open Matrix
@@ -71,7 +71,7 @@ theorem sl_transitive_pairs {x y x' y' : Charge} (h : ¬ dependentGrades x y)
   · rw [SpecialLinearGroup.coe_mul, ← Matrix.mulVec_mulVec, ← hB0, mulVec_inv_mulVec, hC0]
   · rw [SpecialLinearGroup.coe_mul, ← Matrix.mulVec_mulVec, ← hB1, mulVec_inv_mulVec, hC1]
 
-/-- Transitivity on nonzero charges. -/
+/-- Transitivity on nonzero grades. -/
 theorem sl_transitive {x x' : Charge} (hx : x ≠ 0) (hx' : x' ≠ 0) :
     ∃ A : SpecialLinearGroup (Fin 3) (ZMod 3), (A : ChargeMatrix) *ᵥ x = x' := by
   obtain ⟨y, hy⟩ := exists_independent x hx

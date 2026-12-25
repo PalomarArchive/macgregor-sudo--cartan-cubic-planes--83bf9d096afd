@@ -8,10 +8,10 @@ public import Mathlib.Tactic.Linarith
 @[expose] public section
 
 /-!
-# Exact real radicals for the native sharp quaternionic triple
+# Exact real radicals for the attaining quaternionic triple
 
-These are scalar identities for the explicit source witness, not a substitute
-for constructing and checking its actual quaternionic orthonormal bases.
+These are scalar identities for the explicit triple, not a substitute
+for constructing and checking its quaternionic orthonormal bases.
 -/
 
 noncomputable section

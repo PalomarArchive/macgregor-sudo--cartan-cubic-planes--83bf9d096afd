@@ -7,7 +7,7 @@ public import ThirteenPlanes.AlbertGrading.Recut.Recut
 
 set_option backward.privateInPublic true
 
-/-! Coordinate transport for line rotations in the complexified Albert algebra. -/
+/-! Coordinate transport for rotated systems in the complexified Albert algebra. -/
 
 namespace ThirteenPlanes.AlbertGrading
 
@@ -90,7 +90,8 @@ private theorem lineAlgebraOf_eq (ρ : Recut.TernaryAction) (l : SignedPlaneInde
     Recut.lineAlgebraOf ρ l = Grading.lineAlgebraOf ρ l := by
   simp only [Recut.lineAlgebraOf, Grading.lineAlgebraOf, gradedPlaneJ_eq]
 
-/-- The five graded facts used by the rotated-system proof on its original carrier. -/
+/-- The five facts on the graded system, on the space `Recut.JC` where the proof for rotated systems
+uses them. -/
 theorem nativeGradedFacts : Recut.GradingData.GradedFacts := by
   intro ρ hρ
   have hg := grading_of_recut ρ hρ
@@ -110,7 +111,7 @@ theorem nativeGradedFacts : Recut.GradingData.GradedFacts := by
   · intro l
     simpa only [lineAlgebraOf_eq] using (fifth l).1
 
-/-- The rotated-system result with the five graded facts discharged. -/
+/-- Proposition 5.5 of the companion, with the five facts on the graded system proved. -/
 theorem lineRotatedPlaneSystems : Recut.Statements.OtherSystems := Recut.otherSystems nativeGradedFacts
 
 end

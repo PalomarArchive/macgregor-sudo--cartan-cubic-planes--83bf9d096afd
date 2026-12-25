@@ -7,7 +7,7 @@ public import ThirteenPlanes.Quaternionic.Quartic
 
 set_option backward.privateInPublic true
 
-/-! The standard rank-three torus on skew-Hermitian quaternionic matrices. -/
+/-! The standard rank-three Cartan subalgebra of skew-Hermitian quaternionic matrices. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -81,7 +81,7 @@ private theorem conjugates_into_diagonal (S : Submodule ℝ QMat) (hs : ∀ A �
   exact ⟨a,ha.symm⟩
 
 /-- Every commuting rank-three real space of skew-Hermitian quaternionic matrices
-is conjugate to the full standard diagonal torus. -/
+is conjugate to the full standard diagonal Cartan subalgebra. -/
 theorem quaternionicRankThree_conjugateStandard (S : Submodule ℝ QMat)
     (hs : ∀ A ∈ S, Aᴴ = -A) (hc : ∀ A ∈ S, ∀ B ∈ S, Commute A B)
     (hd : Module.finrank ℝ S = 3) :

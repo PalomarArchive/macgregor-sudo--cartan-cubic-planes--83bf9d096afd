@@ -7,9 +7,10 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 set_option backward.privateInPublic true
 
-/-! The relative variance of the field energy on the coupling plane as a rational function.
+/-! The relative variance of the potential on the pencil as a rational function.
 
-With `W = a² + 3 lam b²` (`weightedStrength`) and `n` the number of fields,
+With `W = a² + 3 lam b²` (`weightedStrength`) and `n` the real dimension (8 or 26; the number of
+fields is 4 or 13),
 
   `D(a, b) = (2(n-2) W² + 6(n+2) lam b³ (3(1-lam) b - 4a)) / ((n+4)(n+6) W²)`.
 
@@ -23,16 +24,16 @@ namespace ThirteenPlanes
 
 noncomputable section
 
-/-- Numerator of the relative variance of the field energy on the coupling plane. -/
+/-- Numerator of the relative variance of the potential on the pencil. -/
 def anisotropyNum (n lam : ℝ) (u : ℝ × ℝ) : ℝ :=
   2 * (n - 2) * weightedStrength lam u.1 u.2 ^ 2 +
     6 * (n + 2) * lam * (u.2 ^ 3 * (3 * (1 - lam) * u.2 - 4 * u.1))
 
-/-- Denominator of the relative variance of the field energy on the coupling plane. -/
+/-- Denominator of the relative variance of the potential on the pencil. -/
 def anisotropyDen (n lam : ℝ) (u : ℝ × ℝ) : ℝ :=
   (n + 4) * (n + 6) * weightedStrength lam u.1 u.2 ^ 2
 
-/-- The relative variance of the field energy of `a D + b C` as a rational function of `(a, b)`. -/
+/-- The relative variance of the potential of `a D + b C` as a rational function of `(a, b)`. -/
 def anisotropyRational (n lam : ℝ) (u : ℝ × ℝ) : ℝ :=
   anisotropyNum n lam u / anisotropyDen n lam u
 

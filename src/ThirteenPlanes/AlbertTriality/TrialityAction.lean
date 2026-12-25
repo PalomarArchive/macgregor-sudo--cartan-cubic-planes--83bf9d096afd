@@ -7,13 +7,13 @@ public import Mathlib.LinearAlgebra.Determinant
 @[expose] public section
 
 /-!
-# Related octonion maps in the cyclic Albert slots
+# Related octonion maps on the off-diagonal entries of the Albert algebra
 
-Yokota's slots in §2.1 carry the entries (23), (31), and (12), in one-based
-indices. In the upper-triangular native carrier these are `o12`,
+Yokota's order of the off-diagonal entries in §2.1 is (23), (31), (12), in one-based
+indices. In the upper-triangular coordinates of `Albert` these are `o12`,
 `octConj o02`, and `o01`. The product condition in §1.16 and Theorem 2.7.1
-conjugates the third slot map. A plain related triple consequently acts on
-the cyclic slots by `g₁`, `g₂`, and `octConjMap g₃`.
+conjugates the third map. A plain related triple consequently acts on
+these entries, in this order, by `g₁`, `g₂`, and `octConjMap g₃`.
 -/
 
 namespace ThirteenPlanes.AlbertTriality
@@ -30,7 +30,7 @@ def OctOrtho (g : OctEquiv) : Prop :=
 def Related (g₁ g₂ g₃ : OctEquiv) : Prop :=
   ∀ x y, octMul (g₁ x) (g₂ y) = g₃ (octMul x y)
 
-/-- Conjugation of a linear map by native octonion conjugation. -/
+/-- Conjugation of a linear map by octonion conjugation. -/
 def octConjMap (g : OctEquiv) : OctEquiv :=
   octConjEquiv.trans (g.trans octConjEquiv)
 
@@ -56,7 +56,7 @@ theorem octConjMap_det (g : OctEquiv) :
   rw [hsymm, LinearEquiv.trans_assoc] at h
   simpa only [LinearEquiv.coe_det, octConjMap] using (congrArg (fun u : ℝˣ => (u : ℝ)) h)
 
-/-- Cyclically permute the maps in the Yokota slot convention, then express
+/-- Cyclically permute the maps in Yokota's order of the entries, then express
 the resulting product identity in the plain related-triple convention. -/
 def cyclicRelated (g : OctRelatedTriple) : OctRelatedTriple where
   A := octConjMap g.C
@@ -69,7 +69,7 @@ def cyclicRelated (g : OctRelatedTriple) : OctRelatedTriple where
     have h := congrArg octConj (g.cross12 y (octConj x))
     simpa only [octConjMap_apply, octConj_mul, octConj_conj] using h
 
-/-- The native Jordan automorphism for a related triple in the cyclic slot convention. -/
+/-- The Jordan automorphism for a related triple, with the off-diagonal entries in cyclic order. -/
 def relatedToCompactAuto (g₁ g₂ g₃ : OctEquiv) (h₁ : OctOrtho g₁)
     (h₂ : OctOrtho g₂) (h₃ : OctOrtho g₃) (h : Related g₁ g₂ g₃) :
     CompactAutomorphism :=
@@ -87,7 +87,7 @@ theorem relatedToCompactAuto_fixes_frame (g₁ g₂ g₃ : OctEquiv) (h₁ : Oct
   rw [relatedToCompactAuto_apply]
   fin_cases i <;> simp [standardFrame, -octConjMap_apply]
 
-/-- The direct action is realized by the three identity maps. -/
+/-- The three identity maps form a related triple. -/
 theorem related_identity :
     Related (LinearEquiv.refl ℝ Octonion) (LinearEquiv.refl ℝ Octonion)
       (LinearEquiv.refl ℝ Octonion) := fun _ _ => rfl

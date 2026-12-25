@@ -8,9 +8,10 @@ public import ThirteenPlanes.FiniteGroup.CodeLifts
 
 set_option backward.privateInPublic true
 
-/-! Real trilinear forms invariant under the finite code group are combinations of the diagonal and
-mixing cubics: the charges force zero-sum support, and the special linear group is transitive on the
-two orbits of zero-sum triples of nonzero grades. -/
+/-! Real trilinear forms invariant under the finite code group (the lifted relabellings of
+`FiniteGroup/CodeLifts.lean`) are combinations of the diagonal part and the mixed part of the cubic:
+invariance under the phase maps forces zero-sum support, and the special linear group is transitive
+on the two orbits of zero-sum triples of nonzero grades. -/
 
 open Matrix
 open scoped BigOperators
@@ -25,8 +26,8 @@ open SignedStabilizer
 
 local notation "z" => signedCoordinates
 
-/-- Invariance of a real trilinear form under every lift of a determinant-one relabeling that
-preserves the equal-strength cubic. -/
+/-- Invariance of a real trilinear form under every lift of a determinant-one relabelling that
+preserves the eikonal cubic. -/
 def IsCodeInvariant (f : SignedField →ₗ[ℝ] SignedField →ₗ[ℝ] SignedField →ₗ[ℝ] ℝ) : Prop :=
   ∀ (A : SpecialLinearGroup (Fin 3) (ZMod 3)) (F : Charge → ZMod 3) (hF : IsOddPhase F),
     (codeRelabeling A F hF).PreservesCubic → ∀ X Y W : SignedField,
@@ -61,7 +62,7 @@ private theorem chargePhase_ne_one {a : ZMod 3} (ha : a ≠ 0) : chargePhase a �
   intro h
   exact ha (chargePhase_injective (h.trans chargePhase_zero.symm))
 
-/-- Charge invariance: the table vanishes off zero-sum triples. -/
+/-- Invariance under the phase maps: the table vanishes off zero-sum triples. -/
 private theorem table_support (hf : IsCodeInvariant f) {x y w : NonzeroCharge}
     (hs : x.val + y.val + w.val ≠ 0) : tableOf f x y w = 0 := by
   obtain ⟨k, hk⟩ : ∃ k, (x.val + y.val + w.val) k ≠ 0 := by
@@ -103,8 +104,8 @@ private theorem e01_independent : ¬ dependentGrades e0.val e1.val := by
 private theorem e012_sum : e0.val + e1.val + e2.val = 0 := by
   unfold e0 e1 e2; decide
 
-/-- The table of a code-invariant trilinear form is a combination of the diagonal and coupling
-tables. -/
+/-- The table of a code-invariant trilinear form is a combination of the coefficient
+tables of the diagonal part and of the eikonal cubic. -/
 private theorem table_formula (hf : IsCodeInvariant f) (i j k : NonzeroCharge) :
     tableOf f i j k =
       (tableOf f e0 e0 e0 / 3 - tableOf f e0 e1 e2 / signedCoefficient e0 e1 e2) *
@@ -202,8 +203,8 @@ private theorem mixing_apply (X Y W : SignedField) :
   rw [e] at this
   linarith
 
-/-- A real trilinear form on the signed carrier invariant under the code group is a real combination
-of the diagonal and mixing cubics. -/
+/-- A real trilinear form on the graded model invariant under the code group is a real combination
+of the diagonal part and the mixed part. -/
 theorem codeInvariant_trilinear (hf : IsCodeInvariant f) :
     ∃ a b : ℝ, ∀ X Y W : SignedField,
       f X Y W = a * signedPair.diagonalCubic.apply X Y W + b * signedPair.mixingCubic.apply X Y W := by
@@ -220,12 +221,12 @@ theorem codeInvariant_trilinear (hf : IsCodeInvariant f) :
   rw [hre, mixing_apply]
   ring
 
-/-- The diagonal cubic is code invariant. -/
+/-- The diagonal part is code invariant. -/
 theorem diagonal_isCodeInvariant : IsCodeInvariant signedPair.diagonalCubic.trilinear := by
   intro A F hF _ X Y W
   exact (codeRelabeling A F hF).preserves_diagonal X Y W
 
-/-- The mixing cubic is code invariant. -/
+/-- The mixed part is code invariant. -/
 theorem mixing_isCodeInvariant : IsCodeInvariant signedPair.mixingCubic.trilinear := by
   intro A F hF hp X Y W
   simp only [SymmetricCubic.trilinear_apply, mixing_apply]
@@ -234,7 +235,7 @@ theorem mixing_isCodeInvariant : IsCodeInvariant signedPair.mixingCubic.trilinea
   simp only [signedPair] at this ⊢
   rw [this]
 
-/-- The diagonal and mixing cubics are linearly independent. -/
+/-- The diagonal part and the mixed part are linearly independent. -/
 theorem diagonal_mixing_independent {a b : ℝ}
     (h : ∀ X Y W : SignedField,
       a * signedPair.diagonalCubic.apply X Y W + b * signedPair.mixingCubic.apply X Y W = 0) :
@@ -271,8 +272,8 @@ theorem diagonal_mixing_independent {a b : ℝ}
   have : ((a : ℝ) : ℂ) = 0 := by linear_combination this / 3
   exact_mod_cast this
 
-/-- The code-invariant symmetric cubics are exactly the real combinations of the diagonal and mixing
-cubics. -/
+/-- The code-invariant symmetric cubics are exactly the real combinations of the diagonal part and
+the mixed part. -/
 theorem codeInvariant_cubic_iff (h : SymmetricCubic SignedField) :
     IsCodeInvariant h.trilinear ↔
       ∃ a b : ℝ, h = a • signedPair.diagonalCubic + b • signedPair.mixingCubic := by

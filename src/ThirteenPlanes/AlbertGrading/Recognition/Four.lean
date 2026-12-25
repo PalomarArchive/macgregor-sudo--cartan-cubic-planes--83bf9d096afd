@@ -5,11 +5,12 @@ public import ThirteenPlanes.AlbertGrading.Recognition.Lines
 @[expose] public section
 
 /-!
-# A frame contrast in `span{e, u_{±g}, u_{±h}}`, `g, h` independent
+# A clock element in `span{e, u_{±g}, u_{±h}}`, `g, h` independent
 
-Comparing the coefficients of `u_{±g±h}` in `u ∘ u = σu` shows that the contrast lies in
-`span{e, u_{±g}}` or in `span{e, u_{±h}}`. Used for recognition of systems with 52 positive shares, where the contrasts of the
-two remaining frames of a quartet lie in the complexified product space of the other two.
+Comparing the coefficients of `u_{±g±h}` in `u ∘ u = σu` shows that the clock element lies in
+`span{e, u_{±g}}` or in `span{e, u_{±h}}`. Used for Theorem 5.4 of the companion, where the clock
+elements of the two remaining frames of a quartet lie in the complexified product space of the other
+two. In this file `∘` is the Jordan product, written `•` in the paper.
 -/
 
 open scoped Matrix BigOperators
@@ -25,7 +26,7 @@ section Comb
 
 variable {g h : Charge}
 
-/-- The charge `a g + b h`. -/
+/-- The grade `a g + b h`. -/
 def comb (g h : Charge) (a b : ZMod 3) : Charge := a • g + b • h
 
 theorem comb_add (a b c d : ZMod 3) : comb g h a b + comb g h c d = comb g h (a + c) (b + d) := by
@@ -69,7 +70,7 @@ theorem indep_of_signs (hd : ¬ F3Dependent g h) (s t : ZMod 3) (hs : s ≠ 0) (
 
 end Comb
 
-/-- A frame contrast in `span{e, u_g, u_{-g}, u_h, u_{-h}}` with `g, h` independent lies in
+/-- A clock element in `span{e, u_g, u_{-g}, u_h, u_{-h}}` with `g, h` independent lies in
 `span{e, u_g, u_{-g}}` or in `span{e, u_h, u_{-h}}`. -/
 theorem contrast_four {P : ZMod 3 → CompactTits} (hP : IsTitsFrame P) {g h : Charge}
     (hd : ¬ F3Dependent g h)

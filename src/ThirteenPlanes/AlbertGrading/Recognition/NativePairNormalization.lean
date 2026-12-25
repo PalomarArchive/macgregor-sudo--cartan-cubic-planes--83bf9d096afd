@@ -8,7 +8,7 @@ public import ThirteenPlanes.AlbertGrading.Recognition.Main
 
 set_option backward.privateInPublic true
 
-/-! The checked native pair normalization supplies the hypothesis of the sparsest-system theorem. -/
+/-! The normalization of an unbiased pair, proved here, supplies the hypothesis of `sparsest`. -/
 
 namespace ThirteenPlanes.AlbertGrading
 
@@ -50,7 +50,7 @@ private theorem scaled_omega_neg_one (u : Glennie.Octonion) :
   unfold phaseEntry
   module
 
-/-- The literal upper entries of the two Fourier frames agree with identical outcome labels. -/
+/-- The upper entries of the two Fourier frames agree with identical outcome labels. -/
 theorem nativeFourierFrame_eq_fourierFrameU (u : Glennie.Octonion)
     (hu : Glennie.octRe u = 0) (k : Fin 3) :
     nativeFourierFrame u k = fourierFrameU u k := by
@@ -75,7 +75,8 @@ theorem nativeFourierFrame_eq_fourierFrameU (u : Glennie.Octonion)
       phaseEntry u⟩ : Glennie.Albert) = _
     rw [phaseEntry_conj u hu]
 
-/-- Section 3 pair normalization on the exact diagonal and Fourier frame predicates of Section 5. -/
+/-- The pair normalization of Section 4 of the paper, on the diagonal and Fourier frame predicates
+used for Section 5 of the companion. -/
 theorem nativeNormalFormOctonion : FrameProperties.NormalFormOctonion := by
   intro F G hF hG unbiased
   obtain ⟨φ, u, hu, hn, hP, hQ⟩ := native_normalize_unbiased_pair F G hF hG unbiased

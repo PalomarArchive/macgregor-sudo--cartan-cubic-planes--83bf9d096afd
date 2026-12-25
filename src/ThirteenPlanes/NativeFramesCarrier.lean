@@ -10,9 +10,9 @@ public import NativeNewtonCubic
 
 set_option backward.privateInPublic true
 
-/-! The traceless part of the compact Albert algebra with its raw trace metric.
+/-! The traceless part of the compact Albert algebra with the trace form, without rescaling.
 
-The carrier, trace metric, and characteristic identity are from
+The space, trace form, and characteristic identity are from
 `albert-sequential-measurements` v2.0.0 at commit
 10e5ca8ce341a1cb3a812569d3081005a40007c8
 (`Glennie/Hilbert.lean`, `NativeRecoveredCoordinates.lean`, and

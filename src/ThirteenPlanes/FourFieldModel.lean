@@ -21,7 +21,7 @@ noncomputable section
 
 abbrev Space := FieldSpace 4
 
-/-- The four-field polynomial of the manuscript. -/
+/-- The four-field polynomial, equation (2.5) of the paper. -/
 def polynomial (z : Space) : ℝ :=
   Complex.re ((z 0)^3 + (z 1)^3 + (z 2)^3 + (z 3)^3 - 3 * z 1 * z 2 * z 3 -
     3 * z 0 * (star (z 1) * z 2 + star (z 2) * z 3 + star (z 3) * z 1))
@@ -31,7 +31,7 @@ private def u₁ (z : Space) : ℂ := z 1 + qutritRoot * z 2 + star qutritRoot *
 private def u₂ (z : Space) : ℂ := z 1 + star qutritRoot * z 2 + qutritRoot * z 3
 
 /-- The diagonal entries are twice the real Fourier coordinates of the first field.
-The off-diagonal slots are the three Fourier coordinates of the other fields. -/
+The off-diagonal entries are the three Fourier coordinates of the other fields. -/
 def matrix (z : Space) : ComplexMatrix3 :=
   complexSlotMatrix (2 * (z 0).re) (-(z 0).re + Real.sqrt 3 * (z 0).im)
     (-(z 0).re - Real.sqrt 3 * (z 0).im) (u₀ z) (star (u₁ z)) (u₂ z)
@@ -50,7 +50,7 @@ private theorem norm_sq_field (z : Space) : ‖z‖ ^ 2 = ∑ i : Fin 4, ‖z i�
   rw [← real_inner_self_eq_norm_sq z, PiLp.inner_apply]
   simp only [real_inner_self_eq_norm_sq]
 
-/-- In these coordinates the trace norm is six times the squared field norm. -/
+/-- In these coordinates the squared trace norm is six times the squared norm of `z`. -/
 theorem matrix_norm (z : Space) : tracePairing (matrix z) (matrix z) = 6 * ‖z‖ ^ 2 := by
   rw [matrix, complexSlotMatrix_tracePairing, norm_sq_field, Fin.sum_univ_four]
   simp only [real_inner_self_eq_norm_sq, ← Complex.normSq_eq_norm_sq, Complex.normSq_apply,
@@ -114,7 +114,8 @@ theorem matrixIsometry_toMatrix (z : Space) :
   rw [map_smul]
   rfl
 
-/-- The normalized Cartan tensor in the manuscript's four complex coordinates. -/
+/-- Cartan's complex cubic, rescaled to eikonal constant one, in the paper's four complex
+coordinates. -/
 def tensor : SymmetricCubic Space :=
   (Real.sqrt 6 • matrixEqualCubic).pullback matrixIsometry.toLinearMap
 

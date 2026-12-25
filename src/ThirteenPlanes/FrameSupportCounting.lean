@@ -8,7 +8,7 @@ public import ThirteenPlanes.FrameSupportWeights
 
 set_option backward.privateInPublic true
 
-/-! Appendix support bound from pairwise unbiasedness, from the fixed-pair sum to genuine unordered
+/-! Theorem 5.1(i) of the companion, from the sum over a fixed pair to unordered
 triples. -/
 
 noncomputable section

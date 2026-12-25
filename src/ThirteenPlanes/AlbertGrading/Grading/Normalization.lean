@@ -5,11 +5,12 @@ public import Mathlib.Analysis.Complex.Polynomial.Basic
 
 @[expose] public section
 
-/-! # ternary grading theorem (ii): the normalized element of each nonzero character line
+/-! # Proposition 3.3(ii) of the companion: the normalized element of each nonzero character space
 
-For `0 ≠ x ∈ A_g`, `x ∘ x̄ = λ e` with `3λ = ⟨x, x̄⟩ > 0` and `x ∘ x = κ x̄`; the quartic identity on
-`(x, x, x̄, x̄)` gives `|κ|² = λ`, and `u = t x` with `t³ = 1/(λκ)` is normalized. Two normalized
-elements of `A_g` differ by a cube root of unity. -/
+For `0 ≠ x ∈ A_g`, `x ∘ x̄ = λ e` with `3λ = ⟨x, x̄⟩ > 0` and `x ∘ x = κ x̄`; the quartic identity
+on `(x, x, x̄, x̄)` gives `|κ|² = λ`, and `u = t x` with `t³ = 1/(λκ)` is normalized. Two normalized
+elements of `A_g` differ by a cube root of unity.
+Here `∘` is the Jordan product, written • in the paper. -/
 
 namespace ThirteenPlanes.AlbertGrading.Grading
 

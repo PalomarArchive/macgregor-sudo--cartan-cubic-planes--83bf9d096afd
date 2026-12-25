@@ -9,13 +9,13 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-/-! The scalar one-loop vector field in homogeneous couplings. -/
+/-! The one-loop vector field in the two couplings of the pencil. -/
 
 namespace ThirteenPlanes
 
 noncomputable section
 
-/-- The physical beta-function denominator. -/
+/-- The one-loop denominator `16π²` of the flow equation. -/
 def flowScale : ℝ := 16 * Real.pi ^ 2
 
 theorem flowScale_pos : 0 < flowScale := by
@@ -30,10 +30,11 @@ def familyM (lam : ℝ) (u : ℝ × ℝ) : ℝ := u.1 ^ 2 / 3 + lam * u.2 ^ 2
 /-- The coefficient of the diagonal cubic in the triangle contraction. -/
 def familyP (lam : ℝ) (u : ℝ × ℝ) : ℝ := -lam * u.2 ^ 3 / 2
 
-/-- The coefficient of the mixing cubic in the triangle contraction. -/
+/-- The coefficient of the mixed part in the triangle contraction. -/
 def familyQ (lam : ℝ) (u : ℝ × ℝ) : ℝ := ((1 - lam) * u.2 ^ 3 - u.1 * u.2 ^ 2) / 2
 
-/-- The beta function in physical time `ℓ = log (μ₀ / μ)`, for homogeneous couplings. -/
+/-- The right side of the flow equation in the two couplings, with flow parameter
+`ℓ = log (μ₀ / μ)`: minus the beta function of the companion. -/
 def familyField (lam ε : ℝ) (u : ℝ × ℝ) : ℝ × ℝ :=
   (((8 * Real.pi ^ 2 * ε - 3 * familyM lam u / 2) * u.1 - 2 * familyP lam u) / flowScale,
    ((8 * Real.pi ^ 2 * ε - 3 * familyM lam u / 2) * u.2 - 2 * familyQ lam u) / flowScale)
@@ -72,7 +73,7 @@ theorem familyField_pureMixing (lam ε b : ℝ) :
   simp only [mul_zero, zero_sub, familyP]
   ring
 
-/-- The mixing coordinate has a multiplicative rate, also on its zero line. -/
+/-- The rate of change of `b` is a multiple of `b`, also on the line `b = 0`. -/
 theorem familyField_mixing_factor (lam ε a b : ℝ) :
     (familyField lam ε (a, b)).2 = b *
       ((8 * Real.pi ^ 2 * ε - 3 * familyM lam (a, b) / 2 + a * b - (1 - lam) * b ^ 2) /
@@ -92,7 +93,8 @@ theorem familyField_ray_gap_factor {lam r : ℝ} (hr : (1 - lam + r * lam) * r =
 /-- Shape polynomial in the chart `t = b / a`. -/
 def ratioPolynomial (lam t : ℝ) : ℝ := t ^ 2 * (1 - t) * (1 + lam * t)
 
-/-- Strength coefficient in the chart `a = g`, `b = g * t`. -/
+/-- The coefficient of `a² / flowScale` in the fixed-point equation, in the chart `a = g`,
+`b = g * t`. -/
 def strengthPolynomial (lam t : ℝ) : ℝ := 3 * familyM lam (1, t) + 4 * familyP lam (1, t)
 
 theorem strengthPolynomial_eq (lam t : ℝ) :
@@ -189,7 +191,7 @@ theorem ratioPolynomial_eq_zero_iff {lam t : ℝ} (hlam : lam ≠ 0) :
   rw [ratioPolynomial, mul_eq_zero, mul_eq_zero, pow_eq_zero_iff (by decide : 2 ≠ 0),
     or_assoc, sub_eq_zero, hroot, eq_comm (a := (1 : ℝ))]
 
-/-- Full stationarity in the finite ratio chart, with the physical scale retained. -/
+/-- The condition for a fixed point in the finite ratio chart, with the factor `flowScale` kept. -/
 theorem familyField_eq_zero_iff_of_mul {lam ε a t : ℝ} (ha : a ≠ 0) :
     familyField lam ε (a, a * t) = 0 ↔
       ratioPolynomial lam t = 0 ∧ a ^ 2 / flowScale * strengthPolynomial lam t = ε := by
@@ -224,10 +226,10 @@ theorem familyField_eq_zero_iff_of_mul {lam ε a t : ℝ} (ha : a ≠ 0) :
       exact (mul_eq_zero.mp ht).resolve_left flowScale_ne_zero
     exact Prod.ext hfst hsnd
 
-/-- Weighted squared strength on the homogeneous coupling plane. -/
+/-- The squared size `a² + 3λb²` of the couplings, proportional to the double contraction. -/
 def weightedStrength (lam a b : ℝ) : ℝ := a ^ 2 + 3 * lam * b ^ 2
 
-/-- Quartic damping of the weighted squared strength. -/
+/-- Quartic damping of the squared size of the couplings. -/
 def radialDamping (lam a b : ℝ) : ℝ :=
   a ^ 4 + 6 * lam * (a * b - 2 * b ^ 2 / 3) ^ 2 + (3 * lam ^ 2 + 10 * lam / 3) * b ^ 4
 
@@ -254,7 +256,7 @@ theorem weightedStrength_sq_div_six_le_radialDamping {lam : ℝ} (hlam : 0 ≤ l
       have h₂ := mul_nonneg hlam (pow_nonneg (sq_nonneg b) 2)
       nlinarith only [h₁, h₂]
 
-/-- An upper bound for radial damping at both physical values of `lam`. -/
+/-- An upper bound for radial damping for every `lam ≥ 1/2`. -/
 theorem radialDamping_le_three_weightedStrength_sq {lam : ℝ} (hlam : 1 / 2 ≤ lam)
     (a b : ℝ) : radialDamping lam a b ≤ 3 * weightedStrength lam a b ^ 2 := by
   have hnonneg : 0 ≤ lam := by linarith

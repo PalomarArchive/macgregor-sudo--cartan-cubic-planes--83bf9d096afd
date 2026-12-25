@@ -56,11 +56,11 @@ theorem tensor_hasFieldForm : HasFieldForm tensor := by
     Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.mul_im, Complex.star_def]
   ring
 
-/-- The four coordinate two-planes form an exhaustive orthogonal closed system for W₄. -/
+/-- The four coordinate planes form a complete system of planes for W₄. -/
 theorem coordinatePlanes_isClosed : IsClosedPlaneSystem tensor (coordinatePlanes 4) :=
   fieldForm_coordinatePlanes_closed tensor tensor_hasFieldForm
 
-/-- The coordinate decomposition of the displayed polynomial transported to actual matrices. -/
+/-- The coordinate decomposition of the displayed polynomial transported to matrices. -/
 def matrixCoordinatePlanes : PlaneDecomposition TracelessHermitian3 (Fin 4) :=
   RoundCubics.pullbackPlaneSystem (V := TracelessHermitian3) (W := Space) (coordinatePlanes 4) matrixIsometry.symm
 

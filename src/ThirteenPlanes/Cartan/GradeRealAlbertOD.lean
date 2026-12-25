@@ -8,7 +8,8 @@ public import ThirteenPlanes.Cartan.AlbertDerivationComplexCoordinates
 
 set_option backward.privateInPublic true
 
-/-! The native graded Cartan decomposition and both of its orthogonality relations. -/
+/-! The orthogonal decomposition into Cartan subalgebras given by a grading, with both of its
+orthogonality relations. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -47,7 +48,7 @@ private theorem albertGradingRep_ofReal_mapC (X : NativeAlbertDerivations) :
   change (albertDerivationComplexEquiv (LieComplex.ofReal X)).val = _
   rw [albertDerivationComplexEquiv_apply_ofReal, extendAlbertDerivation_val]
 
-/-- The actual native operator trace is orthogonal across distinct real opposite-grade pairs. -/
+/-- The real parts of distinct pairs of opposite grades are orthogonal for the operator trace. -/
 theorem albertGradingRealCartans_trace_orthogonal :
     Pairwise fun p q : SignedPlaneIndex =>
       ∀ X ∈ albertGradingRealCartan hρ p, ∀ Y ∈ albertGradingRealCartan hρ q,
@@ -72,10 +73,10 @@ theorem albertGradingRealCartan_isCartan (p : SignedPlaneIndex) :
   cartan_of_definiteInvariant nativeAlbertTracePairing nativeAlbertTracePairing_definite
     nativeAlbertTracePairing_invariant _ (albertGradingRealCartan_selfCentralizing hρ p)
 
-/-- Proposition 7-f4-graded. For any native ternary action with the prescribed grading,
-the literal opposite-character intersections form a complete compact Cartan decomposition
-and their fixed spaces are the marked graded planes. -/
-/- For the complex F₄ Jordan grading and the opposite-grade Cartan decomposition, see
+/-- Proposition 6.3 of the companion. For any ternary grading of the compact Albert algebra, the
+intersections of the pairs of opposite grades with the real algebra form an orthogonal decomposition
+into Cartan subalgebras, and their zero weight planes are the graded planes. -/
+/- For the complex F₄ Jordan grading and its orthogonal decomposition into Cartan subalgebras, see
 Alberto Elduque (arXiv:0810.2737, §1 and Theorem 3.5) and Kostrikin–Tiep (1994,
 Theorem 3.1.2, pp. 85–86). The proof here checks orthogonality by the invariant trace
 pairing and proves commutativity in the two-dimensional grades. -/
@@ -90,7 +91,8 @@ theorem ternaryGrading_derivationCartanOD :
       albertGradingRealCartans_isInternal hρ⟩, albertGradingRealCartan_finrank hρ,
     albertGradingRealCartans_trace_orthogonal hρ, albertGradingRealCartan_fixedPlane hρ⟩
 
-/-- A native ternary grading also witnesses negative definiteness of the actual compact Killing form. -/
+/-- A ternary grading also shows that the Killing form of the Albert derivations is negative
+definite. -/
 theorem nativeAlbert_compactKilling_of_grading (hgrade : IsTernaryGrading ρ) :
     CompactKilling NativeAlbertDerivations := by
   apply nativeAlbert_compactKilling_of_centerFree

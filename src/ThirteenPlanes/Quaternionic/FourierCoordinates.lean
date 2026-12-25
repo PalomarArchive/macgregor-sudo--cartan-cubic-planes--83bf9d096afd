@@ -5,6 +5,6 @@ public import ThirteenPlanes.Quaternionic.FourierTensor
 
 @[expose] public section
 
-/-! Native Fourier coordinate formulas.
+/-! Fourier coordinate formulas.
 
-The overlap proof uses complex spectra and the tensor proof uses native cyclic edge traces. -/
+The overlap proof uses complex spectra and the tensor proof uses cyclic edge traces. -/

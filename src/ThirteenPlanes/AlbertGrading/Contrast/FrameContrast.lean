@@ -6,7 +6,7 @@ public import ThirteenPlanes.NativeFrames
 @[expose] public section
 
 /-!
-# the complex Fourier contrast of a Jordan frame
+# The clock element of a Jordan frame
 
 The frame relations collapse every product of two Fourier sums
 to a diagonal sum, and the order-three character sums invert the transform.
@@ -308,7 +308,7 @@ theorem unbiased_iff {p q : Fin 3 → Glennie.Albert} (hp : Glennie.Frame p) (hq
 
 end Contrast
 
-/-- Fourier contrast identities. -/
+/-- Lemma 3.1 of the companion. -/
 theorem frameContrast : Statements.FrameContrast :=
   ⟨fun _ hp => ⟨contrast_sq hp, contrast_mul_conj hp, pair_contrast_self hp, pair_contrast_conj hp,
       fourier_inversion hp, complexPlane_iff hp, contrast_perm _⟩,

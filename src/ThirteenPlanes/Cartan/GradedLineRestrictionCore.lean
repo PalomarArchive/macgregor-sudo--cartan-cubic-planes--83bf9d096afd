@@ -7,7 +7,8 @@ public import ThirteenPlanes.Cartan.DerivationGradingProjection
 
 set_option backward.privateInPublic true
 
-/-! The line subalgebra and restriction of its homogeneous derivations. -/
+/-! The subalgebra spanned by the grades of a projective line, and restriction of derivations to
+it. -/
 
 open Module
 
@@ -19,7 +20,7 @@ variable {A : Type*} [AddCommGroup A] [Module ℂ A] (M : NormalizedTernaryBasis
 
 variable (L : Submodule (ZMod 3) Charge)
 
-/-- The complex Jordan subalgebra spanned by the degrees in the charge plane. -/
+/-- The complex Jordan subalgebra spanned by the grades of a projective line. -/
 def gradedLineSubspace : Submodule ℂ A :=
   Submodule.span ℂ (Set.range (fun g : L => M.basis g.val))
 
@@ -27,7 +28,7 @@ theorem basis_mem_gradedLineSubspace (g : L) :
     M.basis g.val ∈ M.gradedLineSubspace L :=
   Submodule.subset_span ⟨g, rfl⟩
 
-/-- The actual basis on the projective line, including the unit in degree zero. -/
+/-- The basis on the projective line, including the unit in degree zero. -/
 def gradedLineBasis : Basis L ℂ (M.gradedLineSubspace L) :=
   Basis.span (M.basis.linearIndependent.comp (fun g : L => g.val) Subtype.val_injective)
 
@@ -60,7 +61,7 @@ theorem gradedLine_productClosed : M.ProductClosed (M.gradedLineSubspace L) := b
     rw [map_smul]
     exact S.smul_mem c hy
 
-/-- The actual product of line coordinates. -/
+/-- The product of line coordinates. -/
 def gradedLineProduct : M.gradedLineSubspace L →ₗ[ℂ] M.gradedLineSubspace L →ₗ[ℂ] M.gradedLineSubspace L :=
   LinearMap.mk₂ ℂ
     (fun x y => ⟨M.product x.val y.val, M.gradedLine_productClosed L x.property y.property⟩)
@@ -81,7 +82,7 @@ theorem gradedLineBasis_unit_left (x : M.gradedLineSubspace L) :
   apply Subtype.ext
   simp [M.unit_left]
 
-/-- The sum of all ambient derivation grades lying in the charge plane. -/
+/-- The sum of all ambient derivation grades lying on the projective line. -/
 def lineDerivations : Submodule ℂ (Module.End ℂ A) :=
   ⨆ γ : L, M.derivationGrade γ.val
 
@@ -119,7 +120,7 @@ private theorem bracket_add_right (D E F : Module.End ℂ A) :
   simp only [operatorBracket, add_mul, mul_add]
   abel
 
-/-- The grades indexed by a charge plane form a Lie subalgebra. -/
+/-- The grades of a projective line form a Lie subalgebra. -/
 theorem lineDerivations_bracket {D E : Module.End ℂ A}
     (hD : D ∈ M.lineDerivations L) (hE : E ∈ M.lineDerivations L) :
     operatorBracket D E ∈ M.lineDerivations L := by
@@ -159,7 +160,7 @@ private def lineRestrictionValue (D : M.lineDerivations L) : Module.End ℂ (M.g
   (D.val.comp (M.gradedLineSubspace L).subtype).codRestrict (M.gradedLineSubspace L)
     (fun x => M.lineDerivations_preserve_line L D.property x.property)
 
-/-- The map restricting actual derivations to the actual line subalgebra. -/
+/-- The restriction of derivations to the subalgebra of the projective line. -/
 def gradedLineRestriction : M.lineDerivations L →ₗ[ℂ] M.gradedLineDerivations L where
   toFun D := ⟨M.lineRestrictionValue L D, M.mem_gradedLineDerivations L |>.mpr (by
     intro x y

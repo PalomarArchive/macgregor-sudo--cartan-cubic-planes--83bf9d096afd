@@ -10,7 +10,8 @@ public import ThirteenPlanes.Cartan.GradedRecutAction
 
 set_option backward.privateInPublic true
 
-/-! Real opposite-grade Cartans and their fixed planes for an arbitrary Albert grading. -/
+/-! The real Cartan subalgebras of opposite grades and their zero weight planes, for an arbitrary
+Albert grading. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -31,7 +32,7 @@ private theorem albertGradingRep_conjugation (D : G) (x : JC) :
 
 variable {ρ : TernaryAction} (hρ : IsTernaryGrading ρ)
 
-/-- These degrees are the actual character eigenspaces for the native grading action. -/
+/-- These degrees are the character eigenspaces for the grading action. -/
 theorem albertComplexGrade_mem_iff_character (γ : Charge) (D : G) :
     D ∈ albertComplexGrade hρ γ ↔
       ∀ s, (albertGradingActEquiv ρ s).conj (albertGradingRep D) =
@@ -61,7 +62,7 @@ private theorem albertComplexGrade_conjugate {γ : Charge} {D : G}
   rw [albertGradingBasis_conj, show -(-g + γ) = g + -γ by abel]
 
 /-- The compact real structure pairs each complex derivation degree nondegenerately
-with its opposite for the trace of the native action. -/
+with its opposite for the trace of the action. -/
 theorem albertGrading_oppositeTraceNondegenerate :
     (albertGradingBasis hρ).OppositeTraceNondegenerate := by
   intro γ D hD hne
@@ -98,7 +99,7 @@ private theorem albertComplexPair_commutative (p : SignedPlaneIndex) {X Y : G}
     (albertGrading_oppositeTraceNondegenerate hρ) p.val.property
     ((albertComplexGradePair_mem hρ p X).mp hx) ((albertComplexGradePair_mem hρ p Y).mp hy)
 
-/-- The actual sum of the two opposite grades, as a complex Lie subalgebra. -/
+/-- The sum of the two opposite grades, as a complex Lie subalgebra. -/
 def albertGradingComplexPair (p : SignedPlaneIndex) : LieSubalgebra ℂ G :=
   { pairedGrade (albertComplexGrade hρ) p with
     lie_mem' := fun hx hy => (albertComplexPair_commutative hρ p hx hy).symm ▸
@@ -133,7 +134,8 @@ theorem albertGradingComplexPair_selfCentralizing (p : SignedPlaneIndex) (X : G)
   · intro h Y hY
     exact albertComplexPair_commutative hρ p h hY
 
-/-- The real Cartan is the intersection of the opposite complex grades with the compact form. -/
+/-- The real Cartan subalgebra is the intersection of the sum of the opposite complex grades with
+the compact form. -/
 def albertGradingRealCartan (p : SignedPlaneIndex) : LieSubalgebra ℝ NativeAlbertDerivations :=
   LieComplex.descend (albertGradingComplexPair hρ p)
 
@@ -159,7 +161,7 @@ theorem albertGradingRealCartans_killing_orthogonal :
   LieComplex.killing_orthogonal_descend (albertGradingComplexPair hρ)
     (albertComplexGradePairs_killing_orthogonal hρ)
 
-/-- The common nullspace of the descended Cartan is the labelled graded plane. -/
+/-- The zero weight plane of this real Cartan subalgebra is the graded plane of its label. -/
 theorem albertGradingRealCartan_fixedPlane (p : SignedPlaneIndex) :
     albertRealFixed (albertGradingRealCartan hρ p) = pointPlane ρ p := by
   let M := albertGradingBasis hρ

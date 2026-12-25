@@ -6,7 +6,7 @@ public import ThirteenPlanes.AllCubicSquares
 
 @[expose] public section
 
-/-! The Hessian of the A-function at a floor cubic.
+/-! The Hessian of the A-function at a cubic attaining its minimum.
 
 Let `C` be a real symmetric cubic in dimension `n ≥ 1` with `A(C) = A*`. In any orthonormal basis,
 `Hess_C(D,k) = ⟨D,k⟩ + 3λ τD·τk - 3⟨K_a(D), K_a(k)⟩` with `λ = 2/(n+10)` and `K_a` the skew part of
@@ -15,7 +15,7 @@ Let `C` be a real symmetric cubic in dimension `n ≥ 1` with `A(C) = A*`. In an
 * `Hess_C(τ*u, ·) = (3n+14)/(n+10) ⟨τ*u, ·⟩` on the image of the trace adjoint,
 * `Hess_C(D, ·) = ⟨D, ·⟩` for `D` orthogonal to both,
 * the kernel of the Hessian is exactly the space of infinitesimal rotations `C.insert A`.
-The floor is attained only in dimensions 2, 5, 8, 14, 26 (a cited classification, not used here);
+The minimum is attained only in dimensions 2, 5, 8, 14, 26 (a cited classification, not used here);
 the statements hold wherever `A(C) = A*`. -/
 
 open scoped RealInnerProductSpace BigOperators
@@ -29,7 +29,7 @@ open Quartic Coords SymmetricCubic
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (e : OrthonormalBasis ι ℝ V)
 
-/-- At the floor, `M = (n+2)/(n+10) δ`, `S = 2/(n+10) Π` and the trace vector vanishes. -/
+/-- At the minimum, `M = (n+2)/(n+10) δ`, `S = 2/(n+10) Π` and the trace vector vanishes. -/
 theorem floorData_of_floor (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
     (hfl : aFunction C = floorValue (Module.finrank ℝ V)) :
     FloorData (C.coefficient e) (((Module.finrank ℝ V : ℝ) + 2) / ((Module.finrank ℝ V : ℝ) + 10))
@@ -63,7 +63,7 @@ theorem floorData_of_floor (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V
     simp only [dsym, Pi.zero_apply, mul_zero, add_zero, floorStrength]
     field_simp
 
-/-- A floor cubic is a critical point of the A-function. -/
+/-- A cubic attaining the minimum is a critical point of the A-function. -/
 theorem gradPair_floor (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
     (hfl : aFunction C = floorValue (Module.finrank ℝ V)) (k : SymmetricCubic V) :
     gradPair C k = 0 := by
@@ -73,7 +73,7 @@ theorem gradPair_floor (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
   have h10 : (Module.finrank ℝ V : ℝ) + 10 ≠ 0 := by positivity
   field_simp; ring
 
-/-- **The Hessian at the floor**, in any orthonormal basis:
+/-- **The Hessian at the minimum**, in any orthonormal basis:
 `Hess_C(D,k) = ⟨D,k⟩ + 3λ τD·τk - ¾ Σ(K(D)-K(D)ᵀ)(K(k)-K(k)ᵀ)`, with `λ = 2/(n+10)`. -/
 theorem aHessian_floor (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
     (hfl : aFunction C = floorValue (Module.finrank ℝ V)) (D k : SymmetricCubic V) :
@@ -89,8 +89,8 @@ theorem aHessian_floor (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
       6 * (2 / ((Module.finrank ℝ V : ℝ) + 10)) = 1 := by field_simp; ring
   rw [this, one_mul]; rfl
 
-/-- **Eigenvalue 0 on the rotation tangent.** At a floor cubic `C`, the Hessian vanishes on every
-infinitesimal rotation `C.insert A`, `A` skew-adjoint. -/
+/-- **Eigenvalue 0 on the rotation tangent.** At a cubic `C` attaining the minimum, the Hessian
+vanishes on every infinitesimal rotation `C.insert A`, `A` skew-adjoint. -/
 theorem aHessian_rotation (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
     (hfl : aFunction C = floorValue (Module.finrank ℝ V)) {A : V →ₗ[ℝ] V} (hA : IsSkew A)
     (k : SymmetricCubic V) : aHessian C (C.insert A) k = 0 := by
@@ -130,7 +130,7 @@ theorem exists_vector_coords (w : ι → ℝ) : ∃ u : V, (fun i => ⟪e i, u�
   rw [← e.repr_apply_apply]; simp
 
 /-- **Eigenvalue 1 on the complement.** If `D` is orthogonal to every `τ*u` and to every
-infinitesimal rotation of the floor cubic `C`, then `Hess_C(D, ·) = ⟨D, ·⟩`. -/
+infinitesimal rotation of the cubic `C` attaining the minimum, then `Hess_C(D, ·) = ⟨D, ·⟩`. -/
 theorem aHessian_complement (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
     (hfl : aFunction C = floorValue (Module.finrank ℝ V)) {D : SymmetricCubic V}
     (hτ : ∀ u : V, D.tensorPairing (traceAdjoint u) = 0)
@@ -176,7 +176,7 @@ theorem aHessian_complement (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic 
   rw [htr, skewPair_of_symm hK]
   simp [vinner]
 
-/-- **The kernel of the Hessian at the floor is exactly the rotation tangent:**
+/-- **The kernel of the Hessian at the minimum is exactly the rotation tangent:**
 `Hess_C(D, ·) = 0` iff `D = C.insert A` for some skew-adjoint `A`. -/
 theorem aHessian_kernel (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
     (hfl : aFunction C = floorValue (Module.finrank ℝ V)) (D : SymmetricCubic V) :

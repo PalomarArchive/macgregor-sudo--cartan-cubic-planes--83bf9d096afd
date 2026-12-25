@@ -4,7 +4,8 @@ public import ThirteenPlanes.HessianSpectrum.Basic
 
 @[expose] public section
 
-/-! The orthogonal decomposition of the space of symmetric cubics at a floor cubic.
+/-! The orthogonal decomposition of the space of symmetric cubics at a cubic attaining the
+minimum of the A-function.
 
 At a cubic `C` with `A(C) = A*` (dimension `n ≥ 1`) the rotation space, the trace space and
 their common orthogonal complement are pairwise orthogonal for the coefficient pairing, and every
@@ -32,7 +33,7 @@ theorem trace_orth_complement {C t w : SymmetricCubic V} (ht : t ∈ traceSpace 
   obtain ⟨u, rfl⟩ := mem_traceSpace.mp ht
   rw [tensorPairing_comm]; exact hw.1 u
 
-/-- At a floor cubic the rotation space is orthogonal to the trace space. -/
+/-- At a cubic attaining the minimum the rotation space is orthogonal to the trace space. -/
 theorem rotation_orth_trace (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
     (hfl : aFunction C = floorValue (Module.finrank ℝ V)) {r t : SymmetricCubic V}
     (hr : r ∈ rotationSpace C) (ht : t ∈ traceSpace V) : r.tensorPairing t = 0 := by
@@ -58,7 +59,7 @@ theorem isCompl_complementSpace (C : SymmetricCubic V) :
   exact @LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate (SymmetricCubic V) ℝ _
     inferInstance inferInstance inferInstance tpForm W tpForm_isRefl hnd
 
-/-- At a floor cubic the rotation space and the trace space meet only in zero. -/
+/-- At a cubic attaining the minimum the rotation space and the trace space meet only in zero. -/
 theorem rotation_inf_trace (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
     (hfl : aFunction C = floorValue (Module.finrank ℝ V)) :
     rotationSpace C ⊓ traceSpace V = ⊥ := by

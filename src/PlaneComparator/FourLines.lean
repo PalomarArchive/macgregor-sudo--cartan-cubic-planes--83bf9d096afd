@@ -7,7 +7,7 @@ public import ThirteenPlanes.Reducible.FourLines
 
 set_option backward.privateInPublic true
 
-/-! The reducible case at arbitrary strength and its four-dimensional witness. -/
+/-! The reducible case with arbitrary eikonal constant and its four-dimensional witness. -/
 
 open scoped RealInnerProductSpace
 

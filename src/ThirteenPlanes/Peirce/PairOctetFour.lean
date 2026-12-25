@@ -5,7 +5,7 @@ public import ThirteenPlanes.MixedGram
 
 @[expose] public section
 
-/-! The four-plane branch of the pair-octet corollary at arbitrary round strength. -/
+/-! The four-plane case of Corollary 2.2 of the companion, for any eikonal constant. -/
 
 open scoped InnerProductSpace
 
@@ -18,7 +18,7 @@ open Peirce RoundCubics
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 variable {ι : Type*} [Fintype ι] {h : SymmetricCubic V} {c : ℝ} {planes : PlaneDecomposition V ι}
 
-/-- In a system of four closed planes the pair, together with its mixed-product space,
+/-- In a system of four planes the pair, together with its product space,
 exhausts the eight-dimensional ambient space. -/
 theorem pairOctet_fourPlanes_eq_top (round : IsRound h c) (closed : IsClosedPlaneSystem h planes)
     (hm : Fintype.card ι = 4) {i j : ι} (hij : i ≠ j) :
@@ -37,7 +37,7 @@ theorem pairOctet_fourPlanes_eq_top (round : IsRound h c) (closed : IsClosedPlan
   apply Submodule.eq_top_of_finrank_eq
   rw [hAM, finrank_eq_twice_card planes, hm]
 
-/-- The four-plane branch of Corollary 3-octet, at any positive strength. -/
+/-- The four-plane case of Corollary 2.2 of the companion, for any eikonal constant. -/
 theorem pairOctet_fourPlanes (round : IsRound h c) (closed : IsClosedPlaneSystem h planes)
     (hm : Fintype.card ι = 4) {i j : ι} (hij : i ≠ j) :
     let S := (planes.plane i ⊔ planes.plane j) ⊔ mixedProductSpace h (planes.plane i) (planes.plane j)

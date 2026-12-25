@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 @[expose] public section
 
-/-! Dimension consequences of an exhaustive closed plane system. -/
+/-! Dimension consequences of a decomposition into planes. -/
 
 open scoped BigOperators InnerProductSpace
 
@@ -15,7 +15,8 @@ namespace ThirteenPlanes.Peirce
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 variable {ι : Type*} [Fintype ι]
 
-/-- The ambient dimension is twice the number of exhaustive orthogonal two-planes. -/
+/-- The ambient dimension is twice the number of subspaces in an orthogonal decomposition into
+two-dimensional subspaces. -/
 theorem finrank_eq_twice_card (planes : PlaneDecomposition V ι) :
     Module.finrank ℝ V = 2 * Fintype.card ι := by
   classical
@@ -29,7 +30,7 @@ theorem finrank_eq_twice_card (planes : PlaneDecomposition V ι) :
     simp [planes.dimension, Nat.mul_comm]
   rwa [planes.exhaustive, finrank_top] at hs
 
-/-- Lemma 2b-dims, for a unit idempotent in a plane of the system. -/
+/-- Lemma 3.2 of the paper, for a unit idempotent in a plane of the system. -/
 theorem closedPlaneDimensions {h : SymmetricCubic V} {a : V} {planes : PlaneDecomposition V ι}
     (round : IsRound h 1) (closed : IsClosedPlaneSystem h planes)
     (ha : IsUnitIdempotent h a) (i : ι) (_ha_plane : a ∈ planes.plane i) :

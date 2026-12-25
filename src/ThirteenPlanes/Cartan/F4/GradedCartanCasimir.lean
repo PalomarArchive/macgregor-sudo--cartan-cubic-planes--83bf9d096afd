@@ -9,7 +9,8 @@ public import ThirteenPlanes.Cartan.F4.PointStabilizer
 
 set_option backward.privateInPublic true
 
-/-! Symmetry of the native trace Casimir of the reference graded Cartan. -/
+/-! Symmetry of the Casimir operator of a Cartan subalgebra of the reference grading, that is, of
+the explicit grading `Graded.nativeGradingHom`. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -18,15 +19,15 @@ open scoped RealInnerProductSpace BigOperators
 
 noncomputable section
 
-/-- The actual homogeneous Cartan for the checked signed ternary action. -/
+/-- The Cartan subalgebra of the point `p` for the reference grading. -/
 abbrev nativeGradedCartan (p : SignedPlaneIndex) : LieSubalgebra ℝ NativeAlbertDerivations :=
   albertGradingRealCartan nativeGradingHom_isTernaryGrading p
 
-/-- The fixed-plane carrier of the reference grading in the trace representation. -/
+/-- The plane of the point `p` for the reference grading, inside `albertJordan.traceFree`. -/
 abbrev nativeGradedPlane (p : SignedPlaneIndex) : Submodule ℝ albertJordan.traceFree :=
   (pointPlane Graded.nativeGradingHom p).map albertTraceEquiv.symm.toLinearMap
 
-/-- The actual trace-normalized Casimir of one of the native graded Cartans. -/
+/-- The trace-normalized Casimir operator of one of these Cartan subalgebras. -/
 abbrev nativeGradedCasimir (p : SignedPlaneIndex) : Module.End ℝ albertJordan.traceFree :=
   operatorCasimir (nativeAlbertRestrictedCartan (nativeGradedCartan p))
 
@@ -90,7 +91,8 @@ private theorem gradeCartan_map_eq {g : Glennie.CompactAutomorphism} {t u : Char
     ((nativeAlbertLieAction g).toLinearEquiv.submoduleMap T.toSubmodule).finrank_eq.symm
   exact LieSubalgebra.toSubmodule_injective (Submodule.eq_of_le_of_finrank_eq hle hr)
 
-/-- A native symmetry stabilizing the reference grade pair commutes with its trace Casimir. -/
+/-- A symmetry stabilizing the two opposite grades of `p` commutes with the Casimir operator of
+`p`. -/
 theorem nativeGradedCasimir_intertwines {g : Glennie.CompactAutomorphism} {t u : Charge → Charge}
     (h : AlbertGradingCovariance g t u) (p : SignedPlaneIndex)
     (hp : u p.val.val = p.val.val) (hn : u (-p.val.val) = -p.val.val)
@@ -125,8 +127,8 @@ private theorem traceAction_eq_albertTracelessAction (g : Glennie.CompactAutomor
       albertTracelessAction g (albertTraceEquiv x) :=
   Subtype.ext rfl
 
-/-- A genuine compact Albert automorphism stabilizing the reference Cartan transits between
-any two marked planes off its fixed plane. -/
+/-- A compact Albert automorphism stabilizing the Cartan subalgebra of `p` carries any graded plane
+other than that of `p` to any other such plane. -/
 theorem nativeGradedCasimir_offPoint_symmetry (p q r : SignedPlaneIndex)
     (hq : q ≠ p) (hr : r ≠ p) :
     ∃ e : albertJordan.traceFree ≃ₗᵢ[ℝ] albertJordan.traceFree,

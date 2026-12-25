@@ -6,7 +6,8 @@ public import Mathlib.Analysis.Normed.Module.RCLike.Real
 
 @[expose] public section
 
-/-! The marked Cartan identifications for harmonic round cubics and for proper plane systems. -/
+/-! Identification with Cartan's cubics: of harmonic eikonal cubics at an idempotent, and of
+eikonal cubics with a complete system of planes. -/
 
 open scoped InnerProductSpace RealInnerProductSpace ThirteenPlanes.MarkedPlane.NativeOctonionEuclidean
 
@@ -17,7 +18,7 @@ noncomputable section
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 variable {h : SymmetricCubic V} {a : V}
 
-/-- A positive common dimension of three genuine marked slots is a Hurwitz dimension. -/
+/-- The common dimension of the three joint eigenspaces, if positive, is 1, 2, 4 or 8. -/
 theorem markedSlot_dimension_cases (round : IsRound h 1) (ha : IsUnitIdempotent h a)
     (b : minusSpace h a) (hb : ‖b‖ = 1) (ht : LinearMap.trace ℝ V (h.L a) = 0)
     (hk : 0 < (Module.finrank ℝ V - 2) / 3) :
@@ -45,10 +46,11 @@ theorem markedSlot_dimension_cases (round : IsRound h 1) (ha : IsUnitIdempotent 
     (S₁ := ↥(slotOne b)) (S₂ := ↥(slotTwo round ha b)) (S₃ := ↥(slotThree round ha b))
     φ hφ hk h₁ h₂ h₃).1
 
-/-- Theorem 2b-general(ii). The ambient dimension selects the actual trace carrier,
-and every unit minus mark yields an onto trace isometry with the two prescribed diagonal marks. -/
-/- This identifies the marked harmonic eikonal cubic with one of Élie Cartan's cubic models
-using the Peirce slots and Hurwitz's classification. See Cartan (1939), Part I, §I,
+/-- Theorem 3.6(ii) of the paper. The dimension determines the model, and every unit vector `b` of
+the minus space gives an isometry onto it, preserving the cubic, that carries `a` and `b` to the
+two diagonal matrices of the paper. -/
+/- This identifies a harmonic eikonal cubic with one of Élie Cartan's cubic models
+using the joint eigenspaces and Hurwitz's classification. See Cartan (1939), Part I, §I,
 doi:10.1007/BF01580289. -/
 theorem harmonicRoundCubic_identification (round : IsRound h 1) (harmonic : h.TraceFree)
     (ha : IsUnitIdempotent h a) (hn : 3 ≤ Module.finrank ℝ V) :
@@ -88,8 +90,8 @@ theorem harmonicRoundCubic_identification (round : IsRound h 1) (harmonic : h.Tr
   · exact Or.inr (Or.inr (Or.inl ⟨hcase, markedRoundCubic_quaternion round ha hb ht (by omega)⟩))
   · exact Or.inr (Or.inr (Or.inr ⟨hcase, markedRoundCubic_native round ha hb ht (by omega)⟩))
 
-/-- Theorem 2b-ident. The proper closed-plane count selects an actual normalized
-Cartan model, identifies the entire cubic, and carries the selected plane onto the diagonals. -/
+/-- Theorem 3.7 of the paper. The number of planes, if greater than one, determines the model, and
+an isometry identifies the entire cubic and carries the chosen plane onto the diagonal matrices. -/
 theorem closedPlaneSystem_identification {ι : Type*} [Fintype ι] {planes : PlaneDecomposition V ι}
     (round : IsRound h 1) (closed : IsClosedPlaneSystem h planes) (proper : 1 < Fintype.card ι) (i : ι) :
     let k := 2 * (Fintype.card ι - 1) / 3

@@ -13,12 +13,12 @@ public import ThirteenPlanes.PencilFlow.Model.FourPlanes
 
 @[expose] public section
 
-/-! Section 9, "The one-loop flow returns to the round cubic." -/
+/-! Section 8 and Appendix A.3 of the companion: the one-loop flow and the eikonal cubic. -/
 
 namespace ThirteenPlanes.PencilFlow.Proofs
 
-/-- Lemma 9-gradient, Proposition pencil-invariant, Theorem flow and the pencil parts of
-Proposition variance. -/
+/-- Lemma 8.2, Proposition 8.3, Theorem 8.4 and the pencil parts of Proposition 8.5 of the
+companion. -/
 theorem flowResults (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : FlowResults V where
   gradientScaling := gradientScaling V
@@ -35,7 +35,7 @@ theorem flowResults (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   pencilFloorConditions := pencilFloorConditions V
   relativeVarianceDescent := relativeVarianceDescent V
 
-/-- Proposition variance (a), (b) and Proposition 9-hessian. -/
+/-- Proposition 8.5(a), (b) and Proposition A.5 of the companion. -/
 theorem potentialResults (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [Nontrivial V] : PotentialResults V where
   potentialFloor := potentialFloor V

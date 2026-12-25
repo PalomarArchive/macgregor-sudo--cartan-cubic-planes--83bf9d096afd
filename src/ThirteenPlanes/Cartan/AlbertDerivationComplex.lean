@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Lie.OfAssociative
 
 set_option backward.privateInPublic true
 
-/-! Real and complex derivations of the actual compact Albert product. -/
+/-! Real and complex derivations of the product of the compact Albert algebra. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -43,18 +43,19 @@ def productDerivations {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
     simp only [hD, hE, map_add, map_sub, LinearMap.sub_apply]
     abel
 
-/-- The literal real derivation Lie subalgebra on the compact Albert carrier. -/
+/-- The Lie algebra of real derivations of the compact Albert algebra. -/
 def nativeAlbertDerivations : LieSubalgebra ℝ (Module.End ℝ Glennie.Albert) :=
   productDerivations albertJordan.L
 
 abbrev NativeAlbertDerivations := ↥nativeAlbertDerivations
 
-/-- The literal complex derivation Lie subalgebra on the complexified Albert carrier. -/
+/-- The complex-bilinear Jordan product on the complexified Albert algebra. -/
 def jcJordanProduct : JC →ₗ[ℂ] JC →ₗ[ℂ] JC :=
   LinearMap.mk₂ ℂ JC.mul JC.mul_add_left JC.mul_smul_left JC.mul_add_right JC.mul_smul_right
 
 @[simp] theorem jcJordanProduct_apply (x y : JC) : jcJordanProduct x y = JC.mul x y := rfl
 
+/-- The Lie algebra of complex derivations of the complexified Albert algebra. -/
 def complexAlbertDerivations : LieSubalgebra ℂ (Module.End ℂ JC) :=
   productDerivations jcJordanProduct
 
@@ -124,7 +125,7 @@ def complexDerivationImagPart (D : ComplexAlbertDerivations) : NativeAlbertDeriv
 @[simp] theorem complexDerivationImagPart_apply (D : ComplexAlbertDerivations) (x : Glennie.Albert) :
     (complexDerivationImagPart D).val x = (D.val (JC.of x)).im := rfl
 
-/-- A real derivation extends by acting on both components of the native complexification. -/
+/-- A real derivation extends by acting on both components of the complexification. -/
 def extendAlbertDerivation : NativeAlbertDerivations →ₗ[ℝ] ComplexAlbertDerivations where
   toFun D := ⟨JC.mapC D.val, by
     have h (x y : Glennie.Albert) :
@@ -242,7 +243,7 @@ private theorem albertDerivationComplexMap_lie (x y : LieComplex NativeAlbertDer
         albertDerivationComplexMap_tmul, albertDerivationComplexMap_tmul,
         extendAlbertDerivation_lie, smul_lie, lie_smul, mul_smul]
 
-/-- All derivations of the native complex product are the complexification of the
+/-- All derivations of the complex product are the complexification of the
 real compact Albert derivations, including their operator commutator. -/
 def albertDerivationComplexEquiv : LieComplex NativeAlbertDerivations ≃ₗ⁅ℂ⁆ ComplexAlbertDerivations :=
   { LinearEquiv.ofBijective albertDerivationComplexMap albertDerivationComplexMap_bijective with

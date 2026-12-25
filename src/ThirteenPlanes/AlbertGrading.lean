@@ -109,11 +109,12 @@ public import ThirteenPlanes.AlbertGrading.Tits.Statements
 
 /-! Graded Albert systems, their recognition and their subalgebras.
 
-The section results cover ternary gradings, frame contrasts, the cubic and its phase obstruction,
-sparsest systems, line rotations, generated subalgebras, frame completion and the defect.
-The geometric inputs are simultaneous unitary identification of four complex frames,
-frame existence for closed Albert planes, normalization of unbiased Albert pairs, and the
-field-count theorem. The corresponding examples realize the hypotheses on the native algebra. -/
+The section results cover ternary gradings, clock elements of frames, the cubic and the phases of
+its coefficients, sparsest systems, rotated systems, generated subalgebras, frame completion and the
+defect. The geometric inputs are simultaneous unitary identification of four complex frames,
+frame existence for planes of the Albert algebra, normalization of unbiased Albert pairs, and the
+theorem on the number of fields. The corresponding examples realize the hypotheses on the Albert
+algebra. -/
 
 noncomputable section
 
@@ -121,14 +122,14 @@ namespace ThirteenPlanes.AlbertGrading.Theorems
 
 open ThirteenPlanes.AlbertGrading ThirteenPlanes.AlbertGrading.Transport
 
-/-! ### Fourier contrast identities -/
+/-! ### Clock elements of a frame (Lemma 3.1 of the companion) -/
 
 theorem frameContrastIdentities : Statements.FrameContrast := frameContrast
 
 theorem frameContrast_witness : ∃ p : Fin 3 → Glennie.Albert, Glennie.Frame p :=
   ⟨_, Graded.nativeCode.frame 0⟩
 
-/-! ### qutrit contrast table -/
+/-! ### Clock elements of four unbiased frames (Lemma 3.2 of the companion) -/
 
 theorem fourFrameContrastTable (h : FrameProperties.QutritFourFrames) : Statements.QutritContrastTable :=
   qutritContrastTable h
@@ -136,19 +137,21 @@ theorem fourFrameContrastTable (h : FrameProperties.QutritFourFrames) : Statemen
 theorem qutritContrastTable_witness : type_of% Contrast.qutritTable_hypotheses_satisfiable :=
   Contrast.qutritTable_hypotheses_satisfiable
 
-/-! ### ternary grading theorem -/
+/-! ### The graded system (Proposition 3.3 of the companion) -/
 
 theorem ternaryGradedSystem : Statements.GradedSystem := gradedSystem_fromFramePairs
 
 theorem ternaryGradedSystem_witness : Statements.ReferenceTernaryGrading ∧ Statements.GradedSystemNative :=
   ⟨referenceTernaryGrading, gradedSystemNative qutritGeneration⟩
 
-/-! ### first-Tits grading and Weyl basis (no hypotheses beyond `U` unitary, `R ∈ SU(3)`; part (i) supplies the
-automorphisms quantified in part (iii)) -/
+/-! ### The grading in the coordinates of Tits's first construction (Lemma 3.4 of the companion)
+
+No hypotheses beyond `U` unitary, `R ∈ SU(3)`; part (i) supplies the automorphisms quantified in
+part (iii). -/
 
 theorem firstTitsGrading : Statements.TitsLemma := titsLemma
 
-/-! ### graded cubic expansion -/
+/-! ### The cubic in thirteen coordinates (Proposition 3.5 of the companion) -/
 
 theorem thirteenPlaneCubic : Statements.ThirteenPlaneCubicFull := thirteenPlaneCubicFull
 
@@ -157,7 +160,7 @@ theorem thirteenPlaneCubic_witness : Statements.TernaryGradingExists ∧
       type_of% (tits_field_exists sgn ζ) :=
   ⟨ternaryGradingExists, tits_field_exists⟩
 
-/-! ### complex phases of graded plane coefficients -/
+/-! ### Coefficients that cannot all be real (Proposition 3.6 of the companion) -/
 
 theorem noRealCubicPhaseCoordinates : Statements.NoRealPlaneCoordinates := noRealPlaneCoordinates
 
@@ -165,40 +168,44 @@ theorem nonrealCubicPhases_witness :
     Statements.TernaryGradingExists ∧ Statements.NoRealPlaneCoordinatesNative :=
   ⟨ternaryGradingExists, noRealPlaneCoordinatesNative⟩
 
-/-! ### exterior frame normal form -/
+/-! ### A frame orthogonal to the octet (Lemma 5.2 of the companion) -/
 
 theorem exteriorFrameNormalization : Statements.ExteriorFrame := exteriorFrame
 
 theorem exteriorFrame_witness : type_of% exteriorFrame_hypotheses_satisfiable :=
   exteriorFrame_hypotheses_satisfiable
 
-/-! ### recognition of the graded frame system -/
+/-! ### Recognition of the graded system (Proposition 5.3 of the companion) -/
 
 theorem gradedSystemRecognition : Statements.Recognition := recognition
 
 theorem gradedSystemRecognition_witness : type_of% recognition_hypotheses_satisfiable :=
   recognition_hypotheses_satisfiable
 
-/-! ### recognition of systems with 52 positive shares (existence of a minimizer is part of the target) -/
+/-! ### Systems with exactly 52 positive shares (Theorem 5.4 of the companion)
+
+Existence of such a system is part of the statement. -/
 
 theorem sparsestSystemClassification (h : FrameProperties.NormalFormOctonion) : Statements.Sparsest := sparsest h
 
-/-! ### rotation of four planes on a graded line -/
+/-! ### Rotated systems (Proposition 5.5 of the companion) -/
 
 theorem rotatedPlaneSystems : Recut.Statements.OtherSystems := rotatedSystems_fromFramePairs
 
 theorem rotatedPlaneSystems_witness : type_of% otherSystems_nonvacuous :=
   otherSystems_nonvacuous
 
-/-! ### two-plane subalgebra classification -/
+/-! ### Subalgebras containing a copy of `H₃(ℂ)` (Lemma 5.8 of the companion) -/
 
 theorem complexWindowSubalgebras : Statements.SubalgebrasContainingComplexWindow :=
   subalgebrasContainingComplexWindow
 
 theorem complexWindowSubalgebra_witness : type_of% subalgebras_nonvacuous := subalgebras_nonvacuous
 
-/-! ### generation by triples of closed planes (frame level, unconditional; plane level of (i),(ii) under the existence
-half of the Jordan frame and closed-plane correspondence) -/
+/-! ### Subalgebras generated by planes (Theorem 5.9 of the companion)
+
+The statements on frames are unconditional; those on planes, parts (i) and (ii), assume the
+existence half of Proposition 4.1 of the paper. -/
 
 theorem generatedJordanSubalgebras : Statements.Generation := generation
 
@@ -208,14 +215,14 @@ theorem generatedJordanSubalgebras_fromPlanes (h : FrameProperties.ClosedPlaneHa
 
 theorem generatedJordanSubalgebras_witness : type_of% generation_nonvacuous := generation_nonvacuous
 
-/-! ### completion of twelve Albert frames -/
+/-! ### Completion of twelve frames (Proposition 2.4 of the companion) -/
 
 theorem uniqueAlbertCompletion : Statements.CompletionO := completionO
 
 theorem albertCompletion_witness : type_of% completionO_hypotheses_realized :=
   completionO_hypotheses_realized
 
-/-! ### radial field defect (Section 6) -/
+/-! ### The field defect (Proposition 2.5 of the companion) -/
 
 theorem fieldDefectsAndFrameGap (h : FieldClassification.FieldsCount) :
     Statements.DefectAttained ∧ Statements.DefectSeven ∧ Statements.SixFramesGap := propDefect h

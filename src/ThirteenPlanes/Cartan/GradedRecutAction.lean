@@ -8,7 +8,7 @@ public import ThirteenPlanes.Cartan.RotatedKillingDecomposition
 
 set_option backward.privateInPublic true
 
-/-! Conjugation on native Albert derivations and on their fixed traceless subspaces. -/
+/-! Conjugation on Albert derivations and on their fixed traceless subspaces. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -20,7 +20,7 @@ private def nativeConjugateDerivation (g : Glennie.CompactAutomorphism) (D : Nat
     NativeAlbertDerivations := nativeAlbertDerivationSkewEquiv.symm
   ((albertJordanAction g).conjugateDerivation albertJordan (nativeAlbertDerivationSkewEquiv D))
 
-/-- Conjugation by an actual Albert automorphism on the actual real derivation Lie algebra. -/
+/-- Conjugation by an Albert automorphism on the real derivation Lie algebra. -/
 def nativeAlbertLieAction (g : Glennie.CompactAutomorphism) :
     NativeAlbertDerivations ≃ₗ⁅ℝ⁆ NativeAlbertDerivations where
   toFun := nativeConjugateDerivation g
@@ -56,7 +56,7 @@ theorem mem_albertRealFixed (T : LieSubalgebra ℝ NativeAlbertDerivations) (x :
     x ∈ albertRealFixed T ↔ ∀ D ∈ T, D.val x.val = 0 := by
   simp [albertRealFixed, Submodule.mem_iInf, Subtype.forall]
 
-/-- The common traceless kernel transforms by the same native Albert automorphism as the Cartan. -/
+/-- The common traceless kernel transforms by the same Albert automorphism as the subalgebra. -/
 theorem albertRealFixed_map (g : Glennie.CompactAutomorphism) (T : LieSubalgebra ℝ NativeAlbertDerivations) :
     albertRealFixed (T.map (nativeAlbertLieAction g).toLieHom) =
       (albertRealFixed T).map (albertTracelessAction g).toLinearMap := by
@@ -76,7 +76,8 @@ theorem albertRealFixed_map (g : Glennie.CompactAutomorphism) (T : LieSubalgebra
     change g.equiv (D.val (g.equiv.symm (g.equiv y.val))) = 0
     rw [g.equiv.symm_apply_apply, (mem_albertRealFixed T y).mp hy D hD, map_zero]
 
-/-- The fixed planes of a partially conjugated family rotate on exactly the indicated indices. -/
+/-- When some members of a family are conjugated, the common kernels rotate at exactly those
+indices. -/
 theorem albertRealFixed_rotated {ι : Type*} [Fintype ι] [DecidableEq ι]
     (T : ι → LieSubalgebra ℝ NativeAlbertDerivations) (L : Set ι) (g : Glennie.CompactAutomorphism)
     (i : ι) [Decidable (i ∈ L)] :

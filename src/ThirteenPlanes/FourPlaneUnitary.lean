@@ -34,7 +34,7 @@ private def unitaryTraceLinear (U : Matrix.unitaryGroup (Fin 3) ℂ) :
     simp only [toMatrix.map_smul, toMatrix_ofMatrix]
     exact map_smul (Unitary.conjStarAlgAut ℝ ComplexMatrix3 U) r _)
 
-/-- Conjugation by a genuine complex unitary on the real traceless Hermitian space. -/
+/-- Conjugation by a complex unitary on the real traceless Hermitian space. -/
 def unitaryTraceIsometry (U : Matrix.unitaryGroup (Fin 3) ℂ) :
     TracelessHermitian3 ≃ₗᵢ[ℝ] TracelessHermitian3 :=
   let L := unitaryTraceLinear U
@@ -77,7 +77,8 @@ private theorem centered_reference_mem (k : Fin 4) (i : Fin 3) (x : TracelessHer
   rw [he]
   exact (matrixPlane k).smul_mem _ ((mem_matrixPlane_iff _ _).mpr (matrixCorner_fixed _ _))
 
-/-- Conjugating the three points to the standard reference frame identifies the whole plane. -/
+/-- A unitary that carries the idempotents of a frame to a reference frame carries its plane to the
+reference plane. -/
 theorem unitary_framePlane_eq_reference (F : ComplexTraceFrame3) (U : Matrix.unitaryGroup (Fin 3) ℂ)
     (k : Fin 4) (σ : Equiv.Perm (Fin 3))
     (points : ∀ i, (U : ComplexMatrix3) * F.point i * (U : ComplexMatrix3)ᴴ = qutritMUBProjection k (σ i)) :

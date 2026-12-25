@@ -4,7 +4,7 @@ public import ThirteenPlanes.Quaternionic.Transforms
 
 @[expose] public section
 
-/-! Native phase changes, with exact overlap and whole-tensor invariance. -/
+/-! Phase changes, with exact overlap and whole-tensor invariance. -/
 noncomputable section
 open scoped BigOperators Matrix
 namespace QuaternionicMUB

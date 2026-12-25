@@ -12,13 +12,13 @@ public import Lean.Elab.Tactic.Omega
 @[expose] public section
 
 /-!
-# Native Frobenius geometry for quaternionic frame capacity
+# The Frobenius inner product and the count of quaternionic frames
 
-The Euclidean carrier is a finite L2 family of actual quaternion entries.
-Its real linear equivalence with the native matrix carrier is explicit.
-Hermitian and traceless spaces are pulled back as actual submodules.
-No incompatible inner product is installed on the native function supnorm.
-The finite Bessel capacity inequality is completed in FrameCapacity.
+The Euclidean space is a finite L2 family of quaternion entries.
+Its real linear equivalence with the matrix space is explicit.
+Hermitian and traceless spaces are pulled back as submodules.
+No incompatible inner product is installed on the function supnorm.
+The finite Bessel inequality is `centered_frame_bessel`.
 -/
 
 noncomputable section
@@ -67,7 +67,7 @@ lemma rtrace_adjoint_mul (A B : QMat) :
   simp only [rtrace, Matrix.mul_apply, quaternion_re_sum, Matrix.conjTranspose_apply]
   rw [Finset.sum_comm]
 
-/-- The actual induced Euclidean inner product is precisely the source pairing. -/
+/-- The induced Euclidean inner product is precisely the trace pairing. -/
 lemma hermitianHilbert_inner (v w : HermitianHilbert) :
     inner ℝ v w =
       traceForm (matrixHilbertEquiv v.val) (matrixHilbertEquiv w.val) := by
@@ -139,7 +139,7 @@ lemma hermitianTrace_surjective : Function.Surjective hermitianTrace := by
     rw [rtrace_smul, rtrace_one]
     ring
 
-/-- Native trace-zero Hermitian matrices are literally the trace kernel. -/
+/-- The Hermitian matrices of trace zero are the kernel of the trace. -/
 def tracelessTraceKernelEquiv : J0 ≃ₗ[ℝ] LinearMap.ker hermitianTrace where
   toFun A := ⟨⟨A.val, A.property.1⟩, A.property.2⟩
   invFun A := ⟨A.val.val, A.val.property, A.property⟩
@@ -211,7 +211,7 @@ lemma Frame.sum_centeredHilbert (F : Frame) : (∑ a, F.centeredHilbert a) = 0 :
   apply Subtype.ext
   exact F.sum_centeredPointMatrix
 
-/-- Explicit orthonormal coordinates in the actual two-dimensional frame plane. -/
+/-- Explicit orthonormal coordinates in the two-dimensional frame plane. -/
 def Frame.planeOrtho (F : Frame) (a : Fin 2) : TracelessHilbert :=
   if a = 0 then Real.sqrt (3 / 2 : ℝ) • F.centeredHilbert 0
   else Real.sqrt 2 • (F.centeredHilbert 1 + (1 / 2 : ℝ) • F.centeredHilbert 0)
@@ -321,8 +321,8 @@ lemma mub_planes_orthonormal {ι : Type*} (F : ι → Frame)
   · rw [Frame.planeOrtho_cross (hF hij)]
     simp [hij]
 
-/-- Native dimension capacity alone: each unbiased frame contributes two
-orthonormal vectors in the actual 14-dimensional trace-zero Hilbert space. -/
+/-- The bound from dimension alone: each unbiased frame contributes two
+orthonormal vectors in the 14-dimensional Hilbert space of traceless matrices. -/
 theorem card_frames_le_seven {ι : Type*} [Fintype ι]
     (F : ι → Frame) (hF : IsMUBFrameFamily F) : Fintype.card ι ≤ 7 := by
   have h := (mub_planes_orthonormal F hF).linearIndependent.fintype_card_le_finrank
@@ -350,7 +350,7 @@ lemma Frame.centered_parseval (F : Frame) (v : TracelessHilbert) :
   simp only [mul_pow, h3, h2, hlast]
   ring
 
-/-- Finite Bessel inequality for all actual centered points of a MUB family. -/
+/-- Finite Bessel inequality for all centered points of a MUB family. -/
 theorem centered_frame_bessel {ι : Type*} [Fintype ι]
     (F : ι → Frame) (hF : IsMUBFrameFamily F) (v : TracelessHilbert) :
     (∑ i, ∑ a, inner ℝ v ((F i).centeredHilbert a) ^ 2) ≤ inner ℝ v v := by

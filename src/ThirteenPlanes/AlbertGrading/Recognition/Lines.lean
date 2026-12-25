@@ -5,10 +5,10 @@ public import ThirteenPlanes.AlbertGrading.Recognition.Algebra
 @[expose] public section
 
 /-!
-# A contrast in `span{e, u_g, u_{-g}}` lies on `ℂ u_g` or on `ℂ u_{-g}`
+# A clock element in `span{e, u_g, u_{-g}}` lies in `ℂ u_g` or in `ℂ u_{-g}`
 
-A frame equal as a set to the graded frame of `{±g}` has its contrast or conjugate contrast
-on the line `ℂ u_g`.
+A frame equal as a set to the graded frame of `{±g}` has its clock element or conjugate
+clock element in `ℂ u_g`.
 
 -/
 
@@ -34,7 +34,7 @@ theorem gradedCoords_mem (g : Charge) (b : ZMod 3) :
 
 theorem charge_neg_ne_zero {g : Charge} (hg : g ≠ 0) : -g ≠ 0 := neg_ne_zero.mpr hg
 
-/-- A frame contrast in `span{e, u_g, u_{-g}}`, `g ≠ 0`, is a multiple of `u_g` or of `u_{-g}`. -/
+/-- A clock element in `span{e, u_g, u_{-g}}`, `g ≠ 0`, is a multiple of `u_g` or of `u_{-g}`. -/
 theorem contrast_two {P : ZMod 3 → CompactTits} (hP : IsTitsFrame P) {g : Charge} (hg : g ≠ 0)
     (hu : titsContrast P ∈ Submodule.span ℂ {firstTitsOne, titsBasis g, titsBasis (-g)}) :
     ∃ l : ℂ, titsContrast P = l • titsBasis g ∨ titsContrast P = l • titsBasis (-g) := by
@@ -66,8 +66,8 @@ theorem contrast_two {P : ZMod 3 → CompactTits} (hP : IsTitsFrame P) {g : Char
   · subst h; exact ⟨β, Or.inr (by rw [hu, hz, zero_smul, zero_add])⟩
   · subst h; exact ⟨α, Or.inl (by rw [hu, hz, zero_smul, add_zero])⟩
 
-/-- If a frame equals, as a set, the graded frame of `g ≠ 0`, its contrast or conjugate contrast is a
-nonzero multiple of `u_g`. -/
+/-- If a frame equals, as a set, the graded frame of `g ≠ 0`, its clock element or conjugate
+clock element is a nonzero multiple of `u_g`. -/
 theorem contrast_of_range {P : ZMod 3 → CompactTits} (hP : IsTitsFrame P) {g : Charge}
     (hg : g ≠ 0) (hr : Set.range P = Set.range (gradedFrame g)) :
     ∃ x ∈ ({titsContrast P, compactInvolution (titsContrast P)} : Set (FirstTits ℂ)),

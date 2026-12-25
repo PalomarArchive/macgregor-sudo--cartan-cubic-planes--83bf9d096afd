@@ -8,7 +8,7 @@ public import ThirteenPlanes.Shares.NativeTraceFrames
 
 set_option backward.privateInPublic true
 
-/-! The printed frame formula on the actual Albert trace carrier. -/
+/-! The frame formula of Lemma 3.8 of the paper on the traceless part of the Albert algebra. -/
 
 open scoped BigOperators RealInnerProductSpace
 
@@ -47,7 +47,7 @@ private theorem nativeFrameEmbedding_product_of_intertwines (I : V →ₗᵢ[ℝ
   rw [hi]
   abel
 
-/-- The native full product splits into the transported centered product and its scalar trace. -/
+/-- The full Jordan product splits into the transported cubic product and its trace part. -/
 theorem nativeFrameEmbedding_product (I : V ≃ₗᵢ[ℝ] NativeTraceless)
     (hI : h = nativeCartanCubic.pullback I.toLinearMap) (x y : V) :
     nativeFullCubic.L (nativeFrameEmbedding I.toLinearIsometry x) (nativeFrameEmbedding I.toLinearIsometry y) =
@@ -57,7 +57,7 @@ theorem nativeFrameEmbedding_product (I : V ≃ₗᵢ[ℝ] NativeTraceless)
 
 omit [FiniteDimensional ℝ V] in
 set_option maxHeartbeats 1200000 in
-/-- Lemma 2b-frames, on the actual Albert carrier. -/
+/-- Lemma 3.8 of the paper, for the Albert algebra. -/
 theorem nativeFrame_of_three_unit_idempotents_of_intertwines (I : V →ₗᵢ[ℝ] NativeTraceless)
     (intertwines : ∀ x y, I (h.L x y) = Real.sqrt 6 • nativeCenteredJordan (I x) (I y))
     (a : Fin 3 → V) (ha : ∀ i, IsUnitIdempotent h (a i)) (hs : ∑ i, a i = 0) :
@@ -77,7 +77,7 @@ theorem nativeFrame_of_three_unit_idempotents_of_intertwines (I : V →ₗᵢ[�
       framePoint (nativeFrameEmbedding I) 1 (a 2) = 1
     simpa only [Fin.sum_univ_three] using H.sum_unit
 
-/-- The frame formula for a round cubic identified with the native Cartan cubic. -/
+/-- The frame formula for an eikonal cubic identified with Cartan's cubic on the Albert algebra. -/
 theorem nativeFrame_of_three_unit_idempotents (I : V ≃ₗᵢ[ℝ] NativeTraceless)
     (hI : h = nativeCartanCubic.pullback I.toLinearMap)
     (a : Fin 3 → V) (ha : ∀ i, IsUnitIdempotent h (a i)) (hs : ∑ i, a i = 0) :
@@ -86,7 +86,7 @@ theorem nativeFrame_of_three_unit_idempotents (I : V ≃ₗᵢ[ℝ] NativeTracel
     (pullback_intertwines_product I hI) a ha hs
 
 omit [FiniteDimensional ℝ V] in
-/-- Every cross-overlap between frame points from orthogonal source planes is one third. -/
+/-- Frame elements obtained from orthogonal vectors have trace pairing one third. -/
 theorem nativeFrame_formula_unbiased (I : V →ₗᵢ[ℝ] NativeTraceless) {x y : V} (ho : ⟪x, y⟫ = 0) :
     Glennie.inner ((1 / 3 : ℝ) • ((1 : Glennie.Albert) + Real.sqrt 6 • (I x : NativeTraceless)))
       ((1 / 3 : ℝ) • ((1 : Glennie.Albert) + Real.sqrt 6 • (I y : NativeTraceless))) = 1 / 3 := by

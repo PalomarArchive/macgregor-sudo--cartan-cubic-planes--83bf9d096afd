@@ -90,7 +90,7 @@ theorem IsClosedPlaneSystem.pullback_isometry {h : SymmetricCubic W} {P : PlaneD
 
 variable [Fintype ι]
 
-/-- The value of the actual pencil in terms of its projected plane restrictions. -/
+/-- The value of a cubic of the pencil in terms of its projected plane restrictions. -/
 theorem interactionCubic_planePencil_apply (P : PlaneDecomposition V ι) (h : SymmetricCubic V)
     (t : ℝ) (x y z : V) :
     (interactionCubic (planePencil h P) t).apply x y z =

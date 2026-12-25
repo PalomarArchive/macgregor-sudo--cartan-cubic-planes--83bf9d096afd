@@ -5,13 +5,13 @@ public import ThirteenPlanes.Graded.Characters
 
 @[expose] public section
 
-/-! The native compact Albert automorphisms of the ternary grading. -/
+/-! The automorphisms of the compact Albert algebra that define the ternary grading. -/
 
 namespace ThirteenPlanes.Cartan
 
 noncomputable section
 
-/-- Every charge action is an actual compact Albert automorphism. -/
+/-- Every element of the grading group acts as an automorphism of the compact Albert algebra. -/
 def nativeChargeAutomorphism (s : Charge) : Glennie.CompactAutomorphism where
   equiv := Graded.nativeCharacterAction s
   map_jordan := Graded.nativeCharacterAction_product s

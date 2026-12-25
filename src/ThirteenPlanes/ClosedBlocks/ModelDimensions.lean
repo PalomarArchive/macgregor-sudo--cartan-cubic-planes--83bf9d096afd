@@ -7,7 +7,7 @@ public import ThirteenPlanes.Quaternionic.NativeTraceModel
 
 set_option backward.privateInPublic true
 
-/-! Real, complex, and quaternionic cases of the closed-block model classification. -/
+/-! Real, complex, and quaternionic cases of the classification of closed summands. -/
 
 open scoped BigOperators
 
@@ -17,7 +17,8 @@ open RoundCubics Peirce
 
 noncomputable section
 
-/-- The allowed dimensions of a plane or a traceless Hermitian three-by-three block. -/
+/-- The dimensions allowed for a summand: those of a plane and of the spaces of traceless Hermitian
+three-by-three matrices. -/
 def ModelPieceDimension (n : ℕ) : Prop :=
   n = 2 ∨ n = 5 ∨ n = 8 ∨ n = 14 ∨ n = 26
 
@@ -48,7 +49,8 @@ private theorem Decomposition.card_times_two (d : Decomposition h ι)
   simp only [h₂, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   rfl
 
-/-- Real trace model has no proper closed-block decomposition of the allowed kinds. -/
+/-- The real trace model has no proper decomposition into closed subspaces of the allowed
+dimensions. -/
 theorem realModel_no_proper_closedBlocks (d : Decomposition realCartanCubic ι)
     (proper : 1 < Fintype.card ι)
     (dim : ∀ i, ModelPieceDimension (Module.finrank ℝ (d.piece i))) : False := by
@@ -63,7 +65,8 @@ theorem realModel_no_proper_closedBlocks (d : Decomposition realCartanCubic ι)
   have hs := d.card_times_two h₂
   omega
 
-/-- Every proper closed-block decomposition in the complex model consists of exactly four planes. -/
+/-- Every proper decomposition of the complex model into closed subspaces of the allowed dimensions
+consists of exactly four planes. -/
 theorem complexModel_closedBlocks (d : Decomposition complexCartanCubic ι)
     (proper : 1 < Fintype.card ι)
     (dim : ∀ i, ModelPieceDimension (Module.finrank ℝ (d.piece i))) :
@@ -95,7 +98,8 @@ theorem complexModel_closedBlocks (d : Decomposition complexCartanCubic ι)
   have hcard := d.card_times_two h₂
   exact ⟨by omega, h₂⟩
 
-/-- Quaternionic trace model has no proper closed-block decomposition of the allowed kinds. -/
+/-- The quaternionic trace model has no proper decomposition into closed subspaces of the allowed
+dimensions. -/
 theorem quaternionicModel_no_proper_closedBlocks
     (d : Decomposition quaternionCartanCubic ι)
     (proper : 1 < Fintype.card ι)

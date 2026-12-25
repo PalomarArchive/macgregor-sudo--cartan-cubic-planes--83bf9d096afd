@@ -114,7 +114,8 @@ private theorem trace_slice_cube (round : IsRound h c) (tf : h.TraceFree) (x : V
       rw [ht, hh, SymmetricCubic.apply_smul, pow_succ, hs2]
       ring
 
-/-- The polarized round identities, with harmonicity expressed by the trace-free slices. -/
+/-- The polarized eikonal identities, with harmonicity expressed by the multiplication operators
+having trace zero. -/
 theorem polarization_and_contractions (round : IsRound h c) :
     (∀ x y z w : V,
       ⟪h.L x y, h.L z w⟫ + ⟪h.L x z, h.L y w⟫ + ⟪h.L x w, h.L y z⟫ =

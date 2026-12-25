@@ -3,7 +3,8 @@ module
 
 public import ThirteenPlanes.Matrix3
 
-/-! The eight-field carrier as a subspace of the real Euclidean space of complex matrix entries. -/
+/-! The eight-dimensional space of traceless Hermitian matrices as a subspace of the real Euclidean
+space of complex matrix entries. -/
 
 @[expose] public section
 noncomputable section

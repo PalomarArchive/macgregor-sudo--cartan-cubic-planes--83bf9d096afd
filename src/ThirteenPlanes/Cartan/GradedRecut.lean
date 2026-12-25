@@ -7,7 +7,7 @@ public import ThirteenPlanes.Cartan.GradedRecutDecomposition
 
 @[expose] public section
 
-/-! Rotation of the four compact Albert Cartans over a projective line by any special unitary matrix. -/
+/-! Rotation of the four Cartan subalgebras of a projective line by any special unitary matrix. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -19,14 +19,16 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {ρ : TernaryAction} (hρ : IsTernaryGrading ρ) (l : SignedPlaneIndex)
 
-/-- The sum of the four real graded Cartans belonging to the projective line. -/
+/-- The sum of the four real graded Cartan subalgebras belonging to the projective line. -/
 def gradedLineCartanSum : Submodule ℝ NativeAlbertDerivations :=
   ⨆ p : recutLinePoints l, (albertGradingRealCartan hρ p.val).toSubmodule
 
 set_option maxHeartbeats 800000 in
-/-- Every special unitary matrix lifts in the prescribed Jordan coordinates to the exponential
-of a derivation in the four-Cartan line sum. It normalizes that sum, and the resulting partial
-conjugation is a Cartan decomposition with the stated fixed planes and conjugacy obstruction. -/
+/-- Every special unitary matrix lifts in the prescribed Jordan coordinates to the exponential of a
+derivation in the sum of the four Cartan subalgebras of the line. It normalizes that sum.
+Conjugating these four subalgebras and keeping the other nine gives an orthogonal decomposition into
+Cartan subalgebras with the stated zero weight planes, and it is not conjugate to the original one
+unless the four planes of the line are permuted. -/
 theorem ternaryGrading_lineRecut (I : Graded.FullHermitian3 ≃ₗ[ℝ] lineAlgebraOf ρ l)
     (product : ∀ x y, (I (Graded.fullHermitianProduct x y)).val = Glennie.jordan (I x).val (I y).val)
     (U : ComplexSpecialUnitary3) :

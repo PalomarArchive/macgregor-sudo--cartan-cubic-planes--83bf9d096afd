@@ -6,7 +6,8 @@ public import ThirteenPlanes.Cartan.LieOrthogonalDecomposition
 
 set_option backward.privateInPublic true
 
-/-! The characterization of Cartans in a real Lie algebra with a positive invariant form. -/
+/-! The characterization of Cartan subalgebras in a real Lie algebra with a positive invariant
+form. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -41,8 +42,8 @@ end
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L]
 
 /-- A positive invariant form suffices for maximal commutative subalgebras to be precisely the
-nilpotent self-normalizing Cartans. The restriction of a compact Killing form can be used even
-when the subalgebra has a centre. -/
+Cartan subalgebras (nilpotent and self-normalizing). The restriction of a compact Killing form can
+be used even when the subalgebra has a centre. -/
 theorem compactCartan_iff_cartan_of_invariant_positive (B : LinearMap.BilinForm ℝ L)
     (positive : ∀ x : L, x ≠ 0 → 0 < B x x)
     (invariant : ∀ x y z, B ⁅x,y⁆ z = B x ⁅y,z⁆)

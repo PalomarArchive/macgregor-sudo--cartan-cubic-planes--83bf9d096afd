@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 
 set_option backward.privateInPublic true
 
-/-! The marked trace coordinates and cubic of the actual quaternionic Hermitian model. -/
+/-! The coordinates and cubic of the quaternionic Hermitian model. -/
 
 open scoped Quaternion Matrix BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -17,7 +17,7 @@ noncomputable section
 
 open QuaternionicMUB SymmetricCubic
 
-/-- The native quaternionic Hermitian matrix in raw diagonal and slot coordinates. -/
+/-- The quaternionic Hermitian matrix in unscaled diagonal and off-diagonal coordinates. -/
 def quaternionSlotMatrix (a b d : ℝ) (p q r : Q) : QMat :=
   matrixOfHermCoordinates ![a,b,d] ![r,q,p]
 
@@ -29,7 +29,7 @@ private theorem quaternionMatrix_mul_entry (A B : QMat) (i j : Outcome) :
     (A * B) i j = A i 0 * B 0 j + A i 1 * B 1 j + A i 2 * B 2 j := by
   rw [Matrix.mul_apply, Fin.sum_univ_three]
 
-/-- The trace pairing of the actual native quaternionic matrices. -/
+/-- The trace pairing of the quaternionic matrices. -/
 theorem quaternionSlotMatrix_tracePairing (a b d a' b' d' : ℝ)
     (p q r p' q' r' : Q) :
     traceForm (quaternionSlotMatrix a b d p q r) (quaternionSlotMatrix a' b' d' p' q' r') =
@@ -39,7 +39,7 @@ theorem quaternionSlotMatrix_tracePairing (a b d a' b' d' : ℝ)
   simp [quaternionSlotMatrix, matrixOfHermCoordinates, Quaternion.inner_def]
   ring
 
-/-- The raw real trace of the cube on the actual quaternionic matrix carrier. -/
+/-- The real trace of the cube of the quaternionic matrix. -/
 theorem quaternionSlotMatrix_trace_cube (a b d : ℝ) (p q r : Q) :
     rtrace ((quaternionSlotMatrix a b d p q r) ^ 3) =
       a ^ 3 + b ^ 3 + d ^ 3 +
@@ -73,7 +73,7 @@ private theorem sqrt_s₂ : Real.sqrt 6 * s₂ = Real.sqrt 3 := by
   rw [show (6 : ℝ) = 3 * 2 by norm_num, Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 3),
     mul_assoc, mul_inv_cancel₀ (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 2)).ne', mul_one]
 
-/-- The normalized marked coordinates in the actual quaternionic matrix carrier. -/
+/-- The normalized coordinates as quaternionic matrices. -/
 def quaternionCartanMatrix (α β : ℝ) (p q r : Q) : QMat :=
   quaternionSlotMatrix (2 * (s₆ * α)) (-(s₆ * α) + s₂ * β) (-(s₆ * α) - s₂ * β)
     (s₂ • p) (s₂ • q) (s₂ • r)
@@ -89,7 +89,7 @@ def quaternionCartanField (α β : ℝ) (p q r : Q) : TracelessHilbert :=
     traceMat (quaternionCartanField α β p q r) = quaternionCartanMatrix α β p q r :=
   traceMat_ofMatrix _ _ _
 
-/-- The normalized coordinates have the direct-sum metric in the actual trace geometry. -/
+/-- The normalized coordinates have the direct-sum inner product for the trace form. -/
 theorem quaternionCartanField_inner (α β α' β' : ℝ) (p q r p' q' r' : Q) :
     ⟪quaternionCartanField α β p q r, quaternionCartanField α' β' p' q' r'⟫ =
       α * α' + β * β' + ⟪p, p'⟫ + ⟪q, q'⟫ + ⟪r, r'⟫ := by
@@ -109,7 +109,7 @@ theorem quaternionCartanField_norm_sq (α β : ℝ) (p q r : Q) :
   rw [← real_inner_self_eq_norm_sq, quaternionCartanField_inner]
   simp only [real_inner_self_eq_norm_sq, pow_two]
 
-/-- The normalized coordinates map real-linearly into the native trace carrier. -/
+/-- The normalized coordinates map real-linearly into the traceless Hermitian matrices. -/
 def quaternionCartanLinear : (ℝ × ℝ × Q × Q × Q) →ₗ[ℝ] TracelessHilbert where
   toFun t := quaternionCartanField t.1 t.2.1 t.2.2.1 t.2.2.2.1 t.2.2.2.2
   map_add' t w := by
@@ -152,7 +152,7 @@ private theorem quaternionCartanLinear_injective : Function.Injective quaternion
   rw [hα, hβ, norm_eq_zero.mp hp, norm_eq_zero.mp hq, norm_eq_zero.mp hr]
   rfl
 
-/-- The normalized coordinates are onto the actual quaternionic traceless Hermitian space. -/
+/-- The normalized coordinates are onto the quaternionic traceless Hermitian space. -/
 def quaternionCartanEquiv : (ℝ × ℝ × Q × Q × Q) ≃ₗ[ℝ] TracelessHilbert :=
   quaternionCartanLinear.linearEquivOfInjective quaternionCartanLinear_injective (by
     rw [finrank_TracelessHilbert]
@@ -161,7 +161,7 @@ def quaternionCartanEquiv : (ℝ × ℝ × Q × Q × Q) ≃ₗ[ℝ] TracelessHil
 @[simp] theorem quaternionCartanEquiv_apply (α β : ℝ) (p q r : Q) :
     quaternionCartanEquiv (α, β, p, q, r) = quaternionCartanField α β p q r := rfl
 
-/-- The actual quaternionic trace cubic, normalized to round strength one. -/
+/-- The quaternionic trace cubic, scaled to eikonal constant one. -/
 def quaternionCartanCubic : SymmetricCubic TracelessHilbert := Real.sqrt 6 • quaternionTraceCubic
 
 theorem quaternionCartanCubic_apply (x y z : TracelessHilbert) :
@@ -182,7 +182,7 @@ private theorem s₂_triple_inner (p q r : Q) :
   rw [star_smul, star_trivial, smul_mul_smul_comm, real_inner_smul_left, real_inner_smul_right]
   ring
 
-/-- The full normalized Cartan polynomial in the marked quaternion trace coordinates. -/
+/-- The full normalized Cartan polynomial in these quaternionic coordinates. -/
 theorem quaternionCartanCubic_normalForm (α β : ℝ) (p q r : Q) :
     let x := quaternionCartanField α β p q r
     quaternionCartanCubic.apply x x x =

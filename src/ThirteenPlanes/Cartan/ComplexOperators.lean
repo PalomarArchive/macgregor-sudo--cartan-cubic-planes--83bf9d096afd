@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Ring
 
 set_option backward.privateInPublic true
 
-/-! Real and imaginary endomorphisms inside the literal complexification. -/
+/-! Real and imaginary endomorphisms inside the complexification. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -19,7 +19,7 @@ noncomputable section
 
 variable {J : Type*} [AddCommGroup J] [Module ℝ J]
 
-/-- The complexification used for the second row. -/
+/-- The complexification used for the second row of the magic square. -/
 abbrev Complexified (J : Type*) [AddCommGroup J] [Module ℝ J] := ℂ ⊗[ℝ] J
 
 private def tensorCoordinate (J : Type*) [AddCommGroup J] [Module ℝ J]
@@ -30,7 +30,8 @@ private def tensorCoordinate (J : Type*) [AddCommGroup J] [Module ℝ J]
     tensorCoordinate J f (z ⊗ₜ[ℝ] x) = f z • x := by
   simp [tensorCoordinate]
 
-/-- The real operator (D+iL) on the actual complexified space. -/
+/-- The complex-linear operator `D + iL` on the complexified space, for real operators `D` and
+`L`. -/
 def realImagOperator (D L : Module.End ℝ J) : Module.End ℂ (Complexified J) :=
   D.baseChange ℂ + Complex.I • L.baseChange ℂ
 
@@ -81,7 +82,7 @@ theorem operatorBracket_baseChange_realImag (H D L : Module.End ℝ J) :
     mul_smul_comm, hs, LinearMap.baseChange_mul, smul_sub]
   abel
 
-/-- The second-row trace form on the literal complex operator space. -/
+/-- The trace form on complex operators used for the second row of the magic square. -/
 def complexTraceForm (A B : Module.End ℂ (Complexified J)) : ℂ :=
   -LinearMap.trace ℂ (Complexified J) (A * B)
 

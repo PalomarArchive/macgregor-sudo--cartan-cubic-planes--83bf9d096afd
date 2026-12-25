@@ -4,7 +4,8 @@ public import ThirteenPlanes.Peirce.Clifford
 
 @[expose] public section
 
-/-! Axial coordinates for the two reducible Peirce cases of a normalized round cubic. -/
+/-! Coordinates for the two Peirce cases in which an eikonal cubic with eikonal constant one is
+the reducible cubic. -/
 
 open scoped RealInnerProductSpace
 
@@ -16,7 +17,8 @@ noncomputable section
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- A unit idempotent with zero half space is an axis of the normalized reducible cubic. -/
+/-- A unit idempotent with zero half space spans the axis of the reducible cubic, with eikonal
+constant one. -/
 theorem normalForm_of_half_bot (h : SymmetricCubic V) (round : IsRound h 1)
     {a : V} (ha : IsUnitIdempotent h a) (hH : halfSpace h a = ⊥) :
     ∀ x : V, let s := ⟪x, a⟫

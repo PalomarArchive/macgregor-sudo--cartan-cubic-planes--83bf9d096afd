@@ -26,7 +26,8 @@ open Quartic Coords
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 variable {ι : Type*} [Fintype ι] (e : OrthonormalBasis ι ℝ V)
 
-/-- The first variation `dA_C[k] = -16π² ⟨k, β(C)⟩` of the A-function. -/
+/-- The first variation `dA_C[k] = -16π² ⟨k, β(C)⟩` of the A-function. Here `β` is the right side of
+the flow equation, minus the beta function of the companion. -/
 def gradPair (C k : SymmetricCubic V) : ℝ :=
   -(16 * Real.pi ^ 2) * k.tensorPairing (oneLoopBeta (16 * Real.pi ^ 2)⁻¹ C)
 

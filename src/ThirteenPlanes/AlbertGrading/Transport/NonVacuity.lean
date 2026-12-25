@@ -14,8 +14,8 @@ namespace ThirteenPlanes.AlbertGrading.Transport
 
 open AlbertSequential
 
-/-- Two-plane subalgebra classification: a unit imaginary octonion exists and the whole Albert algebra contains
-`H₃(ℂ_u)`. -/
+/-- The hypotheses of Lemma 5.8 of the companion can be met: a unit imaginary octonion exists and
+the whole Albert algebra contains `H₃(ℂ_u)`. -/
 theorem subalgebras_nonvacuous : ∃ u : Octonion, octonionReal u = 0 ∧ octNormSq u = 1 ∧
     ∀ x : Albert, (∀ k : Fin 3, x.2 k ∈ complexLine u) →
       x ∈ (⊤ : NativeJordanSubalgebra).carrier :=
@@ -23,8 +23,8 @@ theorem subalgebras_nonvacuous : ∃ u : Octonion, octonionReal u = 0 ∧ octNor
     norm_num [octNormSq, octDot, octonionMul, octonionConj, octonionReal, octI],
     fun _ _ => trivial⟩
 
-/-- Generation by triples of closed planes: an actual thirteen-plane system exists and three of its frames have pairwise
-orthogonal planes. -/
+/-- The hypotheses of Theorem 5.9 of the companion can be met: a thirteen-plane system exists and
+three of its frames have pairwise orthogonal planes. -/
 theorem generation_nonvacuous : ∃ c : TightNativeCode,
     (nativeFramePlane (c.point 0)).IsOrtho (nativeFramePlane (c.point 1)) ∧
     (nativeFramePlane (c.point 0)).IsOrtho (nativeFramePlane (c.point 2)) ∧
@@ -33,9 +33,10 @@ theorem generation_nonvacuous : ∃ c : TightNativeCode,
     Graded.nativeCode.planes_orthogonal (show (0 : Fin 13) ≠ 2 by decide),
     Graded.nativeCode.planes_orthogonal (show (1 : Fin 13) ≠ 2 by decide)⟩
 
-/-- Rotation of four planes on a graded line: an actual ternary grading, a full
+/-- The hypotheses of Proposition 5.5 of the companion can be met: a ternary grading, a full
 choice of normalized elements `u_g ∈ A_g` with their frames, and for every line an automorphism of
-its qutrit (the identity) exist, so every hypothesis of `Recut.Targets.OtherSystems` is met. -/
+its subalgebra (the identity) exist, so every hypothesis of `Recut.Statements.OtherSystems` is met.
+-/
 theorem otherSystems_nonvacuous : ∃ ρ : Grading.TernaryAction, Recut.IsTernaryGrading ρ ∧
     ∃ (u : Charge → Recut.JC) (P : Charge → Fin 3 → Glennie.Albert),
       (∀ g, g ≠ 0 → u g ∈ Recut.charSpace ρ g ∧ Recut.IsNormalized (u g) ∧

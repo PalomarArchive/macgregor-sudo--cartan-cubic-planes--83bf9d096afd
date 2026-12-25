@@ -5,13 +5,13 @@ public import ThirteenPlanes.ClosedPieces
 
 @[expose] public section
 
-/-! The square sum of the orthogonal complement of closed planes of a harmonic round cubic.
+/-! The square sum of the orthogonal complement of planes of a harmonic eikonal cubic.
 
 For an orthonormal basis `(e a)` the vector `∑ a, h.L (e a) (e a)` vanishes when the cubic is
-trace free (it is the Riesz vector of `x ↦ tr (h.L x)`). A closed plane of a round cubic carries a
-trace-free restriction (`traceFree_of_round_finrank_two`), so each closed plane
+harmonic (it is the Riesz vector of `x ↦ tr (h.L x)`). The restriction of an eikonal cubic to a
+plane is harmonic (`traceFree_of_round_finrank_two`), so each plane
 contributes zero. Hence any orthonormal basis of the complement of a family of pairwise
-orthogonal closed planes also has `h.L x x + h.L y y = 0` when that complement is a plane. -/
+orthogonal planes also has `h.L x x + h.L y y = 0` when that complement is two-dimensional. -/
 
 namespace ThirteenPlanes.AlbertGrading.CompletionO
 
@@ -24,7 +24,7 @@ set_option linter.unusedSectionVars false
 
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
 
-/-- For a trace-free cubic, the diagonal square sum of an orthonormal basis vanishes. -/
+/-- For a harmonic cubic, the diagonal square sum of an orthonormal basis vanishes. -/
 theorem sum_L_diag_eq_zero {g : SymmetricCubic W} (tf : g.TraceFree) {ι : Type*} [Fintype ι]
     (e : OrthonormalBasis ι ℝ W) : ∑ a, g.L (e a) (e a) = 0 := by
   apply ext_inner_left ℝ
@@ -36,7 +36,7 @@ theorem sum_L_diag_eq_zero {g : SymmetricCubic W} (tf : g.TraceFree) {ι : Type*
     _ = g.apply x (e a) (e a) :=
       ((g.apply_swap₁₂ x (e a) (e a)).trans (g.apply_swap₂₃ (e a) x (e a))).symm
 
-/-- Each closed plane of a round cubic has zero diagonal square sum in any orthonormal basis. -/
+/-- Each plane of an eikonal cubic has zero diagonal square sum in any orthonormal basis. -/
 theorem closedPlane_sum_L_diag {h : SymmetricCubic W} {c : ℝ} (round : IsRound h c)
     {U : Submodule ℝ W} (closed : IsClosedPiece h U) (hdim : finrank ℝ U = 2)
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ U) :
@@ -48,7 +48,7 @@ theorem closedPlane_sum_L_diag {h : SymmetricCubic W} {c : ℝ} (round : IsRound
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The complement block followed by the given planes. -/
+/-- The complement, followed by the given planes. -/
 def blockSpace (P : ι → Submodule ℝ W) : Option ι → Submodule ℝ W
   | none => (⨆ i, P i)ᗮ
   | some i => P i
@@ -93,15 +93,15 @@ theorem finrank_complement_add (P : ι → Submodule ℝ W)
   simp only [hdim, Finset.sum_const, Finset.card_univ, smul_eq_mul]
   ring
 
-/-- Orthonormal bases of the blocks, all indexed by `Fin 2`. -/
+/-- Orthonormal bases of these summands, all indexed by `Fin 2`. -/
 def blockBasis (P : ι → Submodule ℝ W) (hdim : ∀ i, finrank ℝ (P i) = 2)
     (b : OrthonormalBasis (Fin 2) ℝ (⨆ i, P i)ᗮ) :
     ∀ k, OrthonormalBasis (Fin 2) ℝ (blockSpace P k)
   | none => b
   | some i => (stdOrthonormalBasis ℝ (P i)).reindex (finCongr (hdim i))
 
-/-- An orthonormal basis of a complementary plane of pairwise orthogonal closed planes of a harmonic
-round cubic has square sum zero. -/
+/-- An orthonormal basis of the two-dimensional complement of pairwise orthogonal planes of a
+harmonic eikonal cubic has square sum zero. -/
 theorem complement_square_sum {h : SymmetricCubic W} {c : ℝ} (round : IsRound h c)
     (tf : h.TraceFree) (P : ι → Submodule ℝ W) (hdim : ∀ i, finrank ℝ (P i) = 2)
     (closed : ∀ i, IsClosedPiece h (P i)) (orth : Pairwise fun i j => (P i).IsOrtho (P j))

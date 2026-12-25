@@ -15,7 +15,8 @@ noncomputable section
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] {h : SymmetricCubic V} {c : ℝ} {U U' W : Submodule ℝ V}
 
-/-- The share of the third subspace in the span of products of the first two. -/
+/-- The share of the third subspace on the first two: half the trace of the product of the
+projections onto the third subspace and onto the product space of the first two. -/
 def shareOfThreePlanes (h : SymmetricCubic V) (U U' W : Submodule ℝ V) : ℝ :=
   (1 / 2) * LinearMap.trace ℝ V
     (W.starProjection.toLinearMap.comp (mixedProductSpace h U U').starProjection.toLinearMap)
@@ -39,7 +40,7 @@ private theorem trace_projection_pair (S T : Submodule ℝ V)
   rw [S.inner_orthogonalProjectionOnto_eq_of_mem_left, real_inner_comm]
   exact T.re_inner_starProjection_eq_normSq (e a : V)
 
-/-- The share is the squared projection mass of the mixed products of orthonormal bases. -/
+/-- The share is the squared projection mass of the products of orthonormal bases. -/
 theorem shareOfThreePlanes_eq_sum_projected_sq (round : IsRound h c)
     (orth : U.IsOrtho U') (closed : IsClosedPiece h U) (closed' : IsClosedPiece h U')
     (dim : Module.finrank ℝ U = 2) (W : Submodule ℝ V)
@@ -64,7 +65,8 @@ theorem shareOfThreePlanes_eq_sum_projected_sq (round : IsRound h c)
   rw [inv_pow, Real.sq_sqrt (div_nonneg round.positive.le (by norm_num : (0 : ℝ) ≤ 2))]
   field_simp [round.positive.ne']
 
-/-- The coefficient formula in three-plane share identities (i)`, with no complete system of planes. -/
+/-- The coefficient formula of Lemma 4.7(i) of the paper, with no complete system of planes
+assumed. -/
 theorem shareOfThreePlanes_eq_sum_cubic_sq (round : IsRound h c)
     (orth : U.IsOrtho U') (closed : IsClosedPiece h U) (closed' : IsClosedPiece h U')
     (dim : Module.finrank ℝ U = 2)

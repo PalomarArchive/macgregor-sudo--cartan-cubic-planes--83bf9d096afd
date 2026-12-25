@@ -7,7 +7,7 @@ public import ThirteenPlanes.Fields.ComplexFrames
 
 set_option backward.privateInPublic true
 
-/-! Jordan operators on the actual complex Hermitian matrices. -/
+/-! Jordan operators on the complex Hermitian matrices. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -51,7 +51,7 @@ def complexJordan : TraceJordanData FullHermitian where
   rw [fullInner_eq_tracePairing, fullMatrix_complexUnit]
   simp [tracePairing]
 
-/-- The abstract trace kernel in the unital model equals the native traceless Hermitian carrier. -/
+/-- The traceless subspace of `complexJordan` is the space `TracelessHermitian3`. -/
 def complexTraceEquiv : complexJordan.traceFree ≃ₗᵢ[ℝ] TracelessHermitian3 where
   toFun x := ⟨x.val.val, fullMatrix_hermitian x.val, by
     change Matrix.trace (fullMatrix x.val) = 0
@@ -93,7 +93,7 @@ private theorem complex_center_matrix (x : FullHermitian) :
   rw [fullMatrix_complexFullCubic_product, TracelessHermitian3.toMatrix_jordan,
     complexTraceEquiv_matrix, complexTraceEquiv_matrix]
 
-/-- Lift a native matrix frame to the unital trace-metric model. -/
+/-- A frame of complex Hermitian matrices, as a frame of `complexJordan`. -/
 def complexJordanFrame (F : ComplexTraceFrame3) : complexJordan.Frame where
   point a := ofFullMatrix (F.point a) (F.hermitian a)
   trace_one a := by rw [complexJordan_trace, fullMatrix_ofFullMatrix, F.trace_one]; norm_num
@@ -108,7 +108,7 @@ def complexJordanFrame (F : ComplexTraceFrame3) : complexJordan.Frame where
     rw [map_sum, fullMatrix_complexUnit]
     simpa only [fullMatrix_ofFullMatrix] using F.sum_unit
 
-/-- The lifted frame has the same centered span as the native frame. -/
+/-- The lifted frame has the same plane as the original frame. -/
 theorem complexJordanFrame_plane (F : ComplexTraceFrame3) :
     ((complexJordanFrame F).plane complexJordan).map complexTraceEquiv.toLinearMap = F.plane := by
   rw [TraceJordanData.Frame.plane, Submodule.map_span, ← Set.range_comp]
@@ -123,7 +123,7 @@ theorem complexJordanFrame_plane (F : ComplexTraceFrame3) :
   simp_rw [h]
   rfl
 
-/-- Every closed complex two-plane in the unital trace-metric model is the plane of a native frame. -/
+/-- Every closed plane in the traceless part of `complexJordan` is the plane of a frame. -/
 theorem complex_closedPlane_has_frame (U : Submodule ℝ complexJordan.traceFree)
     (hd : Module.finrank ℝ U = 2) (hc : IsClosedPiece complexJordan.traceCubic U) :
     ∃ F : complexJordan.Frame, U = F.plane complexJordan := by
@@ -141,7 +141,7 @@ theorem complex_closedPlane_has_frame (U : Submodule ℝ complexJordan.traceFree
   rw [complexJordanFrame_plane]
   exact hF
 
-/-- The actual matrix space of traceless skew-Hermitian three-by-three complex matrices. -/
+/-- The matrix space of traceless skew-Hermitian three-by-three complex matrices. -/
 def complexSkewTracelessMatrices : Submodule ℝ ComplexMatrix3 where
   carrier := {A | Aᴴ = -A ∧ Matrix.trace A = 0}
   zero_mem' := by simp
@@ -162,7 +162,7 @@ private theorem complex_bracket_hermitian (A : complexSkewTracelessMatrices)
     (fullMatrix_hermitian x).eq, A.property.1, mul_neg, neg_mul]
   abel
 
-/-- The native matrix commutator action of a traceless skew-Hermitian matrix. -/
+/-- The matrix commutator action of a traceless skew-Hermitian matrix. -/
 def complexCommutator (A : complexSkewTracelessMatrices) : Module.End ℝ FullHermitian where
   toFun x := ofFullMatrix _ (complex_bracket_hermitian A x)
   map_add' x y := by
@@ -219,7 +219,7 @@ def complexCommutatorLinear : complexSkewTracelessMatrices →ₗ[ℝ] SkewOpera
     change fullMatrix (complexCommutator (r • A) x) = r • fullMatrix (complexCommutator A x)
     simp only [complexCommutator_matrix, Submodule.coe_smul, Matrix.smul_mul, Matrix.mul_smul, smul_sub]
 
-/-- The image of the actual traceless skew-Hermitian matrices acting by commutation. -/
+/-- The image of the traceless skew-Hermitian matrices acting by commutation. -/
 def complexOperatorAlgebra : Submodule ℝ (SkewOperator FullHermitian) :=
   LinearMap.range complexCommutatorLinear
 

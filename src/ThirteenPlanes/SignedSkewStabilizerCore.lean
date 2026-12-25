@@ -13,14 +13,14 @@ noncomputable section
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The trace-free product with a unit of trace three adjoined. -/
+/-- The traceless product with a unit of trace three adjoined. -/
 def splitUnitalProduct (C : SymmetricCubic V) (x y : V × ℝ) : V × ℝ :=
   (C.L x.1 y.1 + x.2 • y.1 + y.2 • x.1, ⟪x.1,y.1⟫ / 3 + x.2 * y.2)
 
 abbrev SignedWithUnit := SignedField × ℝ
 abbrev signedSplitProduct := splitUnitalProduct signedEqualCubic
 
-/-- The derivation identity for the metric-raised centered product. -/
+/-- The derivation identity for the cubic product. -/
 def CenterDerivation (C : SymmetricCubic V) (A : V →ₗ[ℝ] V) : Prop :=
   ∀ x y, A (C.L x y) = C.L (A x) y + C.L x (A y)
 

@@ -7,7 +7,7 @@ public import ThirteenPlanes.AlbertGrading.Cubic.Coordinates
 /-! The normalized cubic of a ternary graded Albert algebra.
 
 For independent grades the coefficient lies in `-(3/2)μ₃`. Expansion on zero-sum grade triples
-gives the diagonal cubic terms and one mixed term for each collinear triple. -/
+gives the diagonal cubic terms and one three-field term for each collinear triple. -/
 
 namespace ThirteenPlanes.AlbertGrading
 
@@ -36,7 +36,8 @@ theorem gradeUnit_spec (k : NonzeroCharge) :
     rw [he, opp_val]
     exact ⟨conj_mem_charSpace hm, conj_normalized hn⟩
 
-/-- The coefficients `d(u_a,u_b,u_c) = ⟨u_a ∘ u_b, u_c⟩`. -/
+/-- The coefficients `d(u_a,u_b,u_c) = ⟨u_a ∘ u_b, u_c⟩`, with `∘` the Jordan product, written • in
+the paper. -/
 def gradedCoeff (sgn : SignedPlaneIndex → Bool) (u : SignedPlaneIndex → JC) : Coeff :=
   fun a b c => ip (mul (gradeUnit sgn u a) (gradeUnit sgn u b)) (gradeUnit sgn u c)
 
@@ -84,7 +85,7 @@ theorem ip_mul_sum (c : ℂ) (Z : NonzeroCharge → ℂ) (U : NonzeroCharge → 
 end Cubic
 
 open Cubic in
-/-- Graded cubic expansion (display thirteen-field polynomial), for every ternary grading group. -/
+/-- Equation (3.1) of the companion (Proposition 3.5), for every ternary grading group. -/
 theorem thirteenPlaneCubic : Statements.ThirteenPlaneCubic := by
   intro ρ hρ sgn u hu
   refine ⟨?_, ?_⟩

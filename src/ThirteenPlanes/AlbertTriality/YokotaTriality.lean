@@ -6,7 +6,7 @@ public import ThirteenPlanes.AlbertTriality.TrialityOrientation
 
 @[expose] public section
 
-/-! The diagonal frame stabilizer on the native compact Albert algebra. -/
+/-! The diagonal frame stabilizer on the compact Albert algebra. -/
 
 namespace ThirteenPlanes.AlbertTriality
 
@@ -14,16 +14,16 @@ open Glennie
 
 noncomputable section
 
-/-- Special orthogonality on each of the three literal octonion slots. -/
+/-- Special orthogonality of the maps on the three off-diagonal entries. -/
 def YokotaSpecialOrthogonal (α : Fin 3 → OctEquiv) : Prop :=
   ∀ i, OctOrtho (α i) ∧ LinearMap.det (α i).toLinearMap = 1
 
-/-- A real-linear equivalence of the actual compact Albert algebra preserves the
-Jordan product and fixes each of the three diagonal atoms exactly when it has
-the cyclic-slot formula for a special orthogonal Yokota triality triple. -/
-/- The cyclic-slot characterization is the triality description in Ichiro Yokota,
+/-- A real-linear equivalence of the compact Albert algebra preserves the
+Jordan product and fixes each of the three diagonal idempotents exactly when it has
+the formula on the cyclic entries for a special orthogonal Yokota triality triple. -/
+/- The characterization by cyclic entries is the triality description in Ichiro Yokota,
 Exceptional Lie Groups (arXiv:0902.0431), §1.16, Theorem 1.16.2, and Theorem 2.7.1.
-The proof works on the native Albert algebra, with octonion conjugation on both sides
+The proof works on the Albert algebra, with octonion conjugation on both sides
 of the third component in the related-triple equation. -/
 theorem diagonalFrameStabilizer_iff_yokotaTriality (e : Albert ≃ₗ[ℝ] Albert) :
     ((∀ x y, e (jordan x y) = jordan (e x) (e y)) ∧

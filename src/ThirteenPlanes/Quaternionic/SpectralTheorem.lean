@@ -7,13 +7,13 @@ public import Lean.Elab.Tactic.Omega
 
 set_option backward.privateInPublic true
 
-/-! Quaternionic spectral bases on every right-invariant subspace. -/
+/-! Quaternionic spectral bases on every right subspace invariant under the matrix. -/
 
 open scoped BigOperators Matrix InnerProductSpace
 
 namespace QuaternionicMUB
 
-/-- A finite right quaternionic orthonormal basis of an actual right subspace.
+/-- A finite right quaternionic orthonormal basis of a right subspace.
 The supremum of the right lines is the span with quaternionic coefficients. -/
 structure RightOrthonormalBasis (S : Submodule ℝ QHilbert) where
   count : ℕ
@@ -23,8 +23,8 @@ structure RightOrthonormalBasis (S : Submodule ℝ QHilbert) where
   orthogonal : ∀ i j, i ≠ j → qInner (columnEquiv (vector i)) (columnEquiv (vector j)) = 0
   spans : (⨆ i, rightLine (vector i)) = S
 
-/-- Every right-invariant subspace of a native Hermitian matrix has an
-orthonormal basis of real eigenvectors, with no restriction on multiplicities. -/
+/-- Every right quaternionic subspace invariant under a Hermitian matrix has an orthonormal basis of
+eigenvectors with real eigenvalues, with no restriction on multiplicities. -/
 /- The quaternionic Hermitian spectral theorem is discussed by Fuzhen Zhang (1997) and
 Leiba Rodman (2014, Theorem 5.3.6, as cited in arXiv:2012.03621, §3.1). The proof
 splits off the right quaternionic line of a unit real eigenvector of the associated real
@@ -118,7 +118,7 @@ private theorem matrix_eigen_eq_of_diagonalization (U : QBasis) (A : QMat) (a : 
     _ = U.mat * (U.matᴴ * A * U.mat) := by simp only [mul_assoc]
     _ = _ := by rw [ha]
 
-/-- A commuting pair has a common actual unitary eigenbasis with real eigenvalues. -/
+/-- A commuting pair has a common unitary eigenbasis with real eigenvalues. -/
 theorem simultaneous_eigenbasis (A B : QMat) (hA : A.IsHermitian)
     (hB : B.IsHermitian) (hAB : Commute A B) :
     ∃ U : QBasis, ∃ a b : Outcome → ℝ,
@@ -127,7 +127,7 @@ theorem simultaneous_eigenbasis (A B : QMat) (hA : A.IsHermitian)
   exact ⟨U, a, b, matrix_eigen_eq_of_diagonalization U A a ha,
     matrix_eigen_eq_of_diagonalization U B b hb⟩
 
-/-- The native outer-product expansion from a whole-space Hermitian eigenbasis. -/
+/-- The outer-product expansion from a whole-space Hermitian eigenbasis. -/
 theorem hermitian_projector_expansion (A : QMat) (hA : A.IsHermitian) :
     ∃ U : QBasis, ∃ a : Outcome → ℝ,
       A * U.mat = U.mat * realDiagonal a ∧ A = ∑ i, a i • U.point i := by
@@ -146,7 +146,8 @@ theorem hermitian_projector_expansion (A : QMat) (hA : A.IsHermitian) :
         a i • (U.mat j i * star (U.mat k i))
       rw [smul_mul_assoc]
 
-/-- All three clauses of the native quaternionic spectral theorem. -/
+/-- All clauses of the quaternionic spectral theorem (Lemma 5.1 of the paper), clause (i) in two
+parts. -/
 theorem spectralTheorem :
     (∀ (A : QMat), A.IsHermitian → ∀ S : Submodule ℝ QHilbert, RightStable S →
       (∀ v ∈ S, realAction A v ∈ S) →

@@ -4,10 +4,11 @@ public import ThirteenPlanes.AlbertGrading.Completion.PairFrame
 
 @[expose] public section
 
-/-! The pair criterion in the native Albert algebra.
+/-! The pair criterion in the Albert algebra. Here `∘` is the Jordan product, written • in the
+paper.
 
 Orthonormal traceless `x,y` with `x² + y² = (2/3)e` satisfy `⟨x²,y²⟩ = ⟨x∘y,x∘y⟩ = 1/6`, by the
-round quartic `⟨z²,z²⟩ = ½⟨z,z⟩²` at `z = x ± y` (manuscript eq. 4-equal-O). After an actual
+eikonal identity `⟨z²,z²⟩ = ½⟨z,z⟩²` at `z = x ± y` (equation (2.2) of the companion). After an
 automorphism diagonalizes `x`, `PairFrame` gives a frame whose span contains `x` and `y`. -/
 
 namespace ThirteenPlanes.AlbertGrading.CompletionO
@@ -17,7 +18,8 @@ open scoped BigOperators RealInnerProductSpace
 
 noncomputable section
 
-/-- The round quartic of a traceless Albert element, from the square law. -/
+/-- The identity `⟨z²,z²⟩ = ½⟨z,z⟩²` for a traceless Albert element, from the eikonal condition with
+constant `1/6`. -/
 theorem traceless_quartic (Z : Albert) (hZ : trace Z = 0) :
     inner (jordan Z Z) (jordan Z Z) = (inner Z Z) ^ 2 / 2 := by
   let z : NativeTraceless := ⟨Z, hZ⟩
@@ -68,7 +70,7 @@ theorem pair_gap (X Y : Albert) (htx : trace X = 0) (hty : trace Y = 0)
   have h11 : inner (1 : Albert) 1 = 3 := by rw [nativeInner_one_left, trace_unit]
   linarith
 
-/-- Two orthonormal traceless Albert elements with `x² + y² = (2/3)e` lie in the span of one actual
+/-- Two orthonormal traceless Albert elements with `x² + y² = (2/3)e` lie in the span of one
 frame. -/
 theorem pair_common_frame (x y : Albert) (htx : trace x = 0) (hty : trace y = 0)
     (hxx : inner x x = 1) (hyy : inner y y = 1) (hxy : inner x y = 0)

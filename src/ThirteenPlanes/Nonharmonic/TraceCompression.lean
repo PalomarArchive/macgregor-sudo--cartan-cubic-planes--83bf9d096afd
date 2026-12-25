@@ -6,7 +6,8 @@ public import ThirteenPlanes.Peirce.Clifford
 
 set_option backward.privateInPublic true
 
-/-! Traces of multiplication on the Peirce summands of a normalized round cubic. -/
+/-! Traces of multiplication on the Peirce summands of an eikonal cubic with
+eikonal constant one. -/
 
 open scoped InnerProductSpace RealInnerProductSpace
 
@@ -124,7 +125,7 @@ theorem trace_L_minus_eq_trace_halfAction (round : IsRound h 1) (ha : IsUnitIdem
   simp
 
 /-- Vanishing trace on the idempotent and all half-space Clifford actions forces the
-ambient cubic to be trace-free. -/
+ambient cubic to be harmonic. -/
 theorem traceFree_of_balanced (round : IsRound h 1) (ha : IsUnitIdempotent h a)
     (hA : LinearMap.trace ℝ V (h.L a) = 0)
     (hM : ∀ u : minusSpace h a, LinearMap.trace ℝ (halfSpace h a) (halfAction round ha u) = 0) :

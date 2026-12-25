@@ -7,19 +7,21 @@ public import ThirteenPlanes.Thirteen
 
 set_option backward.privateInPublic true
 
-/-! The actual normalized 26-field minimum and its numerical Hessian spectrum. -/
+/-! The graded cubic scaled to the minimum of the A-function in 26 real dimensions, with its Hessian
+eigenvalues and multiplicities. -/
 
 namespace ThirteenPlanes
 
 noncomputable section
 
-/-- The positive equal-strength tensor in the normalized one-loop coupling. -/
+/-- The positive multiple of the graded eikonal cubic at which the A-function takes its minimum
+value. -/
 def signedFloorCubic : SymmetricCubic SignedField := Real.sqrt (1/3) • signedEqualCubic
 
 private theorem signedFloor_strength_sq : (Real.sqrt (1/3)) ^ 2 = 1/3 :=
   Real.sq_sqrt (by norm_num)
 
-/-- The normalized signed floor point has the exact scalar double-contraction mass. -/
+/-- At the minimizing cubic the double contraction is `7/9` times the identity. -/
 theorem signedFloorCubic_mass : signedFloorCubic.doubleContraction = (7/9 : ℝ) • LinearMap.id := by
   let r := Real.sqrt (1/3)
   have h := signed_contractionLaws.double (r,r)
@@ -30,7 +32,7 @@ theorem signedFloorCubic_mass : signedFloorCubic.doubleContraction = (7/9 : ℝ)
   rw [show r^2 = 1/3 from signedFloor_strength_sq]
   norm_num
 
-/-- The normalized signed floor point has the exact triangle coefficient. -/
+/-- At the minimizing cubic the triangle contraction is `-1/3` times the cubic. -/
 theorem signedFloorCubic_triangle : signedFloorCubic.triangleContraction = (-1/3 : ℝ) • signedFloorCubic := by
   let r := Real.sqrt (1/3)
   have h := signed_contractionLaws.triangle (r,r)
@@ -46,7 +48,8 @@ theorem signedFloorCubic_triangle : signedFloorCubic.triangleContraction = (-1/3
   rw [pow_succ, show r^2 = 1/3 from signedFloor_strength_sq]
   ring
 
-/-- The normalized signed floor point is fixed by the actual physical-time beta. -/
+/-- The minimizing cubic is a zero of the one-loop flow (8.1) of the companion, at
+`ε = (16π²)⁻¹`. -/
 theorem signedFloorCubic_fixed : oneLoopBeta (16 * Real.pi ^ 2)⁻¹ signedFloorCubic = 0 := by
   have hpi : (16 * Real.pi ^ 2 : ℝ) ≠ 0 := by positivity
   have hlin : (8 * Real.pi ^ 2 * (16 * Real.pi ^ 2)⁻¹ : ℝ) = 1/2 := by
@@ -56,7 +59,7 @@ theorem signedFloorCubic_fixed : oneLoopBeta (16 * Real.pi ^ 2)⁻¹ signedFloor
     SymmetricCubic.insert_smul_id, hlin, smul_smul, smul_smul]
   module
 
-/-- The actual potential takes its floor value at the normalized signed tensor. -/
+/-- The A-function takes its minimum value at this cubic. -/
 theorem signedFloorCubic_aFunction : aFunction signedFloorCubic = floorValue (Module.finrank ℝ SignedField) := by
   have ht := LinearMap.trace_id (R := ℝ) (M := SignedField)
   rw [signedField_finrank] at ht
@@ -75,7 +78,8 @@ theorem signedFloorCubic_aFunction : aFunction signedFloorCubic = floorValue (Mo
     SymmetricCubic.tensorPairing_smul_right, hpair, hmass, signedField_finrank]
   norm_num [floorValue, floorStrength]
 
-/-- The actual signed 26-field minimum has numerical Hessian multiplicities 273, 26 and 2977. -/
+/-- At the minimizing cubic in 26 real dimensions the Hessian multiplicities are 273, 26 and
+2977. -/
 theorem signedFloorCubic_hessian_multiplicities :
     Module.finrank ℝ (SymmetricCubic SignedField) = 3276 ∧ Module.finrank ℝ (skewEnd SignedField) = 325 ∧
     Module.finrank ℝ (rotationSpace signedFloorCubic) = 273 ∧ Module.finrank ℝ (traceSpace SignedField) = 26 ∧

@@ -7,7 +7,7 @@ public import ThirteenPlanes.ClosedBlocks.Transport
 
 set_option backward.privateInPublic true
 
-/-! The three unit idempotents of a normalized closed plane. -/
+/-! The three unit idempotents of a plane, for eikonal constant one. -/
 
 open scoped BigOperators RealInnerProductSpace
 
@@ -36,7 +36,7 @@ private theorem trianglePoint_sum : ∑ i, trianglePoint i = 0 := by
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Three norm-one idempotents in any normalized closed plane, with zero sum. -/
+/-- Three unit idempotents with sum zero in any plane of a cubic with eikonal constant one. -/
 theorem closedPlane_three_unitIdempotents {h : SymmetricCubic V} (round : IsRound h 1)
     (S : Submodule ℝ V) (dim : Module.finrank ℝ S = 2) (closed : IsClosedPiece h S) :
     ∃ a : Fin 3 → V, (∀ i, a i ∈ S) ∧ (∀ i, IsUnitIdempotent h (a i)) ∧ ∑ i, a i = 0 := by

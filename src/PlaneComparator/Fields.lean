@@ -5,7 +5,7 @@ public import PlaneComparator.Models
 
 @[expose] public section
 
-/-! Theorem A(i) on the challenge's literal real gradient and trace cubics. -/
+/-! Theorem A of the paper for the Challenge's real gradient and trace cubics. -/
 
 namespace Challenge
 

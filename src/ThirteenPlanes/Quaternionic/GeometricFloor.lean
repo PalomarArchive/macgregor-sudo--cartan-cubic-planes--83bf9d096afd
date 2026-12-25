@@ -5,13 +5,13 @@ public import ThirteenPlanes.Quaternionic.NativeFrameShare
 
 @[expose] public section
 
-/-! The full quaternionic floor for the literal half-projection-trace share. -/
+/-! The full lower bound on the quaternionic share. -/
 
 open scoped BigOperators
 
 namespace QuaternionicMUB
 
-/-- The Fourier matrix used in the native normal form is the displayed matrix. -/
+/-- The Fourier matrix used in the normal form is the displayed matrix. -/
 theorem fourierBasis_entry (i j : Outcome) :
     fourierBasis.mat i j = (1 / Real.sqrt 3) • omega ^ (i.val * j.val) := by
   have h₂ : omega ^ 2 = star omega := by rw [pow_two, omega_square]
@@ -29,7 +29,8 @@ theorem phaseA_phaseB_quaternion (p : Outcome → Q) (i : Outcome) :
       quaternionOfComplexPair (phaseB p i) 0 * qj := by
   apply Quaternion.ext <;> simp [phaseA, phaseB, quaternionOfComplexPair, qj]
 
-/-- Both directions of the actual-basis normalization in quaternionic Fourier normal form. -/
+/-- Both parts of Lemma 5.2 of the paper: every unbiased triple has a normal form, and the displayed
+triple is unbiased exactly when both correlations vanish. -/
 theorem quaternionicNormalForm :
     (∀ U V W : QBasis, IsUnbiasedTriple U V W →
       ∃ (p : Outcome → Q) (hp : ∀ i, Quaternion.normSq (p i) = 1),
@@ -39,7 +40,7 @@ theorem quaternionicNormalForm :
         Heron.correlation (phaseA p) = 0 ∧ Heron.correlation (phaseB p) = 0) :=
   ⟨exists_fourierNormalForm, fourierNormalTriple_iff_correlations⟩
 
-/-- The two exact geometric share formulas in quaternionic trace-share identity. -/
+/-- The two formulas of Lemma 5.3 of the paper for the share of the normal form. -/
 theorem quaternionicNormalFormShare (p : Outcome → Q)
     (hp : ∀ i, Quaternion.normSq (p i) = 1)
     (ha : Heron.correlation (phaseA p) = 0) (hb : Heron.correlation (phaseB p) = 0) :
@@ -67,8 +68,10 @@ theorem quaternionicNormalFormShare (p : Outcome → Q)
   rw [hs, phasePairEnergy_unit p hp]
   linarith only [h₂]
 
-/-- All assertions of the sharp quaternionic triple-share bound for the actual half-trace share of three native
-quaternionic bases. The attainment basis uses `attainmentPhases_paper_formula`. -/
+/-- Theorem 5.4 of the paper: the lower bound on the share of three pairwise unbiased quaternionic
+bases, a triple that attains it, and the equality condition in every normal form reached without
+permuting columns (with permutations: `quaternionicFloor_equality_withPermutations`). The phases of
+that triple are given by `attainmentPhases_formula`. -/
 theorem quaternionicFloor :
     (∀ U V W : QBasis, IsUnbiasedTriple U V W →
       1 - 1 / Real.sqrt 3 ≤ basisGeometricShare U V W) ∧

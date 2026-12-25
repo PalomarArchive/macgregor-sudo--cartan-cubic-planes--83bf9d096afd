@@ -5,7 +5,7 @@ public import ThirteenPlanes.Graded.Frames
 
 @[expose] public section
 
-/-! Non-vacuity of the hypotheses of the two-plane subalgebra classification and generation by triples of closed planes targets. -/
+/-! Nonvacuity of the hypotheses of Lemma 5.8 and Theorem 5.9 of the companion. -/
 
 noncomputable section
 
@@ -20,7 +20,7 @@ example : ∃ u : Octonion, octonionReal u = 0 ∧ octNormSq u = 1 ∧
     norm_num [octNormSq, octDot, octonionMul, octonionConj, octonionReal, octI],
     fun _ _ => trivial⟩
 
-/-- An actual thirteen-plane system exists (the graded native code), and any two of its
+/-- A thirteen-plane system exists (the graded system), and any two of its
 frames have orthogonal frame planes. -/
 example : ∃ c : TightNativeCode,
     (nativeFramePlane (c.point 0)).IsOrtho (nativeFramePlane (c.point 1)) ∧

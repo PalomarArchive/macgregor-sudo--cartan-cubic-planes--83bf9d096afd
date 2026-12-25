@@ -35,7 +35,8 @@ private def matrixLineLinear : TracelessHermitian3 →ₗ[ℝ] Tits.CompactTitsT
   map_smul' r x := compactCoordinates_injective (by
     simp only [matrixLineValue_coordinates, map_smul, Prod.smul_mk, smul_zero, RingHom.id_apply])
 
-/-- The traceless Hermitian matrix fields are isometrically embedded in the first Tits component. -/
+/-- The traceless Hermitian matrices are isometrically embedded in the first component of the
+Tits construction. -/
 def matrixLineTits : TracelessHermitian3 →ₗᵢ[ℝ] Tits.CompactTitsTraceless where
   toLinearMap := matrixLineLinear
   norm_map' x := by
@@ -50,7 +51,8 @@ def matrixLineTits : TracelessHermitian3 →ₗᵢ[ℝ] Tits.CompactTitsTraceles
     Tits.CompactTitsTraceless.coordinates (matrixLineTits x) =
       (TracelessHermitian3.toMatrix x, 0, 0) := matrixLineValue_coordinates x
 
-/-- The representative signed line, with all nonzero grades of third charge zero. -/
+/-- The isometry of the traceless Hermitian matrices into the graded model, onto the vectors with
+grades of third coordinate zero. Its image is called the matrix line. -/
 def matrixLineEmbed : TracelessHermitian3 →ₗᵢ[ℝ] SignedField :=
   gradedTitsEquiv.symm.toLinearIsometry.comp matrixLineTits
 
@@ -115,7 +117,7 @@ private theorem matrixLineTits_square (x : TracelessHermitian3) :
   · simp [firstTitsOne]
     rfl
 
-/-- The matrix-line square is the full ambient equal-strength signed square. -/
+/-- On the matrix line the square for the eikonal cubic of the graded model is the matrix square. -/
 theorem matrixLineEmbed_equalSquare (x : TracelessHermitian3) :
     signedEqualCubic.squareMap (matrixLineEmbed x) =
       matrixLineEmbed (matrixEqualCubic.squareMap x) := by

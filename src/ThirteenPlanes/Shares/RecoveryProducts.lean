@@ -129,8 +129,9 @@ private theorem projection_mixed_eq_zero (round : IsRound h c) (closed : IsClose
   exact ⟨Submodule.orthogonalProjectionOnto_eq_zero_iff.mpr (Submodule.orthogonal_le le_sup_left hp),
     Submodule.orthogonalProjectionOnto_eq_zero_iff.mpr (Submodule.orthogonal_le le_sup_right hp)⟩
 
-/-- Equality of the actual triple energies at a nondegenerate parameter produces one
-orthogonal output isometry of the entire product. -/
+/-- Equality of the energies on all triples of planes, at a ratio other than zero and one, gives one
+orthogonal map that carries every product of the first cubic to the corresponding product of the
+second. -/
 theorem product_isometry_of_equal_triple_energies
     (rh : IsRound h c) (rg : IsRound g c)
     (ch : IsClosedPlaneSystem h planes) (cg : IsClosedPlaneSystem g planes)
@@ -213,8 +214,8 @@ theorem product_isometry_of_equal_triple_energies
     exact on_plane i (piP planes i x) (piP planes i y)
   · exact mixed j i (Ne.symm hij) (piP planes j x) (piP planes i y)
 
-/-- The full labeled assertion of the energy recovery theorem (i), with the same actual sign on
-the round cubic and on its pencil value. -/
+/-- The full assertion of Theorem 7.10(i) of the companion, for labelled planes, with the same sign
+on the eikonal cubic and on its cubic in the pencil. -/
 theorem planePencil_labeled_recovery (rh : IsRound h c) (rg : IsRound g c)
     (ch : IsClosedPlaneSystem h planes) (cg : IsClosedPlaneSystem g planes)
     (m : 1 < Fintype.card ι) {s : ℝ} (eq : EqualPlaneTripleEnergies h g planes c t s) :

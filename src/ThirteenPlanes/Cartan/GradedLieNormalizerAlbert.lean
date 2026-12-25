@@ -6,7 +6,7 @@ public import ThirteenPlanes.Cartan.GradedLineInnerAction
 
 @[expose] public section
 
-/-! The exponential normalizer on the literal compact Albert and traceless carriers. -/
+/-! The exponential normalizer on the compact Albert algebra and on its traceless elements. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -16,7 +16,7 @@ noncomputable section
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The native compact Albert automorphism given by the exponential of the actual derivation. -/
+/-- The compact Albert automorphism given by the exponential of the derivation. -/
 def albertExpCompactAutomorphism (D : albertJordan.skewDerivations) : Glennie.CompactAutomorphism :=
   nativeAlbertAutomorphism (albertJordan.expAutomorphism D)
 
@@ -40,7 +40,7 @@ theorem albertExpCompactAutomorphism_traceAction (D : albertJordan.skewDerivatio
   apply Subtype.ext
   rfl
 
-/-- The inverse and action in the operator conjugation are the literal exponentials. -/
+/-- The inverse and action in the operator conjugation are the exponentials. -/
 theorem albertExpCompactAutomorphism_conjugate_apply (D : albertJordan.skewDerivations)
     (X : Module.End ℝ Glennie.Albert) (x : Glennie.Albert) :
     ((albertExpCompactAutomorphism D).equiv.conj X) x =
@@ -49,7 +49,7 @@ theorem albertExpCompactAutomorphism_conjugate_apply (D : albertJordan.skewDeriv
   rw [LinearEquiv.conj_apply_apply, albertExpCompactAutomorphism_apply,
     albertExpCompactAutomorphism_symm_apply]
 
-/-- Normalization on any actual real Albert operator subspace stable under the derivation commutator. -/
+/-- Normalization on any real Albert operator subspace stable under the derivation commutator. -/
 theorem albertExpCompactAutomorphism_normalizes (D : albertJordan.skewDerivations)
     (S : Submodule ℝ (Module.End ℝ Glennie.Albert))
     (closed : ∀ X ∈ S, operatorBracket D.val.val X ∈ S) :
@@ -61,7 +61,7 @@ def albertSkewDerivationsIn (S : Submodule ℝ (Module.End ℝ Glennie.Albert)) 
     Submodule ℝ albertJordan.skewDerivations :=
   S.comap ((skewOperators Glennie.Albert).subtype.comp albertJordan.skewDerivations.subtype)
 
-/-- The projected trace-kernel action of the actual native exponential normalizes the
+/-- The action of the exponential on the traceless subspace normalizes the
 restricted representation of any derivation subspace closed under its commutator. -/
 theorem albertExpCompactAutomorphism_normalizes_trace (D : albertJordan.skewDerivations)
     (S : Submodule ℝ (Module.End ℝ Glennie.Albert))

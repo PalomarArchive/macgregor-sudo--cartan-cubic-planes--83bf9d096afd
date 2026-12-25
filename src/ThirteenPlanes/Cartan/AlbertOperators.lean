@@ -9,7 +9,8 @@ public import ThirteenPlanes.JordanFrames.Albert
 
 set_option backward.privateInPublic true
 
-/-! The section 7 operators on the actual compact Albert representation. -/
+/-! The operators of Section 8 of the paper on the traceless representation of the compact Albert
+algebra. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -17,14 +18,15 @@ open scoped BigOperators RealInnerProductSpace
 
 noncomputable section
 
-/-- Identify the trace kernel of the Cartesian Jordan model with the established native carrier. -/
+/-- Identify the traceless subspace of `albertJordan` with the library's space `NativeTraceless`. -/
 def albertTraceEquiv : albertJordan.traceFree ≃ₗᵢ[ℝ] NativeTraceless :=
   LinearIsometryEquiv.ofEq _ _ albertJordan_traceFree_eq
 
 @[simp] theorem albertTraceEquiv_val (x : albertJordan.traceFree) :
     (albertTraceEquiv x).val = x.val := rfl
 
-/-- The actual compact Albert automorphisms as Jordan trace isometries. -/
+/-- The automorphisms of the compact Albert algebra, as Jordan automorphisms preserving the trace
+form. -/
 def albertJordanAction (g : Glennie.CompactAutomorphism) : albertJordan.Automorphism where
   action :=
     { g.equiv with
@@ -40,10 +42,10 @@ private theorem albert_action_commutes (g : Glennie.CompactAutomorphism)
   apply Subtype.ext
   rfl
 
-/-- Every operator commuting with the actual compact Albert action on the trace kernel is scalar. -/
-/- The paper uses Gabriele Höhn's description of invariant polynomials on the trace-zero
+/-- Every operator commuting with the compact Albert action on the traceless subspace is scalar. -/
+/- The paper uses Gabriele Höhn's description of invariant polynomials on the traceless
 Albert algebra (arXiv:2609.25086, Lemma 5.1, p. 21). This theorem proves scalarity
-of the commutant by transporting the concrete native Albert action. -/
+of the commutant by transporting the Albert action. -/
 theorem albertJordan_commuting_eq_smul_id (S : Module.End ℝ albertJordan.traceFree)
     (hS : ∀ (g : Glennie.CompactAutomorphism) (x : albertJordan.traceFree),
       S ((albertJordanAction g).traceAction albertJordan x) =
@@ -66,7 +68,8 @@ theorem albertJordan_commuting_eq_smul_id (S : Module.End ℝ albertJordan.trace
   rw [albertTraceEquiv.symm_apply_apply] at hx
   simpa only [LinearMap.smul_apply, LinearMap.id_apply, map_smul] using hx
 
-/-- The native Albert derivation operators on the traceless representation, with the paper's metric. -/
+/-- The Albert derivations as operators on the traceless representation, with the operator trace
+metric. -/
 abbrev albertDerivationOperators : Submodule ℝ (SkewOperator albertJordan.traceFree) :=
   LinearMap.range albertJordan.restrictDerivation
 
@@ -83,7 +86,7 @@ theorem albertFullCasimir :
     albertJordan_commuting_eq_smul_id
   simpa only [hn, Nat.cast_ofNat] using h
 
-/-- Lift a native ordered Albert frame into the actual trace-kernel operator model. -/
+/-- An ordered frame of the library's Albert algebra, as a frame of `albertJordan`. -/
 def albertJordanFrame {p : Fin 3 → Glennie.Albert} (hp : Glennie.Frame p) : albertJordan.Frame where
   point := p
   trace_one a := (albertJordan_trace (p a)).trans (hp.trace_one a)
@@ -118,7 +121,8 @@ private theorem albertJordanFrame_plane {p : Fin 3 → Glennie.Albert} (hp : Gle
   rw [albertJordan_trace]
   rfl
 
-/-- Each actual closed two-plane in the compact Albert carrier is a native frame plane. -/
+/-- Each closed plane in the traceless part of the compact Albert algebra is the plane of a
+frame. -/
 theorem albertJordan_closedPlane_has_frame (U : Submodule ℝ albertJordan.traceFree)
     (hd : Module.finrank ℝ U = 2) (hc : IsClosedPiece albertJordan.traceCubic U) :
     ∃ F : albertJordan.Frame, U = F.plane albertJordan := by

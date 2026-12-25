@@ -8,7 +8,8 @@ public import ThirteenPlanes.BinaryPlane
 
 set_option backward.privateInPublic true
 
-/-! The native quaternionic frame planes in both directions. -/
+/-! The planes of quaternionic frames: two frames are unbiased exactly when their planes are
+orthogonal, and every plane of the trace cubic comes from a frame. -/
 
 open scoped BigOperators RealInnerProductSpace
 
@@ -61,7 +62,7 @@ private theorem spectral_mem_frame_plane (x : TracelessHilbert) (U : QBasis) (a 
   exact Submodule.sum_mem _ fun i _ =>
     U.toFrame.centeredPlane.smul_mem _ (U.toFrame.centeredHilbert_mem_plane i)
 
-/-- Every closed quaternionic two-plane is the centered plane of an actual basis frame. -/
+/-- Every plane of the quaternionic trace cubic is the centered plane of a frame. -/
 theorem closedPlane_has_frame (S : Submodule ℝ TracelessHilbert)
     (hdim : Module.finrank ℝ S = 2) (closed : IsClosedPiece quaternionTraceCubic S) :
     ∃ F : Frame, S = F.centeredPlane := by

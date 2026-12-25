@@ -17,7 +17,8 @@ open RoundCubics
 
 noncomputable section
 
-/-- The isometric inclusion of the real symmetric trace carrier into the complex trace carrier. -/
+/-- The isometric inclusion of the traceless real symmetric matrices into the traceless complex
+Hermitian matrices. -/
 abbrev realTraceIsometry : RealTracelessSymmetric3 →ₗᵢ[ℝ] TracelessHermitian3 :=
   realTraceSubmodule.subtypeₗᵢ
 
@@ -72,7 +73,8 @@ private theorem realTrace_complex_product_mem (x y : RealTracelessSymmetric3) :
   rw [hre]
   by_cases hij : i = j <;> simp [Matrix.one_apply, hij]
 
-/-- The actual centered Jordan product on the real carrier is the complex product restricted to it. -/
+/-- The cubic product of Cartan's real cubic is that of his complex cubic, restricted to the real
+matrices. -/
 theorem realTraceIsometry_product (x y : RealTracelessSymmetric3) :
     realTraceIsometry (realCartanCubic.L x y) = Real.sqrt 6 •
       matrixEqualCubic.L (realTraceIsometry x) (realTraceIsometry y) := by
@@ -98,7 +100,7 @@ private theorem real_framePoint_complex (x : RealTracelessSymmetric3) :
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- Lemma 2b-frames, for real symmetric matrices, included into the complex model. -/
+/-- Lemma 3.8 of the paper, for real symmetric matrices, included into the complex model. -/
 theorem realFrame_of_three_unit_idempotents (h : SymmetricCubic V)
     (I : V →ₗᵢ[ℝ] RealTracelessSymmetric3)
     (product : ∀ x y, I (h.L x y) = realCartanCubic.L (I x) (I y))
@@ -116,7 +118,7 @@ theorem realFrame_of_three_unit_idempotents (h : SymmetricCubic V)
   rw [real_framePoint_complex]
   exact hF i
 
-/-- For the actual real symmetric frame points the ordinary matrix trace overlap is one third. -/
+/-- For real symmetric frames given by orthogonal vectors the matrix trace overlap is one third. -/
 theorem realFrame_formula_unbiased (I : V →ₗᵢ[ℝ] RealTracelessSymmetric3) {x y : V}
     (orth : ⟪x,y⟫ = 0) :
     Matrix.trace (((1 / 3 : ℝ) • ((1 : RealMatrix3) + Real.sqrt 6 • realTraceMatrix (I x))) *
@@ -129,7 +131,7 @@ theorem realFrame_formula_unbiased (I : V →ₗᵢ[ℝ] RealTracelessSymmetric3
   rw [← real_framePoint_complex, ← real_framePoint_complex] at h
   simpa [tracePairing, Matrix.trace, Matrix.mul_apply] using h
 
-/-- A real closed plane is the traceless span of frame points which are all real symmetric matrices. -/
+/-- A plane of real matrices is the traceless span of a frame of real symmetric matrices. -/
 theorem realClosedPlane_has_frame (S : Submodule ℝ RealTracelessSymmetric3)
     (dim : Module.finrank ℝ S = 2) (closed : IsClosedPiece realCartanCubic S) :
     ∃ F : ComplexTraceFrame3, S.map realTraceIsometry.toLinearMap = F.plane ∧

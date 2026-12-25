@@ -7,7 +7,8 @@ public import ThirteenPlanes.Nonharmonic.TraceContraction
 
 set_option backward.privateInPublic true
 
-/-! The trace dichotomy for normalized round cubics with nonzero half space. -/
+/-! The trace dichotomy for eikonal cubics with eikonal constant one and nonzero half
+space. -/
 
 namespace ThirteenPlanes.Nonharmonic
 
@@ -54,9 +55,9 @@ private theorem squared_scalar_of_halfAction (u : M) (r : ℝ) (x : H) (hx : x �
 
 end TraceVector
 
-/-- For a nonzero half space, either the idempotent slice and every half action have zero
-trace, or the minus space is one-dimensional and its unit direction acts by a scalar
-whose square is (3/4). -/
+/-- For a nonzero half space, either multiplication by the idempotent and every half action have
+trace zero, or the minus space is one-dimensional and its unit direction acts by a scalar
+whose square is `3/4`. -/
 theorem traceDichotomy (h : SymmetricCubic V) (round : IsRound h 1) {a : V}
     (ha : IsUnitIdempotent h a) (hH : Nontrivial (halfSpace h a)) :
     (LinearMap.trace ℝ V (h.L a) = 0 ∧

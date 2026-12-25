@@ -6,8 +6,9 @@ public import ThirteenPlanes.PencilFlow.Pencil.Tangency
 
 @[expose] public section
 
-/-! The physical coefficient field is `familyField` after the rescaling `w = √(6c) u`.
-Tangency and injectivity of the coupling map identify the tensor and coefficient equations. -/
+/-! The coefficient vector field for a general eikonal constant `c` is `familyField` after the
+rescaling `w = √(6c) u`. Tangency and injectivity of the coupling map identify the tensor and
+coefficient equations. -/
 
 open Filter Set
 open scoped Topology
@@ -28,7 +29,8 @@ theorem familyField_smul {c σ : ℝ} (hσ : σ ^ 2 = 6 * c) (lam ε : ℝ) (u :
   ext <;> simp only [familyField, familyM, familyP, familyQ, physicalCoefficientField,
     Prod.smul_mk, smul_eq_mul] <;> ring
 
-/-- A solution of the physical coefficient field, rescaled, solves the normalized coefficient field. -/
+/-- A solution for a general eikonal constant `c`, rescaled, solves the normalized coefficient
+equation. -/
 theorem integralCurve_scale {c σ : ℝ} (hσ : σ ^ 2 = 6 * c) {lam ε : ℝ} {u : ℝ → ℝ × ℝ}
     {S : Set ℝ} (hu : IsIntegralCurveOn u (fun _ => physicalCoefficientField c lam ε) S) :
     IsIntegralCurveOn (fun s => σ • u s) (fun _ => familyField lam ε) S := by
@@ -95,7 +97,7 @@ namespace ThirteenPlanes.PencilFlow.Proofs
 
 open Statements Dynamics
 
-/-- The one-loop pencil flow, the coefficient equations of the tensor flow on the pencil. -/
+/-- Theorem 8.4(i) of the companion, the coefficient equations of the tensor flow on the pencil. -/
 theorem coefficientEquations (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Statements.FlowCoordinates V := by
   intro m hm h c planes hround hclosed ε _ u s hd

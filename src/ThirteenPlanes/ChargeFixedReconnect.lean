@@ -20,11 +20,13 @@ open SymmetricCubic
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ι B : Type*} [Fintype ι] (e : OrthonormalBasis ι ℝ V) (block : ι → B)
 
-/-- Every nonzero coefficient of the product tensor stays in one factor block. -/
+/-- Every nonzero coefficient of the product tensor has its three indices in the index set of one
+factor. -/
 def IsBlockDiagonal (h : SymmetricCubic V) : Prop :=
   ∀ i j k, h.coefficient e i j k ≠ 0 → block i = block j ∧ block j = block k
 
-/-- A reconnecting tensor has entries on triples of distinct factor blocks. -/
+/-- A reconnecting tensor has nonzero entries only when the three indices belong to three distinct
+factors. -/
 def ConnectsDistinctBlocks (δ : SymmetricCubic V) : Prop :=
   ∀ i j k, δ.coefficient e i j k ≠ 0 → block i ≠ block j ∧ block i ≠ block k ∧ block j ≠ block k
 
@@ -42,7 +44,7 @@ private theorem affinePath_mul₃ (a b c d f g : ℝ) :
   simp
   ring
 
-/-- The mass matrix has zero first variation in a reconnecting direction. -/
+/-- The double contraction has zero first variation in a reconnecting direction. -/
 theorem reconnecting_mass_hasDerivAt {h δ : SymmetricCubic V}
     (hh : IsBlockDiagonal e block h) (hδ : ConnectsDistinctBlocks e block δ) (i j : ι) :
     HasDerivAt (fun s : ℝ => ⟪(h+s • δ).doubleContraction (e i), e j⟫) 0 0 := by
@@ -144,7 +146,8 @@ private theorem reconnecting_insertion_slot {h δ : SymmetricCubic V}
     simp [Ne.symm hp]
   · simp
 
-/-- The normalized signed beta field for rescaled critical couplings. -/
+/-- The one-loop vector field dh/dℓ, which is minus the beta function of the companion, multiplied
+by `16π²` and taken at `ε = 1/(16π²)`. -/
 def normalizedBeta (h : SymmetricCubic V) : SymmetricCubic V :=
   (1/2 : ℝ) • h - (1/2 : ℝ) • h.insert h.doubleContraction - (2 : ℝ) • h.triangleContraction
 
@@ -161,8 +164,8 @@ private theorem apply_sub' (a b : SymmetricCubic V) (x y z : V) :
     (a-b).apply x y z = a.apply x y z - b.apply x y z := by
   simp [SymmetricCubic.apply, SymmetricCubic.L, inner_sub_left]
 
-/-- In reconnecting directions, only the engineering dimension and the three external-leg
-mass insertions contribute to the Jacobian. -/
+/-- In reconnecting directions, only the linear term and the three
+double-contraction terms contribute to the Jacobian. -/
 theorem reconnecting_beta_hasDerivAt {h δ : SymmetricCubic V}
     (hh : IsBlockDiagonal e block h) (hδ : ConnectsDistinctBlocks e block δ) (m : ι → ℝ)
     (hm : ∀ i, h.doubleContraction (e i) = m i • e i) (i j k : ι) :
@@ -190,7 +193,8 @@ theorem reconnecting_beta_hasDerivAt {h δ : SymmetricCubic V}
       Pi.add_apply, Pi.sub_apply]
   · ring
 
-/-- With one marked mass 5/9 and two exterior masses 1/3, the normalized exponent is 1/9. -/
+/-- With double contraction 5/9 at one plane of the chosen line and 1/3 at two exterior planes, the
+derivative has eigenvalue -1/9 (exponent 1/9 with the infrared-attractive sign). -/
 theorem reconnecting_beta_exponent {h δ : SymmetricCubic V}
     (hh : IsBlockDiagonal e block h) (hδ : ConnectsDistinctBlocks e block δ) (m : ι → ℝ)
     (hm : ∀ i, h.doubleContraction (e i) = m i • e i)

@@ -6,14 +6,15 @@ public import ThirteenPlanes.AllCubicSquares
 
 set_option backward.privateInPublic true
 
-/-! Basis independence of the individual squares in the floor-plus-squares identity.
+/-! Basis independence of the individual squares in the identity that writes the
+A-function as its minimum plus squares.
 
-The squares `|v|²`, `|M̊|²`, `|Σ̊|²` and `|H|²` of `aFunction_sub_floor` are defined through a chosen
-orthonormal basis. Each equals a basis-free expression (for `n ≥ 1`):
+The squares `|v|²`, `|M̊|²`, `|Σ̊|²` and `|H|²` of `aFunction_sub_floor` are defined through a
+chosen orthonormal basis. Each equals a basis-free expression (for `n ≥ 1`):
 * `|v|² = ‖w‖²`, with `w` the trace vector `⟪w, x⟫ = tr L_x`;
 * `|M̊|² = tr M² - x²/n`;
-* `|Σ̊|² = |Σ|² - σ²/n`, with `σ = 2x + |v|²` and `|Σ|²` the Hilbert–Schmidt square of the bilinear form
-  `Σ(x,y) = 2⟪M x, y⟫ + h(x,y,w)`;
+* `|Σ̊|² = |Σ|² - σ²/n`, with `σ = 2x + |v|²` and `|Σ|²` the Hilbert–Schmidt square of the bilinear
+  form `Σ(x,y) = 2⟪M x, y⟫ + h(x,y,w)`;
 * `|H|² = 3 tr M² + 6 P - 3σ²/(n(n+2)) - 6|Σ̊|²/(n+4)`.
 Hence each square takes the same value in any two orthonormal bases. -/
 

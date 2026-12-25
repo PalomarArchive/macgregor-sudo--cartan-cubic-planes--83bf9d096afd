@@ -118,7 +118,7 @@ private theorem adjoint_of_skew {D : Module.End ℝ V} (hs : ∀ x y, ⟪D x, y�
   change ⟪D y, x⟫ = ⟪y, -(D x)⟫
   exact (hs y x).trans (inner_neg_right y (D x)).symm
 
-/-- The actual Gram operator of the skew commutator has five characteristic roots, with
+/-- The Gram operator of the skew commutator has five characteristic roots, with
 multiplicity. With q = a² + b² + c² these are 0, q, q, 4q, 4q. -/
 theorem actual_commutatorGram_charpoly {D : Module.End ℝ V} {T : M₃} (hT : Tᵀ = -T)
     (hD : ∀ x : V, realTraceMatrix (D x) = T * realTraceMatrix x - realTraceMatrix x * T)
@@ -146,7 +146,7 @@ theorem actual_commutatorGram_charpoly {D : Module.End ℝ V} {T : M₃} (hT : T
     _ = (-(A * A)).charpoly := congrArg Matrix.charpoly hM
     _ = _ := commutatorGram_charpoly _ _ _
 
-/-- The literal matrix commutator acts on the actual traceless carrier. -/
+/-- The matrix commutator acts on the space of traceless matrices. -/
 def tracelessCommutator (T : M₃) (hT : Tᵀ = -T) : Module.End ℝ V :=
   readTraceZero.comp ((commutator T hT).comp traceMatrixLinear)
 
@@ -169,7 +169,7 @@ theorem tracelessCommutator_skew (T : M₃) (hT : Tᵀ = -T) (x y : V) :
     ← mul_assoc (realTraceMatrix x) (realTraceMatrix y) T]
   ring
 
-/-- For a nonzero real skew matrix, the Gram roots on the actual traceless matrices
+/-- For a nonzero real skew matrix, the Gram roots on the traceless matrices
 are the squares of 0, λ, λ, 2λ, and 2λ, with λ positive. -/
 theorem tracelessCommutator_singular_spectrum (T : M₃) (hT : Tᵀ = -T) (hne : T ≠ 0) :
     ∃ s : ℝ, 0 < s ∧

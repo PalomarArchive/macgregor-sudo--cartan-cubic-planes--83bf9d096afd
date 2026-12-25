@@ -62,7 +62,7 @@ private theorem normalize_four_planes (R : PlaneDecomposition TracelessHermitian
     PencilFlow.Proofs.fourPlaneCubic_isRound cR (referencePullback_closed U) first second
   exact ⟨U, π, planes⟩
 
-/-- Any complete system of closed planes in the traceless Hermitian model is
+/-- Any complete system of planes in the traceless Hermitian model is
 carried to the four standard mutually unbiased frame planes by one unitary. -/
 /- Brierley, Weigert and Bengtsson classify mutually unbiased bases in dimension three
 (arXiv:0907.4097v2, §2.2, Eqs. (6)–(11)). The proof here normalizes the first pair to

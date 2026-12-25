@@ -9,7 +9,7 @@ public import ThirteenPlanes.Shares.Support
 
 @[expose] public section
 
-/-! The projection sum rule and recovery conclusions on the challenge's intrinsic pencil. -/
+/-! The sum rule and the recovery theorems for the Challenge's pencil. -/
 
 open scoped BigOperators RealInnerProductSpace
 
@@ -49,7 +49,7 @@ theorem sum_rule {m : ℕ} (_hm : 3 ≤ m) (d : Cubic V) (c : ℝ) (U : Fin m �
       _ = _ := ht
 
 open Classical in
-/-- At least 52 unordered triples have positive share in a closed thirteen-plane system.
+/-- At least 52 unordered triples have positive share in a complete system of thirteen planes.
 If exactly 52 are positive, each unordered triple has share zero or one. -/
 theorem thirteen_plane_share_support (d : Cubic V) (c : ℝ) (U : Fin 13 → Submodule ℝ V)
     (hd : Eikonal d c) (hU : Planes d U) :

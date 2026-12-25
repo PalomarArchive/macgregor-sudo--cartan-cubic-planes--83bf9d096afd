@@ -24,7 +24,7 @@ local notation "ρ" => Graded.nativeGradingHom
 private abbrev chargeTraceAction (s : Charge) :=
   (albertJordanAction (nativeChargeAutomorphism s)).traceAction albertJordan
 
-/-- Extend an endomorphism of the trace kernel by zero on the unit. -/
+/-- Extend an endomorphism of the traceless subspace by zero on the unit. -/
 private def traceEndExtension (S : Module.End ℝ albertJordan.traceFree) : Module.End ℝ Glennie.Albert :=
   albertJordan.traceFree.subtype.comp (S.comp (albertTraceEquiv.symm.toLinearMap.comp nativeCenter))
 
@@ -65,8 +65,8 @@ private theorem extension_mem_grade (S : Module.End ℝ albertJordan.traceFree)
       exact (extension_commutes S hS s _).symm
   rw [he, hz s, map_smul]
 
-/-- Every endomorphism commuting with the native grading automorphisms preserves
-the trace-kernel copy of each real character plane. -/
+/-- Every endomorphism commuting with the grading automorphisms preserves
+the copy of each real character plane in the traceless subspace. -/
 theorem nativeChargeEquivariant_preserves_plane (S : Module.End ℝ albertJordan.traceFree)
     (hS : ∀ s x, S (chargeTraceAction s x) = chargeTraceAction s (S x)) (p : SignedPlaneIndex)
     {x : albertJordan.traceFree}
@@ -109,7 +109,7 @@ private theorem extension_ip_symmetric (S : Module.End ℝ albertJordan.traceFre
   apply Complex.ext <;>
     simp only [JC.ip_re, JC.ip_im, JC.mapC_re, JC.mapC_im, extension_inner_symmetric S hSymm]
 
-/-- A symmetric charge-equivariant endomorphism is a real scalar on each
+/-- A symmetric endomorphism commuting with the grading automorphisms is a real scalar on each
 traceless plane belonging to a pair of opposite nonzero characters. -/
 theorem nativeChargeEquivariant_symmetric_scalar_on_plane (S : Module.End ℝ albertJordan.traceFree)
     (hS : ∀ s x, S (chargeTraceAction s x) = chargeTraceAction s (S x))

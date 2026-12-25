@@ -6,7 +6,8 @@ public import ThirteenPlanes.PencilFlow.Hessian.Gradient
 
 set_option backward.privateInPublic true
 
-/-! The normalized harmonic round cubic `unitRoundCubic h c` attains the floor `A* = floorValue n`. -/
+/-! The normalized harmonic eikonal cubic `unitRoundCubic h c` attains the minimum
+`A* = floorValue n`. -/
 
 open Filter Set
 open scoped BigOperators RealInnerProductSpace Topology
@@ -24,7 +25,7 @@ private theorem traceless_two_mul {ι : Type*} [Fintype ι] [DecidableEq ι] (B 
   simp only [traceless, mtrace, ← Finset.mul_sum]
   ring
 
-/-- **The unit round cubic is a floor cubic.** -/
+/-- **The normalized harmonic eikonal cubic attains the minimum of the A-function.** -/
 theorem unitRound_floor [Nontrivial V] {h : SymmetricCubic V} {c : ℝ} (hT : h.TraceFree)
     (hR : ThirteenPlanes.IsRound h c) :
     aFunction (unitRoundCubic h c) = floorValue (Module.finrank ℝ V) := by
@@ -37,7 +38,7 @@ theorem unitRound_floor [Nontrivial V] {h : SymmetricCubic V} {c : ℝ} (hT : h.
   set s := Real.sqrt (2 / (c * (n + 10)))
   have hs2 : s ^ 2 = 2 / (c * (n + 10)) := Real.sq_sqrt (by positivity)
   have hCdef : C = s • h := rfl
-  -- the energy is radial
+  -- the squared norm of the square is a multiple of `‖y‖⁴`
   have hEn : ∀ y : V, ‖C.squareMap y‖ ^ 2 = (s ^ 2 * c) * ‖y‖ ^ 4 := by
     intro y
     rw [hCdef, squareMap_smul, norm_smul, mul_pow, hR.square_norm, Real.norm_eq_abs, sq_abs]
@@ -67,7 +68,7 @@ theorem unitRound_floor [Nontrivial V] {h : SymmetricCubic V} {c : ℝ} (hT : h.
     rw [traceless_two_mul] at this
     simp only [mTraceless, Pi.zero_apply]
     linarith
-  -- strength from a unit vector
+  -- squared norm of the cubic, from a unit vector
   obtain ⟨y, hy⟩ : ∃ y : V, ‖y‖ = 1 := by
     obtain ⟨v, hv⟩ := exists_ne (0 : V)
     exact ⟨‖v‖⁻¹ • v, by rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.mpr hv)]⟩

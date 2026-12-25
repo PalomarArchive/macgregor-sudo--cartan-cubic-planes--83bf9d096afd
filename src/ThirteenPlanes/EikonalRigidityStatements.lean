@@ -11,7 +11,8 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
 @[expose] public section
 
-/-! Proposition types for the unrestricted analytic results in Section 9. -/
+/-! Proposition types for the unrestricted analytic results in Section 8 and Appendix A.3 of the
+companion. -/
 
 open Filter Set
 open scoped BigOperators RealInnerProductSpace Topology
@@ -29,14 +30,14 @@ def rescaledField (κ : SymmetricCubic V) : SymmetricCubic V :=
   (1 / 2 : ℝ) • κ - (1 / 2 : ℝ) • κ.insert κ.doubleContraction -
     (2 : ℝ) • κ.triangleContraction
 
-/-- The exact conversion between the physical and rescaled vector fields. -/
+/-- The exact conversion between the one-loop vector field and the rescaled one. -/
 abbrev GradientScaling (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Prop :=
   ∀ ε : ℝ, 0 < ε → ∀ κ : SymmetricCubic V,
     oneLoopBeta ε ((4 * Real.pi * Real.sqrt ε) • κ) =
       (ε * (4 * Real.pi * Real.sqrt ε)) • rescaledField κ
 
-/-- Lemma 9-gradient, the A-function and the two forms of its tetrahedral term. -/
+/-- Lemma 8.2 of the companion, the A-function and the two forms of its tetrahedral term. -/
 abbrev GradientPotential (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Prop :=
   ∀ (e : OrthonormalBasis (Fin (Module.finrank ℝ V)) ℝ V) (κ : SymmetricCubic V),
@@ -47,12 +48,12 @@ abbrev GradientPotential (V : Type*) [NormedAddCommGroup V] [InnerProductSpace �
     κ.tetrahedron = κ.tensorPairing κ.triangleContraction ∧
     κ.tetrahedron = Coords.tetSum a a a a
 
-/-- Lemma 9-gradient, with the coefficient pairing as the metric on cubics. -/
+/-- Lemma 8.2 of the companion, for the coefficient inner product on cubics. -/
 abbrev Gradient (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Prop :=
   ∀ κ : SymmetricCubic V, HasGradientAt aFunction (-rescaledField κ) κ
 
-/-- Lemma 9-gradient, dissipation along any solution, including one-sided endpoints. -/
+/-- Lemma 8.2 of the companion, dissipation along any solution, including one-sided endpoints. -/
 abbrev GradientDissipation (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Prop :=
   ∀ (trajectory : ℝ → SymmetricCubic V) (times : Set ℝ),
@@ -60,10 +61,10 @@ abbrev GradientDissipation (V : Type*) [NormedAddCommGroup V] [InnerProductSpace
     ∀ s ∈ times, HasDerivWithinAt (aFunction ∘ trajectory)
       (- ‖rescaledField (trajectory s)‖ ^ 2) times s
 
-/-- The scalar potential of a cubic on the real field space. -/
+/-- The scalar potential of a cubic on the real space. -/
 def fieldPotential (h : SymmetricCubic V) (φ : V) : ℝ := ‖h.squareMap φ‖ ^ 2 / 8
 
-/-- Proposition variance (a), for every cubic and every orthonormal basis. -/
+/-- Proposition 8.5(a) of the companion, for every cubic and every orthonormal basis. -/
 abbrev VarianceA (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [Nontrivial V] : Prop :=
   ∀ (e : OrthonormalBasis (Fin (Module.finrank ℝ V)) ℝ V) (κ : SymmetricCubic V),
@@ -89,7 +90,8 @@ abbrev VarianceA (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
       (∃ m : ℝ, κ.doubleContraction = m • (LinearMap.id : V →ₗ[ℝ] V)) ∧
       ∃ u : ℝ, ConstantOnSphere (fieldPotential κ) u)
 
-/-- Proposition variance (b), with the full sphere variance in the trace-free scalar case. -/
+/-- Proposition 8.5(b) of the companion, with the full sphere variance in the case of a harmonic
+cubic with scalar double contraction. -/
 abbrev VarianceB (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [Nontrivial V] : Prop :=
   ∀ κ : SymmetricCubic V, κ.TraceFree →
@@ -99,11 +101,11 @@ abbrev VarianceB (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
       (n + 10) / (8 * n * (n + 2)) * (κ.tensorPairing κ - floorStrength n) ^ 2 +
       2 * n * (n + 2) * (n + 4) * (n + 6) * sphereVariance (fieldPotential κ)
 
-/-- The normalization of any harmonic round cubic used in Proposition 9-hessian. -/
+/-- The normalization of any harmonic eikonal cubic used in Proposition A.5 of the companion. -/
 def unitRoundCubic (h : SymmetricCubic V) (c : ℝ) : SymmetricCubic V :=
   Real.sqrt (2 / (c * ((Module.finrank ℝ V : ℝ) + 10))) • h
 
-/-- The trace vector of a cubic, written in the field space. -/
+/-- The trace vector of a cubic, written as an element of the space. -/
 def cubicTrace (Y : SymmetricCubic V) : V :=
   let e := stdOrthonormalBasis ℝ V
   ∑ i, Y.L (e i) (e i)
@@ -114,11 +116,11 @@ def rotationAdjoint (C Y : SymmetricCubic V) : V →ₗ[ℝ] V :=
   let J := kMat (C.coefficient e) (Y.coefficient e)
   skewOp e fun i j => (3 / 2 : ℝ) * (J i j - J j i)
 
-/-- The Hessian operator for the coefficient metric, as the derivative of the gradient. -/
+/-- The Hessian operator for the coefficient inner product, as the derivative of the gradient. -/
 def hessianOperator (C : SymmetricCubic V) : Module.End ℝ (SymmetricCubic V) :=
   (fderiv ℝ (gradient aFunction) C).toLinearMap
 
-/-- Proposition 9-hessian (a), including the exact operator and its three eigenspaces. -/
+/-- Proposition A.5(a) of the companion, including the exact operator and its three eigenspaces. -/
 abbrev HessianA (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [Nontrivial V] : Prop :=
   ∀ (h : SymmetricCubic V) (c : ℝ), h.TraceFree → ThirteenPlanes.IsRound h c →
@@ -138,7 +140,8 @@ abbrev HessianA (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (∀ Y : SymmetricCubic V,
       (1 / 3 : ℝ) • C.insert (rotationAdjoint C Y) = (rotationSpace C).starProjection Y)
 
-/-- Proposition 9-hessian (b), with the stabilizer characterized by its skew generators. -/
+/-- Proposition A.5(b) of the companion, with the stabilizer characterized by its skew generators.
+-/
 abbrev HessianB (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [Nontrivial V] : Prop :=
   ∀ (h : SymmetricCubic V) (c : ℝ), h.TraceFree → ThirteenPlanes.IsRound h c →
@@ -152,7 +155,7 @@ abbrev HessianB (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     Module.finrank ℝ (Module.End.eigenspace (hessianOperator C) 1) =
       (n + 2).choose 3 - n - Module.finrank ℝ (rotationSpace C)
 
-/-- Proposition 9-hessian (c), with forward extension and a limit for every trajectory. -/
+/-- Proposition A.5(c) of the companion, with forward extension and a limit for every trajectory. -/
 abbrev HessianC (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [Nontrivial V] : Prop :=
   ∀ (h : SymmetricCubic V) (c : ℝ), h.TraceFree → ThirteenPlanes.IsRound h c →

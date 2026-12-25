@@ -7,9 +7,9 @@ public import ThirteenPlanes.AlbertGrading.Tits.Product
 set_option backward.privateInPublic true
 
 /-!
-# first-Tits grading and Weyl basis (ii): the 27 vectors `u_g = ι_k(D_v)`
+# Lemma 3.4(ii) of the companion: the 27 vectors `u_g = ι_k(D_v)`
 
-The literal `D_v = ω^{-ab} X^a Z^b` is the `weylMatrix v`, so `u_g` is the accepted
+The matrix `D_v = ω^{-ab} X^a Z^b` is the `weylMatrix v`, so `u_g` is
 `homogeneousTits g`, whose product table `homogeneousTits_product` is an exact kernel computation
 over the cyclotomic integers. Linear dependence over `𝔽₃` is the `dependentGrades`.
 -/
@@ -56,7 +56,7 @@ private theorem clockMatrix_pow (n : ℕ) (i j : ZMod 3) :
       simp [clockMatrix, hk]
     · simp
 
-/-- The literal `ω^{-ab} X^a Z^b` is the Weyl matrix. -/
+/-- The matrix `ω^{-ab} X^a Z^b` is the Weyl matrix. -/
 theorem weylD_eq_weylMatrix (v : WeylLabel) : weylD v = weylMatrix v := by
   ext i j
   rw [weylD, Matrix.smul_apply, Matrix.mul_apply, Finset.sum_eq_single j]

@@ -5,12 +5,12 @@ public import ThirteenPlanes.AlbertGrading.Tits.Product
 @[expose] public section
 
 /-!
-# first-Tits grading and Weyl basis (i): the maps `Ad_U`, `φ`, `ψ_R`
+# Lemma 3.4(i) of the companion: the maps `Ad_U`, `φ`, `ψ_R`
 
-Each map is complex linear on `FirstTits ℂ`, preserves the unit, the trace form and the square
+Each map is complex-linear on `FirstTits ℂ`, preserves the unit, the trace form and the square
 (hence the product), commutes with `σ`, and restricts to a product-preserving real-linear
 bijection of `J_T`. The adjugate covariance `adj(R*a) = adj(a) R` for `R ∈ SU(3)` is the step
-named in the paper; for `Ad_U` with `U` merely unitary the two determinant phases cancel.
+named in the companion; for `Ad_U` with `U` merely unitary the two determinant phases cancel.
 -/
 
 open scoped Matrix

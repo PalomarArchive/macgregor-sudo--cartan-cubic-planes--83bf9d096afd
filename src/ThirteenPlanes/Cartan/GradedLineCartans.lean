@@ -8,7 +8,8 @@ public import ThirteenPlanes.Cartan.GradedLineRestrictionNativeCore
 
 set_option backward.privateInPublic true
 
-/-! The real derivations of a graded line are the sum of its four native Cartans. -/
+/-! The real derivations whose grades lie on a projective line are the sum of its four Cartan
+subalgebras. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -33,7 +34,8 @@ private theorem albertGradingRep_ofReal_eq_mapC (D : NativeAlbertDerivations) :
   change (albertDerivationComplexEquiv (LieComplex.ofReal D)).val = _
   rw [albertDerivationComplexEquiv_apply_ofReal, extendAlbertDerivation_val]
 
-/-- In the native real derivation Lie algebra, the line space is the sum of its point Cartans. -/
+/-- In the Lie algebra of real derivations, this space is the sum of the Cartan subalgebras of the
+points of the line. -/
 theorem iSup_realCartan_eq_comap_realLineDerivations :
     (⨆ p : {p : SignedPlaneIndex // signedPointOnLine p l},
       (albertGradingRealCartan hρ p.val).toSubmodule) =
@@ -69,8 +71,8 @@ private theorem realLineDerivations_le_native :
     rfl
   exact hE ▸ (complexDerivationRealPart E).property
 
-/-- As literal real endomorphisms of the full compact Albert algebra, the ambient
-line operator space is exactly the sum of its four real point Cartans. -/
+/-- As real endomorphisms of the full compact Albert algebra, the operators whose grades lie on the
+line are exactly the sum of the real Cartan subalgebras of its four points. -/
 theorem realLineDerivations_eq_map_iSup_realCartans :
     (albertGradingBasis hρ).realLineDerivations (signedProjectiveLine l) =
       (⨆ p : {p : SignedPlaneIndex // signedPointOnLine p l},

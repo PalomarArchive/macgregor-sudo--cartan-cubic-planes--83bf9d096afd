@@ -9,7 +9,8 @@ public import ThirteenPlanes.ClosedBlocks.Dimensions
 
 @[expose] public section
 
-/-! Representation, projection and normalization adapters shared by the headline proofs. -/
+/-! Representation, projection and normalization adapters shared by the proofs of the Challenge
+statements. -/
 
 open scoped BigOperators RealInnerProductSpace
 

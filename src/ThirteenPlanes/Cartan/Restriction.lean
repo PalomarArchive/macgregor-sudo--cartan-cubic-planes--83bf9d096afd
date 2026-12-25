@@ -53,7 +53,7 @@ def unitTraceCoordinates : J ≃ₗ[ℝ] ℝ × M.traceFree where
     · change r • x - (M.trace (r • x) / 3) • M.unit = r • (x - (M.trace x / 3) • M.unit)
       rw [map_smul, smul_eq_mul, smul_sub, smul_smul, mul_div_assoc]
 
-/-- A derivation acts on the literal traceless submodule, preserving trace-skewness. -/
+/-- A derivation acts on the traceless submodule, preserving trace-skewness. -/
 def restrictDerivation : M.skewDerivations →ₗ[ℝ] SkewOperator M.traceFree where
   toFun D := ⟨D.val.val.restrict (fun x hx => M.derivation_preserves_traceFree D.property ⟨x, hx⟩),
     fun x y => D.val.property x.val y.val⟩
@@ -106,7 +106,7 @@ theorem restrictDerivation_inner (A B : M.skewDerivations) :
     exact Prod.ext rfl rfl
   rw [hc, LinearMap.trace_prodMap', map_zero, zero_add]
 
-/-- The native traceless derivation action, with its exact trace normalization. -/
+/-- The traceless derivation action, with its exact trace normalization. -/
 def restrictDerivationIsometry : M.skewDerivations →ₗᵢ[ℝ] SkewOperator M.traceFree where
   toLinearMap := M.restrictDerivation
   norm_map' D := (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp (by

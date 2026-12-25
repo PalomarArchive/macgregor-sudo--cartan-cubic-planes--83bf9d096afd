@@ -7,7 +7,7 @@ public import ThirteenPlanes.Peirce.SlotQuaternionIdentification
 
 set_option backward.privateInPublic true
 
-/-! The marked isometries carry the selected closed plane onto the traceless diagonals. -/
+/-! The isometries carry the chosen plane onto the traceless diagonal matrices. -/
 
 open scoped InnerProductSpace RealInnerProductSpace
 
@@ -22,7 +22,7 @@ variable {V W ι : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {h : SymmetricCubic V} {k : SymmetricCubic W}
   {planes : PlaneDecomposition V ι} {a : V} {b : minusSpace h a}
 
-/-- A cubic pullback by an onto isometry intertwines the actual multiplication. -/
+/-- If the cubic is the pullback by an onto isometry, the isometry intertwines the products. -/
 theorem pullback_intertwines_product (I : V ≃ₗᵢ[ℝ] W) (hh : h = k.pullback I.toLinearMap)
     (x y : V) : I (h.L x y) = k.L (I x) (I y) := by
   apply ext_inner_right ℝ
@@ -64,7 +64,7 @@ private theorem linear_markedCoordinates {K : Type*} [AddCommGroup K] [Module �
   congr 1
   exact Prod.ext (by simp) (Prod.ext (by simp) (by simp))
 
-/-- The four-plane branch of Theorem 2b-ident, with any selected plane marked. -/
+/-- The four-plane case of Theorem 3.7 of the paper, with any chosen plane. -/
 theorem closedPlaneSystem_complex [Fintype ι]
     (round : IsRound h 1) (closed : IsClosedPlaneSystem h planes)
     (hm : Fintype.card ι = 4) (i : ι) :
@@ -84,7 +84,7 @@ theorem closedPlaneSystem_complex [Fintype ι]
   simp only [linear_markedCoordinates (W := TracelessHermitian3) (K := ℂ) complexCartanEquiv]
 
 open scoped Quaternion in
-/-- The seven-plane branch of Theorem 2b-ident, with any selected plane marked. -/
+/-- The seven-plane case of Theorem 3.7 of the paper, with any chosen plane. -/
 theorem closedPlaneSystem_quaternion [Fintype ι]
     (round : IsRound h 1) (closed : IsClosedPlaneSystem h planes)
     (hm : Fintype.card ι = 7) (i : ι) :
@@ -104,7 +104,7 @@ theorem closedPlaneSystem_quaternion [Fintype ι]
   simp only [linear_markedCoordinates (W := QuaternionicMUB.TracelessHilbert) (K := Quaternion ℝ) quaternionCartanEquiv]
 
 open scoped ThirteenPlanes.MarkedPlane.NativeOctonionEuclidean in
-/-- The thirteen-plane branch of Theorem 2b-ident, with any selected plane marked. -/
+/-- The thirteen-plane case of Theorem 3.7 of the paper, with any chosen plane. -/
 theorem closedPlaneSystem_native [Fintype ι]
     (round : IsRound h 1) (closed : IsClosedPlaneSystem h planes)
     (hm : Fintype.card ι = 13) (i : ι) :

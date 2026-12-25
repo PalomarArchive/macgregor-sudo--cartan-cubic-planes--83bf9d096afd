@@ -9,10 +9,10 @@ public import Mathlib.Analysis.Matrix.Spectrum
 set_option backward.privateInPublic true
 
 /-!
-# Traces on an embedded complex qutrit
+# Traces on an embedded copy of `H₃(ℂ)`
 
-The first step of the proof of the qutrit contrast table: three nonzero idempotents of `J` with sum `e` have
-trace one (a consequence of (J2), proved here from the native diagonalization), so any
+The first step of the proof of Lemma 3.2 of the companion: three nonzero idempotents of `J` with sum
+`e` have trace one (a consequence of (J2) of the paper, proved here by diagonalization), so any
 Jordan isomorphism `Herm₃(ℂ) → Q ⊆ J` onto a unital subalgebra preserves the unit and the trace.
 -/
 
@@ -24,7 +24,7 @@ noncomputable section
 
 open Graded
 
-/-- (J2): a nonzero idempotent of `J` has trace at least one. -/
+/-- A consequence of (J2) of the paper: a nonzero idempotent of `J` has trace at least one. -/
 theorem one_le_trace_of_idempotent (q : Glennie.Albert) (hq : Glennie.jordan q q = q)
     (hne : q ≠ 0) : 1 ≤ Glennie.trace q := by
   obtain ⟨g, h01, h02, h12⟩ := Glennie.native_diagonalization q

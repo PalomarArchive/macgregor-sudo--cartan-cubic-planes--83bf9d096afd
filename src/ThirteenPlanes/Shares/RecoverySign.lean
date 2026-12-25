@@ -75,8 +75,8 @@ private theorem isometry_adjoint (R : V ≃ₗᵢ[ℝ] V) :
   change ⟪x, R y⟫ = ⟪R.symm x, y⟫
   rw [← R.inner_map_map (R.symm x) y, R.apply_symm_apply]
 
-/-- At a fixed round strength in dimension greater than two, an orthogonal map carrying
-all products to the corresponding products of a second harmonic round cubic is a single sign
+/-- At a fixed eikonal constant, in dimension greater than two, an orthogonal map carrying
+all products to the corresponding products of a second harmonic eikonal cubic is a single sign
 on the cubic. -/
 theorem roundCubic_eq_sign_of_product_isometry
     (round : IsRound h c) (round' : IsRound g c) (tf : h.TraceFree) (tf' : g.TraceFree)

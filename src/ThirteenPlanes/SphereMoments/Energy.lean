@@ -6,13 +6,15 @@ public import ThirteenPlanes.Cubic
 @[expose] public section
 
 /-!
-# Sphere mean and variance of the field energy of a cubic
+# Sphere mean and variance of the potential of a cubic
 
-For a real symmetric cubic `h` with metric-raised square `Q_h(x) = h.squareMap x`, the field energy
-`‖Q_h(x)‖²` is the quartic form of the array `K_{abcd} = Σ_m h_{abm} h_{cdm}` and one third of the
-quartic form of the symmetrized array `S = K_{abcd} + K_{acbd} + K_{adbc}`.  We compute its sphere
-mean in terms of the trace vector and the coefficient norm, and the variance of
-`U = ‖Q_h‖² / 8` whenever `S - λ Π` is trace-free, `Π` the pairing array.
+For a real symmetric cubic `h` with square `Q_h(x) = h.squareMap x` under the cubic product, the
+squared length `‖Q_h(x)‖²` is one ninth of the energy of the cubic, and the potential is
+`U = ‖Q_h‖² / 8`.  The squared length is the quartic form of the array
+`K_{abcd} = Σ_m h_{abm} h_{cdm}` and one third of the quartic form of the symmetrized array
+`S = K_{abcd} + K_{acbd} + K_{adbc}`.  We compute its sphere mean in terms of the trace vector and
+the coefficient norm, and the variance of `U` whenever `S - λ Π` is traceless, `Π` the pairing
+array.
 -/
 
 open scoped RealInnerProductSpace BigOperators
@@ -51,7 +53,7 @@ theorem apply_expand (h : SymmetricCubic V) (x z : V) :
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
   rw [h.apply_swap₁₂]; ring
 
-/-- The field energy is the quartic form of the square array. -/
+/-- The squared length `‖Q_h(x)‖²` is the quartic form of the square array. -/
 theorem norm_squareMap_sq (h : SymmetricCubic V) (x : V) :
     ‖h.squareMap x‖ ^ 2 = quarticForm e (h.squareArray e) x := by
   rw [← e.sum_sq_inner_right]
@@ -71,7 +73,7 @@ theorem norm_squareMap_sq (h : SymmetricCubic V) (x : V) :
   refine Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun m _ => ?_
   ring
 
-/-- The quartic form of the symmetrized array is three times the field energy. -/
+/-- The quartic form of the symmetrized array is three times `‖Q_h(x)‖²`. -/
 theorem quarticForm_symmetrizedArray (h : SymmetricCubic V) (x : V) :
     quarticForm e (h.symmetrizedArray e) x = 3 * ‖h.squareMap x‖ ^ 2 := by
   rw [norm_squareMap_sq e]
@@ -133,7 +135,7 @@ open SymmetricCubic
 
 variable [Nontrivial V]
 
-/-- The mean of the field energy over the unit sphere:
+/-- The mean of `‖Q_h(x)‖²` over the unit sphere:
 `E ‖Q_h(x)‖² = (‖v‖² + 2 ⟨h, h⟩) / (n (n + 2))`, `v` the trace vector. -/
 theorem sphereAverage_norm_squareMap_sq (h : SymmetricCubic V) :
     sphereAverage (fun x => ‖h.squareMap x‖ ^ 2) =
@@ -258,7 +260,7 @@ theorem energy_eq_on_sphere (h : SymmetricCubic V) (c : ℝ) (x : V) (hx : ‖x�
   rw [quarticForm_sub_mul, quarticForm_symmetrizedArray, quarticForm_pairingArray, hx]
   ring
 
-/-- If `H = S - λ Π` is trace-free, the mean of `U = ‖Q_h‖²/8` over the unit sphere is `λ/8`. -/
+/-- If `H = S - λ Π` is traceless, the mean of `U = ‖Q_h‖²/8` over the unit sphere is `λ/8`. -/
 theorem sphereAverage_energy_of_traceFree (h : SymmetricCubic V) (c : ℝ)
     (hH : IsTraceFree4 fun a b d f => h.symmetrizedArray e a b d f - c * pairingArray a b d f) :
     sphereAverage (fun x => ‖h.squareMap x‖ ^ 2 / 8) = c / 8 := by
@@ -275,7 +277,7 @@ theorem sphereAverage_energy_of_traceFree (h : SymmetricCubic V) (c : ℝ)
     sphereAverage_const, sphereAverage_const_mul, sphereAverage_quarticForm_traceFree e hHs hH]
   ring
 
-/-- If `H = S - λ Π` is trace-free, the variance of `U = ‖Q_h‖²/8` over the unit sphere is
+/-- If `H = S - λ Π` is traceless, the variance of `U = ‖Q_h‖²/8` over the unit sphere is
 `|H|² / (24 n (n+2) (n+4) (n+6))`. -/
 theorem sphereVariance_energy_of_traceFree (h : SymmetricCubic V) (c : ℝ)
     (hH : IsTraceFree4 fun a b d f => h.symmetrizedArray e a b d f - c * pairingArray a b d f) :

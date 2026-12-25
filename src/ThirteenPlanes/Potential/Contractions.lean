@@ -94,7 +94,7 @@ theorem doubleTraceSq_eq (h : SymmetricCubic V) :
   refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
   rw [coefficient, mul_comm]
 
-/-- Pairing a symmetric cubic with the insertion of an endomorphism: the three slots contribute
+/-- Pairing a symmetric cubic with the insertion of an endomorphism: the three arguments contribute
 equally. -/
 theorem tensorPairing_insert (g h : SymmetricCubic V) (A : V →ₗ[ℝ] V) :
     g.tensorPairing (h.insert A) =

@@ -5,7 +5,7 @@ public import Mathlib.Tactic.Module
 
 @[expose] public section
 
-/-! # Matrix square sum of the actual orthonormal basis of a frame plane -/
+/-! # Matrix square sum of the orthonormal basis of a frame plane -/
 
 noncomputable section
 
@@ -36,7 +36,7 @@ lemma Frame.planeOrtho_matrix_one (F : Frame) :
 lemma real_smul_square (r : ℝ) (A : QMat) : (r • A) ^ 2 = r ^ 2 • A ^ 2 := by
   simp only [pow_two, smul_mul_assoc, mul_smul_comm, smul_smul]
 
-/-- The matrix square sum is literal, not a trace-only or supplied certificate. -/
+/-- The sum of the squares of the two basis matrices is `2/3` times the identity matrix. -/
 theorem Frame.planeOrtho_square_sum (F : Frame) :
     (matrixHilbertEquiv (F.planeOrtho 0).val) ^ 2 +
       (matrixHilbertEquiv (F.planeOrtho 1).val) ^ 2 = (2 / 3 : ℝ) • (1 : QMat) := by

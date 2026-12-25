@@ -8,7 +8,8 @@ public import ThirteenPlanes.SignedEnergyShares
 
 set_option backward.privateInPublic true
 
-/-! The three literal qutrit projectors under the signed Weyl-line isometry. -/
+/-! Three rank-one projections of `ℂ³` under the isometry `matrixLineEmbed` into the graded model.
+-/
 
 namespace ThirteenPlanes
 
@@ -36,7 +37,8 @@ private theorem matrixLineEmbed_corner_coordinate (k : Fin 4) (b : Fin 3) (z : �
     signedPlaneInclusion_matrixLine_coordinates]
   simp only [matrixCorner, TracelessHermitian3.toMatrix_ofMatrix, hcoeff]
 
-/-- The standard-basis projector corner maps to the signed grade `(0,1,0)` with coordinate `1`. -/
+/-- The centered projection of a standard basis vector maps to the vector of grade `(0,1,0)` with
+coordinate `1`. -/
 theorem matrixLineEmbed_markedCornerOne : matrixLineEmbed (matrixCorner 0 0) = signedMarkedCornerOne := by
   have hp : matrixLineGrade 0 = signedMarkedPlaneOne := by decide
   rw [signedMarkedCornerOne, ← hp]
@@ -48,7 +50,8 @@ theorem matrixLineEmbed_markedCornerOne : matrixLineEmbed (matrixCorner 0 0) = s
   simp only [matrixCornerCoeff, hc]
   split_ifs <;> norm_num
 
-/-- The flat-vector projector corner maps to the signed grade `(1,0,0)` with coordinate `1`. -/
+/-- The centered projection of the flat vector maps to the vector of grade `(1,0,0)` with
+coordinate `1`. -/
 theorem matrixLineEmbed_markedCornerTwo : matrixLineEmbed (matrixCorner 1 0) = signedMarkedCornerTwo := by
   have hp : matrixLineGrade 1 = signedMarkedPlaneTwo := by decide
   rw [signedMarkedCornerTwo, ← hp]
@@ -60,7 +63,8 @@ theorem matrixLineEmbed_markedCornerTwo : matrixLineEmbed (matrixCorner 1 0) = s
   simp only [matrixCornerCoeff, hc]
   split_ifs <;> norm_num
 
-/-- The `(1,1,ω)` projector corner maps to grade `(1,1,0)` with representative coordinate `ω`. -/
+/-- The centered projection of `(1,1,ω)` maps to the vector of grade `(1,1,0)` with representative
+coordinate `ω`. -/
 theorem matrixLineEmbed_markedCornerThree : matrixLineEmbed (matrixCorner 3 1) = signedMarkedCornerThree := by
   have hp : matrixLineGrade 3 = signedMarkedPlaneThree := by decide
   rw [signedMarkedCornerThree, ← hp]
@@ -73,7 +77,8 @@ theorem matrixLineEmbed_markedCornerThree : matrixLineEmbed (matrixCorner 3 1) =
   simp only [matrixCornerCoeff, hc]
   split_ifs <;> norm_num
 
-/-- The three normalized matrix witnesses are the actual signed witnesses used in the energy tests. -/
+/-- The three unit vectors of the matrix model map to those of the graded model used for the
+energies. -/
 theorem matrixLineEmbed_markedWitnesses :
     matrixLineEmbed fourPlaneMarkedOne = signedMarkedOne ∧
     matrixLineEmbed fourPlaneMarkedTwo = signedMarkedTwo ∧
@@ -87,7 +92,8 @@ theorem matrixLineEmbed_markedWitnesses :
       matrixLineEmbed_markedCornerOne, matrixLineEmbed_markedCornerTwo, matrixLineEmbed_markedCornerThree]
 
 
-/-- The three constituents of the marked witnesses lie in the prescribed matrix and signed planes. -/
+/-- The three centered projections and their images lie in the stated planes of the matrix model and
+of the graded model. -/
 theorem markedCorners_plane_membership :
     matrixCorner 0 0 ∈ matrixPlane 0 ∧ matrixCorner 1 0 ∈ matrixPlane 1 ∧
       matrixCorner 3 1 ∈ matrixPlane 3 ∧

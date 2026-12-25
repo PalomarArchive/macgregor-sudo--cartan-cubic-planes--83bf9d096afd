@@ -4,9 +4,9 @@ public import ThirteenPlanes.PencilFlow.Dynamics.Physical
 
 @[expose] public section
 
-/-! Positive mixing: along the normalized planar field, a solution with positive initial ratio keeps a
-positive ratio, moves monotonically toward `1` and converges to the equal-strength point. The
-physical statement follows by the rescaling `w = √(6c) u`. -/
+/-! Positive ratio: along the normalized planar vector field, a solution with positive initial ratio
+keeps a positive ratio, moves monotonically toward `1` and converges to an eikonal fixed point. The
+statement for a general eikonal constant `c` follows by the rescaling `w = √(6c) u`. -/
 
 open Filter Set
 open scoped Topology
@@ -19,7 +19,8 @@ open Statements ThirteenPlanes
 
 variable {lam ε : ℝ} {w : ℝ → ℝ × ℝ}
 
-/-- The positive sector of the normalized coefficient field for every `lam > 0`. -/
+/-- Solutions of the normalized coefficient equation with positive initial ratio, for every
+`lam > 0`. -/
 theorem positive_sector (hlam : 0 < lam) (hε : 0 < ε)
     (hw : IsIntegralCurveOn w (fun _ ↦ familyField lam ε) (Ici 0))
     (ha0 : (w 0).1 ≠ 0) (ht0 : 0 < (w 0).2 / (w 0).1) :
@@ -129,7 +130,8 @@ theorem positive_sector (hlam : 0 < lam) (hε : 0 < ε)
     refine this.congr' (Eventually.of_forall fun s ↦ ?_)
     exact (hratio s).symm
 
-/-- The equal-strength level in physical units. -/
+/-- The common value of `|a|` and `|b|` at the eikonal fixed points, for a general eikonal
+constant `c`. -/
 theorem physical_level {c : ℝ} (hc : 0 < c) (hε : 0 < ε) (n : ℝ) (hn : 0 < n + 10) :
     (Real.sqrt (6 * c))⁻¹ * equalStrengthLevel ((n - 2) / 12) ε =
       4 * Real.pi * Real.sqrt ε * Real.sqrt (2 / (c * (n + 10))) := by
@@ -155,8 +157,8 @@ namespace ThirteenPlanes.PencilFlow.Proofs
 
 open Statements Dynamics
 
-/-- The one-loop pencil flow, global existence, monotone ratio and the round limit for positive
-mixing. -/
+/-- Theorem 8.4(ii) of the companion: global existence, monotone ratio and the eikonal limit for
+positive initial ratio. -/
 theorem positiveMixing_tendsToRound (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Statements.PositiveMixingLimit V := by
   intro m hm h c planes hround hclosed ε g₀ t₀ hε hg₀ ht₀

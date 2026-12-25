@@ -18,7 +18,7 @@ open RoundCubics AlbertSequential Unitary
 
 noncomputable section
 
-/-- Conjugation by an actual complex unitary matrix. -/
+/-- Conjugation by a complex unitary matrix. -/
 abbrev complexConjugate (U : Matrix.unitaryGroup (Fin 3) ℂ) :=
   Unitary.conjStarAlgAut ℂ ComplexMatrix3 U
 
@@ -38,7 +38,7 @@ theorem complexConjugate_jordan (U : Matrix.unitaryGroup (Fin 3) ℂ) (X Y : Com
       symmetricMatrixProduct (complexConjugate U X) (complexConjugate U Y) := by
   simp only [symmetricMatrixProduct, map_smul, map_add, map_mul]
 
-/-- The conjugated idempotents, still on the actual complex matrix carrier. -/
+/-- The conjugated idempotents, again a frame of complex matrices. -/
 def conjugateComplexFrame (U : Matrix.unitaryGroup (Fin 3) ℂ) (F : ComplexTraceFrame3) :
     ComplexTraceFrame3 where
   point i := complexConjugate U (F.point i)
@@ -78,7 +78,7 @@ theorem complex_framePoint_mul (F : ComplexTraceFrame3) (i j : Fin 3) :
     rw [← he, ← two_smul ℂ, smul_eq_zero] at hsum
     exact hsum.resolve_left (by norm_num)
 
-/-- The standard qutrit projectors are the three single-entry diagonal matrices. -/
+/-- The projections of the standard basis of `ℂ³` are the three single-entry diagonal matrices. -/
 theorem standardComplexPoint_diagonal (i : Fin 3) :
     AlbertSequential.qutritMUBProjection 0 i = Matrix.diagonal (Pi.single i (1 : ℂ)) := by
   ext a b
@@ -171,7 +171,8 @@ private theorem framePoint_diagonal_of_conjugate_difference (F : ComplexTraceFra
     by_cases hab : a = b <;> simp [hab, Matrix.smul_apply, mul_add]
 
 set_option maxHeartbeats 800000 in
-/-- A single unitary brings any complex matrix frame to the diagonal frame up to point order. -/
+/-- A single unitary brings any complex matrix frame to the diagonal frame up to the order of the
+idempotents. -/
 theorem complex_frame_to_diagonal (F : ComplexTraceFrame3) :
     ∃ (U : Matrix.unitaryGroup (Fin 3) ℂ) (σ : Equiv.Perm (Fin 3)),
       ∀ i, complexConjugate U (F.point i) = qutritMUBProjection 0 (σ i) := by

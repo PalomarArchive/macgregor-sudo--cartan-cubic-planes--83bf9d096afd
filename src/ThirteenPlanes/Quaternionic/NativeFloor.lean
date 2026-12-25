@@ -7,7 +7,7 @@ public import ThirteenPlanes.Quaternionic.FloorEquality
 
 set_option backward.privateInPublic true
 
-/-! The actual quaternionic bases and every witnessed Fourier normal form. -/
+/-! The quaternionic bases and every witnessed Fourier normal form. -/
 
 open scoped BigOperators Matrix
 
@@ -15,12 +15,12 @@ namespace QuaternionicMUB
 
 noncomputable section
 
-/-- The three unrestricted native overlap conditions of the paper. -/
+/-- The three overlap conditions of the paper. -/
 def IsUnbiasedTriple (U V W : QBasis) : Prop :=
   U.MutuallyUnbiased V ∧ U.MutuallyUnbiased W ∧ V.MutuallyUnbiased W
 
-/-- The paper's equivalence with the Fourier triple, using one common left
-unitary and independent right unit phases of the columns. -/
+/-- The paper's equivalence, without its column permutations, with the Fourier triple: one common
+left unitary and independent right unit phases of the columns. -/
 def IsFourierNormalForm (U V W : QBasis) (p : Outcome → Q)
     (hp : ∀ i, Quaternion.normSq (p i) = 1) : Prop :=
   ∃ L : QBasis, ∃ u v w : Outcome → Q,
@@ -31,7 +31,7 @@ def IsFourierNormalForm (U V W : QBasis) (p : Outcome → Q)
       (L.product V).rightPhases v hv = fourierBasis ∧
       (L.product W).rightPhases w hw = phasedFourierBasis p hp
 
-/-- The actual basis witness for the forward direction of the normal form. -/
+/-- The basis witness for the forward direction of the normal form. -/
 theorem exists_fourierNormalForm (U V W : QBasis) (h : IsUnbiasedTriple U V W) :
     ∃ (p : Outcome → Q) (hp : ∀ i, Quaternion.normSq (p i) = 1),
       IsFourierNormalForm U V W p hp := by
@@ -71,7 +71,7 @@ theorem exists_fourierNormalForm (U V W : QBasis) (h : IsUnbiasedTriple U V W) :
   rw [QBasis.transport_rightPhases, QBasis.transport_product, diagonal_transport_fourier] at hW
   exact ⟨fun i => star (r i), hr', L, fun i => star (a i), b, s, ha', hb, hs, hU, hV, hW⟩
 
-/-- Any witnessed normal form preserves the full native centered-tensor share. -/
+/-- A normal form of a triple has the same weight `basisS` as the triple. -/
 theorem basisS_eq_of_fourierNormalForm {U V W : QBasis} {p : Outcome → Q}
     {hp : ∀ i, Quaternion.normSq (p i) = 1} (hn : IsFourierNormalForm U V W p hp) :
     basisS U V W = basisS QBasis.coordinate fourierBasis (phasedFourierBasis p hp) := by
@@ -80,7 +80,7 @@ theorem basisS_eq_of_fourierNormalForm {U V W : QBasis} {p : Outcome → Q}
   rw [hU, hV, hW, basisS_product] at h
   exact h.symm
 
-/-- The native pairwise-unbiased condition for the displayed Fourier triple. -/
+/-- The pairwise-unbiased condition for the displayed Fourier triple. -/
 theorem fourierNormalTriple_iff_correlations (p : Outcome → Q)
     (hp : ∀ i, Quaternion.normSq (p i) = 1) :
     IsUnbiasedTriple QBasis.coordinate fourierBasis (phasedFourierBasis p hp) ↔
@@ -105,7 +105,7 @@ private theorem fourierNormalForm_pair_unbiased {U V W : QBasis} {p : Outcome �
     (L.product W) v w hv hw).mpr hleft
   rwa [hV, hW] at hright
 
-/-- The exact extremal balance condition for every actual normal form of any
+/-- The exact extremal balance condition for every normal form of any
 unbiased triple. The witness `hn` ranges over every allowed choice of phases. -/
 theorem native_floor_equality_every_normalForm {U V W : QBasis} (h : IsUnbiasedTriple U V W)
     {p : Outcome → Q} {hp : ∀ i, Quaternion.normSq (p i) = 1}
@@ -118,7 +118,7 @@ theorem native_floor_equality_every_normalForm {U V W : QBasis} (h : IsUnbiasedT
   exact Heron.floor_equality_of_autocorrelations (phaseA p) (phaseB p) (fun i => by
     rw [phase_normSq_split, hp i]) ha hb
 
-/-- The particular phases printed in the manuscript's attainment formula. -/
+/-- The phases of the paper for which the bound is attained. -/
 theorem attainmentPhases_formula :
     let r := Real.sqrt (Real.sqrt 3)
     let B₀ : ℝ := 1 / Real.sqrt 2
@@ -139,7 +139,7 @@ theorem attainmentPhases_formula :
   rfl
 
 /-- Lower bound, explicit attainment, and every-normal-form equality for the
-literal native centered triple-trace weight `basisS`. -/
+centered triple-trace weight `basisS`. -/
 theorem nativeTripleFloor :
     (∀ U V W : QBasis, IsUnbiasedTriple U V W →
       1 - 1 / Real.sqrt 3 ≤ basisS U V W) ∧

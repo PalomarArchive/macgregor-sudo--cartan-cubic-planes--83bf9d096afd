@@ -6,9 +6,9 @@ public import ThirteenPlanes.AllCubicSquares
 @[expose] public section
 
 /-!
-# The variances of the harmonic parts of the field energy
+# The variances of the harmonic parts of the potential
 
-For a real symmetric cubic `h` in `n ≥ 1` variables, the field energy `U = ‖Q_h‖²/8` on the unit
+For a real symmetric cubic `h` in `n ≥ 1` variables, the potential `U = ‖Q_h‖²/8` on the unit
 sphere is `σ/(8n(n+2)) + U₂ + U₄`, with harmonic parts of degree two and four
 `U₂ = Σ̊(φ,φ)/(4(n+4))` and `U₄ = H(φ⁴)/24` (`energy_decomp`). Both have sphere mean zero, they are
 uncorrelated, and their variances are
@@ -35,17 +35,17 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] (e : OrthonormalBasis ι ℝ
 
 namespace SymmetricCubic
 
-/-- The degree-two harmonic part `Σ̊(φ,φ)/(4(n+4))` of the field energy. -/
+/-- The degree-two harmonic part `Σ̊(φ,φ)/(4(n+4))` of the potential. -/
 def energyPart2 (h : SymmetricCubic V) (y : V) : ℝ :=
   1 / (4 * (Module.finrank ℝ V + 4)) * quadraticForm e (h.sigTraceless e) y
 
-/-- The degree-four harmonic part `H(φ⁴)/24` of the field energy. -/
+/-- The degree-four harmonic part `H(φ⁴)/24` of the potential. -/
 def energyPart4 (h : SymmetricCubic V) (y : V) : ℝ :=
   1 / 24 * quarticForm e (h.harmQuartic e) y
 
 end SymmetricCubic
 
-/-- On the unit sphere the field energy is its mean plus its harmonic parts of degrees two and
+/-- On the unit sphere the potential is its mean plus its harmonic parts of degrees two and
 four. -/
 theorem energy_eq_mean_add_parts (h : SymmetricCubic V) (y : V) (hy : ‖y‖ = 1) :
     ‖h.squareMap y‖ ^ 2 / 8 =

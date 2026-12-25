@@ -6,7 +6,8 @@ public import ThirteenPlanes.Basins.Existence
 @[expose] public section
 
 /-! Basin statements in the chart `g = a`, `t = b/a`, at general `lam ≥ 1/2` and at the two
-physical values `lam = 2` (26 fields) and `lam = 1/2` (eight fields). -/
+values `lam = 2` (thirteen planes, real dimension 26) and `lam = 1/2` (four planes, real dimension
+8). Here `K` is `flowScale`. -/
 
 open Set Filter Topology
 
@@ -59,7 +60,7 @@ theorem decoupled_basin_chart (hlam : 1 / 2 ≤ lam) (hε : 0 < ε)
 
 /-! ### Thirteen planes, `lam = 2` -/
 
-/-- Thirteen planes: along every forward solution the weighted squared strength stays between
+/-- Thirteen planes: along every forward solution `a² + 3·2·b²` stays between
 two positive constants. -/
 theorem twentySix_strength_bounds (hε : 0 < ε)
     (hx : IsIntegralCurveOn x (fun _ ↦ familyField 2 ε) (Ici 0)) (h0 : x 0 ≠ 0) :
@@ -69,8 +70,8 @@ theorem twentySix_strength_bounds (hε : 0 < ε)
   exact ⟨_, _, hpos, fun t ht ↦ ⟨hle t ht, weightedStrength_le_of_solution (by norm_num) hx t ht⟩⟩
 
 /-- Thirteen planes: if initially `b ≠ 0` and either `a = 0` or `t = b/a ∉ [-1/2, 0]`, then
-`t → 1`, `a²/K → ε/3`, the coupling converges to the equal-strength fixed point with the sign of
-`b`, and a solution starting with `t < -1/2` crosses the pure-mixing axis. -/
+`t → 1`, `a²/K → ε/3`, the coupling converges to the eikonal fixed point with the sign of
+`b`, and a solution starting with `t < -1/2` crosses the axis `a = 0`. -/
 theorem twentySix_basin_equalStrength (hε : 0 < ε)
     (hx : IsIntegralCurveOn x (fun _ ↦ familyField 2 ε) (Ici 0)) (hb0 : (x 0).2 ≠ 0)
     (hchart : (x 0).1 = 0 ∨ (x 0).2 / (x 0).1 ∉ Icc (-1 / 2) 0) :
@@ -132,9 +133,9 @@ theorem eight_basin_decoupled (hε : 0 < ε)
     (by norm_num; linarith) hhi.le
   exact h2.prodMk_nhds h1
 
-/-- The eight-field acceptance statement: the fixed-point table at `t = 1, -2, 0` with both signs
-of `g ≠ 0`, the strength exponent `+ε`, the ratio exponents and dimensions, and convergence of
-`(g²/K, t)` from the two ratio intervals `(0, 1)` and `(-2, 0)`. -/
+/-- Four planes, summary: the fixed points at `t = 1, -2, 0` with both signs
+of `g ≠ 0`, the exponent `+ε` of the coupling `g`, the ratio exponents and dimensions, and
+convergence of `(g²/K, t)` from the two ratio intervals `(0, 1)` and `(-2, 0)`. -/
 theorem eight_acceptance (hε : 0 < ε) :
     (∀ a t : ℝ, a ≠ 0 → (familyField (1 / 2) ε (a, a * t) = 0 ↔
       (t = 1 ∧ a ^ 2 / flowScale = 2 * ε / 3) ∨ (t = -2 ∧ a ^ 2 / flowScale = ε / 15) ∨
@@ -160,8 +161,9 @@ theorem eight_acceptance (hε : 0 < ε) :
     fun _ hx ha hlo hhi ↦ eight_basin_equalStrength hε hx ha hlo hhi,
     fun _ hx ha hlo hhi ↦ eight_basin_decoupled hε hx ha hlo hhi⟩
 
-/-- Thirteen planes, acceptance form: the fixed-point table at `t = 1, -1/2, 0` with both signs of
-`g ≠ 0`, the strength exponent `+ε`, the ratio exponents and dimensions, and the two basins. -/
+/-- Thirteen planes, summary: the fixed points at `t = 1, -1/2, 0` with both signs of
+`g ≠ 0`, the exponent `+ε` of the coupling `g`, the ratio exponents and dimensions, and the two
+basins. -/
 theorem twentySix_acceptance (hε : 0 < ε) :
     (∀ a t : ℝ, a ≠ 0 → (familyField 2 ε (a, a * t) = 0 ↔
       (t = 1 ∧ a ^ 2 / flowScale = ε / 3) ∨ (t = -1 / 2 ∧ a ^ 2 / flowScale = ε / 3) ∨

@@ -154,7 +154,7 @@ private theorem phase_kill {a : ZMod 3} (ha : a ≠ 0) {t : ℂ} (h : chargePhas
   have : (chargePhase a - 1) * t = 0 := by linear_combination h
   exact (mul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr hne)
 
-/-- A code-invariant real linear functional on the signed carrier vanishes. -/
+/-- A code-invariant real linear functional on the graded model vanishes. -/
 theorem codeInvariant_linear {l : SignedField →ₗ[ℝ] ℝ} (hl : IsCodeInvariant₁ l) : l = 0 := by
   have hc : ∀ x, fcoef (ofRealL ∘ₗ l) x = 0 := by
     intro x
@@ -182,7 +182,7 @@ theorem codeInvariant_linear {l : SignedField →ₗ[ℝ] ℝ} (hl : IsCodeInvar
   have h2 : ((l X : ℝ) : ℂ) = 0 := this
   simpa using h2
 
-/-- A code-invariant real bilinear form on the signed carrier is a multiple of the inner product. -/
+/-- A code-invariant real bilinear form on the graded model is a multiple of the inner product. -/
 theorem codeInvariant_bilinear {b : SignedField →ₗ[ℝ] SignedField →ₗ[ℝ] ℝ}
     (hb : IsCodeInvariant₂ b) : ∃ a : ℝ, ∀ X Y : SignedField, b X Y = a * ⟪X, Y⟫ := by
   set T := biTableOf b with hTdef

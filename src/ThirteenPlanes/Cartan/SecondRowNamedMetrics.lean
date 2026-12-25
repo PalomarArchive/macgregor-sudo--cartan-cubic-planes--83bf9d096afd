@@ -5,7 +5,7 @@ public import ThirteenPlanes.Cartan.SecondRowComplexFactors
 
 @[expose] public section
 
-/-! The metric comparison on the three concrete rows of the compact magic square. -/
+/-! The metric comparison in the three cases of the second row of the compact magic square. -/
 
 namespace ThirteenPlanes.Cartan
 

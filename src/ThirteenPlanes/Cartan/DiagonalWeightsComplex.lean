@@ -8,7 +8,7 @@ public import ThirteenPlanes.Peirce.SlotComplexModel
 
 set_option backward.privateInPublic true
 
-/-! The standard Cartan acting on the native traceless complex Hermitian matrices. -/
+/-! The standard Cartan subalgebra acting on the traceless complex Hermitian matrices. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -24,7 +24,7 @@ private def sumParameters : (Fin 3 → ℝ) →ₗ[ℝ] ℝ where
     change (∑ i, r • a i) = r • (∑ i, a i)
     rw [Finset.smul_sum]
 
-/-- The real trace-zero diagonal coordinates for the compact complex Cartan. -/
+/-- The real traceless diagonal coordinates for the standard Cartan subalgebra of su(3). -/
 def complexCartanParameters : Submodule ℝ (Fin 3 → ℝ) := sumParameters.ker
 
 private theorem sum_parameters (a : complexCartanParameters) : ∑ i, a.val i = 0 := a.property
@@ -70,14 +70,14 @@ def complexSkewDiagonal : complexCartanParameters →ₗ[ℝ] complexSkewTracele
 def complexStandardFull : complexCartanParameters →ₗ[ℝ] complexOperatorAlgebra :=
   complexCommutatorLinear.rangeRestrict.comp complexSkewDiagonal
 
-/-- The standard diagonal Cartan in the unital complex operator algebra. -/
+/-- The standard diagonal Cartan subalgebra in the unital complex operator algebra. -/
 def complexStandardCartan : Submodule ℝ complexOperatorAlgebra :=
   complexStandardFull.range
 
 private abbrev V := complexJordan.traceFree
 private abbrev cmat (x : V) := fullMatrix x.val
 
-/-- The standard diagonal action restricted to the actual traceless matrices. -/
+/-- The standard diagonal action restricted to the traceless matrices. -/
 def complexStandardRestricted : complexCartanParameters →ₗ[ℝ] SkewOperator V :=
   (complexJordan.restrictOperators complexOperatorAlgebra complexOperatorAlgebra_le).toLinearMap.comp
     complexStandardFull
@@ -87,7 +87,7 @@ theorem complexStandardRestricted_range :
       (complexJordan.restrictOperators complexOperatorAlgebra complexOperatorAlgebra_le).toLinearMap := by
   rw [complexStandardRestricted, LinearMap.range_comp, complexStandardCartan]
 
-/-- Each native entry carries the two complexic weights of its row and column. -/
+/-- Each entry carries the two complex weights of its row and column. -/
 theorem complexStandardRestricted_matrix (a : complexCartanParameters) (x : V) (i j : Fin 3) :
     cmat ((complexStandardRestricted a).val x) i j =
       complexWeight (a.val i) (a.val j) (cmat x i j) := by
@@ -191,7 +191,7 @@ private theorem complexStandardRestricted_dim :
     Module.finrank ℝ complexStandardRestricted.range = 2 := by
   rw [LinearMap.finrank_range_of_inj complexStandardRestricted_injective, parameter_dim]
 
-/-- The traceless real diagonal plane in the complexic Jordan model. -/
+/-- The traceless real diagonal plane in the complex Jordan model. -/
 private def diagonalCoordinates : (ℝ × ℝ) →ₗ[ℝ] Coordinates where
   toFun p := (p.1, p.2, 0, 0, 0)
   map_add' _ _ := by simp
@@ -252,7 +252,7 @@ theorem complexStandardFixedSpace :
     exact coordinates.map_zero
 
 
-/-- Membership in the fixed plane means that every native off-diagonal entry vanishes. -/
+/-- Membership in the zero weight plane means that every off-diagonal entry vanishes. -/
 theorem mem_complexDiagonalPlane_iff (x : complexJordan.traceFree) :
     x ∈ complexDiagonalPlane ↔ ∀ i j : Fin 3, i ≠ j → fullMatrix x.val i j = 0 := by
   constructor
@@ -354,7 +354,7 @@ theorem complexStandardRestricted_casimir :
     simp
     ring
 
-/-- The standard complex Cartan is of frame type for the actual trace normalization. -/
+/-- The standard Cartan subalgebra of su(3) is of frame type for the operator trace metric. -/
 theorem complexStandardFrameType :
     IsFrameType (complexStandardCartan.map
       (complexJordan.restrictOperators complexOperatorAlgebra complexOperatorAlgebra_le).toLinearMap)

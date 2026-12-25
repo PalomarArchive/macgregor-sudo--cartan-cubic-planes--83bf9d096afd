@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Complex.Polynomial.Basic
 
 @[expose] public section
 
-/-! The orthonormal complex normal form of a round binary cubic. -/
+/-! The orthonormal complex normal form of an eikonal binary cubic. -/
 
 open scoped InnerProductSpace RealInnerProductSpace
 
@@ -17,8 +17,8 @@ open SymmetricCubic PlaneContractions
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] {h : SymmetricCubic V} {c : ℝ}
 
-/-- The binary cubic normal form. A round real plane has a harmonic cubic and an
-orthonormal complex coordinate in which its cubic is `√c * Re(z³)`. -/
+/-- The binary cubic normal form. An eikonal cubic on a real plane is harmonic, and there is an
+orthonormal complex coordinate in which it is `√c * Re(z³)`. -/
 theorem binaryPlaneNormalForm (round : IsRound h c) (hdim : Module.finrank ℝ V = 2) :
     h.TraceFree ∧ ∃ z : V ≃ₗᵢ[ℝ] ℂ, ∀ x : V,
       h.apply x x x = Real.sqrt c * ((z x) ^ 3).re := by

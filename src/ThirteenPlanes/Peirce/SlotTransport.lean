@@ -6,7 +6,7 @@ public import ThirteenPlanes.Peirce.SlotCubic
 
 set_option backward.privateInPublic true
 
-/-! Cubic transport along isometries that intertwine the three slot products. -/
+/-! Cubic transport along isometries that intertwine the orthogonal multiplications. -/
 
 open scoped InnerProductSpace RealInnerProductSpace
 
@@ -24,7 +24,7 @@ variable {V S₁ S₂ S₃ : Type*}
 
 variable (F : SlotCoordinates V S₁ S₂ S₃)
 
-/-- The sum of the two marked line coordinates and the three slot coordinates. -/
+/-- The sum of the components along `a` and `b` and in the three joint eigenspaces. -/
 def slotCoordinateSum : (ℝ × ℝ × S₁ × S₂ × S₃) →ₗ[ℝ] V where
   toFun t := t.1 • F.a + (t.2.1 • F.b + (F.first t.2.2.1 + (F.second t.2.2.2.1 + F.third t.2.2.2.2)))
   map_add' t w := by simp only [Prod.fst_add, Prod.snd_add, add_smul, map_add]; abel
@@ -122,7 +122,7 @@ private theorem diagonal_polarization (h : SymmetricCubic V) (x y z : V) :
   simp only [apply_add₁, apply_add₂, apply_add₃, h₁₃₂, h₂₁₃, h₂₃₁, h₃₁₂, h₃₂₁]
   ring
 
-/-- The diagonal determines the entire metric symmetric cubic. -/
+/-- The diagonal determines the entire symmetric cubic. -/
 theorem cubic_eq_of_diagonal_eq {f g : SymmetricCubic V}
     (he : ∀ x : V, f.apply x x x = g.apply x x x) : f = g := by
   apply SymmetricCubic.ext
@@ -138,8 +138,8 @@ variable {W T₁ T₂ T₃ : Type*}
   [NormedAddCommGroup T₂] [InnerProductSpace ℝ T₂]
   [NormedAddCommGroup T₃] [InnerProductSpace ℝ T₃]
 
-/-- Intertwining the slot products transports the whole cubics by an onto isometry
-carrying both marked vectors to their counterparts. -/
+/-- Isometries that intertwine the orthogonal multiplications give an onto isometry that transports
+the whole cubic and carries the vectors `a` and `b` to their counterparts. -/
 theorem slotCubic_isometry [FiniteDimensional ℝ V] (G : SlotCoordinates W T₁ T₂ T₃)
     (h : SymmetricCubic V) (k : SymmetricCubic W)
     (φ : S₁ →ₗ[ℝ] S₂ →ₗ[ℝ] S₃) (ψ : T₁ →ₗ[ℝ] T₂ →ₗ[ℝ] T₃)

@@ -7,5 +7,5 @@ public import QuaternionicProofs
 public import AlbertCompletionSolution
 public import AlbertSparsestSystemSolution
 
-/-! Proofs of the independently stated comparison results. -/
+/-! Proofs of the Challenge statements. -/
 

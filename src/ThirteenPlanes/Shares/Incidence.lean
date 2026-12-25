@@ -19,7 +19,7 @@ def planeQuartets (h : SymmetricCubic V) (system : PlaneDecomposition V (Fin 13)
     Finset (Finset (Fin 13)) :=
   Finset.univ.filter (IsPlaneQuartet h system)
 
-/-- The actual closed quartets incident with a fixed plane. -/
+/-- The quartets containing a fixed plane. -/
 abbrev planeQuartetsThrough (h : SymmetricCubic V) (system : PlaneDecomposition V (Fin 13)) (p : Fin 13) :
     Finset (Finset (Fin 13)) :=
   (planeQuartets h system).filter (fun B => p ∈ B)
@@ -33,7 +33,8 @@ variable (round : IsRound h c) (closed : IsClosedPlaneSystem h system)
   (cover : ∀ i j : Fin 13, i ≠ j → ∃ B, IsPlaneQuartet h system B ∧ i ∈ B ∧ j ∈ B)
 
 include round closed cover in
-/-- In a quartet-covered thirteen-plane system, exactly four closed quartets meet each plane. -/
+/-- If every pair of planes of a thirteen-plane system lies in a quartet, exactly four quartets
+contain each plane. -/
 theorem planeQuartets_through_point_card (p : Fin 13) : (planeQuartetsThrough h system p).card = 4 := by
   let T := planeQuartetsThrough h system p
   have hunion : T.biUnion (fun B => B.erase p) = Finset.univ.erase p := by
@@ -91,7 +92,8 @@ theorem planeQuartets_card : (planeQuartets h system).card = 13 := by
   omega
 
 include round closed cover in
-/-- Distinct quartets in a quartet-covered thirteen-plane system meet at exactly one plane. -/
+/-- If every pair of planes of a thirteen-plane system lies in a quartet, distinct quartets have
+exactly one plane in common. -/
 theorem planeQuartets_existsUnique_intersection {B D : Finset (Fin 13)}
     (hB : IsPlaneQuartet h system B) (hD : IsPlaneQuartet h system D) (hBD : B ≠ D) :
     ∃! p, p ∈ B ∧ p ∈ D := by
@@ -126,7 +128,8 @@ theorem planeQuartets_existsUnique_intersection {B D : Finset (Fin 13)}
   omega
 
 include round closed cover in
-/-- The incidence consequences of quartet coverage in the thirteen-plane support and incidence theorem (ii). -/
+/-- The incidence consequences of clause (c) of Theorem 5.1(ii) of the companion: every pair of
+planes lies in a quartet. -/
 theorem thirteenPlane_quartet_incidence :
     (∀ i j : Fin 13, i ≠ j → ∃! B, IsPlaneQuartet h system B ∧ i ∈ B ∧ j ∈ B) ∧
     (planeQuartets h system).card = 13 ∧

@@ -10,7 +10,8 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 /-! A joint quaternionic eigenbasis recovers a full frame plane.
 
 A commuting traceless orthonormal pair spans the frame plane of the resulting two-sided
-quaternionic basis. The result gives an equality of submodules in the native carrier. -/
+quaternionic basis. The result gives an equality of submodules of the space of quaternionic
+matrices. -/
 
 noncomputable section
 
@@ -129,8 +130,8 @@ lemma QBasis.spectral_centered_decomposition (U : QBasis) (A : QMat) (a : Outcom
   rw [hs]
   exact U.spectral_decomposition A a hdiag
 
-/-- Every actual commuting orthonormal traceless Hermitian pair spans exactly
-the centered projector plane of an actual quaternionic orthonormal basis. -/
+/-- Every commuting orthonormal traceless Hermitian pair spans exactly
+the centered projector plane of a quaternionic orthonormal basis. -/
 theorem commuting_orthonormal_traceless_diagonal_plane
     (X Y : QMat) (hX : X.IsHermitian) (hY : Y.IsHermitian)
     (htX : rtrace X = 0) (htY : rtrace Y = 0)

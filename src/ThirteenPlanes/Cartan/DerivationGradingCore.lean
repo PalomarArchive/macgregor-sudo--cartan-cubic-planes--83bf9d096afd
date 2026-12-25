@@ -10,7 +10,9 @@ public import Mathlib.Tactic.Module
 
 set_option backward.privateInPublic true
 
-/-! Homogeneous derivations of a Jordan algebra with a normalized ternary basis. -/
+/-! Homogeneous derivations of a Jordan algebra with a normalized ternary basis.
+
+A grade is an element of the group `(ℤ/3)³`, that is, a character of the grading group. -/
 
 open scoped BigOperators
 open Module
@@ -46,7 +48,7 @@ theorem charge_double_eq_neg (g : Charge) : g + g = -g := by
 def IsDerivation (D : Module.End ℂ A) : Prop :=
   ∀ x y, D (M.product x y) = M.product (D x) y + M.product x (D y)
 
-/-- A homogeneous operator shifts every character line by the same charge. -/
+/-- A homogeneous operator shifts every character space by the same grade. -/
 def HasDegree (D : Module.End ℂ A) (γ : Charge) : Prop :=
   ∀ g, ∃ c : ℂ, D (M.basis g) = c • M.basis (g + γ)
 

@@ -9,7 +9,7 @@ public import ThirteenPlanes.Cartan.SecondRowNamedMetrics
 
 set_option backward.privateInPublic true
 
-/-! The compact second row in Appendix B. -/
+/-! The compact second row in Appendix A.1 of the companion. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -24,9 +24,10 @@ private theorem secondRow_commonCartanDimension (H : SecondRowCompactRealization
   let : Module.Finite ℝ H.operators := Module.Finite.of_surjective H.coordinates.toLinearMap H.coordinates.surjective
   exact compactCartanSubalgebras_finrank_eq H.compact C D hC hD
 
-/-- Corollary B.2, with the compact magic-square identifications and the compact F₄ torus
-description as literature inputs. The real Cartans use the manuscript's operator trace
-metric and their lifts are individually stable, Killing-orthogonal ordinary Lie Cartans. -/
+/-- Corollary A.2 of the companion, with the compact magic-square identifications and the frame type
+of the Cartan subalgebras of compact F₄ as hypotheses. The real Cartan subalgebras use the paper's
+operator trace metric, and their lifts are individually stable, Killing-orthogonal Cartan
+subalgebras. -/
 theorem compactSecondRowCorollary (magic : SecondRowMagicSquareInput) (tori : AlbertCartansFrameType)
     (ι : Type*) [Fintype ι] [DecidableEq ι] :
     Nonempty (magic.complexRealization.operators ≃ₗ⁅ℝ⁆ (secondRowCompactSU 3 × secondRowCompactSU 3)) ∧

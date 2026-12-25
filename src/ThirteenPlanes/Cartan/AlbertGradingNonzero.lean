@@ -7,7 +7,7 @@ public import ThirteenPlanes.Cartan.DerivationGradingCore
 
 set_option backward.privateInPublic true
 
-/-! Products of normalized characters on distinct projective points are nonzero. -/
+/-! Products of normalized character vectors on distinct projective points are nonzero. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -30,7 +30,7 @@ private theorem eq_zero_of_ip_conj_eq_zero (z : JC) (h : ip z (conj z) = 0) : z 
   exact JC.ext ((Glennie.inner_self_eq_zero _).mp hR) ((Glennie.inner_self_eq_zero _).mp hI)
 
 set_option maxHeartbeats 700000 in
-/-- If a product of two normalized character fields on distinct projective points vanished,
+/-- If a product of two normalized character vectors on distinct projective points vanished,
 the quartic identity would force the conjugate product to vanish as well, contradicting the
 same identity on the two opposite pairs. -/
 theorem albert_normalized_independent_product {ρ : TernaryAction} (hρ : IsTernaryGrading ρ)

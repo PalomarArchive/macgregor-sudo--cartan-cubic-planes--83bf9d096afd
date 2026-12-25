@@ -7,10 +7,10 @@ public import TauCeti.Algebra.AlbertAlgebra.Basic
 @[expose] public section
 
 /-!
-Explicit first-Tits coordinates and their map to the Tau model.
-The matrix-triple carrier has an inherited componentwise product and unit.
+Explicit coordinates of Tits's first construction and their map to the Tau Ceti model.
+The space of matrix triples has an inherited componentwise product and unit.
 The intended operations are the explicitly named square, sharp, unit and
-polarized product below; no new ring instance is installed on this carrier.
+polarized product below; no new ring instance is installed on this space.
 -/
 
 noncomputable section

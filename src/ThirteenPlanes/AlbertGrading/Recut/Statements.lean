@@ -9,22 +9,24 @@ public import ThirteenPlanes.Weyl
 
 @[expose] public section
 
-/-! # Target for rotation of four planes on a graded line (Section 5)
+/-! # Statement of Proposition 5.5, on rotated systems (Section 5 of the companion)
 
 Let `E` be a ternary grading
-group. Fix a line `ℓ` of `PG(2,3)` and an automorphism `φ` of the qutrit `Q_ℓ ≅ H₃(ℂ)` of
-The ternary grading theorem (v). The re-cut system replaces the four frames of `ℓ` by their images
-under `φ` and keeps the other nine.
-(i) Every re-cut system is a thirteen-plane system.
-(ii) A re-cut system has exactly 52 positive shares if and only if `φ` permutes the four planes
-`P_p`, `p ∈ ℓ`. Every other re-cut system is not the image of the graded system under an
+group. Fix a line `ℓ` of `PG(2,3)` and an automorphism `φ` of the subalgebra `Q_ℓ ≅ H₃(ℂ)` of
+Proposition 3.3(v) of the companion. The rotated system replaces the four frames of `ℓ` by their
+images under `φ` and keeps the other nine.
+(i) Every rotated system is a thirteen-plane system.
+(ii) A rotated system has exactly 52 positive shares if and only if `φ` permutes the four planes
+`P_p`, `p ∈ ℓ`. Every other rotated system is not the image of the graded system under an
 automorphism of `J`.
 
-Carriers: `J = Glennie.Albert` with `Glennie.jordan`, `Glennie.trace`, `Glennie.inner`; frames are
-`Glennie.Frame`; `V = NativeTraceless` with the cubic `nativeEqualCubic`; shares are the
-accepted projection shares `planeShare`/`positivePlaneTriples` of a `TightNativeCode` (thirteen
+Spaces: `J = Glennie.Albert` with `Glennie.jordan`, `Glennie.trace`, `Glennie.inner`; frames are
+`Glennie.Frame`; `V = NativeTraceless` with the cubic `nativeEqualCubic`; shares are
+`planeShare`/`positivePlaneTriples` of a `TightNativeCode` (thirteen
 pairwise unbiased frames). The definitions of a ternary grading group, its character spaces, the
-graded frames, the planes `P_p = J ∩ (A_g ⊕ A_{-g})` and the qutrits `Q_ℓ` agree with the corresponding objects in the grading model. -/
+graded frames, the planes `P_p = J ∩ (A_g ⊕ A_{-g})` and the subalgebras `Q_ℓ` agree with the
+corresponding objects in the grading model. In this file `∘` is the Jordan product, written `•` in
+the paper. -/
 
 namespace ThirteenPlanes.AlbertGrading.Recut
 
@@ -72,7 +74,7 @@ def outcome (a : Fin 3) : ZMod 3 := a
 def framePoint (u : JC) (a : Fin 3) : JC :=
   (1 / 3 : ℂ) • (one + chargePhase (-(outcome a)) • u + chargePhase (outcome a) • conj u)
 
-/-- `p` is the ordered frame of `J` with points `p_a = ⅓(e + ω^{-a} u + ω^a ū)`. -/
+/-- `p` is the ordered frame of `J` with idempotents `p_a = ⅓(e + ω^{-a} u + ω^a ū)`. -/
 def IsFrameOf (u : JC) (p : Fin 3 → Glennie.Albert) : Prop :=
   Glennie.Frame p ∧ ∀ a, of (p a) = framePoint u a
 
@@ -93,9 +95,9 @@ def lineAlgebraOf (ρ : TernaryAction) (l : SignedPlaneIndex) : Submodule ℝ Gl
   Submodule.span ℝ ({1} ∪ ⋃ (p : SignedPlaneIndex) (_ : signedPointOnLine p l),
     (gradedPlaneJ ρ p.val.val : Set Glennie.Albert))
 
-/-! Graded-system facts used in the line-rotation theorem. -/
+/-! Facts on the graded system used for rotated systems. -/
 
-/-- The clauses of the ternary grading theorem used here, from `Targets.GradedSystem`:
+/-- The clauses of Proposition 3.3 of the companion used here, from `Statements.GradedSystem`:
 (ii) the frame of a normalized `u ∈ A_g` has plane `P_p` and `P_p` is traceless, (iii) the graded
 frames are pairwise unbiased, (iv) the product space of two planes is the sum of the other two
 planes of their line and the shares are the collinearity indicator, (v) `Q_ℓ` is closed under the
@@ -118,7 +120,7 @@ def GradingData.GradedFacts : Prop :=
     (∀ l : SignedPlaneIndex, ∀ x y, x ∈ lineAlgebraOf ρ l → y ∈ lineAlgebraOf ρ l →
       Glennie.jordan x y ∈ lineAlgebraOf ρ l)
 
-/-! ## Re-cut systems -/
+/-! ## Rotated systems -/
 
 /-- The plane of a frame `F`, as a subspace of `J`: the span of the centered idempotents
 `F a - e/3`, i.e. the `nativeFramePlane F ⊂ V` viewed in `J`. -/
@@ -137,7 +139,7 @@ def extendOn (Q : Submodule ℝ Glennie.Albert) (φ : Q ≃ₗ[ℝ] Q) (x : Glen
   haveI := Classical.propDecidable (x ∈ Q)
   if h : x ∈ Q then (φ ⟨x, h⟩ : Glennie.Albert) else x
 
-/-- The re-cut system: the frames of the points of `ℓ` are replaced by their images under `φ`, the
+/-- The rotated system: the frames of the points of `ℓ` are replaced by their images under `φ`, the
 other nine graded frames are kept. The graded frame of a point `p` is `P` at its representative. -/
 def recutFrame (ρ : TernaryAction) (l : SignedPlaneIndex)
     (φ : lineAlgebraOf ρ l ≃ₗ[ℝ] lineAlgebraOf ρ l) (P : Charge → Fin 3 → Glennie.Albert)
@@ -154,17 +156,17 @@ def PermutesLinePlanes (ρ : TernaryAction) (l : SignedPlaneIndex)
       ∃ y : lineAlgebraOf ρ l, (y : Glennie.Albert) ∈ gradedPlaneJ ρ p.val.val.val ∧
         (φ y : Glennie.Albert) = x
 
-/-- The automorphism `ψ` of `J` carries the graded system onto the re-cut system `R`: the image
-of the plane of every graded frame is the plane of some re-cut frame. (Carrying frames to frames
+/-- The automorphism `ψ` of `J` carries the graded system onto the rotated system `R`: the image
+of the plane of every graded frame is the plane of some rotated frame. (Carrying frames to frames
 up to relabelling implies this, so its negation below is the stronger statement.) -/
 def CarriesGradedTo (ρ : TernaryAction) (ψ : Glennie.Albert ≃ₗ[ℝ] Glennie.Albert)
     (R : SignedPlaneIndex → Fin 3 → Glennie.Albert) : Prop :=
   ∀ p : SignedPlaneIndex, ∃ q : SignedPlaneIndex,
     ∀ x, x ∈ planeA (R q) ↔ ∃ y ∈ gradedPlaneJ ρ p.val.val, ψ y = x
 
-/-- Rotation of four planes on a graded line, both clauses, for every ternary grading group, every choice of the
-graded frames (normalized `u_g ∈ A_g` and their frames), every line and every automorphism of its
-qutrit. -/
+/-- Proposition 5.5 of the companion, both clauses, for every ternary grading group, every choice of
+the graded frames (normalized `u_g ∈ A_g` and their frames), every line and every automorphism of
+its subalgebra `Q_ℓ`. -/
 def Statements.OtherSystems : Prop :=
   ∀ ρ : TernaryAction, IsTernaryGrading ρ →
   ∀ (u : Charge → JC) (P : Charge → Fin 3 → Glennie.Albert),

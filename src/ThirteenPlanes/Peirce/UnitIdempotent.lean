@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Normed.Module.RCLike.Real
 
 @[expose] public section
 
-/-! Maxima of the cubic on the unit sphere give actual unit idempotents. -/
+/-! Maxima of the cubic on the unit sphere give unit idempotents. -/
 
 open scoped RealInnerProductSpace
 open Metric
@@ -37,7 +37,7 @@ theorem cubic_hasStrictFDerivAt (h : SymmetricCubic V) (x : V) :
     ring
 
 
-/-- Every unit-sphere maximum of a normalized round cubic is a unit idempotent. -/
+/-- Every unit-sphere maximum of an eikonal cubic with eikonal constant one is a unit idempotent. -/
 theorem unitIdempotent_of_isMaxOn (h : SymmetricCubic V) (round : IsRound h 1) (x : V)
     (hx : x ∈ sphere (0 : V) 1) (hmax : IsMaxOn (fun y => h.apply y y y) (sphere (0 : V) 1) x) :
     IsUnitIdempotent h x := by
@@ -90,7 +90,8 @@ theorem unitIdempotent_of_isMaxOn (h : SymmetricCubic V) (round : IsRound h 1) (
   have ht₁ : t = 1 := (sq_eq_sq₀ (by linarith only [hnonneg]) zero_le_one).mp (by simpa using ht)
   exact ⟨hn, by simpa [ht₁] using hscale⟩
 
-/-- In a nonzero finite-dimensional round space, some point attains the unit-sphere maximum. -/
+/-- An eikonal cubic with eikonal constant one on a nonzero finite-dimensional space has a unit
+idempotent, a maximum on the unit sphere. -/
 theorem exists_unitIdempotent [Nontrivial V] (h : SymmetricCubic V) (round : IsRound h 1) :
     ∃ x : V, IsUnitIdempotent h x := by
   obtain ⟨u, hu⟩ := exists_norm_eq V (by norm_num : (0 : ℝ) ≤ 1)

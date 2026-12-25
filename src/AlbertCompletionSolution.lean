@@ -80,7 +80,7 @@ private theorem albertPlaneOrthogonal_iff (P Q : Submodule ℝ TracelessHermitia
     rw [← hinner]
     exact h _ ((mem_toNativePlane P x).mpr hx) _ ((mem_toNativePlane Q y).mpr hy)
 
-/-- The independent completion statement, transported from the checked native theorem. -/
+/-- The Challenge statement of the completion theorem, transported from the proof library. -/
 theorem albertCompletion :
     (∀ F : Fin 12 → Fin 3 → Hermitian3, (∀ i, AlbertFrame (F i)) →
       Pairwise (fun i j => AlbertUnbiased (F i) (F j)) →
@@ -135,7 +135,7 @@ theorem albertCompletion :
       exact eq_complement_of_orthogonal P' hdim horth _ ((closedAlbertPlane_iff R).mp hR).1
         (fun i => (albertPlaneOrthogonal_iff _ _).mp (hRo i))
 
-/-- The existing graded Albert frames realize both hypotheses of the independent statement. -/
+/-- The frames of the graded system satisfy both hypotheses of the Challenge statement. -/
 theorem albertCompletion_hypotheses_realized :
     (∃ F : Fin 12 → Fin 3 → Hermitian3, (∀ i, AlbertFrame (F i)) ∧
       Pairwise (fun i j => AlbertUnbiased (F i) (F j))) ∧

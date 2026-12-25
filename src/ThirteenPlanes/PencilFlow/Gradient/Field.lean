@@ -6,11 +6,11 @@ public import ThirteenPlanes.EikonalRigidityStatements
 
 set_option backward.privateInPublic true
 
-/-! Lemma 9-gradient (one-loop potential gradient): the rescaled one-loop field is minus the gradient of the
-A-function for the coefficient metric on cubics, and the A-function decreases along every solution
-at the rate `‖rescaledField‖²`.
+/-! Lemma 8.2 of the companion: the rescaled one-loop vector field is minus the gradient of the
+A-function for the coefficient inner product on cubics, and the A-function decreases along every
+solution at the rate `‖rescaledField‖²`.
 
-The coefficient metric is the instance of `ThirteenPlanes.CubicMetric`, whose inner product is
+The coefficient inner product is the instance of `ThirteenPlanes.CubicMetric`, which is
 `tensorPairing` by definition. The directional derivatives are `ThirteenPlanes.aFunction_hasDerivAt`;
 smoothness comes from writing the A-function as a polynomial in coefficient evaluations. -/
 
@@ -53,7 +53,7 @@ private theorem insert_smul_left (a : ℝ) (κ : SymmetricCubic V) (A : V →ₗ
   simp only [apply_insert, apply_smul]
   ring
 
-/-- The rescaled field in terms of the normalized loop field. -/
+/-- The rescaled vector field in terms of the one-loop vector field. -/
 theorem rescaledField_eq_oneLoopBeta (κ : SymmetricCubic V) :
     rescaledField κ = (16 * Real.pi ^ 2) • oneLoopBeta (16 * Real.pi ^ 2)⁻¹ κ := by
   have hπ : (16 * Real.pi ^ 2 : ℝ) ≠ 0 := by positivity
@@ -102,7 +102,8 @@ theorem aFunction_hasFDerivAt (κ : SymmetricCubic V) :
 
 end Bridges
 
-/-- One-loop potential gradient, scaling: the physical field at `h = 4π√ε κ` is the rescaled field. -/
+/-- Lemma 8.2 of the companion, scaling: the one-loop vector field at `h = 4π√ε κ` is
+`ε · 4π√ε` times the rescaled one at `κ`. -/
 theorem gradientScaling (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Statements.GradientScaling V := by
   intro ε hε κ
@@ -117,19 +118,20 @@ theorem gradientScaling (V : Type*) [NormedAddCommGroup V] [InnerProductSpace �
   field_simp
   ring
 
-/-- One-loop potential gradient, the A-function and the two forms of its tetrahedral term. -/
+/-- Lemma 8.2 of the companion, the A-function and the two forms of its tetrahedral term. -/
 theorem gradientPotential (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Statements.GradientPotential V := by
   intro e κ
   exact ⟨rfl, rfl, tetrahedron_eq e κ⟩
 
-/-- One-loop potential gradient, the gradient for the coefficient metric. -/
+/-- Lemma 8.2 of the companion, the gradient for the coefficient inner product. -/
 theorem gradientOfOneLoopPotential (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Statements.Gradient V := by
   intro κ
   exact hasGradientAt_iff_hasFDerivAt.mpr (aFunction_hasFDerivAt κ)
 
-/-- One-loop potential gradient, dissipation along any integral curve, one-sided endpoints included. -/
+/-- Lemma 8.2 of the companion, dissipation along any integral curve, one-sided endpoints
+included. -/
 theorem gradientDissipation (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Statements.GradientDissipation V := by
   intro trajectory times hcurve s hs

@@ -17,7 +17,8 @@ open scoped Matrix BigOperators RealInnerProductSpace
 
 noncomputable section
 
-/-- The complete quaternionic representation with trace normalized on the fourteen-dimensional carrier. -/
+/-- The complete quaternionic representation with trace normalized on the fourteen-dimensional
+traceless space. -/
 abbrev quaternionRestrictOperators : quaternionOperatorAlgebra →ₗᵢ[ℝ]
     SkewOperator quaternionJordan.traceFree :=
   quaternionJordan.restrictOperators quaternionOperatorAlgebra quaternionOperatorAlgebra_le
@@ -69,7 +70,7 @@ theorem quaternionTraceRepresentation_conjugate (U : QBasis) (A : quaternionSkew
   rw [h'] at h
   exact h
 
-/-- The full space of quaternionic commutators restricted to the literal trace kernel. -/
+/-- The full space of quaternionic commutators restricted to the traceless subspace. -/
 abbrev quaternionDerivationOperators : Submodule ℝ (SkewOperator quaternionJordan.traceFree) :=
   LinearMap.range quaternionRestrictOperators.toLinearMap
 

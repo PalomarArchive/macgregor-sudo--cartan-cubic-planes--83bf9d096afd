@@ -7,7 +7,7 @@ public import Mathlib.Analysis.InnerProductSpace.JointEigenspace
 
 set_option backward.privateInPublic true
 
-/-! A common special-unitary eigenbasis for a family in the compact complex matrix algebra. -/
+/-! A common special-unitary eigenbasis for a commuting family in su(3). -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -103,7 +103,7 @@ private theorem unitary_diagonalization_from_eigenbasis {ι : Type*}
     by_cases hl : l = j <;> simp [Pi.single_apply, hl, eq_comm]
   simpa only [Matrix.mulVec_single_one, Matrix.col_apply] using congrFun h k
 
-/-- Every commuting family of actual traceless skew-Hermitian matrices has one
+/-- Every commuting family of traceless skew-Hermitian matrices has one
 special-unitary conjugator into the traceless imaginary diagonal. -/
 theorem complexSkew_simultaneousDiagonalization {ι : Type*} (A : ι → complexSkewTracelessMatrices)
     (hc : Pairwise fun i j => Commute (A i).val (A j).val) :

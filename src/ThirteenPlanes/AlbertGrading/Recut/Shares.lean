@@ -5,13 +5,13 @@ public import ThirteenPlanes.AlbertGrading.Recut.Combinatorics
 
 @[expose] public section
 
-/-! # Positive shares of a re-cut system (rotation of four planes on a graded line (ii), first sentence)
+/-! # Positive shares of a rotated system (Proposition 5.5(ii) of the companion, first sentence)
 
 For points `q, q'` off `ℓ` whose line meets `ℓ` at `r`, the
-product space `W_{qq'} = P_r ⊕ P_{q''}` is not changed by the re-cut. With binary shares one of
-the four re-cut planes lies in `W_{qq'}`; being orthogonal to `P_{q''}`, it is `P_r`. Comparing the pair sums for `q, q'` in the graded and re-cut systems gives a
-re-cut plane equal to `P_r` for every `r ∈ ℓ`. The nine untouched planes contribute the same
-amounts to both sums. 
+product space `W_{qq'} = P_r ⊕ P_{q''}` is not changed by the rotation. If every share is 0 or 1,
+one of the four rotated planes lies in `W_{qq'}`; being orthogonal to `P_{q''}`, it is `P_r`.
+Comparing the pair sums for `q, q'` in the graded and rotated systems gives a rotated plane equal to
+`P_r` for every `r ∈ ℓ`. The nine untouched planes contribute the same amounts to both sums.
 -/
 
 namespace ThirteenPlanes.AlbertGrading.Recut
@@ -77,7 +77,7 @@ theorem recutG_off {p : SignedPlaneIndex} (hp : ¬ signedPointOnLine p l) :
   simp only [recutG, if_neg hp]
 
 include hF hφ in
-/-- The plane of a re-cut frame on `l` is the image under `φ` of the graded plane. -/
+/-- The plane of a rotated frame on `l` is the image under `φ` of the graded plane. -/
 theorem mem_planeA_recutG {p : SignedPlaneIndex} (hp : signedPointOnLine p l) (x : Glennie.Albert) :
     x ∈ planeA (recutG (lineQ P l) φ P l p) ↔
       ∃ y : lineQ P l, (y : Glennie.Albert) ∈ planeA (P p) ∧ (φ y : Glennie.Albert) = x := by
@@ -116,7 +116,7 @@ theorem graded_planes_injective {p q : SignedPlaneIndex}
   exact absurd hd (by norm_num)
 
 include hF hU hclosed hφ in
-/-- A re-cut plane on `l` is orthogonal to every graded plane off `l`. -/
+/-- A rotated plane on `l` is orthogonal to every graded plane off `l`. -/
 theorem recut_plane_orthogonal_off {k q : SignedPlaneIndex} (hk : signedPointOnLine k l)
     (hq : ¬ signedPointOnLine q l) :
     (nativeFramePlane (recutG (lineQ P l) φ P l k)).IsOrtho (nativeFramePlane (P q)) := by
@@ -127,7 +127,7 @@ theorem recut_plane_orthogonal_off {k q : SignedPlaneIndex} (hk : signedPointOnL
   rw [← hyv]
   exact inner_lineQ_planeA hF hU hq (φ y).property (mem_planeA_coe.mpr hw)
 
-/-- A thirteen-frame code realizing a labelled family of frames. -/
+/-- The thirteen-plane system given by a labelled family of frames. -/
 def codeOf (R : SignedPlaneIndex → Fin 3 → Glennie.Albert) (hR : ∀ p, Glennie.Frame (R p))
     (hRU : ∀ p q, p ≠ q → ∀ a b, Glennie.inner (R p a) (R q b) = 1 / 3)
     (e : Fin 13 ≃ SignedPlaneIndex) : TightNativeCode :=

@@ -5,7 +5,7 @@ public import ThirteenPlanes.Quartic
 
 @[expose] public section
 
-/-! The A-function over all real symmetric cubics: its floor plus five squares.
+/-! The A-function over all real symmetric cubics: its lower bound plus five squares.
 
 For a real symmetric cubic `h` on a real inner product space of dimension `n ≥ 1`, in any orthonormal
 basis `e`, with `x = ⟨h,h⟩`, trace vector `v`, traceless double contraction `M̊`, traceless
@@ -15,10 +15,11 @@ contraction `Σ̊` of the symmetrized quartic tensor `S` and its totally tracele
                + |Σ̊|²/(2(n+4)) + |H|²/12`,
 
 with `x* = n(n+2)/(n+10)` and `A* = -x*/8`. Hence `A ≥ A*`, with equality exactly when `x = x*`,
-`v = 0`, `M̊ = 0`, `Σ̊ = 0` and `H = 0`; the last two together say that the field energy `‖Q_h(y)‖²`
-is a constant multiple of `‖y‖⁴`. The sphere-average form of the last two squares,
-`Var₂ = |Σ̊|²/(8n(n+2)(n+4)²)` and `Var₄ = |H|²/(24n(n+2)(n+4)(n+6))`, is not proved here; the pointwise
-harmonic splitting of the energy that it starts from is `energy_decomp`. -/
+`v = 0`, `M̊ = 0`, `Σ̊ = 0` and `H = 0`; the last two together say that `‖Q_h(y)‖²`,
+with `Q_h(y)` the vector `h(y,y,·)`, is a constant multiple of `‖y‖⁴`. The sphere-average form of
+the last two squares, `Var₂ = |Σ̊|²/(8n(n+2)(n+4)²)` and `Var₄ = |H|²/(24n(n+2)(n+4)(n+6))`, is not
+proved here; the pointwise harmonic splitting of the potential `‖Q_h(y)‖²/8` that it starts from is
+`energy_decomp`. The double contraction, `M` here, is `K` in the companion. -/
 
 open scoped RealInnerProductSpace BigOperators
 
@@ -28,10 +29,10 @@ noncomputable section
 
 open Quartic
 
-/-- The floor strength `x* = n(n+2)/(n+10)`. -/
+/-- The squared norm `x* = n(n+2)/(n+10)` of any cubic attaining the lower bound `A*`. -/
 def floorStrength (n : ℝ) : ℝ := n * (n + 2) / (n + 10)
 
-/-- The floor `A* = -x*/8`. -/
+/-- The lower bound `A* = -x*/8`. -/
 def floorValue (n : ℝ) : ℝ := -floorStrength n / 8
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
@@ -166,7 +167,7 @@ theorem aFunction_sub_floor (hn : 0 < Module.finrank ℝ V) (h : SymmetricCubic 
   ring
 
 include e in
-/-- The floor bound, proved in a given orthonormal basis. -/
+/-- The lower bound, proved in a given orthonormal basis. -/
 theorem floorValue_le_aFunction_of_basis (hn : 0 < Module.finrank ℝ V) (h : SymmetricCubic V) :
     floorValue (Module.finrank ℝ V) ≤ aFunction h := by
   have key := aFunction_sub_floor e hn h
@@ -189,7 +190,7 @@ theorem floorValue_le_aFunction_of_basis (hn : 0 < Module.finrank ℝ V) (h : Sy
   have t5 := qinner_self_nonneg (h.harmQuartic e)
   linarith
 
-/-- **Floor bound.** `A(h) ≥ A* = -n(n+2)/(8(n+10))` for every real symmetric cubic in dimension
+/-- **Lower bound.** `A(h) ≥ A* = -n(n+2)/(8(n+10))` for every real symmetric cubic in dimension
 `n ≥ 1`. -/
 theorem floorValue_le_aFunction (hn : 0 < Module.finrank ℝ V) (h : SymmetricCubic V) :
     floorValue (Module.finrank ℝ V) ≤ aFunction h :=
@@ -245,7 +246,8 @@ theorem aFunction_eq_floor_iff (hn : 0 < Module.finrank ℝ V) (h : SymmetricCub
     simp [minner, qinner] at key
     linarith
 
-/-- The field energy `‖Q_h(y)‖²` is a constant multiple of `‖y‖⁴` exactly when `Σ̊ = 0` and `H = 0`. -/
+/-- The squared norm `‖Q_h(y)‖²` is a constant multiple of `‖y‖⁴` exactly when `Σ̊ = 0` and `H = 0`.
+-/
 theorem energy_const_iff (hn : 0 < Module.finrank ℝ V) (h : SymmetricCubic V) :
     (h.sigTraceless e = 0 ∧ h.harmQuartic e = 0) ↔
       ∃ a : ℝ, ∀ y : V, ‖h.squareMap y‖ ^ 2 = a * ‖y‖ ^ 4 := by
@@ -271,15 +273,16 @@ theorem energy_const_iff (hn : 0 < Module.finrank ℝ V) (h : SymmetricCubic V) 
       hy] at this
     linarith
 
-/-- **Equality case, as in the paper.** `A(h) = A*` exactly when `x = x*`, the trace vector vanishes,
-`M` is scalar, and the field energy is the same in every direction (`‖Q_h(y)‖² = a‖y‖⁴`). -/
+/-- **Equality case, as in Proposition 8.5(a) of the companion.** `A(h) = A*` exactly when `x = x*`,
+the trace vector vanishes, `M` is scalar, and the potential `‖Q_h(y)‖²/8` is the same in every
+direction (`‖Q_h(y)‖² = a‖y‖⁴`). -/
 theorem aFunction_eq_floor_iff_energy (hn : 0 < Module.finrank ℝ V) (h : SymmetricCubic V) :
     aFunction h = floorValue (Module.finrank ℝ V) ↔
       h.tensorPairing h = floorStrength (Module.finrank ℝ V) ∧ h.traceVec e = 0 ∧
         h.mTraceless e = 0 ∧ ∃ a : ℝ, ∀ y : V, ‖h.squareMap y‖ ^ 2 = a * ‖y‖ ^ 4 := by
   rw [aFunction_eq_floor_iff e hn, ← energy_const_iff e hn]
 
-/-- The pointwise harmonic splitting of the field energy `U = ‖Q_h(y)‖²/8`:
+/-- The pointwise harmonic splitting of the potential `U = ‖Q_h(y)‖²/8`:
 `U = σ/(8n(n+2)) ‖y‖⁴ + Σ̊(φ,φ) ‖y‖²/(4(n+4)) + H(φ⁴)/24`, with `φ_i = ⟪e i, y⟫` and `σ = 2x + |v|²`. -/
 theorem energy_decomp (hn : 0 < Module.finrank ℝ V) (h : SymmetricCubic V) (y : V) :
     let n : ℝ := Module.finrank ℝ V

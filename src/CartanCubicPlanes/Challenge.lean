@@ -21,7 +21,7 @@ section Cubics
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 /-- The diagonal value of the symmetric trilinear form, obtained by pairing the square with the vector. -/
 def Cubic.eval (d : Cubic V) (x : V) : ℝ := ⟪d.mul x x, x⟫_ℝ
-/-- The eikonal identity at positive strength `c`. The squared norm of the cubic
+/-- The eikonal identity with positive eikonal constant `c`. The squared norm of the cubic
 gradient is `9 * c` times the fourth power of the norm of the input. -/
 def Eikonal (d : Cubic V) (c : ℝ) : Prop :=
   0 < c ∧ ∀ x, ‖d.mul x x‖ ^ 2 = c * ‖x‖ ^ 4
@@ -31,21 +31,23 @@ def Closed (d : Cubic V) (U : Submodule ℝ V) : Prop :=
 /-- Pairwise orthogonal subspaces whose span is the whole space. -/
 def OrthogonalDecomposition {ι : Type*} (U : ι → Submodule ℝ V) : Prop :=
   Pairwise (fun i j => (U i).IsOrtho (U j)) ∧ (⨆ i, U i) = ⊤
-/-- A complete orthogonal decomposition into two-dimensional subspaces closed under the cubic product. -/
+/-- A complete orthogonal decomposition into planes, that is, two-dimensional subspaces closed under
+the cubic product. -/
 def Planes {ι : Type*} (d : Cubic V) (U : ι → Submodule ℝ V) : Prop :=
   OrthogonalDecomposition U ∧ ∀ i, Module.finrank ℝ (U i) = 2 ∧ Closed d (U i)
 /-- In finite dimensions, harmonicity of the cubic polynomial is equivalent to
 zero trace for the multiplication operator associated with each vector. -/
 def Harmonic (d : Cubic V) : Prop := ∀ x, LinearMap.trace ℝ V (d.mul x) = 0
 
-/-- The real span of products with one factor in each of the indicated subspaces. -/
+/-- The product space of two subspaces: the real span of products with one factor in each of the
+indicated subspaces. -/
 def mixedSpace (d : Cubic V) (U W : Submodule ℝ V) : Submodule ℝ V :=
   Submodule.map₂ d.mul U W
 
 variable [FiniteDimensional ℝ V] {ι : Type*} [Fintype ι]
 
 /-- Half the trace of the composition of the orthogonal projector onto `U k` with
-the orthogonal projector onto the mixed product space of `U i` and `U j`. -/
+the orthogonal projector onto the product space of `U i` and `U j`. -/
 def share (d : Cubic V) (U : ι → Submodule ℝ V) (i j k : ι) : ℝ :=
   (1 / 2) * LinearMap.trace ℝ V
     ((U k).starProjection.toLinearMap.comp (mixedSpace d (U i) (U j)).starProjection.toLinearMap)
@@ -57,8 +59,8 @@ def pencilSquare (d : Cubic V) (U : ι → Submodule ℝ V) (t : ℝ) (x : V) : 
 /-- The cubic evaluated by pairing the pencil's square map with the input vector. -/
 def pencil (d : Cubic V) (U : ι → Submodule ℝ V) (t : ℝ) (x : V) : ℝ :=
   ⟪pencilSquare d U t x, x⟫_ℝ
-/-- For positive strength `c`, the squared gradient norm of the pencil divided by
-`9 * c`, or equivalently the squared norm of the pencil's square map divided by `c`. -/
+/-- The normalized energy of the pencil: for positive eikonal constant `c`, its squared gradient
+norm divided by `9 * c`, or equivalently the squared norm of its square map divided by `c`. -/
 def pencilEnergy (d : Cubic V) (U : ι → Submodule ℝ V) (c t : ℝ) (x : V) : ℝ :=
   ‖pencilSquare d U t x‖ ^ 2 / c
 
@@ -119,24 +121,24 @@ def jordanMul (x y : Hermitian3) : Hermitian3 :=
 def hermitianOne : Hermitian3 := (fun _ => 1, fun _ => 0)
 /-- The sum of the three real diagonal entries. -/
 def jordanTrace (x : Hermitian3) : ℝ := ∑ i, x.1 i
-/-- The Jordan trace as a real linear map. -/
+/-- The Jordan trace as a real-linear map. -/
 def jordanTraceLinear : Hermitian3 →ₗ[ℝ] ℝ where
   toFun := jordanTrace
   map_add' _ _ := Finset.sum_add_distrib
   map_smul' r x := by simp [jordanTrace, Finset.mul_sum]
-/-- The real trace-zero subspace of the octonionic Hermitian Jordan algebra. -/
+/-- The real subspace of traceless elements of the octonionic Hermitian Jordan algebra. -/
 def TracelessHermitian3 : Submodule ℝ Hermitian3 := jordanTraceLinear.ker
 
 section CartanForms
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- A complex Hermitian trace cube, transported by an isometry for the trace metric. -/
+/-- A complex Hermitian trace cube, transported by an isometry for the trace form. -/
 def ComplexCartanForm (W : V → ℝ) (scale : ℝ) : Prop :=
   ∃ I : V ≃ₗ[ℝ] TracelessComplexHermitian3,
     (∀ x y, ⟪x, y⟫_ℝ = (Matrix.trace (complexMatrix (I x) * complexMatrix (I y))).re) ∧
     ∀ x, W x = scale * (Matrix.trace (complexMatrix (I x) ^ 3)).re
 
-/-- An octonionic Hermitian trace cube, transported by an isometry for the trace metric. -/
+/-- An octonionic Hermitian trace cube, transported by an isometry for the trace form. -/
 def AlbertCartanForm (W : V → ℝ) (scale : ℝ) : Prop :=
   ∃ I : V ≃ₗ[ℝ] TracelessHermitian3,
     (∀ x y, ⟪x, y⟫_ℝ = jordanTrace (jordanMul (I x) (I y))) ∧
@@ -146,10 +148,10 @@ variable {ι : Type*} [Fintype ι]
 /-- A complete orthogonal decomposition into at least two nonzero subspaces closed under the cubic product. -/
 def ProperClosedDecomposition (d : Cubic V) (U : ι → Submodule ℝ V) : Prop :=
   OrthogonalDecomposition U ∧ (∀ i, U i ≠ ⊥ ∧ Closed d (U i)) ∧ 1 < Fintype.card ι
-/-- Exactly `k` blocks, each of real dimension `n`. -/
+/-- Exactly `k` summands, each of real dimension `n`. -/
 def BlocksOfDimension (U : ι → Submodule ℝ V) (k n : ℕ) : Prop :=
   Fintype.card ι = k ∧ ∀ i, Module.finrank ℝ (U i) = n
-/-- Nine two-dimensional blocks and one eight-dimensional block carrying the
+/-- Nine two-dimensional summands and one eight-dimensional summand (an octet) carrying the
 complex Hermitian trace cubic at scale `Real.sqrt (6 * c)`. -/
 def OctetAndNine (d : Cubic V) (U : ι → Submodule ℝ V) (c : ℝ) : Prop :=
   Fintype.card ι = 10 ∧ ∃ i, Module.finrank ℝ (U i) = 8 ∧
@@ -158,13 +160,13 @@ def OctetAndNine (d : Cubic V) (U : ι → Submodule ℝ V) (c : ℝ) : Prop :=
 
 end CartanForms
 
-/-- Theorem A(i). The field count and the two proper Cartan models. -/
+/-- Theorem A of the paper. The number of fields, and the complex and octonionic Cartan models. -/
 theorem fields_classification {m : ℕ} (hm : 1 ≤ m) (T : IncreasingTriple m → RealTrilinear)
     (hT : RadialFieldEnergy T) :
     m = 1 ∨ (m = 4 ∧ ComplexCartanForm (fieldPolynomial T) (Real.sqrt 6)) ∨
       (m = 13 ∧ AlbertCartanForm (fieldPolynomial T) (Real.sqrt 6)) := by sorry
 
-/-- Radial field polynomials exist with four and with thirteen complex fields. -/
+/-- Eikonal field polynomials exist with four and with thirteen complex fields. -/
 theorem fields_realizations :
     (∃ T : IncreasingTriple 4 → RealTrilinear, RadialFieldEnergy T) ∧
       (∃ T : IncreasingTriple 13 → RealTrilinear, RadialFieldEnergy T) := by sorry
@@ -172,7 +174,7 @@ theorem fields_realizations :
 section Decompositions
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Theorem A(ii). The four proper closed decomposition patterns. -/
+/-- Theorem C of the companion. The four patterns of proper decompositions into closed subspaces. -/
 theorem closed_decomposition_classification {ι : Type*} [Fintype ι]
     (d : Cubic V) (c : ℝ) (U : ι → Submodule ℝ V)
     (hd : Eikonal d c) (hU : ProperClosedDecomposition d U) :
@@ -180,8 +182,9 @@ theorem closed_decomposition_classification {ι : Type*} [Fintype ι]
     (Module.finrank ℝ V = 8 ∧ BlocksOfDimension U 4 2) ∨
     (Module.finrank ℝ V = 26 ∧ (BlocksOfDimension U 13 2 ∨ OctetAndNine d U c)) := by sorry
 
-/-- Each of the four closed-decomposition patterns
-has a realization by an eikonal cubic of strength one. The four-line example is nonharmonic. -/
+/-- Each of the four patterns of decomposition into closed subspaces
+has a realization by an eikonal cubic with eikonal constant one. The four-line example is
+nonharmonic. -/
 theorem closed_decomposition_realizations :
     (∃ (d : Cubic (EuclideanSpace ℝ (Fin 4))) (U : Fin 4 → Submodule ℝ (EuclideanSpace ℝ (Fin 4))),
       Eikonal d 1 ∧ ¬ Harmonic d ∧ ProperClosedDecomposition d U ∧ BlocksOfDimension U 4 1) ∧
@@ -192,9 +195,9 @@ theorem closed_decomposition_realizations :
     (∃ (d : Cubic (EuclideanSpace ℝ (Fin 26))) (U : Fin 10 → Submodule ℝ (EuclideanSpace ℝ (Fin 26))),
       Eikonal d 1 ∧ ProperClosedDecomposition d U ∧ OctetAndNine d U 1) := by sorry
 
-/-- Let at least three closed planes form an orthogonal decomposition for a
-positive-strength eikonal cubic. On distinct indices the share lies in `[0,1]`.
-It is one exactly when the third plane lies in the mixed product space of the first two,
+/-- Let at least three planes form an orthogonal decomposition for an
+eikonal cubic. On distinct indices the share lies in `[0,1]`.
+It is one exactly when the third plane lies in the product space of the first two,
 and zero exactly when it is orthogonal to that space. The shares sum to two over
 the remaining planes for each pair and to \(m(m-1)/3\) over unordered triples. -/
 theorem sum_rule {m : ℕ} (hm : 3 ≤ m) (d : Cubic V) (c : ℝ) (U : Fin m → Submodule ℝ V)
@@ -208,7 +211,7 @@ theorem sum_rule {m : ℕ} (hm : 3 ≤ m) (d : Cubic V) (c : ℝ) (U : Fin m →
 
 open Classical in
 /-- At least 52 unordered triples have positive share in a complete orthogonal
-decomposition into thirteen closed planes for a positive-strength eikonal cubic.
+decomposition into thirteen planes for an eikonal cubic.
 If exactly 52 shares are positive, every share is zero or one. -/
 theorem thirteen_plane_share_support (d : Cubic V) (c : ℝ) (U : Fin 13 → Submodule ℝ V)
     (hd : Eikonal d c) (hU : Planes d U) :
@@ -220,9 +223,9 @@ theorem thirteen_plane_share_support (d : Cubic V) (c : ℝ) (U : Fin 13 → Sub
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- For two eikonal cubics of equal strength with a common labelled decomposition
-into more than one closed plane, equality of energy on every
-sum of three distinct planes forces equal parameters. Away from zero and one, the two
+/-- For two eikonal cubics with equal eikonal constants and a common labelled decomposition
+into more than one plane, equality of the normalized energy on every
+sum of three distinct planes forces equal ratios. Away from zero and one, the two
 cubics and their pencils agree up to the same overall sign. -/
 theorem energy_recovery_labeled (d e : Cubic V) (c t s : ℝ) (U : ι → Submodule ℝ V)
     (hd : Eikonal d c) (he : Eikonal e c) (hU : Planes d U) (hU' : Planes e U)
@@ -232,19 +235,20 @@ theorem energy_recovery_labeled (d e : Cubic V) (c t s : ℝ) (U : ι → Submod
     t = s ∧ (t ≠ 0 → t ≠ 1 → ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧
       ∀ x, e.eval x = ε * d.eval x ∧ pencil e U s x = ε * pencil d U t x) := by sorry
 
-/-- At either parameter zero or one, an eikonal cubic on a
-complete system of more than one closed plane has a competitor of the same strength
-and on the same system, with identical energy everywhere and a pencil different even up to sign. -/
+/-- At ratio zero or one, an eikonal cubic on a
+complete system of more than one plane has a competitor with the same eikonal constant
+and on the same system, with identical normalized energy everywhere and a pencil different even up
+to sign. -/
 theorem energy_recovery_endpoints (d : Cubic V) (c t : ℝ) (U : ι → Submodule ℝ V)
     (hd : Eikonal d c) (hU : Planes d U) (hm : 1 < Fintype.card ι) (ht : t = 0 ∨ t = 1) :
     ∃ e : Cubic V, Eikonal e c ∧ Planes e U ∧
       (∀ x, pencilEnergy e U c t x = pencilEnergy d U c t x) ∧
       pencil e U t ≠ pencil d U t ∧ pencil e U t ≠ fun x => -pencil d U t x := by sorry
 
-/-- For two eikonal cubics of the same strength, each with a
-complete system of more than one closed plane and a positive parameter other than one,
-equal energies on the full space determine a bijection matching their planes and force equal parameters.
-The resulting pencils agree up to an overall sign. -/
+/-- For two eikonal cubics with the same eikonal constant, each with a
+complete system of more than one plane and a positive ratio other than one,
+equal normalized energies on the full space determine a bijection matching their planes and force
+equal ratios. The resulting pencils agree up to an overall sign. -/
 theorem energy_recovery_unlabelled (d e : Cubic V) (c t s : ℝ)
     (U : ι → Submodule ℝ V) (W : κ → Submodule ℝ V)
     (hd : Eikonal d c) (he : Eikonal e c) (hU : Planes d U) (hW : Planes e W)
@@ -267,7 +271,8 @@ structure AlbertFrame (p : Fin 3 → Hermitian3) : Prop where
 def AlbertUnbiased (p q : Fin 3 → Hermitian3) : Prop :=
   ∀ a b, jordanTrace (jordanMul (p a) (q b)) = 1 / 3
 
-/-- A real two-plane in the Albert trace kernel closed under the traceless Jordan product. -/
+/-- A plane of the Albert algebra: a two-dimensional space of traceless elements, closed under the
+traceless Jordan product. -/
 def ClosedAlbertPlane (P : Submodule ℝ TracelessHermitian3) : Prop :=
   Module.finrank ℝ P = 2 ∧ ∀ x ∈ P, ∀ y ∈ P, ∃ z ∈ P,
     (z : Hermitian3) = jordanMul x y - (jordanTrace (jordanMul x y) / 3) • hermitianOne
@@ -278,12 +283,13 @@ def AlbertPlaneOrthogonal (P Q : Submodule ℝ TracelessHermitian3) : Prop :=
 
 /-- Six times the sum of squared Jordan triple traces of the frame idempotents
 after centering each trace by `1/9`. On distinct triples of a pairwise unbiased
-thirteen-frame system, the Solution identifies this formula with the plane projection share
+thirteen-frame system, the Solution identifies this formula with the share of the three planes
 in `albertFrameShare_eq_nativeProjection`. -/
 def albertFrameShare (p q r : Fin 3 → Hermitian3) : ℝ :=
   6 * ∑ a, ∑ b, ∑ d, (jordanTrace (jordanMul (jordanMul (p a) (q b)) (r d)) - 1 / 9) ^ 2
 
-/-- Thirteen pairwise unbiased Albert frames with exactly 52 positive frame shares on unordered triples. -/
+/-- Thirteen pairwise unbiased Albert frames with exactly 52 positive shares on unordered
+triples. -/
 noncomputable def SparseAlbertSystem (F : Fin 13 → Fin 3 → Hermitian3) : Prop := by
   classical
   exact (∀ i, AlbertFrame (F i)) ∧ Pairwise (fun i j => AlbertUnbiased (F i) (F j)) ∧
@@ -291,7 +297,8 @@ noncomputable def SparseAlbertSystem (F : Fin 13 → Fin 3 → Hermitian3) : Pro
       0 < albertFrameShare (F t.val.1) (F t.val.2.1) (F t.val.2.2)).card = 52
 
 /-- Twelve pairwise unbiased Albert frames admit exactly one completing frame as an unordered set.
-Twelve pairwise orthogonal closed Albert planes likewise admit exactly one completing closed plane. -/
+Twelve pairwise orthogonal planes of the Albert algebra likewise admit exactly one completing
+plane. -/
 theorem albertCompletion :
     (∀ F : Fin 12 → Fin 3 → Hermitian3, (∀ i, AlbertFrame (F i)) →
       Pairwise (fun i j => AlbertUnbiased (F i) (F j)) →
@@ -340,13 +347,15 @@ def jordan (A B : QMat) : QMat := (1 / 2 : ℝ) • (A * B + B * A)
 def tracePairing (A B : QMat) : ℝ := ∑ i, (jordan A B i i).re
 /-- Six times the sum of the squares of the 27 Jordan triple traces of the
 basis projectors, with `1/9` subtracted from each trace before squaring. For pairwise unbiased bases
-the Solution identifies this formula with the plane projection share through
+the Solution identifies this formula with the share of the three planes through
 `QuaternionicMUB.basisGeometricShare_eq_basisS`. -/
 def share (U V W : Basis) : ℝ := 6 * ∑ a, ∑ b, ∑ c,
   (tracePairing (jordan (point U a) (point V b)) (point W c) - (1 / 9 : ℝ)) ^ 2
-/-- The primitive cubic root of unity \(-1/2+i\sqrt{3}/2\) in the quaternionic complex slice. -/
+/-- The primitive cubic root of unity \(-1/2+i\sqrt{3}/2\) in the complex subalgebra of the
+quaternions spanned by \(1\) and \(i\). -/
 def ω : Q := ⟨-1 / 2, Real.sqrt 3 / 2, 0, 0⟩
-/-- The quaternionic unit \(j\) perpendicular to the chosen complex slice. -/
+/-- The quaternionic unit \(j\), perpendicular to the complex subalgebra spanned by \(1\) and
+\(i\). -/
 def j : Q := ⟨0, 0, 1, 0⟩
 /-- The three-dimensional Fourier matrix with entries \(\omega^{ab}/\sqrt{3}\). -/
 def fourier : QMat := fun a b => (1 / Real.sqrt 3) • ω ^ (a.val * b.val)

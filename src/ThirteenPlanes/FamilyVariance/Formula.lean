@@ -8,12 +8,13 @@ public import ThirteenPlanes.Contracts
 
 set_option backward.privateInPublic true
 
-/-! The relative variance of the field energy on the coupling plane.
+/-! The relative variance of the potential on the pencil.
 
 For a cubic `h` let `U_h(x) = ‖Q_h(x)‖²/8` and `D(h) = Var(U_h)/(E U_h)²`, with mean and variance
 over the unit sphere for the normalized surface measure. On the pencil `h = a D + b C` of a
-`CubicPair` obeying the contraction laws with parameter `lam`, with both cubics trace-free,
-`D(a D + b C)` is the rational function `anisotropyRational n lam (a, b)`, `n = dim V`.
+`CubicPair` obeying the contraction laws with parameter `lam`, with both cubics harmonic (`D` alone
+is the diagonal part and `C` the mixed part), `D(a D + b C)` is the rational function
+`anisotropyRational n lam (a, b)`, `n = dim V`.
 
 The Gram data `⟨D,D⟩ = n/3`, `⟨C,C⟩ = n lam`, `⟨D,C⟩ = 0` follow from the double-contraction law by
 taking traces. -/
@@ -26,14 +27,14 @@ noncomputable section
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The scalar energy `U_h(x) = ‖Q_h(x)‖²/8` of a uniform field `x`. -/
+/-- The potential `U_h(x) = ‖Q_h(x)‖²/8` of a cubic at a vector `x`. -/
 def fieldEnergy (h : SymmetricCubic V) (x : V) : ℝ := ‖h.squareMap x‖ ^ 2 / 8
 
-/-- The relative variance `Var(U_h)/(E U_h)²` of the field energy over the unit sphere. -/
+/-- The relative variance `Var(U_h)/(E U_h)²` of the potential over the unit sphere. -/
 def relativeVariance (h : SymmetricCubic V) : ℝ :=
   sphereVariance (fieldEnergy h) / sphereAverage (fieldEnergy h) ^ 2
 
-/-- The relative variance of the field energy of the coupling `a D + b C`. -/
+/-- The relative variance of the potential of the member `a D + b C`. -/
 def familyAnisotropy (P : CubicPair V) (u : ℝ × ℝ) : ℝ := relativeVariance (coupling P u)
 
 namespace SymmetricCubic
@@ -83,14 +84,14 @@ theorem gram_of_contractionLaws (hlaws : HasContractionLaws P lam) :
   refine ⟨?_, ?_, ?_⟩ <;> linarith
 
 omit [FiniteDimensional ℝ V] in
-/-- The pencil of two trace-free cubics consists of trace-free cubics. -/
+/-- The pencil of two harmonic cubics consists of harmonic cubics. -/
 theorem traceFree_coupling (hD : P.diagonalCubic.TraceFree) (hC : P.mixingCubic.TraceFree)
     (u : ℝ × ℝ) : (coupling P u).TraceFree := by
   intro x
   simp only [coupling_apply, map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
     hD x, hC x, smul_zero, add_zero]
 
-/-- The tetrahedron contraction on the pencil. -/
+/-- The tetrahedral contraction on the pencil. -/
 theorem tetrahedron_coupling (hlaws : HasContractionLaws P lam) (u : ℝ × ℝ) :
     (coupling P u).tetrahedron =
       Module.finrank ℝ V * lam * ((1 - lam) * u.2 ^ 4 / 2 - 2 * u.1 * u.2 ^ 3 / 3) := by
@@ -109,7 +110,7 @@ theorem doubleTraceSq_of_scalar (h : SymmetricCubic V) {m : ℝ}
 
 variable [Nontrivial V]
 
-/-- The sphere mean of the field energy of a trace-free cubic is `⟨h,h⟩/(4n(n+2))`. -/
+/-- The sphere mean of the potential of a harmonic cubic is `⟨h,h⟩/(4n(n+2))`. -/
 theorem sphereAverage_fieldEnergy (h : SymmetricCubic V) (hv : h.TraceFree) :
     sphereAverage (fieldEnergy h) =
       h.tensorPairing h / (4 * Module.finrank ℝ V * (Module.finrank ℝ V + 2)) := by
@@ -136,7 +137,7 @@ private theorem variance_algebra (n m t Vr : ℝ) (hn : 0 < n)
   field_simp
   ring
 
-/-- The sphere variance of the field energy of a trace-free cubic with `M = m · 1`:
+/-- The sphere variance of the potential of a harmonic cubic with `M = m · 1`:
 `2n(n+2)(n+4)(n+6) Var(U_h) = P(h)/2 + (n-2) n m² / (4(n+2))`. -/
 theorem sphereVariance_fieldEnergy (h : SymmetricCubic V) (hv : h.TraceFree) {m : ℝ}
     (hM : h.doubleContraction = m • (LinearMap.id : V →ₗ[ℝ] V)) :
@@ -154,7 +155,7 @@ theorem sphereVariance_fieldEnergy (h : SymmetricCubic V) (hv : h.TraceFree) {m 
   have hn : (0 : ℝ) < Module.finrank ℝ V := by exact_mod_cast Module.finrank_pos
   exact variance_algebra _ m _ _ hn key
 
-/-- The sphere mean of the field energy on the pencil: `E U = m(u)/(4(n+2)) = W(u)/(12(n+2))`. -/
+/-- The sphere mean of the potential on the pencil: `E U = m(u)/(4(n+2)) = W(u)/(12(n+2))`. -/
 theorem sphereAverage_fieldEnergy_coupling (hlaws : HasContractionLaws P lam)
     (hD : P.diagonalCubic.TraceFree) (hC : P.mixingCubic.TraceFree) (u : ℝ × ℝ) :
     sphereAverage (fieldEnergy (coupling P u)) =
@@ -165,7 +166,7 @@ theorem sphereAverage_fieldEnergy_coupling (hlaws : HasContractionLaws P lam)
   field_simp
   ring
 
-/-- The mean field energy is positive exactly when the coupling is nonzero. -/
+/-- The mean of the potential is positive exactly when the pair of couplings `(a, b)` is nonzero. -/
 theorem sphereAverage_fieldEnergy_pos_iff (hlaws : HasContractionLaws P lam) (hlam : 0 < lam)
     (hD : P.diagonalCubic.TraceFree) (hC : P.mixingCubic.TraceFree) (u : ℝ × ℝ) :
     (0 < sphereAverage (fieldEnergy (coupling P u)) ↔ coupling P u ≠ 0) ∧
@@ -198,8 +199,8 @@ theorem sphereAverage_fieldEnergy_pos_iff (hlaws : HasContractionLaws P lam) (hl
   rw [h0, zero_div] at h
   exact lt_irrefl _ h
 
-/-- **Closed formula.** On the pencil of two trace-free cubics obeying the contraction laws, the
-relative variance of the field energy over the unit sphere is the rational function
+/-- **Closed formula.** On the pencil of two harmonic cubics obeying the contraction laws, the
+relative variance of the potential over the unit sphere is the rational function
 `(2(n-2) W² + 6(n+2) lam b³ (3(1-lam) b - 4a)) / ((n+4)(n+6) W²)`, `W = a² + 3 lam b²`
 (both sides are `0` at `u = 0`). -/
 theorem familyAnisotropy_eq (hlaws : HasContractionLaws P lam)

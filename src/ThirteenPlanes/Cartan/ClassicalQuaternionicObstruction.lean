@@ -5,7 +5,7 @@ public import ThirteenPlanes.Cartan.QuaternionOD
 
 @[expose] public section
 
-/-! The compact symplectic obstruction with literal Lie Cartans and Killing orthogonality. -/
+/-! The compact symplectic obstruction with Cartan subalgebras and Killing orthogonality. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -14,7 +14,7 @@ open scoped RealInnerProductSpace
 
 noncomputable section
 
-/-- The faithful commutator representation identifies the two compact Cartan predicates. -/
+/-- The faithful commutator representation identifies the two definitions of a Cartan subalgebra. -/
 theorem compactSp3_cartan_iff_operatorCartan (T : LieSubalgebra ℝ compactSp3) :
     T.IsCartanSubalgebra ↔
       IsQuaternionicOperatorCartan (T.toSubmodule.map compactSp3Operators.toLinearMap) := by
@@ -53,8 +53,8 @@ theorem compactSp3_cartan_iff_operatorCartan (T : LieSubalgebra ℝ compactSp3) 
     · intro hA B hB
       exact (hcomm A B).mp (hT.1 ⟨f A, (hmem A).mpr hA⟩ ⟨f B, (hmem B).mpr hB⟩)
 
-/-- Every compact symplectic Cartan acts on the actual trace-zero Hermitian matrices
-with the two-dimensional fixed space and the Casimir constant one quarter. -/
+/-- Every Cartan subalgebra of compact sp(3) acts on the traceless Hermitian matrices
+with a zero weight plane and the Casimir constant one quarter. -/
 theorem compactSp3_cartan_frameType (T : LieSubalgebra ℝ compactSp3)
     (hT : T.IsCartanSubalgebra) :
     IsFrameType (T.toSubmodule.map compactSp3TraceRepresentation) 3 (1 / 4) := by

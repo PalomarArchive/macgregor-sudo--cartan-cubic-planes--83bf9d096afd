@@ -20,8 +20,8 @@ private theorem tracePairing_sum (p : Fin 3 → Albert) (x : Albert) :
     tracePairing (∑ i, p i) x = ∑ i, tracePairing (p i) x := by
   simp only [Fin.sum_univ_three, tracePairing_add_left]
 
-/-- A unital Jordan isomorphism sends the entire diagonal frame to trace-one atoms.
-Peirce compression then recovers the trace of every element. -/
+/-- A unital Jordan isomorphism preserves the matrix trace. It sends the diagonal frame to
+idempotents of trace one, and Peirce compression recovers the trace of every element. -/
 theorem jordanIso_preserves_matrixTrace {B C : NativeJordanSubalgebra}
     (diag : ∀ i : Fin 3, diagAtom i ∈ B.carrier) (F : JordanSubalgebraIso B C)
     (x : B.carrier) : albertTrace (F.toLinearEquiv x).val = albertTrace x.val := by

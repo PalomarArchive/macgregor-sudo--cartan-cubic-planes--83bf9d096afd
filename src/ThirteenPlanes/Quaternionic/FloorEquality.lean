@@ -6,11 +6,11 @@ public import ThirteenPlanes.Quaternionic.Heron
 
 set_option backward.privateInPublic true
 
-/-! Equality in the two-discriminant scalar bound for the quaternionic floor. -/
+/-! Equality in the two-discriminant scalar bound behind the quaternionic lower bound. -/
 
 namespace QuaternionicMUB.Heron
 
-/-- The balance vector is an ordering of `(b, 0, -b)` at the extremal square. -/
+/-- The balance vector is an ordering of `(b, 0, -b)` with `b² = 2√3 - 3`. -/
 def FloorBalanceShape (x y z : ℝ) : Prop :=
   ∃ b : ℝ, b ^ 2 = 2 * Real.sqrt 3 - 3 ∧
     ((x = 0 ∧ y = b ∧ z = -b) ∨ (x = b ∧ y = 0 ∧ z = -b) ∨

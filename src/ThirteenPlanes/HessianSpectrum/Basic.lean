@@ -8,7 +8,8 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 /-! The coefficient pairing as a bilinear form, and the three Hessian subspaces.
 
 `tensorPairing` is a positive definite symmetric bilinear form on `SymmetricCubic V`. For a cubic
-`C` we name the three subspaces of the Hessian decomposition at a floor cubic:
+`C` we name the three subspaces of the Hessian decomposition at a cubic attaining the
+minimum of the A-function:
 * `rotationSpace C = {C.insert A : A skew-adjoint}` (the image of the infinitesimal action),
 * `traceSpace = {τ*u : u ∈ V}` (the image of the trace adjoint),
 * `complementSpace C`, the cubics orthogonal to both. -/

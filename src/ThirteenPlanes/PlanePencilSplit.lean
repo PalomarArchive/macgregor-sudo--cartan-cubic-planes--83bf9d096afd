@@ -6,7 +6,7 @@ public import ThirteenPlanes.BinaryPlane
 
 set_option backward.privateInPublic true
 
-/-! The diagonal and mixed products of a round cubic with closed orthogonal planes. -/
+/-! The diagonal and mixed products of an eikonal cubic with orthogonal planes. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -64,7 +64,7 @@ private theorem traceFree_basis_sum {g : SymmetricCubic V} (tf : g.TraceFree)
   exact Finset.sum_congr rfl fun a _ =>
     (g.apply_swap₂₃ _ _ _).trans (g.apply_swap₁₂ _ _ _)
 
-/-- The square in a closed plane is conjugate squaring in orthonormal coordinates. -/
+/-- The square in a plane is conjugate squaring in orthonormal coordinates. -/
 theorem planeSquareModel (round : IsRound h c) (closed : IsClosedPlaneSystem h planes) (i : ι) :
     (∃ z : planes.plane i ≃ₗᵢ[ℝ] ℂ, ∀ x : planes.plane i,
       z ⟨h.L x x, closed i x.property x.property⟩ = Real.sqrt c • (star (z x)) ^ 2) ∧
@@ -130,7 +130,7 @@ private theorem proj_of_other_plane {i j : ι} (hij : i ≠ j) (x : planes.plane
   have he := LinearMap.congr_fun (piP_subtype_ne planes hij) x
   exact congrArg Subtype.val he
 
-/-- The mixed form vanishes when two arguments are in the same plane. -/
+/-- The mixed part vanishes when two arguments are in the same plane. -/
 theorem planePencil_mixing_repeated (closed : IsClosedPlaneSystem h planes) (i : ι)
     (u v : planes.plane i) (w : V) : (planePencil h planes).mixingCubic.apply u v w = 0 := by
   classical
@@ -189,7 +189,7 @@ private theorem pencil_traceFree (round : IsRound h c) (closed : IsClosedPlaneSy
   change LinearMap.trace ℝ V ((h - (planePencil h planes).diagonalCubic).L x) = 0
   rw [map_sub (SymmetricCubic.L (V := V)), LinearMap.sub_apply, map_sub, htf x, hd x, sub_zero]
 
-/-- The cubic tensor splitting for arbitrary positive strength. -/
+/-- Lemma 7.1 of the companion, for any eikonal constant. -/
 theorem planePencilSplit (round : IsRound h c) (closed : IsClosedPlaneSystem h planes) :
     (∀ i, (∃ z : planes.plane i ≃ₗᵢ[ℝ] ℂ, ∀ x : planes.plane i,
       z ⟨h.L x x, closed i x.property x.property⟩ = Real.sqrt c • (star (z x)) ^ 2) ∧

@@ -84,8 +84,8 @@ private theorem left_slice_preserves_pair_octet (round : IsRound h c) (orth : U.
     rw [he]
     exact O.smul_mem _ (O.sub_mem (O.smul_mem _ (oV hz)) (oW (hp (closed x.property hy) hz)))
 
-/-- The sum of two orthogonal closed round planes with their mixed product space is closed.
-This is the closure assertion in the two-plane octet theorem. -/
+/-- The sum of two orthogonal planes of an eikonal cubic and their product space is closed. This is
+the closure assertion of Corollary 2.2 of the companion. -/
 theorem pairOctet_closed (round : IsRound h c) (orth : U.IsOrtho U')
     (closed : IsClosedPiece h U) (closed' : IsClosedPiece h U')
     (dim : Module.finrank ℝ U = 2) (dim' : Module.finrank ℝ U' = 2) :

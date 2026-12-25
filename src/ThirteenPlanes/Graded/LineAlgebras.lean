@@ -5,7 +5,8 @@ public import ThirteenPlanes.AllLinesGeometry
 
 @[expose] public section
 
-/-! The native fixed Jordan subalgebra of a projective line and its traceless qutrit model. -/
+/-! The Jordan subalgebra `J_ℓ` of a projective line, and the model of its traceless part, an octet.
+-/
 
 namespace ThirteenPlanes.Graded
 
@@ -13,7 +14,8 @@ open scoped BigOperators RealInnerProductSpace
 
 noncomputable section
 
-/-- The actual fixed subspace of the character with the specified line normal. -/
+/-- The subalgebra `J_ℓ`, as the fixed subspace of the group element given by the normal of the
+line. -/
 def lineAlgebra (l : SignedPlaneIndex) : Submodule ℝ Glennie.Albert :=
   LinearMap.ker ((nativeCharacterAction l.val.val).toLinearMap - LinearMap.id)
 
@@ -51,7 +53,7 @@ theorem mem_lineAlgebra_iff_character_support (l : SignedPlaneIndex) (x : Glenni
     · rw [characterAction_apply, hq, chargePhase_zero, one_mul]
     · rw [characterAction_apply, hx q hq, mul_zero]
 
-/-- The traceless part of the line subalgebra. -/
+/-- The traceless part of the subalgebra `J_ℓ`. -/
 def lineTraceless (l : SignedPlaneIndex) : Submodule ℝ NativeTraceless :=
   (lineAlgebra l).comap Glennie.traceLinear.ker.subtype
 
@@ -64,8 +66,8 @@ theorem lineTraceless_closed (l : SignedPlaneIndex) :
   exact (lineAlgebra l).sub_mem (lineAlgebra_product l hx hy)
     ((lineAlgebra l).smul_mem _ (lineAlgebra_one l))
 
-/-- The concrete octet on a projective line is the traceless Hermitian three-by-three
-complex Jordan model, with the actual trace product and each of the four planes identified. -/
+/-- The octet on a projective line is the traceless Hermitian three-by-three
+complex Jordan model, with the cubic product and each of the four planes identified. -/
 theorem nativeLineTracelessModel (l : SignedPlaneIndex) :
     ∃ (j : TracelessHermitian3 →ₗᵢ[ℝ] NativeTraceless) (e : Fin 4 ≃ ChargeLinePoint l.val),
       LinearMap.range j.toLinearMap = lineTraceless l ∧
@@ -134,7 +136,7 @@ theorem lineTraceless_eq_plane_sum (l : SignedPlaneIndex) :
     (⨆ k, fourPlaneDecomposition.plane k).map j.toLinearMap
   rw [fourPlaneDecomposition.exhaustive, Submodule.map_top]
 
-/-- Every outcome of each of the four joined native frames belongs to the line algebra. -/
+/-- Every outcome of each of the four frames on a projective line belongs to `J_ℓ`. -/
 theorem point_mem_lineAlgebra {p l : SignedPlaneIndex}
     (hp : signedPointOnLine p l) (a : Fin 3) : point p a ∈ lineAlgebra l := by
   have hplane : plane p ≤ lineTraceless l := by

@@ -8,7 +8,7 @@ public import ThirteenPlanes.Cartan.DiagonalWeightsComplex
 
 set_option backward.privateInPublic true
 
-/-! Fixed planes of the actual compact complex Cartans. -/
+/-! Zero weight planes of the Cartan subalgebras of su(3). -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -17,7 +17,7 @@ open scoped Matrix
 
 noncomputable section
 
-/-- A maximal commutative subspace of the represented compact complex Lie algebra. -/
+/-- A maximal commutative subspace of the represented compact Lie algebra su(3). -/
 def IsComplexOperatorCartan (T : Submodule ℝ complexOperatorAlgebra) : Prop :=
   (∀ A B : T, Commute A.val.val.val B.val.val.val) ∧
     ∀ D : complexOperatorAlgebra, (∀ H : T, Commute D.val.val H.val.val.val) → D ∈ T
@@ -75,7 +75,7 @@ private theorem complexDiagonal_commute (a b : complexCartanParameters) :
     (complexSkewDiagonal b).val * (complexSkewDiagonal a).val
   simp only [complexSkewDiagonal_matrix, Matrix.diagonal_mul_diagonal, mul_comm]
 
-/-- The actual standard complex torus is maximal commutative. -/
+/-- The standard diagonal subspace is maximal commutative. -/
 theorem complexStandardCartan_isCartan : IsComplexOperatorCartan complexStandardCartan := by
   refine ⟨?_, ?_⟩
   · rintro ⟨_, a, rfl⟩ ⟨_, b, rfl⟩
@@ -104,8 +104,8 @@ private theorem complexConjugatedSkew_roundtrip (U : ComplexUnitary3)
   have h := complexMatrixAd_inv (star U) A.val
   simpa only [star_star] using h
 
-/-- One actual special-unitary conjugation sends the whole compact Cartan to the standard one. -/
-/- This proves compact Cartan conjugacy in the complex three-by-three matrix model
+/-- One special-unitary conjugation sends a given Cartan subalgebra of su(3) to the standard one. -/
+/- This proves the conjugacy of Cartan subalgebras in the complex three-by-three matrix model
 by simultaneous diagonalization of commuting skew-Hermitian operators. For the
 general compact conjugacy theorem cited in the paper, see Anthony Knapp, Structure
 Theory of Semisimple Lie Groups (1997), Theorem 3.6, p. 16. -/
@@ -173,7 +173,8 @@ theorem complexOperatorCartan_conjugateStandard (T : Submodule ℝ complexOperat
       complexConjugatedSkew_roundtrip G _] at he
     exact he
 
-/-- Every compact complex Cartan has rank two and frame type constant one third. -/
+/-- Every Cartan subalgebra of su(3) has dimension two and is of frame type with constant one
+third. -/
 theorem complexOperatorCartan_frameType (T : Submodule ℝ complexOperatorAlgebra)
     (hT : IsComplexOperatorCartan T) :
     IsFrameType (T.map restrictComplex.toLinearMap) 2 (1 / 3) := by
@@ -183,7 +184,8 @@ theorem complexOperatorCartan_frameType (T : Submodule ℝ complexOperatorAlgebr
   rw [← hU, conjugateSkew_map_roundtrip] at h
   exact h
 
-/-- The four fixed planes of a compact complex Cartan decomposition are unbiased frame planes. -/
+/-- The four zero weight planes of an orthogonal decomposition of su(3) into Cartan subalgebras are
+the planes of pairwise unbiased frames. -/
 theorem complex_cartanOD_fixedPlanes (T : Fin 4 → Submodule ℝ complexOperatorAlgebra)
     (hT : OrthogonalSplit (E := complexOperatorAlgebra) T) (hCartan : ∀ i, IsComplexOperatorCartan (T i)) :
     OrthogonalSplit (E := complexJordan.traceFree)

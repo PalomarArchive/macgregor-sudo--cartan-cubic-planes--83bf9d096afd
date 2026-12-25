@@ -6,11 +6,11 @@ public import ThirteenPlanes.AlbertGrading.Recut.Image
 
 set_option backward.privateInPublic true
 
-/-! # re-cut systems
+/-! # Rotated systems
 
-The target `Targets.OtherSystems` is proved from the facts of the ternary grading theorem listed in
-`Section5.GradedFacts`, by instantiating the generic re-cut theorems of `Frames`, `Count` and
-`Image` at the graded frames of an arbitrary ternary grading group. -/
+`Statements.OtherSystems` is proved from the facts of Proposition 3.3 of the companion listed in
+`GradingData.GradedFacts`, by instantiating the general theorems on rotated systems of `Frames`,
+`Count` and `Image` at the graded frames of an arbitrary ternary grading group. -/
 
 namespace ThirteenPlanes.AlbertGrading.Recut
 
@@ -18,7 +18,7 @@ open ThirteenPlanes.RoundCubics
 
 noncomputable section
 
-/-- "`φ` permutes the planes of `l`" for an arbitrary copy `Q` of the qutrit of `l`. -/
+/-- "`φ` permutes the planes of `l`" for an arbitrary copy `Q` of the subalgebra of `l`. -/
 def PermutesQ (Q : Submodule ℝ Glennie.Albert) (φ : Q ≃ₗ[ℝ] Q)
     (P : SignedPlaneIndex → Fin 3 → Glennie.Albert) (l : SignedPlaneIndex) : Prop :=
   ∃ σ : {p : SignedPlaneIndex // signedPointOnLine p l} ≃
@@ -67,7 +67,7 @@ private theorem rep_ne {p q : SignedPlaneIndex} (hpq : p ≠ q) : q.val.val ≠ 
   intro h
   exact hpq (Subtype.ext (Subtype.ext h.symm))
 
-/-- Rotation of four planes on a graded line, both clauses, from the facts of the ternary grading theorem it uses. -/
+/-- Proposition 5.5 of the companion, both clauses, from the facts of Proposition 3.3 it uses. -/
 theorem otherSystems (hG : GradingData.GradedFacts) : Statements.OtherSystems := by
   intro ρ hρ u P0 hP0 l φ hφ
   obtain ⟨hii, hiii, hiv, hivs, hv⟩ := hG ρ hρ

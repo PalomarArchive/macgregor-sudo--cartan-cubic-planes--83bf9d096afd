@@ -11,7 +11,7 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 
 set_option backward.privateInPublic true
 
-/-! The concrete four-plane identification on every projective charge line. -/
+/-! The identification with the four-plane model on every projective line. -/
 
 open scoped BigOperators RealInnerProductSpace
 
@@ -171,8 +171,9 @@ theorem matrixLine_over_any_normal_geometry (n : NonzeroCharge) :
     signedPlane (liftedPlaneIndex g (matrixLineGrade k))
   rw [Submodule.map_comp, matrixLineEmbed_matrixPlane, liftedPlane_map]
 
-/-- The restricted diagonal and mixing cubics on each projective charge line have Gram entries
-`8/3`, `4` and `0`. The isometry realizes the restriction on the kinetic matrix carrier. -/
+/-- The diagonal and mixed parts, restricted to each projective line, have Gram entries
+`8/3`, `4` and `0`. The isometry realizes the restriction on the space of traceless Hermitian
+matrices. -/
 theorem matrixLine_over_any_normal_gram (n : NonzeroCharge) :
     ∃ j : TracelessHermitian3 →ₗᵢ[ℝ] SignedField,
       (∀ y : SignedField, y ∈ LinearMap.range j.toLinearMap ↔

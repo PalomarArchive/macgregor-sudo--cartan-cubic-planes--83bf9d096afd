@@ -9,7 +9,8 @@ public import ThirteenPlanes.Peirce.NativeFrameFormula
 
 set_option backward.privateInPublic true
 
-/-! Conjugate a closed real Cartan block in the native Albert algebra to the real matrix window. -/
+/-! Conjugate a closed subspace of the Albert algebra carrying the real Cartan cubic to the standard
+real symmetric matrices. -/
 
 open scoped RealInnerProductSpace
 
@@ -159,8 +160,8 @@ private def recoveredFrame (p : Fin 3 → Glennie.Albert) (hp : Glennie.Frame p)
     exact hp.sum_unit
 
 set_option maxHeartbeats 1400000 in
-/-- The actual compact Albert automorphism taking a closed real Cartan block to the trace-zero
-part of the standard real symmetric matrix window. -/
+/-- The automorphism of the compact Albert algebra taking a closed subspace that carries the real
+Cartan cubic to the traceless part of the standard copy of `H₃(ℝ)`. -/
 theorem nativeRealBlock_to_standard {U : Submodule ℝ NativeTraceless}
     (closed : IsClosedPiece nativeEqualCubic U)
     (I : U ≃ₗᵢ[ℝ] RealTracelessSymmetric3)

@@ -6,16 +6,17 @@ public import ThirteenPlanes.AlbertGrading.Generation.Statements
 
 set_option backward.privateInPublic true
 
-/-! Two-plane subalgebra classification: unital subalgebras of the Albert algebra containing `H₃(ℂ_u)`.
+/-! Lemma 5.8 of the companion: unital subalgebras of the Albert algebra containing `H₃(ℂ_u)`.
 
 Route: the coordinate reconstruction `AlbertSequential.lem_five_coord`
 (`albert-sequential-measurements` v2.0.0, `SubalgebraCoordsAndLine.lean`) recovers `S = H₃(K)` from
-the three diagonal idempotents and two real unit slots, with `K = {a | a in slot 01 of S}`; the
-dimension ladder below then excludes dimension one because `u ∈ K`.
+the three diagonal idempotents and the elements with entry `1` in two of the off-diagonal positions,
+with `K = {a | a in position 01 of S}`; the dimension count below then excludes dimension one because
+`u ∈ K`.
 
 `octSubalgebra_finrank_mem'` is ported by hand from the private
-`octSubalgebra_finrank_mem` in `PentadArityAndHelly.lean` of the same pinned package (project code,
-Apache-2.0); only the zero-coordinate step is rewritten. -/
+`octSubalgebra_finrank_mem` in `PentadArityAndHelly.lean` of the same pinned package (by the
+same author, Apache-2.0); only the zero-coordinate step is rewritten. -/
 
 noncomputable section
 
@@ -40,7 +41,8 @@ private theorem octOne_ne_zero : octOne ≠ 0 := by
   change (1 : ℝ) = 0 at this
   exact one_ne_zero this
 
-/-- Hurwitz's dimension ladder for native octonion subalgebras (ported, see the header). -/
+/-- The dimension of a subalgebra of the octonions is 1, 2, 4 or 8 (Hurwitz; ported, see the
+header). -/
 theorem octSubalgebra_finrank_mem' (G : OctSubalgebra) :
     Module.finrank ℝ G.carrier ∈ ({1, 2, 4, 8} : Set ℕ) := by
   have : Module.Finite ℝ Octonion :=
@@ -134,7 +136,7 @@ private theorem not_mem_span_one {u : Octonion} (hre : octonionReal u = 0) (hn :
   rw [h0] at hn
   exact zero_ne_one hn
 
-/-- Two-plane subalgebra classification. -/
+/-- Lemma 5.8 of the companion. -/
 theorem subalgebrasContainingComplexWindow : Statements.SubalgebrasContainingComplexWindow := by
   intro u hre hn S hS
   have : Module.Finite ℝ Octonion :=

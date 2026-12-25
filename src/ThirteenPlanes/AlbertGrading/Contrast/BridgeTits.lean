@@ -5,10 +5,11 @@ public import ThirteenPlanes.AlbertGrading.Contrast.Bridge
 @[expose] public section
 
 /-!
-# Contrasts in the Tits coordinates
+# Clock elements in the Tits coordinates
 
-Under `albertCEquiv`, the contrast `∑_{a ∈ Fin 3} ω^a p_a` of a native frame is `titsContrast` of the same frame carried to `CompactTits` by `nativeCompactTitsEquiv`, with outcomes read
-in `ZMod 3` (the identity map `outcome`, `Fin 3 = ZMod 3`).
+Under `albertCEquiv`, the clock element `∑_{a ∈ Fin 3} ω^a p_a` of a frame of `Glennie.Albert` is
+`titsContrast` of the same frame carried to `CompactTits` by `nativeCompactTitsEquiv`, with outcomes
+read in `ZMod 3` (the identity map `outcome`, `Fin 3 = ZMod 3`).
 -/
 
 open AlbertLean.Generic.C1Coordinates
@@ -31,13 +32,15 @@ theorem albertCEquiv_conj_contrast (p : Fin 3 → Glennie.Albert) :
       compactInvolution (titsContrast (fun a : ZMod 3 => nativeCompactTitsEquiv (p a))) := by
   rw [albertCEquiv_conj, albertCEquiv_contrast]
 
-/-- The other direction: a `ZMod 3`-indexed `CompactTits` family, pulled back to the native algebra. -/
+/-- The other direction: a `ZMod 3`-indexed `CompactTits` family, pulled back to
+`Glennie.Albert`. -/
 theorem titsContrast_eq_albertCEquiv (q : ZMod 3 → CompactTits) :
     titsContrast q = albertCEquiv (contrast fun a : Fin 3 => nativeCompactTitsEquiv.symm (q a)) := by
   rw [albertCEquiv_contrast]
   simp only [LinearIsometryEquiv.apply_symm_apply]
 
-/-- A native frame remains a frame after transport to `CompactTits` and indexing in `ZMod 3`. -/
+/-- A frame of `Glennie.Albert` remains a frame after transport to `CompactTits` and indexing in
+`ZMod 3`. -/
 theorem isTitsFrame_of_frame {p : Fin 3 → Glennie.Albert} (hp : Glennie.Frame p) :
     IsTitsFrame (fun a : ZMod 3 => nativeCompactTitsEquiv (p a)) := by
   refine ⟨fun a b => ?_, fun a => ?_, ?_⟩

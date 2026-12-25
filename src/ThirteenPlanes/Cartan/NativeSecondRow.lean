@@ -7,7 +7,8 @@ public import ThirteenPlanes.Cartan.SecondRowFromFrames
 
 @[expose] public section
 
-/-! The second-row centralizers and orthogonal decompositions of the actual native models. -/
+/-! The second-row centralizers and orthogonal decompositions in the complex, quaternionic and
+Albert cases. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -16,7 +17,7 @@ open RoundCubics QuaternionicMUB
 
 noncomputable section
 
-/-- The verified second-row centralizer statement on the actual compact Albert model. -/
+/-- The second-row centralizer statement on the compact Albert model. -/
 theorem albert_secondRow_centralizer (T : Submodule ℝ albertJordan.skewDerivations)
     (hT : ∀ A B : T, Commute A.val.val.val B.val.val.val)
     (hMax : ∀ D : albertJordan.skewDerivations,
@@ -35,7 +36,7 @@ theorem albert_secondRow_centralizer (T : Submodule ℝ albertJordan.skewDerivat
   secondRow_centralizer_of_fixedDimension albertJordan albertJordan.skewDerivations le_rfl T
     hT hMax albertJordan_closedPlane_has_frame hDim
 
-/-- The verified second-row centralizer statement on the actual quaternionic model. -/
+/-- The second-row centralizer statement on the quaternionic model. -/
 theorem quaternion_secondRow_centralizer (T : Submodule ℝ quaternionOperatorAlgebra)
     (hT : ∀ A B : T, Commute A.val.val.val B.val.val.val)
     (hMax : ∀ D : quaternionOperatorAlgebra,
@@ -54,7 +55,7 @@ theorem quaternion_secondRow_centralizer (T : Submodule ℝ quaternionOperatorAl
   secondRow_centralizer_of_fixedDimension quaternionJordan quaternionOperatorAlgebra
     quaternionOperatorAlgebra_le T hT hMax quaternion_closedPlane_has_frame hDim
 
-/-- The verified second-row centralizer statement on the actual complex model. -/
+/-- The second-row centralizer statement on the complex model. -/
 theorem complex_secondRow_centralizer (T : Submodule ℝ complexOperatorAlgebra)
     (hT : ∀ A B : T, Commute A.val.val.val B.val.val.val)
     (hMax : ∀ D : complexOperatorAlgebra,
@@ -73,7 +74,7 @@ theorem complex_secondRow_centralizer (T : Submodule ℝ complexOperatorAlgebra)
   secondRow_centralizer_of_fixedDimension complexJordan complexOperatorAlgebra
     complexOperatorAlgebra_le T hT hMax complex_closedPlane_has_frame hDim
 
-/-- The second-row orthogonal splitting on the native compact Albert algebra. -/
+/-- The second-row orthogonal splitting on the compact Albert algebra. -/
 theorem albert_secondRow_splitting
     (T : Fin 13 → Submodule ℝ albertJordan.skewDerivations)
     (hT : OrthogonalSplit (E := albertJordan.skewDerivations) T)
@@ -84,7 +85,7 @@ theorem albert_secondRow_splitting
     albertFullCasimir hType (by rw [albertTraceFree_finrank]; decide)
     albertJordan_closedPlane_has_frame albertJordanAction albertJordan_commuting_eq_smul_id
 
-/-- The second-row orthogonal splitting on the native complex commutator algebra. -/
+/-- The second-row orthogonal splitting on the complex commutator algebra. -/
 theorem complex_secondRow_splitting
     (T : Fin 4 → Submodule ℝ complexOperatorAlgebra)
     (hT : OrthogonalSplit (E := complexOperatorAlgebra) T)
@@ -99,7 +100,7 @@ theorem complex_secondRow_splitting
     hType (by rw [complexTraceEquiv.finrank_eq, fourPlane_dimension]; decide) complex_closedPlane_has_frame
     complexSU3Action complex_scalar_commutant
 
-/-- The second-row orthogonal splitting on the actual quaternionic commutator algebra. -/
+/-- The second-row orthogonal splitting on the quaternionic commutator algebra. -/
 theorem quaternion_secondRow_splitting
     (T : Fin 7 → Submodule ℝ quaternionOperatorAlgebra)
     (hT : OrthogonalSplit (E := quaternionOperatorAlgebra) T)

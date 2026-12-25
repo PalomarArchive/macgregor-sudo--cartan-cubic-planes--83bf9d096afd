@@ -9,7 +9,8 @@ public import ThirteenPlanes.AlbertGrading.Grading.GradedPlanes
 For normalized `a ∈ A_g`, `b ∈ A_h` with `g, h` independent, `a ∘ b = κ c` with `c` normalized in
 `A_{g+h}` and `|κ| = 1/2`. The proof uses only the quartic identity: with
 `N(a,b) = ⟨a∘b, \overline{a∘b}⟩`, the instance `(a, b, ā, b̄)` gives `N(a,b) + N(a,b̄) = 3/2`,
-and associativity of the trace form identifies the values on the three triples through `a`. -/
+and associativity of the trace form identifies the values on the three triples through `a`.
+Here `∘` is the Jordan product, written • in the paper. -/
 
 namespace ThirteenPlanes.AlbertGrading.Grading
 

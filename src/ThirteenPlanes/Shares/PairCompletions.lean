@@ -26,8 +26,8 @@ private theorem otherPlanes_card {i j : Fin m} (hij : i ≠ j) : (otherPlanes i 
   simp
   omega
 
-/-- A proper orthogonal decomposition of a round cubic has at least four closed planes.
-This is the four-plane theorem (i). -/
+/-- An eikonal cubic with a proper orthogonal decomposition into planes has at least four of them.
+This is Theorem 4.9(i) of the paper. -/
 theorem round_planeSystem_at_least_four (round : IsRound h c) (closed : IsClosedPlaneSystem h system)
     (proper : 2 ≤ m) : 4 ≤ m := by
   let i : Fin m := ⟨0, by omega⟩
@@ -46,7 +46,8 @@ theorem round_planeSystem_at_least_four (round : IsRound h c) (closed : IsClosed
   rw [otherPlanes_card hij] at htwo
   omega
 
-/-- At saturation, each pair has precisely two distinct positive third planes. Both shares are one. -/
+/-- If every share of a pair is 0 or 1, exactly two third planes have positive share with the pair,
+and both shares are one. -/
 theorem planeShare_binary_pair_completions (round : IsRound h c) (closed : IsClosedPlaneSystem h system)
     {i j : Fin m} (hij : i ≠ j)
     (binary : ∀ k, k ≠ i → k ≠ j → planeShare h system i j k = 0 ∨ planeShare h system i j k = 1) :
@@ -87,8 +88,8 @@ theorem mixedProductSpace_eq_of_two_unit_shares (round : IsRound h c) (closed : 
   rw [hdim, mixedProductSpace_finrank round (system.pairwise_orthogonal hij) (closed i) (closed j)
     (system.dimension i) (system.dimension j)]
 
-/-- In every four-plane system, all shares are one and every pair has the other two planes
-as its product space. These are the share and product-space clauses of the four-plane theorem (ii). -/
+/-- In every four-plane system, all shares are one and every pair has the other two planes as its
+product space. These are the share and product-space clauses of Theorem 4.9(ii) of the paper. -/
 theorem fourPlane_unit_shares {system : PlaneDecomposition V (Fin 4)}
     (round : IsRound h c) (closed : IsClosedPlaneSystem h system)
     {i j k l : Fin 4} (hij : i ≠ j) (hki : k ≠ i) (hkj : k ≠ j)

@@ -18,7 +18,7 @@ section Algebra
 
 variable {J : Type*} [AddCommGroup J] [Module ℝ J]
 
-/-- The trace-one idempotents in a frame span are its three frame points. -/
+/-- The trace-one idempotents in a frame span are the three idempotents of the frame. -/
 theorem eq_framePoint_of_mem_span (L : J →ₗ[ℝ] J →ₗ[ℝ] J) (tr : J →ₗ[ℝ] ℝ)
     {p : Fin 3 → J} (htr : ∀ i, tr (p i) = 1)
     (hmul : ∀ i j, L (p i) (p j) = if i = j then p i else 0)
@@ -71,7 +71,7 @@ theorem eq_framePoint_of_mem_span (L : J →ₗ[ℝ] J →ₗ[ℝ] J) (tr : J �
     rw [hz j hji, zero_smul]
   · simp
 
-/-- Equal centered spans force equality of the actual idempotents up to permutation. -/
+/-- Equal centered spans force equality of the idempotents up to permutation. -/
 theorem relabel_of_centered_span_eq
     (L : J →ₗ[ℝ] J →ₗ[ℝ] J) (tr : J →ₗ[ℝ] ℝ) (e : J) {p q : Fin 3 → J}
     (hp : ∀ i, tr (p i) = 1) (hq : ∀ i, tr (q i) = 1)
@@ -115,7 +115,8 @@ open RoundCubics
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The span of an indexed orthogonal family of two-planes has twice the index cardinality. -/
+/-- The span of an indexed orthogonal family of two-dimensional subspaces has twice the index
+cardinality. -/
 theorem orthogonalPlaneSpan_finrank {ι : Type*} [Fintype ι]
     (U : ι → Submodule ℝ V) (dim : ∀ i, Module.finrank ℝ (U i) = 2)
     (orth : Pairwise fun i j => (U i).IsOrtho (U j)) :
@@ -129,7 +130,8 @@ theorem orthogonalPlaneSpan_finrank {ι : Type*} [Fintype ι]
   rw [Module.finrank_directSum]
   simp [dim, Nat.mul_comm]
 
-/-- In dimension `2*m`, a pairwise orthogonal family of two-planes is complete precisely at size `m`. -/
+/-- In dimension `2*m`, a pairwise orthogonal family of two-dimensional subspaces is complete
+precisely at size `m`. -/
 theorem orthogonalPlaneFamily_capacity {ι : Type*} [Fintype ι] {m : ℕ}
     (hV : Module.finrank ℝ V = 2 * m)
     (U : ι → Submodule ℝ V) (dim : ∀ i, Module.finrank ℝ (U i) = 2)
@@ -146,7 +148,7 @@ theorem orthogonalPlaneFamily_capacity {ι : Type*} [Fintype ι] {m : ℕ}
     apply Submodule.eq_top_of_finrank_eq
     rw [h, hcard, hV]
 
-/-- A pairwise orthogonal family of two-planes indexed by any set is finite and
+/-- A pairwise orthogonal family of two-dimensional subspaces indexed by any set is finite and
 reaches the dimension bound precisely when its span is the entire space. -/
 theorem orthogonalPlaneSet_capacity {F : Type*} {m : ℕ}
     (hV : Module.finrank ℝ V = 2 * m) (U : F → Submodule ℝ V)

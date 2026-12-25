@@ -65,7 +65,7 @@ private theorem trace_leftMul_sq_pos (M : TraceJordanData J) {x : J} (hx : x ≠
     exact norm_eq_zero.mp (sq_eq_zero_iff.mp hi)
   exact hx (M.L_injective (by simpa only [map_zero] using hl))
 
-/-- The actual complex trace form is real and splits into its two indicated real trace terms. -/
+/-- The complex trace form is real and splits into its two indicated real trace terms. -/
 theorem secondRow_traceForm (M : TraceJordanData J) (K : Submodule ℝ (SkewOperator J))
     (p q : K × M.traceFree) :
     complexTraceForm (secondRowEmbed M K p) (secondRowEmbed M K q) =
@@ -78,8 +78,8 @@ theorem secondRow_traceForm (M : TraceJordanData J) (K : Submodule ℝ (SkewOper
   rw [complexTraceForm_realImag, trace_skew_leftMul_zero M p.1.val, hc,
     zero_add, Complex.ofReal_zero, mul_zero, sub_zero, skewOperator_inner]
 
-/-- The minus-trace form in Proposition 7 is positive definite on the full actual real operator
-space (K+iL(V)). Its diagonal is real in the complex representation. -/
+/-- The minus-trace form in Proposition A.1(b) of the companion is positive definite on the full
+real operator space `K + iL(V)`. Its diagonal is real in the complex representation. -/
 theorem secondRow_traceForm_pos (M : TraceJordanData J) (K : Submodule ℝ (SkewOperator J))
     {X : secondRowSpace M K} (hX : X ≠ 0) :
     (complexTraceForm X.val X.val).im = 0 ∧ 0 < (complexTraceForm X.val X.val).re := by

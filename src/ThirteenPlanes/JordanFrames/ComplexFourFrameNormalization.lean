@@ -6,7 +6,7 @@ public import ThirteenPlanes.FourPlaneClassification
 
 set_option backward.privateInPublic true
 
-/-! Normalize four literal complex matrix frames via their trace-zero planes. -/
+/-! Normalization of four complex matrix frames via their planes. -/
 
 open scoped BigOperators Matrix RealInnerProductSpace
 

@@ -8,7 +8,7 @@ public import Mathlib.Algebra.Lie.CartanExists
 
 set_option backward.privateInPublic true
 
-/-! Each compact Cartan is the centralizer of one of its elements. -/
+/-! Each Cartan subalgebra of a compact Lie algebra is the centralizer of one of its elements. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -42,7 +42,7 @@ private theorem compact_ad_pow_eq_zero (hK : CompactKilling K) (x y : K) (n : �
       rw [pow_succ', mul_apply_eq_comp, ad_apply]
       exact compact_double_ad_eq_zero hK _ _ hz
 
-/-- Under the negative-definite Killing form, the Engel space is the actual centralizer. -/
+/-- Under the negative-definite Killing form, the Engel space is the centralizer. -/
 theorem compact_mem_engel_iff (hK : CompactKilling K) (x y : K) :
     y ∈ engel ℝ x ↔ ⁅x, y⁆ = 0 := by
   rw [mem_engel_iff]
@@ -51,7 +51,7 @@ theorem compact_mem_engel_iff (hK : CompactKilling K) (x y : K) :
 
 variable [Module.Finite ℝ K]
 
-/-- Every compact Cartan contains an element whose adjoint kernel is the Cartan itself. -/
+/-- Every Cartan subalgebra contains an element whose adjoint kernel is the subalgebra itself. -/
 theorem compactCartan_exists_centralizer (hK : CompactKilling K)
     (T : LieSubalgebra ℝ K) (hT : IsCompactCartan T) :
     ∃ x ∈ T, ∀ y : K, ⁅x, y⁆ = 0 ↔ y ∈ T := by

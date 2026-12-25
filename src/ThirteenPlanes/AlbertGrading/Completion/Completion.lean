@@ -7,14 +7,13 @@ public import ThirteenPlanes.Graded.Frames
 
 @[expose] public section
 
-/-! Completion of twelve Albert frames: twelve pairwise unbiased frames of the Albert algebra extend to exactly one
-thirteenth, and twelve pairwise orthogonal closed planes lie in exactly one thirteen-plane system.
+/-! Completion of twelve Albert frames: twelve pairwise unbiased frames of the Albert algebra extend
+to exactly one thirteenth, and twelve pairwise orthogonal planes lie in exactly one thirteen-plane
+system.
 
-The squares identity uses harmonicity of the native cubic and of each closed plane.
-Diagonalization of one complementary element and the Peirce gap formula give a common frame
-for the complementary pair. 
-
--/
+The squares identity uses harmonicity of the cubic and of its restriction to each plane.
+Diagonalization of one complementary element and the identity `diagonal_gap` of
+Completion/Coordinates.lean give a common frame for the complementary pair. -/
 
 namespace ThirteenPlanes.AlbertGrading
 
@@ -28,7 +27,7 @@ theorem nativeEqualCubic_isRound : IsRound nativeEqualCubic (1 / 6) := by
   rw [nativeEqualCubic_squareLaw x]
   ring
 
-/-- The native cubic is harmonic, from the graded thirteen-plane system. -/
+/-- The cubic of the Albert algebra is harmonic, from the graded thirteen-plane system. -/
 theorem nativeEqualCubic_traceFree : nativeEqualCubic.TraceFree :=
   traceFree_of_isClosedPlaneSystem nativeEqualCubic_isRound Graded.closedPlanes
 
@@ -44,7 +43,7 @@ theorem complement_finrank (P : Fin 12 → Submodule ℝ NativeTraceless)
   rw [nativeTraceless_finrank, Fintype.card_fin] at h
   omega
 
-/-- The complement of twelve pairwise orthogonal closed planes is the plane of an actual frame. -/
+/-- The complement of twelve pairwise orthogonal planes is the plane of a frame. -/
 theorem complement_isFramePlane (P : Fin 12 → Submodule ℝ NativeTraceless)
     (hdim : ∀ i, finrank ℝ (P i) = 2) (closed : ∀ i, IsClosedPiece nativeEqualCubic (P i))
     (orth : Pairwise fun i j => (P i).IsOrtho (P j)) :
@@ -102,7 +101,7 @@ theorem complement_isFramePlane (P : Fin 12 → Submodule ℝ NativeTraceless)
       (Submodule.smul_mem _ _ (mem y m hm))
   exact (Submodule.eq_of_le_of_finrank_eq hle (by rw [hW, nativeFramePlane_dimension hq])).symm
 
-/-- A two-plane orthogonal to all twelve planes is their complement. -/
+/-- A two-dimensional subspace orthogonal to all twelve planes is their complement. -/
 theorem eq_complement_of_orthogonal (P : Fin 12 → Submodule ℝ NativeTraceless)
     (hdim : ∀ i, finrank ℝ (P i) = 2) (orth : Pairwise fun i j => (P i).IsOrtho (P j))
     (U : Submodule ℝ NativeTraceless) (hU : finrank ℝ U = 2) (hUo : ∀ i, (P i).IsOrtho U) :
@@ -111,7 +110,7 @@ theorem eq_complement_of_orthogonal (P : Fin 12 → Submodule ℝ NativeTraceles
     Submodule.isOrtho_iff_le.mp (Submodule.isOrtho_iSup_left.mpr hUo).symm
   exact Submodule.eq_of_le_of_finrank_eq hle (by rw [hU, complement_finrank P hdim orth])
 
-/-- Completion of twelve Albert frames, first sentence. -/
+/-- Proposition 2.4 of the companion, first sentence. -/
 theorem completionO_frames : Statements.CompletionOFrames := by
   intro F hF hunb
   let P : Fin 12 → Submodule ℝ NativeTraceless := fun i => nativeFramePlane (F i)
@@ -175,7 +174,8 @@ theorem system_eq (P : Fin 12 → Submodule ℝ NativeTraceless)
     · exact ⟨k0, key k0 hk0⟩
     · exact hsub hU
 
-/-- Completion of twelve Albert frames, second sentence. -/
+/-- Proposition 2.4 of the companion, second sentence, stated as: the twelve planes lie in exactly
+one thirteen-plane system. -/
 theorem completionO_planes : Statements.CompletionOPlanes := by
   intro P hdim closed orth
   obtain ⟨q, hq, hplane⟩ := complement_isFramePlane P hdim closed orth
@@ -215,7 +215,7 @@ theorem completionO_planes : Statements.CompletionOPlanes := by
   refine ⟨Set.range Q, ⟨hS, hsub⟩, fun S ⟨hS', hsub'⟩ => ?_⟩
   rw [system_eq P hdim orth S hS' hsub', system_eq P hdim orth _ hS hsub]
 
-/-- Completion of twelve Albert frames. -/
+/-- Proposition 2.4 of the companion. -/
 theorem completionO : Statements.CompletionO := ⟨completionO_frames, completionO_planes⟩
 
 /-- The complement of the twelve frame planes is the plane of the completing frame. 
@@ -228,7 +228,7 @@ theorem completionO_complement (F : Fin 12 → Fin 3 → Glennie.Albert)
     (fun i => framePlane_closed (hF i))
     (fun i j hij => framePlanes_orthogonal (hF i) (hF j) (hunb hij))
 
-/-- The hypotheses are realized: twelve frames of the graded thirteen-frame code. -/
+/-- The hypotheses are realized: twelve frames of the graded system. -/
 theorem completionO_hypotheses_realized :
     ∃ F : Fin 12 → Fin 3 → Glennie.Albert, (∀ i, Glennie.Frame (F i)) ∧
       Pairwise fun i j => NativeUnbiased (F i) (F j) :=

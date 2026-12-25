@@ -195,8 +195,8 @@ private theorem complete_reflections (l : List AlbertSequential.Octonion)
     simp only [List.map_cons, List.prod_cons]
     rfl
 
-/-- Every proper orthogonal map occurs in the output slot of a related triple.
-This is the existence assertion in Yokota, Theorem 1.14.2. -/
+/-- Every proper orthogonal map occurs as the third component, the one applied to the product, of a
+related triple. This is the existence assertion in Yokota, Theorem 1.14.2. -/
 theorem exists_related_output (g : OctEquiv) (hg : OctOrtho g)
     (hd : LinearMap.det g.toLinearMap = 1) : ∃ T : OctRelatedTriple, T.C = g := by
   obtain ⟨l, hn, hl⟩ := reflections_nonzero (toOctIsometry g hg)
@@ -205,7 +205,7 @@ theorem exists_related_output (g : OctEquiv) (hg : OctOrtho g)
   obtain ⟨T, hT⟩ := complete_reflections l hn hd
   exact ⟨T, hT.trans (congrArg LinearIsometryEquiv.toLinearEquiv hl.symm)⟩
 
-/-- Octonion conjugation has determinant minus one in the real eight-dimensional carrier. -/
+/-- Octonion conjugation has determinant minus one in the real eight-dimensional space. -/
 theorem octConjEquiv_det :
     LinearMap.det octConjEquiv.toLinearMap = -1 := by
   let u : AlbertSequential.Octonion := octScalar 1

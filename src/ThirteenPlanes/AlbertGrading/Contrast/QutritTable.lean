@@ -5,13 +5,13 @@ public import ThirteenPlanes.AlbertGrading.Contrast.Transport
 @[expose] public section
 
 /-!
-# the contrast table of a quartet in a qutrit
+# The clock elements of four unbiased frames in a copy of `H₃(ℂ)`
 
 The isomorphism preserves traces (`iso_unit_trace`), so the four
-frames go to four unbiased frames of `Herm₃(ℂ)`; `FrameProperties.QutritFourFrames` (the four-plane theorem (iii)
-in frame form) moves them to the eigenframes of the `D_v`; the complex extension carries each
-contrast to `ζ D_v` with `ζ ∈ μ₃` (the Fourier contrast identities (i)); `(5-weyl-jordan)` gives the products.
-Dependent pairs follow from the Fourier contrast identities (i) alone.
+frames go to four unbiased frames of `Herm₃(ℂ)`; `FrameProperties.QutritFourFrames` (Theorem
+4.9(iii) of the paper in frame form) moves them to the eigenframes of the `D_v`; the complex
+extension carries each clock element to `ζ D_v` with `ζ ∈ μ₃` (Lemma 3.1(i) of the companion);
+equation (6.2) of the paper gives the products. Dependent pairs follow from Lemma 3.1(i) alone.
 -/
 
 open scoped Matrix
@@ -60,7 +60,8 @@ theorem sign_pm {s t : ZMod 3} (hs : s = 1 ∨ s = -1) (ht : t = 1 ∨ t = -1) {
 
 end Contrast
 
-/-- Qutrit contrast table, with the four-plane theorem (iii) (frame form) as the one Section 3 hypothesis. -/
+/-- Lemma 3.2 of the companion, with Theorem 4.9(iii) of the paper (frame form) as its one
+hypothesis. -/
 theorem qutritContrastTable (h3 : FrameProperties.QutritFourFrames) : Statements.QutritContrastTable := by
   classical
   intro Q h1 hQ hiso F hF hmem hunb
@@ -84,7 +85,7 @@ theorem qutritContrastTable (h3 : FrameProperties.QutritFourFrames) : Statements
   have hU' : U * star U = 1 := Unitary.mul_star_self_of_mem hUmem
   obtain ⟨g, hg⟩ := LinearMap.exists_leftInverse_of_injective Q.subtype (Submodule.ker_subtype Q)
   have hg' : ∀ q : Q, g q = q := fun q => LinearMap.congr_fun hg q
-  -- Images of the contrasts.
+  -- Images of the clock elements.
   have hcon : ∀ i, ∃ (ζ : ℂ) (s : ZMod 3), ζ ∈ mu3 ∧ (s = 1 ∨ s = -1) ∧
       transC E U g (contrast (F i)) = ζ • weylMatrix (s • weylLinePoint (π i)) := by
     intro i

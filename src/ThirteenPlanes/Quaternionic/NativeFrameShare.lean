@@ -7,7 +7,7 @@ public import ThirteenPlanes.Shares.TraceFrames
 
 set_option backward.privateInPublic true
 
-/-! The geometric half-trace share of arbitrary native quaternionic frame triples. -/
+/-! The share of three planes, for arbitrary triples of quaternionic frames. -/
 
 open scoped BigOperators Matrix RealInnerProductSpace
 
@@ -17,7 +17,7 @@ open ThirteenPlanes ThirteenPlanes.RoundCubics
 
 noncomputable section
 
-/-- The actual frame plane of centered rank-one quaternionic projections. -/
+/-- The plane of a frame: the span of its centered rank-one projections. -/
 def Frame.centeredPlane (F : Frame) : Submodule ℝ TracelessHilbert :=
   Submodule.span ℝ (Set.range F.centeredHilbert)
 
@@ -142,7 +142,7 @@ theorem Frame.centeredPlane_closed (F : Frame) :
   rw [quaternionTraceCubic.L_comm]
   exact hy hu
 
-/-- The actual rank-three frame in the universal trace interface. -/
+/-- The quaternionic frame as a `CenteredTraceFrame`. -/
 def nativeCenteredTraceFrame (F : Frame) :
     CenteredTraceFrame traceInclusion fullUnit F.centeredPlane where
   point a := fullOfMatrix (F.point a) (F.hermitian a)
@@ -167,7 +167,7 @@ def nativeCenteredTraceFrame (F : Frame) :
   span_centered := (Submodule.span_range_subtype_eq_top_iff F.centeredPlane
     F.centeredHilbert_mem_plane).mpr rfl
 
-/-- The geometric half-trace share is literally the native 27-entry triple trace. -/
+/-- For pairwise unbiased frames the share equals the 27-entry triple trace `frameS`. -/
 theorem frameShare_eq_frameS (F G H : Frame) (hFG : F.MutuallyUnbiased G)
     (hFH : F.MutuallyUnbiased H) (hGH : G.MutuallyUnbiased H) :
     shareOfThreePlanes quaternionTraceCubic F.centeredPlane G.centeredPlane H.centeredPlane =
@@ -182,7 +182,7 @@ theorem frameShare_eq_frameS (F G H : Frame) (hFG : F.MutuallyUnbiased G)
   simp only [nativeCenteredTraceFrame, quaternionFullCubic_apply, fullMat_ofMatrix,
     frameS, s, w, centeredTensor, traceForm]
 
-/-- The actual paper share for three bases, defined using standalone native frame planes. -/
+/-- The share of the paper for three bases, defined by the planes of their frames. -/
 def basisGeometricShare (U V W : QBasis) : ℝ :=
   shareOfThreePlanes quaternionTraceCubic
     U.toFrame.centeredPlane V.toFrame.centeredPlane W.toFrame.centeredPlane

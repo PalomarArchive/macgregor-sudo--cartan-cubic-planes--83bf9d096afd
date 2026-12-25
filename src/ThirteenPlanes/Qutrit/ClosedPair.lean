@@ -8,7 +8,7 @@ public import ThirteenPlanes.FourPlanesDecomposition
 
 set_option backward.privateInPublic true
 
-/-! The pair octet is intrinsic to the two closed planes. -/
+/-! The octet of a pair depends only on the two planes and the cubic. -/
 
 open scoped RealInnerProductSpace
 
@@ -74,7 +74,8 @@ private theorem markedPair_in_closedPlane (round : IsRound h 1) (closed : IsClos
     simp)
   exact ⟨a, ⟨b, hB'⟩, a.property, b.property, hA, hb⟩
 
-/-- A pair of closed orthogonal planes produces a closed octet with the complex trace product. -/
+/-- For eikonal constant `1/6`, the sum of two orthogonal planes and their product space is an
+octet: it is closed, and the cubic on it is the trace cubic of `H₃⁰(ℂ)`. -/
 theorem closedPair_complexOctet (round : IsRound h (1 / 6)) (orth : U.IsOrtho Y)
     (closed : IsClosedPiece h U) (closed' : IsClosedPiece h Y)
     (dim : Module.finrank ℝ U = 2) (dim' : Module.finrank ℝ Y = 2) :

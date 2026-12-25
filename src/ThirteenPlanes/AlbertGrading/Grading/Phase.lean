@@ -5,11 +5,13 @@ public import ThirteenPlanes.AlbertGrading.Grading.PhasesMain
 
 @[expose] public section
 
-/-! # graded cubic expansion, (S1): the three-plane coefficients lie in `-(3/2) μ₃`
+/-! # Proposition 3.5 of the companion, first step: the phases lie in `-(3/2) μ₃`
 
-With a conjugation-consistent normalized family `U_{-k} = Ū_k`, put `c(a,b,d) = -(2/3)⟨U_a∘U_b, U_d⟩`.
-The quartic identity on `(U_a, U_a, U_b, U_{a-b})` gives `c(b,a-b,-a) = c(a,b,-(a+b)) c(a,a-b,a+b)`;
-three instances and `|c| = 1` give `c³ = 1`. Arbitrary normalized elements differ by cube roots of unity.
+With a conjugation-consistent normalized family `U_{-k} = Ū_k`, put
+`c(a,b,d) = -(2/3)⟨U_a∘U_b, U_d⟩`. The quartic identity on `(U_a, U_a, U_b, U_{a-b})` gives
+`c(b,a-b,-a) = c(a,b,-(a+b)) c(a,a-b,a+b)`; three instances and `|c| = 1` give `c³ = 1`. Arbitrary
+normalized elements differ by cube roots of unity. Here `∘` is the Jordan product, written • in the
+paper.
 -/
 
 namespace ThirteenPlanes.AlbertGrading.Grading

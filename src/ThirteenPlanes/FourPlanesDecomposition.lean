@@ -9,7 +9,8 @@ public import Mathlib.Tactic.FinCases
 
 @[expose] public section
 
-/-! The exhaustive orthogonal decomposition by trace-free diagonals in the four qutrit bases. -/
+/-! The orthogonal decomposition into the traceless matrices diagonal in each of the four unbiased
+bases of `ℂ³`. -/
 
 noncomputable section
 

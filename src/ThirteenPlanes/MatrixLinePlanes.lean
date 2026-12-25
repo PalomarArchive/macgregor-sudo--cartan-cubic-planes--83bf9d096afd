@@ -15,7 +15,8 @@ namespace ThirteenPlanes
 
 noncomputable section
 
-/-- The Weyl labels of the computational and the three quadratic Fourier bases. -/
+/-- The labels of the displacement (Weyl) matrices for the standard basis and the three Fourier
+bases of `ℂ³`. -/
 def matrixLineLabel (k : Fin 4) : WeylLabel :=
   Fin.cases (0, 1) (fun a => (1, 2 * qutritResidue a)) k
 
@@ -23,7 +24,7 @@ private theorem matrixLineGrade_valid : ∀ k : Fin 4,
     chargeFrom (matrixLineLabel k) 0 ≠ 0 ∧
       isChargeRepresentative (chargeFrom (matrixLineLabel k) 0) := by decide
 
-/-- The order of these grades follows the published four qutrit bases. -/
+/-- The order of these grades follows that of the four unbiased bases of `ℂ³`. -/
 def matrixLineGrade (k : Fin 4) : SignedPlaneIndex :=
   ⟨⟨chargeFrom (matrixLineLabel k) 0, (matrixLineGrade_valid k).1⟩,
     (matrixLineGrade_valid k).2⟩
@@ -86,7 +87,8 @@ private theorem matrixLineWeyl_adjoint_spectral (k : Fin 4) :
 private theorem complex_add_adjoint (z : ℂ) : z + star z = ((2 * z.re : ℝ) : ℂ) := by
   apply Complex.ext <;> simp [two_mul]
 
-/-- On each marked plane the real Weyl pair is diagonal in the corresponding qutrit basis. -/
+/-- For each of the four planes, the Hermitian combination of a displacement matrix and its adjoint
+is diagonal in the corresponding basis. -/
 theorem matrixLineWeyl_pair_synthesis (k : Fin 4) (z : ℂ) :
     z • matrixLineWeyl k + star z • (matrixLineWeyl k)ᴴ =
       matrixFrameSynthesis k (fun b => 2 * (z * matrixLineEigenvalue k b).re) := by
@@ -144,7 +146,8 @@ theorem signedPlaneInclusion_matrixLine_coordinates (k : Fin 4) (z : ℂ) :
   simp only [signedExtend_planePair, map_add, map_smul, gradedTitsCoordinates_single, hp, hm,
     Prod.smul_mk, smul_zero, Prod.mk_add_mk, add_zero, matrixLineWeyl_pair_synthesis]
 
-/-- The four actual pilot planes map onto their marked signed coordinate planes. -/
+/-- The planes of the four-plane complex Hermitian model map onto coordinate planes of the graded
+model. -/
 theorem matrixLineEmbed_matrixPlane (k : Fin 4) :
     (matrixPlane k).map matrixLineEmbed.toLinearMap = signedPlane (matrixLineGrade k) := by
   symm

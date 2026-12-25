@@ -9,7 +9,7 @@ public import Mathlib.Analysis.CStarAlgebra.Basic
 
 set_option backward.privateInPublic true
 
-/-! The native special-unitary action on complex Hermitian matrices. -/
+/-! The special-unitary action on complex Hermitian matrices. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -57,7 +57,8 @@ private def complexUnitaryOnFull (U : ComplexUnitary3) (x : FullHermitian) : Ful
     fullMatrix (complexUnitaryOnFull U x) = complexMatrixAd U (fullMatrix x) :=
   fullMatrix_ofFullMatrix _ _
 
-/-- Unitary matrix conjugation preserves both the complex Hermitian Jordan product and trace metric. -/
+/-- Unitary matrix conjugation preserves both the complex Hermitian Jordan product and trace
+form. -/
 def complexUnitaryAction (U : ComplexUnitary3) : complexJordan.Automorphism where
   action :=
     { toFun := complexUnitaryOnFull U
@@ -91,7 +92,8 @@ def complexUnitaryAction (U : ComplexUnitary3) : complexJordan.Automorphism wher
     simp only [fullMatrix_unitaryOnFull, fullMatrix_complexFullCubic_product, symmetricMatrixProduct,
       map_add, map_mul, map_smul]
 
-/-- The actual special unitary group acting on the rank-three trace-metric Jordan algebra. -/
+/-- The special unitary group acting on the Jordan algebra of complex Hermitian three-by-three
+matrices. -/
 def complexSU3Action (U : ComplexSpecialUnitary3) : complexJordan.Automorphism :=
   complexUnitaryAction (⟨U.val, U.property.1⟩ : ComplexUnitary3)
 
@@ -138,7 +140,7 @@ theorem complexUnitary_exists_SU3_sameMatrixAd (U : ComplexUnitary3) :
   rw [Matrix.conjTranspose_smul, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul,
     smul_smul, hu, one_smul]
 
-/-- The unitary action on Hermitian matrices is realized by an actual special unitary. -/
+/-- The unitary action on Hermitian matrices is realized by a special unitary matrix. -/
 theorem complexUnitary_exists_SU3_sameAction (U : ComplexUnitary3) :
     ∃ W : ComplexSpecialUnitary3, ∀ x,
       (complexSU3Action W).action x = (complexUnitaryAction U).action x := by

@@ -4,7 +4,8 @@ public import ThirteenPlanes.PencilFlow.Gradient.Field
 
 @[expose] public section
 
-/-! The rescaled gradient and its derivative in the coefficient metric of the Hessian. -/
+/-! The rescaled gradient and its derivative for the coefficient inner product used for the
+Hessian. -/
 
 open Filter Set
 open scoped BigOperators RealInnerProductSpace Topology
@@ -23,7 +24,7 @@ theorem aFunction_contDiff : ContDiff ℝ 1 (aFunction (V := V)) :=
 
 theorem sixteen_pi_sq_ne_zero : (16 * Real.pi ^ 2 : ℝ) ≠ 0 := by positivity
 
-/-- The rescaled field is `16π²` times the physical field at `ε = 1/(16π²)`. -/
+/-- The rescaled vector field is `16π²` times the one-loop vector field at `ε = 1/(16π²)`. -/
 theorem rescaledField_eq (κ : SymmetricCubic V) :
     rescaledField κ = (16 * Real.pi ^ 2) • oneLoopBeta (16 * Real.pi ^ 2)⁻¹ κ :=
   Proofs.rescaledField_eq_oneLoopBeta κ
@@ -42,7 +43,7 @@ theorem aFunction_hasFDerivAt (κ : SymmetricCubic V) :
       (InnerProductSpace.toDual ℝ (SymmetricCubic V) (-rescaledField κ)) κ :=
   Proofs.aFunction_hasFDerivAt κ
 
-/-- The gradient of the A-function in the coefficient metric. -/
+/-- The gradient of the A-function for the coefficient inner product. -/
 theorem aFunction_hasGradientAt (κ : SymmetricCubic V) :
     HasGradientAt aFunction (-rescaledField κ) κ :=
   Proofs.gradientOfOneLoopPotential V κ
@@ -50,7 +51,7 @@ theorem aFunction_hasGradientAt (κ : SymmetricCubic V) :
 theorem gradient_aFunction : gradient (aFunction (V := V)) = fun κ => -rescaledField κ :=
   funext fun κ => (aFunction_hasGradientAt κ).gradient
 
-/-- The derivative of the rescaled field pairs as minus the old Hessian form. -/
+/-- The derivative of the rescaled vector field pairs as minus the Hessian form `aHessian`. -/
 theorem inner_fderiv_rescaledField (C D k : SymmetricCubic V) :
     ⟪k, fderiv ℝ rescaledField C D⟫ = -aHessian C D k := by
   have hdiff : DifferentiableAt ℝ (oneLoopBeta (V := V) (16 * Real.pi ^ 2)⁻¹) C :=
@@ -59,7 +60,8 @@ theorem inner_fderiv_rescaledField (C D k : SymmetricCubic V) :
     real_inner_smul_right, inner_fderiv_normalizedOneLoopBeta]
   field_simp [sixteen_pi_sq_ne_zero]
 
-/-- **Hessian operator bridge.** `⟪k, H_C D⟫ = aHessian C D k` for the `hessianOperator`. -/
+/-- **The Hessian operator and the Hessian form.** `⟪k, H_C D⟫ = aHessian C D k` for the
+`hessianOperator`. -/
 theorem inner_hessianOperator (C D k : SymmetricCubic V) :
     ⟪k, hessianOperator C D⟫ = aHessian C D k := by
   have hdiff : DifferentiableAt ℝ (rescaledField (V := V)) C :=

@@ -7,7 +7,8 @@ public import ThirteenPlanes.AlbertGrading.Recognition.NativePairNormalization
 
 @[expose] public section
 
-/-! The sharp thirteen-frame Albert support theorem in the independent Challenge coordinates. -/
+/-! The theorem on thirteen-plane systems with exactly 52 positive shares, in the Challenge's
+coordinates. -/
 
 namespace Challenge
 

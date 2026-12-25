@@ -7,7 +7,7 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 set_option backward.privateInPublic true
 
-/-! The trace metric and Casimir of a subspace of real skew endomorphisms. -/
+/-! The operator trace metric and the Casimir operator of a subspace of real skew endomorphisms. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -18,7 +18,7 @@ noncomputable section
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
 
-/-- The actual skew-adjoint real endomorphisms of the representation space. -/
+/-- The skew-adjoint real endomorphisms of the representation space. -/
 def skewOperators (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] :
     Submodule ℝ (Module.End ℝ V) where
   carrier := {A | IsSkew A}
@@ -93,7 +93,7 @@ omit [FiniteDimensional ℝ V] in
     x ∈ fixedSpace T ↔ ∀ X : T, X.val.val x = 0 := by
   simp [fixedSpace, Submodule.mem_iInf]
 
-/-- Orthogonal projection as a real linear endomorphism. -/
+/-- Orthogonal projection as a real-linear endomorphism. -/
 abbrev projection (U : Submodule ℝ V) : Module.End ℝ V :=
   U.starProjection.toLinearMap
 
@@ -101,7 +101,7 @@ private def casimirOfBasis (T : Submodule ℝ (SkewOperator V)) {α : Type*} [Fi
     (b : OrthonormalBasis α ℝ T) : Module.End ℝ V :=
   -∑ a, (b a).val.val * (b a).val.val
 
-/-- The Casimir uses the actual trace-orthonormal operators on the representation space. -/
+/-- The Casimir operator, formed with a basis orthonormal for the operator trace metric. -/
 def operatorCasimir (T : Submodule ℝ (SkewOperator V)) : Module.End ℝ V :=
   casimirOfBasis T (stdOrthonormalBasis ℝ T)
 

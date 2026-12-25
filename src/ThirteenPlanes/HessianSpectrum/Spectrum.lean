@@ -4,11 +4,11 @@ public import ThirteenPlanes.HessianSpectrum.Decomposition
 
 @[expose] public section
 
-/-! The spectral form of the Hessian at a floor cubic.
+/-! The spectral form of the Hessian at a cubic attaining the minimum of the A-function.
 
-The Hessian bilinear form is linear in each argument. At a floor cubic `C`, on the orthogonal
-decomposition `D = r + t + w` (rotation, trace, complement) it acts as `0`, `(3n+14)/(n+10)` and `1`:
-`Hess_C(D, k) = ⟨(3n+14)/(n+10) • t + w, k⟩`. -/
+The Hessian bilinear form is linear in each argument. At such a cubic `C`, on the orthogonal
+decomposition `D = r + t + w` (rotation, trace, complement) it acts as `0`, `(3n+14)/(n+10)` and
+`1`: `Hess_C(D, k) = ⟨(3n+14)/(n+10) • t + w, k⟩`. -/
 
 open scoped RealInnerProductSpace BigOperators
 
@@ -41,8 +41,8 @@ theorem aHessian_add_left (C D₁ D₂ k : SymmetricCubic V) :
 /-- The Hessian eigenvalue on the trace directions, `(3n+14)/(n+10)`. -/
 def traceEigenvalue (n : ℕ) : ℝ := (3 * (n : ℝ) + 14) / ((n : ℝ) + 10)
 
-/-- **Spectral action of the Hessian.** At a floor cubic `C` in dimension `n ≥ 1`, if `r` is an
-infinitesimal rotation, `t = τ*u` and `w` is orthogonal to both spaces, then
+/-- **Spectral action of the Hessian.** At a cubic `C` attaining the minimum in dimension `n ≥ 1`,
+if `r` is an infinitesimal rotation, `t = τ*u` and `w` is orthogonal to both spaces, then
 `Hess_C(r + t + w, k) = (3n+14)/(n+10) ⟨t,k⟩ + ⟨w,k⟩`: eigenvalues `0`, `(3n+14)/(n+10)`, `1`. -/
 theorem aHessian_spectral (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
     (hfl : aFunction C = floorValue (Module.finrank ℝ V)) {r t w : SymmetricCubic V}
@@ -55,11 +55,11 @@ theorem aHessian_spectral (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
   rw [aHessian_add_left, aHessian_add_left, aHessian_rotation hn hfl hA,
     aHessian_traceAdjoint hn hfl, aHessian_complement hn hfl hw.1 hw.2, zero_add, traceEigenvalue]
 
-/-- **The Hessian at a floor cubic, spectral theorem.** For a cubic `C` with `A(C) = A*` in dimension
-`n ≥ 1`: the rotation space `{C.insert A : A skew}`, the trace space `{τ*u}` and their common
-orthogonal complement are pairwise orthogonal; every cubic `D` is uniquely `r + t + w` with one part
-in each; and `Hess_C(D, k) = ⟨(3n+14)/(n+10) • t + w, k⟩` for all `k`, so the Hessian acts as `0`,
-`(3n+14)/(n+10)` and `1` on the three summands. -/
+/-- **The Hessian at a cubic attaining the minimum, spectral theorem.** For a cubic `C` with
+`A(C) = A*` in dimension `n ≥ 1`: the rotation space `{C.insert A : A skew}`, the trace space
+`{τ*u}` and their common orthogonal complement are pairwise orthogonal; every cubic `D` is uniquely
+`r + t + w` with one part in each; and `Hess_C(D, k) = ⟨(3n+14)/(n+10) • t + w, k⟩` for all `k`, so
+the Hessian acts as `0`, `(3n+14)/(n+10)` and `1` on the three summands. -/
 theorem hessian_spectral_theorem (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
     (hfl : aFunction C = floorValue (Module.finrank ℝ V)) :
     (∀ r ∈ rotationSpace C, ∀ t ∈ traceSpace V, r.tensorPairing t = 0) ∧

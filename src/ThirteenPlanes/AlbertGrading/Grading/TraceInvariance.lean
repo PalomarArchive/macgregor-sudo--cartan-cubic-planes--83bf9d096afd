@@ -10,7 +10,7 @@ set_option backward.privateInPublic true
 /-! # Jordan automorphisms preserve the trace
 
 For a product-preserving real-linear bijection `φ` of the compact Albert algebra,
-`L_{φ x} = φ L_x φ⁻¹`, so `x ↦ Tr L_x` is invariant. Averaging over the accepted
+`L_{φ x} = φ L_x φ⁻¹`, so `x ↦ Tr L_x` is invariant. Averaging over the
 reference grading action shows `Tr L_x = 9 tr x`, hence `tr (φ x) = tr x`. -/
 
 namespace ThirteenPlanes.AlbertGrading.Grading

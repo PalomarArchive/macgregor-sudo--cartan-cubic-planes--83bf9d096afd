@@ -4,9 +4,9 @@ public import ThirteenPlanes.PencilFlow.Dynamics.Scalar
 
 @[expose] public section
 
-/-! The plane pencil on fields from one or two planes: its diagonal part reproduces the cubic on a
-single closed plane and vanishes on two different planes. Consequences: the energy of every
-equal split and the injectivity of the coupling map. -/
+/-! The pencil on vectors from one or two planes: its diagonal part reproduces the cubic on a
+single plane and vanishes on two different planes. Consequences: the normalized energy of
+every equal split and the injectivity of the coupling map. -/
 
 open scoped RealInnerProductSpace BigOperators
 
@@ -128,7 +128,7 @@ theorem coupling_L_cross {i j : Fin m} (hij : i ≠ j) {x y : V}
   simp only [coupling_apply, map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
     mixing_L, diagonal_L_cross hij hx hy, sub_zero, smul_zero, zero_add]
 
-/-! ### Norms of the three products of two unit fields from different planes -/
+/-! ### Norms of the three products of two unit vectors from different planes -/
 
 section Norms
 
@@ -172,7 +172,8 @@ theorem cross_facts :
     norm_sq_three _ _ _ _ _ _ hAB hAC hBC, hA, hB] at hsum
   refine ⟨hA, hB, by linarith, hAB, hAC, hBC⟩
 
-/-- The squared field energy of the equal split along the pencil. -/
+/-- The squared norm `‖x ∘ₜ x‖²` for the member of ratio `t` at an equal split
+`(x + y) / √2`. -/
 theorem equalSplit_norm (t : ℝ) :
     ‖(interactionCubic (planePencil h planes) t).squareMap ((Real.sqrt 2)⁻¹ • (x + y))‖ ^ 2 =
       c * (1 + t ^ 2) / 2 := by
@@ -212,7 +213,7 @@ theorem exists_unit_mem (k : Fin m) : ∃ x ∈ planes.plane k, ‖x‖ = 1 := b
   obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
   exact ⟨‖x‖⁻¹ • x, Submodule.smul_mem _ _ hx, norm_smul_inv_norm hx0⟩
 
-/-- The coupling map of a round closed plane pencil is injective. -/
+/-- The coupling map of the pencil of an eikonal cubic is injective. -/
 theorem coupling_injective {c : ℝ} (hm : 2 ≤ m) (hround : IsRound h c)
     (hclosed : IsClosedPlaneSystem h planes) :
     Function.Injective (coupling (planePencil h planes)) := by
@@ -249,7 +250,7 @@ namespace ThirteenPlanes.PencilFlow.Proofs
 
 open Statements Dynamics
 
-/-- The one-loop pencil flow, the energy of every equal split. -/
+/-- Theorem 8.4(ii) of the companion, the normalized energy of every equal split. -/
 theorem equalSplitEnergy (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Statements.EqualSplitEnergy V := by
   intro m _ h c planes hround hclosed i j hij x hx y hy hx1 hy1 t

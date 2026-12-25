@@ -37,7 +37,7 @@ theorem exteriorPoint_coordinates (a : ZMod 3) :
   congr 3
   simp
 
-/-- The visible part of an atom of a frame orthogonal to `Q₀⁰` is `1/3`. -/
+/-- The first component of an idempotent of a frame orthogonal to `Q₀⁰` is `1/3`. -/
 theorem visible_third (p : ZMod 3 → CompactTits) (hp : IsTitsFrame p)
     (horth : (titsFramePlane p).IsOrtho visibleTraceless) (a : ZMod 3) :
     (CompactTits.coordinates (p a)).1 = (1 / 3 : ℂ) • (1 : Mat3 ℂ) := by
@@ -88,7 +88,7 @@ private theorem det_eq_one_of_adjugate {V : Mat3 ℂ} (hV : V * Vᴴ = 1)
   have := congrArg star h00
   simpa using this.symm
 
-/-- Each atom has hidden block `V/3` with `V ∈ SU(3)`. -/
+/-- Each idempotent of such a frame has second component `V/3` with `V ∈ SU(3)`. -/
 theorem hidden_specialUnitary (p : ZMod 3 → CompactTits) (hp : IsTitsFrame p)
     (horth : (titsFramePlane p).IsOrtho visibleTraceless) (a : ZMod 3) :
     (3 : ℂ) • (CompactTits.coordinates (p a)).2.1 ∈ Matrix.specialUnitaryGroup (Fin 3) ℂ := by

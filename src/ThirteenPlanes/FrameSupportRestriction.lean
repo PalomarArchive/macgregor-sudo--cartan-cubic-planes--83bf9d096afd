@@ -8,7 +8,7 @@ public import ThirteenPlanes.FrameSupportCounting
 
 set_option backward.privateInPublic true
 
-/-! Nonzero weight detects a nonzero trilinear restriction on the actual frame planes. -/
+/-! The share of three frame planes is nonzero exactly when the cubic does not vanish on them. -/
 
 noncomputable section
 

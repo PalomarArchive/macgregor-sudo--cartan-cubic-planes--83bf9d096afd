@@ -7,7 +7,8 @@ public import Mathlib.Tactic.Module
 
 set_option backward.privateInPublic true
 
-/-! Killing-orthogonal Cartan decompositions under complexification and real descent. -/
+/-! Killing-orthogonal decompositions into Cartan subalgebras under complexification and real
+descent. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -21,7 +22,8 @@ form is negative definite. This formulation includes the zero algebra. -/
 def CompactKilling (K : Type*) [LieRing K] [LieAlgebra ℝ K] : Prop :=
   ∀ x : K, x ≠ 0 → killingForm ℝ K x x < 0
 
-/-- Abelian and self-centralizing, the usual compact definition of a Cartan subalgebra. -/
+/-- Abelian and self-centralizing: the usual definition of a Cartan subalgebra of a compact Lie
+algebra. -/
 def IsCompactCartan {K : Type*} [LieRing K] [LieAlgebra ℝ K]
     (T : LieSubalgebra ℝ K) : Prop :=
   ∀ x : K, (∀ y ∈ T, ⁅x,y⁆ = 0) ↔ x ∈ T
@@ -232,7 +234,7 @@ theorem extend_cartan [Module.Finite ℝ K] (hK : CompactKilling K)
     exact fun y hy => (hrim y hy).2
   exact ⟨hr, hi⟩
 
-/-- Pull the real part of a setwise stable Cartan back through the real inclusion. -/
+/-- Pull the real part of a setwise stable Cartan subalgebra back through the real inclusion. -/
 theorem descend_cartan (H : LieSubalgebra ℂ (LieComplex K))
     (hH : Set.MapsTo conjugation (H : Set (LieComplex K)) (H : Set (LieComplex K))) (hC : H.IsCartanSubalgebra) :
     (descend H).IsCartanSubalgebra := by
@@ -283,8 +285,8 @@ private theorem internal_of_orthogonal {𝕜 V ι : Type*} [Field 𝕜] [AddComm
     simp [ha, hb]
 
 open LieComplex in
-/-- Lemma 7.2, complexification. The Killing form used in both decompositions is the
-trace of the adjoint representation of the actual Lie algebra. -/
+/-- Lemma 8.2 of the paper, complexification. The Killing form used in both decompositions is the
+trace of the adjoint representation of the Lie algebra. -/
 theorem compactCartanOD_complexification [Module.Finite ℝ K] (hK : CompactKilling K)
     {ι : Type*} [DecidableEq ι] (T : ι → LieSubalgebra ℝ K) (hT : IsKillingCartanOD T) :
     IsKillingCartanOD (fun i => extend (T i)) := by
@@ -326,7 +328,7 @@ theorem compactCartanOD_complexification [Module.Finite ℝ K] (hK : CompactKill
     exact lt_irrefl _ h
 
 open LieComplex in
-/-- Lemma 7.2, descent. A conjugation that permutes the summands fixes every summand
+/-- Lemma 8.2 of the paper, descent. A conjugation that permutes the summands fixes every summand
 as a subspace. The descended real intersections form a complete Killing-orthogonal sum. -/
 theorem compactCartanOD_descent [Module.Finite ℝ K] (hK : CompactKilling K)
     {ι : Type*} [DecidableEq ι] (H : ι → LieSubalgebra ℂ (LieComplex K))

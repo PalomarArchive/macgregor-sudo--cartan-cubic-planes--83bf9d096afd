@@ -16,7 +16,7 @@ open scoped Matrix
 
 noncomputable section
 
-/-- The commutator in the trace-zero coordinates consisting of the first two diagonal
+/-- The commutator in the coordinates of a traceless matrix consisting of the first two diagonal
 entries and the three upper-triangular entries in positions 12, 13, 23. -/
 def commutatorMatrix (a b c : ℝ) : Matrix (Fin 5) (Fin 5) ℝ :=
   !![0, 0, -2*a, -2*b, 0;

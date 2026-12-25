@@ -5,9 +5,9 @@ public import ThirteenPlanes.AlbertGrading.Grading.Statements
 
 @[expose] public section
 
-/-! Two unbiased Albert frames generate a complex Hermitian qutrit.
+/-! Two unbiased Albert frames generate a copy of `H₃(ℂ)`.
 
-The trace-preserving identification in `generationTwo` gives `Section3.QutritGeneration`.
+The trace-preserving identification in `generationTwo` gives `FrameProperties.QutritGeneration`.
 The proof identifies the generated unital subalgebras and the two realizations of complex
 Hermitian matrices. -/
 
@@ -29,7 +29,7 @@ theorem generatedSubalgebra_eq_generated (X : Set Glennie.Albert) :
   · rintro ⟨hX, h1, hc⟩
     exact ⟨h1, hX, fun x y hx hy => hc x hx y hy⟩
 
-/-- The accepted Hermitian carrier `FullHermitian3` and Generation's `ComplexHermitian3`
+/-- The space of Hermitian matrices `FullHermitian3` and Generation's `ComplexHermitian3`
 (`selfAdjoint`) have the same elements; the identity on matrices is a real-linear equivalence. -/
 def hermitianEquiv : FullHermitian3 ≃ₗ[ℝ] ComplexHermitian3 where
   toFun x := ⟨x.val, x.property⟩
@@ -42,7 +42,7 @@ def hermitianEquiv : FullHermitian3 ≃ₗ[ℝ] ComplexHermitian3 where
 @[simp] theorem hermitianEquiv_val (x : FullHermitian3) :
     ((hermitianEquiv x : ComplexHermitian3) : Matrix (Fin 3) (Fin 3) ℂ) = x.val := rfl
 
-/-- The qutrit generation assertion follows from the generation by triples of closed planes (i). -/
+/-- `FrameProperties.QutritGeneration` follows from Theorem 5.9(i) of the companion. -/
 theorem qutritGeneration : FrameProperties.QutritGeneration := by
   intro F G hF hG hFG
   obtain ⟨⟨φ, hinj, hrange, hone, hmul, -⟩, -⟩ := generationTwo F G hF hG hFG

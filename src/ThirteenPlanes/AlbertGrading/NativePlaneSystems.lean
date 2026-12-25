@@ -7,7 +7,7 @@ public import ThirteenPlanes.JordanFrames.Albert
 
 @[expose] public section
 
-/-! Transport the completion, generation and sparsest assertions to arbitrary native closed planes. -/
+/-! Transport the completion, generation and sparsest assertions from frames to arbitrary planes. -/
 
 namespace ThirteenPlanes.AlbertGrading
 
@@ -16,7 +16,8 @@ open RoundCubics
 
 noncomputable section
 
-/-- Every native decomposition into thirteen closed planes has a frame code on those planes. -/
+/-- Every decomposition of the traceless Albert elements into thirteen planes is the decomposition
+of a system of thirteen pairwise unbiased frames. -/
 theorem nativeCode_of_closed_planes (P : PlaneDecomposition NativeTraceless (Fin 13))
     (hP : IsClosedPlaneSystem nativeEqualCubic P) : ∃ c : TightNativeCode, c.decomposition = P := by
   choose p hp hplane using fun i => nativeClosedPlaneHasFrame (P.plane i) (P.dimension i) (hP i)
@@ -32,7 +33,8 @@ theorem nativeCode_of_closed_planes (P : PlaneDecomposition NativeTraceless (Fin
   cases P
   simpa only [TightNativeCode.decomposition, PlaneDecomposition.mk.injEq] using he
 
-/-- The literal plane-system formulation of the seven generating thirds. -/
+/-- For a system of thirteen planes and any pair of them, the frames of at least seven third
+planes generate the algebra together with the frames of the pair. -/
 theorem generationCount_closedPlanes (P : PlaneDecomposition NativeTraceless (Fin 13))
     (hP : IsClosedPlaneSystem nativeEqualCubic P) (i j : Fin 13) (hij : i ≠ j) :
     ∃ c : TightNativeCode, c.decomposition = P ∧
@@ -41,7 +43,8 @@ theorem generationCount_closedPlanes (P : PlaneDecomposition NativeTraceless (Fi
   obtain ⟨c, hc⟩ := nativeCode_of_closed_planes P hP
   exact ⟨c, hc, generationCount c i j hij⟩
 
-/-- Sparsest closed native plane systems exist, and all their frame idempotents are conjugate. -/
+/-- Sparsest systems of planes exist, and an automorphism carries the frames of any one to those
+of any other, up to relabelling. -/
 theorem sparsest_closedPlaneSystems :
     (∃ P : PlaneDecomposition NativeTraceless (Fin 13), IsClosedPlaneSystem nativeEqualCubic P ∧
       (positivePlaneTriples nativeEqualCubic P).card = 52) ∧
@@ -62,7 +65,8 @@ theorem sparsest_closedPlaneSystems :
   · rwa [hc]
   · rwa [hd]
 
-/-- Twelve orthogonal closed two-planes have one orthogonal closed two-plane. -/
+/-- For twelve pairwise orthogonal closed planes there is exactly one closed plane orthogonal to
+all twelve. -/
 theorem completionO_uniqueClosedPlane (P : Fin 12 → Submodule ℝ NativeTraceless)
     (dim : ∀ i, Module.finrank ℝ (P i) = 2) (closed : ∀ i, IsClosedPiece nativeEqualCubic (P i))
     (orth : Pairwise fun i j => (P i).IsOrtho (P j)) :

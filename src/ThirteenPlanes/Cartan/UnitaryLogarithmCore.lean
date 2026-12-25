@@ -148,8 +148,9 @@ private theorem specialUnitary_diagonalizes (U : ComplexSpecialUnitary3) :
     simp
   · rw [Matrix.diagonal_apply_ne _ hij, hz i j hij]
 
-/-- Every actual special unitary three-by-three matrix is the exponential of a traceless
-skew-Hermitian matrix. Correcting one scalar logarithm by their sum keeps every exponential fixed. -/
+/-- Every special unitary three-by-three matrix is the exponential of a traceless
+skew-Hermitian matrix. Correcting one scalar logarithm by their sum keeps every exponential
+fixed. -/
 theorem suThree_exists_traceless_skew_log_of_pair_diagonalization (U : ComplexSpecialUnitary3) :
     ∃ A : complexSkewTracelessMatrices, exp A.val = U.val := by
   obtain ⟨V, d, hV⟩ := specialUnitary_diagonalizes diagonalize U

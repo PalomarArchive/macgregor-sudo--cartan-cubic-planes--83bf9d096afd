@@ -7,8 +7,8 @@ public import ThirteenPlanes.SignedStabilizer.Infinitesimal
 
 set_option backward.privateInPublic true
 
-/-! For every real `t ≠ 1` the cubic `c_t` of the signed model has no nonzero skew infinitesimal
-symmetry, so only finitely many linear isometries of the carrier preserve it. -/
+/-! For every real `t ≠ 1` the cubic `c_t` of the graded model (ratio `t`) has no nonzero skew
+infinitesimal symmetry, so only finitely many linear isometries of the space preserve it. -/
 
 open scoped RealInnerProductSpace
 
@@ -29,14 +29,14 @@ private theorem cube_ne_one {t : ℝ} (ht : t ≠ 1) : (t : ℂ) ^ 3 ≠ 1 := by
 end SignedStabilizer
 
 open SignedStabilizer in
-/-- For real `t ≠ 1`, a skew endomorphism of the signed carrier annihilating `c_t` is zero. -/
+/-- For real `t ≠ 1`, a skew endomorphism of the graded model annihilating `c_t` is zero. -/
 theorem signedInteraction_skew_insert_eq_zero {t : ℝ} (ht : t ≠ 1)
     (A : SignedField →ₗ[ℝ] SignedField) (hskew : ∀ x y, ⟪A x, y⟫ = -⟪x, A y⟫)
     (hins : (interactionCubic signedPair t).insert A = 0) : A = 0 :=
   eq_zero_of_mat_eq_zero A (matrix_eq_zero (cube_ne_one ht) (insert_coefficient_eq t A hins)
     (skew_coefficient_eq A hskew))
 
-/-- For real `t ≠ 1`, only finitely many linear isometries of the signed carrier preserve `c_t`. -/
+/-- For real `t ≠ 1`, only finitely many linear isometries of the graded model preserve `c_t`. -/
 theorem signedInteraction_stabilizer_finite {t : ℝ} (ht : t ≠ 1) :
     {g : SignedField ≃ₗᵢ[ℝ] SignedField | ∀ x y z,
       (interactionCubic signedPair t).apply (g x) (g y) (g z) =

@@ -5,7 +5,7 @@ public import ThirteenPlanes.Quaternionic.HadamardNormalForm
 @[expose] public section
 
 /-!
-# Reduction of an arbitrary native MUB triple without changing its cubic weight
+# Reduction of an arbitrary triple of unbiased bases without changing its share
 
 The second application of Hadamard normalization is used only as a factorization
 of the third basis. Its left diagonal factors are retained, so the already
@@ -89,8 +89,8 @@ theorem exists_phasedFourier_points (V : QBasis)
     QBasis.rightPhases_point, diagonal_transport_fourier] at hh
   exact hh
 
-/-- The unrestricted native triple reduction preserves the actual complete
-27-entry cubic weight, and carries the ordinary overlap hypotheses forward. -/
+/-- The reduction of an arbitrary triple preserves its share `basisS`, and carries the overlap
+hypotheses forward. -/
 theorem mub_triple_reduction (U V W : QBasis)
     (hUV : U.MutuallyUnbiased V) (hUW : U.MutuallyUnbiased W)
     (hVW : V.MutuallyUnbiased W) :

@@ -4,8 +4,8 @@ public import ThirteenPlanes.AlbertGrading.Generation.Statements
 
 @[expose] public section
 
-/-! Transport between the compact Albert carrier `Glennie.Albert` and the native carrier
-`AlbertSequential.Albert` through the literal coordinate equivalence
+/-! Transport between this library's own Albert algebra `Glennie.Albert` and the pinned package's
+`AlbertSequential.Albert` through the coordinate equivalence
 `AlbertSequential.NativeAnalysis.recoveredCoordinateEquiv`, plus elementary facts about generated
 subalgebras, traceless parts and unbiased frames. -/
 
@@ -15,7 +15,7 @@ namespace ThirteenPlanes.AlbertGrading
 
 open AlbertSequential
 
-/-- The coordinate equivalence of the two Albert carriers. -/
+/-- The coordinate equivalence of the two Albert algebras. -/
 abbrev coordEquiv : Albert ≃ₗ[ℝ] Glennie.Albert := NativeAnalysis.recoveredCoordinateEquiv
 
 theorem coordEquiv_jordan (x y : Albert) :
@@ -72,7 +72,8 @@ theorem generated_mono {X Y : Set Glennie.Albert} (h : X ⊆ Y) : generated X �
   generated_le (h.trans (subset_generated Y)) (one_mem_generated Y)
     (fun _ hx _ hy => jordan_mem_generated Y hx hy)
 
-/-- The Glennie generated subalgebra is the coordinate image of the generated subalgebra in the native matrix coordinates. -/
+/-- The subalgebra generated in `Glennie.Albert` is the coordinate image of the subalgebra generated
+in `AlbertSequential.Albert`. -/
 theorem generated_eq_map (X : Set Glennie.Albert) :
     generated X =
       (generatedSubalgebra (coordEquiv.symm '' X)).carrier.map (coordEquiv : Albert →ₗ[ℝ] _) := by

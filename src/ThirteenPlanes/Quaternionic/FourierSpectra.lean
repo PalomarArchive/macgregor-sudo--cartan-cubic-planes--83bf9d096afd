@@ -5,23 +5,23 @@ public import ThirteenPlanes.Quaternionic.FourierScale
 @[expose] public section
 
 /-!
-# Small spectral expansion of the native Fourier overlap
+# Small spectral expansion of the Fourier overlap
 
 The complex three-point transform is expanded before taking any quaternionic
-norm. This keeps the native coordinate bridge linear and its two spectral norm
+norm. This keeps the coordinate comparison linear and its two spectral norm
 identities quadratic in six real variables each.
 -/
 noncomputable section
 open scoped BigOperators Matrix
 namespace QuaternionicMUB
 
-/-- The unnormalized complex Fourier transform in the fixed source convention. -/
+/-- The unnormalized complex Fourier transform in the convention of the paper. -/
 def dft3 (a : Outcome → ℂ) (k : Outcome) : ℂ :=
   ![a 0 + a 1 + a 2,
     a 0 + a 1 * complexPhase 1 + a 2 * complexPhase 2,
     a 0 + a 1 * complexPhase 2 + a 2 * complexPhase 1] k
 
-/-- The exact norm expansion uses the source's cyclic correlation orientation. -/
+/-- The exact norm expansion uses the paper's cyclic correlation orientation. -/
 lemma dft3_normSq (a : Outcome → ℂ) (k : Outcome) :
     Complex.normSq (dft3 a k) =
       (∑ i, Complex.normSq (a i)) +
@@ -32,8 +32,8 @@ lemma dft3_normSq (a : Outcome → ℂ) (k : Outcome) :
       Complex.normSq_apply, Complex.mul_re, Complex.mul_im, Complex.star_def] <;>
     ring_nf <;> norm_num [hs] <;> ring
 
-/-- In p=a+bj, the two native overlap components have characters c-b and -c-b.
-No norms are expanded in this bridge; all four coordinate equations are linear. -/
+/-- In p=a+bj, the two overlap components have characters c-b and -c-b.
+No norms are expanded in this comparison; all four coordinate equations are linear. -/
 lemma unscaled_fourier_overlap_components (p : Outcome → Q) (b c : Outcome) :
     qInner (unscaledFourierColumn b) (unscaledPhasedFourierColumn p c) =
       (⟨(dft3 (phaseA p) (fourierDifference b c)).re,
@@ -59,7 +59,7 @@ lemma unscaled_fourier_overlap_norm (p : Outcome → Q) (b c : Outcome) :
   simp only [Quaternion.normSq_def', Complex.normSq_apply]
   ring
 
-/-- All nine literal native overlap entries, with the common scale restored.
+/-- All nine overlap entries, with the common scale restored.
 No unit-phase hypothesis is needed for this polynomial identity. -/
 theorem fourier_overlap_entry (p : Outcome → Q) (b c : Outcome) :
     Quaternion.normSq (qInner (fourierBasis.column b) (phasedFourierColumn p c)) =

@@ -8,7 +8,8 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
 set_option backward.privateInPublic true
 
-/-! Peirce spaces and product rules of a unit idempotent in a normalized round cubic. -/
+/-! Peirce spaces and product rules of a unit idempotent of an eikonal cubic with eikonal constant
+one. -/
 
 open scoped InnerProductSpace RealInnerProductSpace
 
@@ -21,7 +22,7 @@ open Module.End Submodule
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 variable {h : SymmetricCubic V} {a : V}
 
-/-- A norm-one field whose square equals itself. -/
+/-- A unit idempotent of the cubic product: a vector of norm one whose square equals itself. -/
 structure IsUnitIdempotent (h : SymmetricCubic V) (a : V) : Prop where
   norm_eq_one : ‖a‖ = 1
   square_eq_self : h.L a a = a
@@ -34,7 +35,8 @@ abbrev minusSpace (h : SymmetricCubic V) (a : V) : Submodule ℝ V :=
 abbrev halfSpace (h : SymmetricCubic V) (a : V) : Submodule ℝ V :=
   eigenspace (h.L a) (1 / 2)
 
-/-- The operator identity obtained by repeating the first field in the polarized round law. -/
+/-- The operator identity obtained by repeating the first vector in the polarized eikonal
+identity. -/
 theorem square_operator (round : IsRound h 1) (x y : V) :
     h.L (h.L x x) y + (2 : ℝ) • h.L x (h.L x y) =
       ‖x‖ ^ 2 • y + (2 * ⟪x, y⟫) • x := by
@@ -125,7 +127,7 @@ structure SpectralSplit (h : SymmetricCubic V) (a : V) : Prop where
   perp_split : minusSpace h a ⊔ halfSpace h a = (ℝ ∙ a)ᗮ
   full_split : (ℝ ∙ a) ⊔ (minusSpace h a ⊔ halfSpace h a) = ⊤
 
-/-- Lemma 2b-peirce (i). -/
+/-- Lemma 3.1(i) of the paper. -/
 theorem spectralSplit (round : IsRound h 1) (ha : IsUnitIdempotent h a) : SpectralSplit h a := by
   have hline := eigenspace_one round ha
   have hm : (ℝ ∙ a).IsOrtho (minusSpace h a) := by
@@ -167,7 +169,8 @@ theorem cubic_vanishes_of_eigenvalue_sum (round : IsRound h 1) (ha : IsUnitIdemp
   have hzero : (r + s + t) * h.apply x y z = 0 := by linear_combination hp
   exact (mul_eq_zero.mp hzero).resolve_left hsum
 
-/-- In the two Peirce spaces, a nonzero cubic term has one minus slot and two half slots. -/
+/-- On vectors of the two Peirce spaces, a nonzero cubic term has exactly one argument in the minus
+space and two in the half space. -/
 theorem cubic_nonzero_implies_one_minus (round : IsRound h 1) (ha : IsUnitIdempotent h a)
     {r s t : ℝ} (hr : r = -1 ∨ r = 1 / 2) (hs : s = -1 ∨ s = 1 / 2)
     (ht : t = -1 ∨ t = 1 / 2) {x y z : V}
@@ -211,7 +214,8 @@ private theorem mem_of_ortho_and_sup_eq_top {U W : Submodule ℝ V}
   have hw0 := inner_self_eq_zero.mp (Submodule.inner_right_of_mem_orthogonal hw hwperp)
   simpa [hw0] using hu
 
-/-- The product of two fields in the minus space is their negative inner product times the idempotent. -/
+/-- The product of two vectors in the minus space is their negative inner product times the
+idempotent. -/
 theorem minus_mul_minus (round : IsRound h 1) (ha : IsUnitIdempotent h a)
     {u v : V} (hu : u ∈ minusSpace h a) (hv : v ∈ minusSpace h a) :
     h.L u v = (-⟪u, v⟫) • a := by
@@ -236,7 +240,7 @@ theorem minus_mul_minus (round : IsRound h 1) (ha : IsUnitIdempotent h a)
   rw [ss.full_split, Submodule.top_orthogonal_eq_bot, Submodule.mem_bot] at hout
   exact sub_eq_zero.mp hout
 
-/-- Multiplication by a minus field preserves the one-half Peirce space. -/
+/-- Multiplication by a vector of the minus space preserves the one-half Peirce space. -/
 theorem minus_mul_half (round : IsRound h 1) (ha : IsUnitIdempotent h a)
     {u x : V} (hu : u ∈ minusSpace h a) (hx : x ∈ halfSpace h a) :
     h.L u x ∈ halfSpace h a := by
@@ -257,7 +261,7 @@ theorem minus_mul_half (round : IsRound h 1) (ha : IsUnitIdempotent h a)
   · rw [← Submodule.inf_orthogonal]
     exact ⟨hline, hm⟩
 
-/-- A product of two half fields has line component `⟪x,y⟫ a/2` and minus component. -/
+/-- A product of two vectors of the half space is `⟪x,y⟫ a/2` plus a vector of the minus space. -/
 theorem half_mul_half_sub_line (round : IsRound h 1) (ha : IsUnitIdempotent h a)
     {x y : V} (hx : x ∈ halfSpace h a) (hy : y ∈ halfSpace h a) :
     h.L x y - ((1 / 2 : ℝ) * ⟪x, y⟫) • a ∈ minusSpace h a := by
@@ -318,7 +322,7 @@ private theorem idempotent_ne_zero (ha : IsUnitIdempotent h a) : a ≠ 0 := by
   have hn := ha.norm_eq_one
   simp [ha0] at hn
 
-/-- The trace of the idempotent slice in terms of its three Peirce summands. -/
+/-- The trace of multiplication by the idempotent in terms of its three Peirce summands. -/
 theorem trace_formula (round : IsRound h 1) (ha : IsUnitIdempotent h a) :
     LinearMap.trace ℝ V (h.L a) =
       1 - (Module.finrank ℝ (minusSpace h a) : ℝ) +
@@ -342,7 +346,8 @@ theorem finrank_sum (round : IsRound h 1) (ha : IsUnitIdempotent h a) :
   rw [ss.minus_half_perp.disjoint.eq_bot, finrank_bot, add_zero] at hperp
   omega
 
-/-- The exact integral dimension balances under trace zero of the idempotent slice. -/
+/-- The dimension identities, without division, when multiplication by the idempotent has trace
+zero. -/
 theorem finrank_exact_of_trace_zero (round : IsRound h 1) (ha : IsUnitIdempotent h a)
     (hz : LinearMap.trace ℝ V (h.L a) = 0) :
     2 ≤ Module.finrank ℝ V ∧
@@ -357,7 +362,7 @@ theorem finrank_exact_of_trace_zero (round : IsRound h 1) (ha : IsUnitIdempotent
       2 + (Module.finrank ℝ (halfSpace h a) : ℝ) by linarith only [htrace])
   omega
 
-/-- Lemma 2b-peirce (iii), under trace zero of the idempotent slice. -/
+/-- Lemma 3.1(iii) of the paper, when multiplication by the idempotent has trace zero. -/
 theorem finrank_of_trace_zero (round : IsRound h 1) (ha : IsUnitIdempotent h a)
     (hz : LinearMap.trace ℝ V (h.L a) = 0) :
     2 ≤ Module.finrank ℝ V ∧
@@ -366,7 +371,7 @@ theorem finrank_of_trace_zero (round : IsRound h 1) (ha : IsUnitIdempotent h a)
   obtain ⟨hn, hm, hp⟩ := finrank_exact_of_trace_zero round ha hz
   omega
 
-/-- Lemma 2b-peirce. The dimension formulas require only the trace of `L_a` to vanish. -/
+/-- Lemma 3.1 of the paper. The dimension formulas require only the trace of `L_a` to vanish. -/
 theorem peirceDecomposition (round : IsRound h 1) (ha : IsUnitIdempotent h a) :
     SpectralSplit h a ∧
     (∀ {x : V}, x ≠ 0 → ⟪a, x⟫ = 0 → ∀ {r : ℝ},

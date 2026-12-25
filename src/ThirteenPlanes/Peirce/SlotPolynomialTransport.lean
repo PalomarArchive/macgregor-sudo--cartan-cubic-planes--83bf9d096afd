@@ -4,7 +4,7 @@ public import ThirteenPlanes.Peirce.SlotTransport
 
 @[expose] public section
 
-/-! Transport from the marked normal form to an actual model in explicit coordinates. -/
+/-! Transport from the normal form to a model in explicit coordinates. -/
 
 open scoped InnerProductSpace RealInnerProductSpace
 
@@ -20,8 +20,8 @@ variable {V W S₁ S₂ S₃ K : Type*}
   [NormedAddCommGroup S₃] [InnerProductSpace ℝ S₃]
   [NormedAddCommGroup K] [InnerProductSpace ℝ K]
 
-/-- Explicit model coordinates with the full metric and polynomial give an onto marked
-cubic isometry as soon as their slot multiplication is intertwined. -/
+/-- Explicit model coordinates with the full norm and polynomial give an onto isometry preserving
+the cubic and the two unit vectors, as soon as the orthogonal multiplications are intertwined. -/
 theorem slotCubic_isometry_of_model_coordinates [FiniteDimensional ℝ V]
     (F : SlotCoordinates V S₁ S₂ S₃) (h : SymmetricCubic V) (k : SymmetricCubic W)
     (φ : S₁ →ₗ[ℝ] S₂ →ₗ[ℝ] S₃) (hF : SlotNormalConditions F h φ)

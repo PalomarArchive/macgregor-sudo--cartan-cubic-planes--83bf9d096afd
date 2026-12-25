@@ -6,7 +6,8 @@ public import ThirteenPlanes.Cartan.JordanOperators
 
 set_option backward.privateInPublic true
 
-/-! The real second-row operator space inside the complex endomorphisms of the Jordan algebra. -/
+/-! The real operator space of the second row of the magic square, inside the complex endomorphisms
+of the Jordan algebra. -/
 
 namespace ThirteenPlanes.Cartan
 open scoped RealInnerProductSpace TensorProduct
@@ -42,7 +43,7 @@ private theorem baseChange_add_I_linear (A B : Module.End ℝ J) (r : ℝ) :
   simp only [realImagOperator, LinearMap.baseChange_smul, smul_add]
   rw [smul_comm Complex.I r]
 
-/-- The linear real/imaginary realization of (K\oplus iL(V)) in the actual complex operators. -/
+/-- The linear real/imaginary realization of `K ⊕ iL(V)` in the complex operators. -/
 def secondRowEmbed (M : TraceJordanData J) (K : Submodule ℝ (SkewOperator J)) :
     (K × M.traceFree) →ₗ[ℝ] Module.End ℂ (Complexified J) where
   toFun p := realImagOperator p.1.val.val (M.L p.2.val)
@@ -64,7 +65,7 @@ theorem secondRowEmbed_injective (M : TraceJordanData J) (K : Submodule ℝ (Ske
   · exact Subtype.ext (Subtype.ext (congrArg Prod.fst he))
   · exact Subtype.ext (M.L_injective (congrArg Prod.snd he))
 
-/-- The real subspace of literal complex operators. -/
+/-- This realization as a real subspace of the complex operators. -/
 def secondRowSpace (M : TraceJordanData J) (K : Submodule ℝ (SkewOperator J)) :
     Submodule ℝ (Module.End ℂ (Complexified J)) :=
   LinearMap.range (secondRowEmbed M K)
@@ -82,7 +83,7 @@ private def flipImaginary (M : TraceJordanData J) (K : Submodule ℝ (SkewOperat
   map_add' x y := by simp [add_comm]
   map_smul' r x := by simp
 
-/-- Real/imaginary conjugation on the actual second row. -/
+/-- Real/imaginary conjugation on the second row. -/
 def secondRowTheta (M : TraceJordanData J) (K : Submodule ℝ (SkewOperator J)) :
     secondRowSpace M K ≃ₗ[ℝ] secondRowSpace M K :=
   (secondRowCoordinates M K).symm.trans
@@ -95,7 +96,7 @@ def secondRowTheta (M : TraceJordanData J) (K : Submodule ℝ (SkewOperator J)) 
   simp only [secondRowTheta, LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply]
   rfl
 
-/-- A specified torus inside the real skew derivations, with its literal traceless common kernel. -/
+/-- The common kernel, on the traceless elements, of a subspace of the real skew derivations. -/
 abbrev representedFixedPlane (M : TraceJordanData J) {K : Submodule ℝ (SkewOperator J)}
     (T : Submodule ℝ K) : Submodule ℝ M.traceFree :=
   M.fixedTraceless (T.map K.subtype)
@@ -136,7 +137,7 @@ theorem secondRow_centralizer_iff (M : TraceJordanData J) (K : Submodule ℝ (Sk
     rw [operatorBracket_baseChange_realImag, realImagOperator_eq_zero]
     exact ⟨hδ H, by rw [M.bracket_leftMul (hK H.val.property), hx H, map_zero]⟩
 
-/-- The actual second-row space attached to one derivation subspace. -/
+/-- The second-row space attached to one derivation subspace. -/
 def secondRowPiece (M : TraceJordanData J) {K : Submodule ℝ (SkewOperator J)}
     (T : Submodule ℝ K) : Submodule ℝ (Module.End ℂ (Complexified J)) :=
   (T.prod (representedFixedPlane M T)).map (secondRowEmbed M K)

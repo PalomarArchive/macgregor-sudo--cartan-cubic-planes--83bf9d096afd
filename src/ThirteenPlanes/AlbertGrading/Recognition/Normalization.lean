@@ -7,9 +7,9 @@ public import AcceptedRootAtomAdapter
 @[expose] public section
 
 /-!
-# `OrbitHypotheses.PairNormalization` from the unbiased-pair and slot normal forms (i)
+# `OrbitHypotheses.PairNormalization` from Lemma 4.4(i) of the paper
 
-The unbiased-pair normal form gives the diagonal frame and a Fourier frame over `ℂ_u`.
+The lemma gives the diagonal frame and a Fourier frame over `ℂ_u`.
 Applying an octonion automorphism that sends `u` to `i` entrywise fixes the diagonal frame
 and moves the Fourier frame to `ℂ_i`. The isomorphism `𝔸 ≃ J_T` takes them to the eigenframes
 of `ι₀(Z)` and `ι₀(X)`.
@@ -71,7 +71,7 @@ theorem IsTraceAut.frame {f : CompactTits ≃ₗ[ℝ] CompactTits} (hf : IsTrace
 and carries the Fourier frame over `ℂ_u` to the one over `ℂ_i`. -/
 /- Transitivity on unit imaginary octonions is described by John Baez, The Octonions, §4.1
 (arXiv:math/0105155). The proof uses `AlbertSequential.exists_octAuto_imag_to_I` and
-extends the octonion automorphism to the native Albert algebra. -/
+extends the octonion automorphism to the Albert algebra. -/
 theorem octonion_step (u : Glennie.Octonion) (hu0 : u.1.re = 0) (hu1 : Glennie.octNormSq u = 1) :
     ∃ ψ : Glennie.CompactAutomorphism, (∀ b, ψ.equiv (Glennie.standardFrame b) =
       Glennie.standardFrame b) ∧ ∀ k, ψ.equiv (fourierFrameU u k) = fourierFrameU octI' k := by

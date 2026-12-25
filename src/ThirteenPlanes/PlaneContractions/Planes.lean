@@ -4,8 +4,8 @@ public import ThirteenPlanes.PlaneContractions.General
 
 @[expose] public section
 
-/-! Geometry of an exhaustive orthogonal plane decomposition: projections, compressed slices and
-the trace identities for the diagonal cubic. -/
+/-! Geometry of an exhaustive orthogonal plane decomposition: projections, multiplication operators
+compressed to a plane, and the trace identities for the diagonal cubic. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -73,7 +73,7 @@ section Cubic
 
 variable (d : SymmetricCubic V)
 
-/-- The compressed slice of a cubic on one plane. -/
+/-- The multiplication operator of a cubic, compressed to one plane. -/
 def slice (i : ι) (x : V) : Module.End ℝ (planes.plane i) :=
   (planes.restriction i d).L (piP planes i x)
 
@@ -85,7 +85,8 @@ theorem apply_sum {κ : Type*} (s : Finset κ) (c : κ → SymmetricCubic V) (x 
 variable {planes d}
 
 omit [Fintype ι] in
-/-- Compression of a slice of `d` to a plane, under the repeated-plane rule. -/
+/-- Compression of a multiplication operator of `d` to a plane, when `d` vanishes on two arguments
+in a plane and one orthogonal to it. -/
 theorem compress_slice
     (hrep : ∀ i (x y : planes.plane i) (z : (planes.plane i)ᗮ), d.apply x y z = 0)
     (i : ι) (z : V) :
@@ -107,7 +108,7 @@ theorem compress_slice
   rw [cyc] at hz
   rw [hz, add_zero]
 
-/-- The slices of a diagonal cubic assembled from plane pullbacks. -/
+/-- The multiplication operators of a diagonal cubic assembled from plane pullbacks. -/
 theorem L_diagonal {D : SymmetricCubic V} (hD : D = ∑ i, d.pullback (planes.proj i)) (x : V) :
     D.L x = ∑ i, (planes.plane i).subtype ∘ₗ slice planes d i x ∘ₗ piP planes i := by
   ext y : 1

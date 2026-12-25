@@ -70,7 +70,7 @@ theorem scaledOverlap_eigenspace_finrank (F G : V →ₗᵢ[ℝ] W) (t : ℝ) :
   change _ + Module.finrank ℝ R = _ at hi
   omega
 
-/-- The pairing of the product of two isometric embeddings with their scalar factor. -/
+/-- The pairing of a scalar multiple of the adjoint of one linear map composed with another. -/
 theorem inner_scaledOverlap (F G : V →ₗ[ℝ] W) (a : ℝ) (x y : V) :
     ⟪(a • (F.adjoint.comp G)) x, y⟫ = a * ⟪G x, F y⟫ := by
   change ⟪a • F.adjoint (G x), y⟫ = _
@@ -81,7 +81,7 @@ section Conjugation
 
 variable {Q : Type*} [NormedAddCommGroup Q] [InnerProductSpace ℝ Q] [FiniteDimensional ℝ Q]
 
-/-- Conjugation precomposes both slots with the inverse isometry. -/
+/-- Conjugation by an isometry precomposes both maps with its inverse. -/
 theorem scaledOverlap_conj (I : V ≃ₗᵢ[ℝ] Q) (F G : V →ₗᵢ[ℝ] W) (t : ℝ) :
     I.toLinearEquiv.conj (t • (F.adjoint.comp G.toLinearMap)) =
       t • ((F.comp I.symm.toLinearIsometry).adjoint.comp
@@ -102,7 +102,7 @@ theorem scaledOverlap_conj (I : V ≃ₗᵢ[ℝ] Q) (F G : V →ₗᵢ[ℝ] W) (
   rw [I.symm_apply_apply, I.symm_apply_apply]
 
 /-- Conjugating a skew derivation along an isometry of scaled cubics preserves
-the skewness and derivation identities on the actual target cubic. -/
+the skewness and derivation identities for the target cubic. -/
 theorem skewDerivation_conj_of_smul_pullback (I : V ≃ₗᵢ[ℝ] Q)
     {g : SymmetricCubic V} {k : SymmetricCubic Q} {s : ℝ} (hs : s ≠ 0)
     (hI : g = s • k.pullback I.toLinearMap) (E : Module.End ℝ V)
@@ -140,7 +140,7 @@ end Conjugation
 
 variable {h : SymmetricCubic V} {U : Submodule ℝ V}
 
-/-- The actual orthogonal compression of an ambient linear operator to a block. -/
+/-- The orthogonal compression of a linear operator to a subspace. -/
 def compressToBlock (U : Submodule ℝ V) (D : Module.End ℝ V) : Module.End ℝ U :=
   U.orthogonalProjectionOnto.toLinearMap.comp (D.comp U.subtype)
 
@@ -159,7 +159,7 @@ theorem compressToBlock_skew {D : Module.End ℝ V}
     _ = -⟪compressToBlock U D y, x⟫ := congrArg Neg.neg (inner_compressToBlock_left D y x).symm
     _ = _ := congrArg Neg.neg (real_inner_comm x (compressToBlock U D y))
 
-/-- Orthogonal compression preserves the derivation rule on the actual
+/-- Orthogonal compression preserves the derivation rule for the
 restricted product of a closed subspace. -/
 theorem compressToBlock_derivation
     (closed : IsClosedPiece h U) {D : Module.End ℝ V}

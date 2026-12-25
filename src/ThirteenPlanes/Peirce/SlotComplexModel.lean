@@ -8,7 +8,7 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 
 set_option backward.privateInPublic true
 
-/-! Explicit marked coordinates for the complex Hermitian three-by-three model. -/
+/-! Explicit coordinates for the complex Hermitian three-by-three model. -/
 
 open scoped Matrix BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -18,7 +18,7 @@ noncomputable section
 
 open SymmetricCubic
 
-/-- The actual Hermitian matrix with real diagonal and entries at positions 23, 13, 12. -/
+/-- The Hermitian matrix with real diagonal and entries at positions 23, 13, 12. -/
 def complexSlotMatrix (a b d : ℝ) (p q r : ℂ) : ComplexMatrix3 :=
   !![(a : ℂ), r, q; star r, (b : ℂ), p; star q, star p, (d : ℂ)]
 
@@ -32,7 +32,7 @@ theorem complexSlotMatrix_trace (a b d : ℝ) (p q r : ℂ) :
     Matrix.trace (complexSlotMatrix a b d p q r) = ((a + b + d : ℝ) : ℂ) := by
   simp [Matrix.trace, Fin.sum_univ_three, complexSlotMatrix]
 
-/-- The trace pairing in raw diagonal and off-diagonal coordinates. -/
+/-- The trace pairing in unscaled diagonal and off-diagonal coordinates. -/
 theorem complexSlotMatrix_tracePairing (a b d a' b' d' : ℝ)
     (p q r p' q' r' : ℂ) :
     tracePairing (complexSlotMatrix a b d p q r) (complexSlotMatrix a' b' d' p' q' r') =
@@ -41,7 +41,7 @@ theorem complexSlotMatrix_tracePairing (a b d a' b' d' : ℝ)
     Complex.inner, Complex.mul_re]
   ring
 
-/-- The raw real trace of the actual matrix cube. -/
+/-- The real trace of the matrix cube. -/
 theorem complexSlotMatrix_trace_cube (a b d : ℝ) (p q r : ℂ) :
     (Matrix.trace ((complexSlotMatrix a b d p q r) ^ 3)).re =
       a ^ 3 + b ^ 3 + d ^ 3 +
@@ -74,12 +74,12 @@ private theorem sqrt_s₂ : Real.sqrt 6 * s₂ = Real.sqrt 3 := by
   rw [show (6 : ℝ) = 3 * 2 by norm_num, Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 3),
     mul_assoc, mul_inv_cancel₀ (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 2)).ne', mul_one]
 
-/-- The actual normalized marked Hermitian matrix, using the manuscript's entry positions. -/
+/-- The normalized Hermitian matrix, using the paper's entry positions. -/
 def complexCartanMatrix (α β : ℝ) (p q r : ℂ) : ComplexMatrix3 :=
   complexSlotMatrix (2 * (s₆ * α)) (-(s₆ * α) + s₂ * β) (-(s₆ * α) - s₂ * β)
     (s₂ • p) (s₂ • q) (s₂ • r)
 
-/-- The normalized marked coordinates valued in the actual traceless Hermitian carrier. -/
+/-- The normalized coordinates, valued in the traceless Hermitian matrices. -/
 def complexCartanField (α β : ℝ) (p q r : ℂ) : TracelessHermitian3 :=
   TracelessHermitian3.ofMatrix (complexCartanMatrix α β p q r)
     (complexSlotMatrix_isHermitian _ _ _ _ _ _) (by
@@ -92,7 +92,7 @@ def complexCartanField (α β : ℝ) (p q r : ℂ) : TracelessHermitian3 :=
     TracelessHermitian3.toMatrix (complexCartanField α β p q r) =
       complexCartanMatrix α β p q r := rfl
 
-/-- The normalized matrix coordinates have the direct-sum inner product in the actual trace metric. -/
+/-- The normalized matrix coordinates have the direct-sum inner product for the trace form. -/
 theorem complexCartanField_inner (α β α' β' : ℝ) (p q r p' q' r' : ℂ) :
     ⟪complexCartanField α β p q r, complexCartanField α' β' p' q' r'⟫ =
       α * α' + β * β' + ⟪p, p'⟫ + ⟪q, q'⟫ + ⟪r, r'⟫ := by
@@ -105,7 +105,7 @@ theorem complexCartanField_inner (α β α' β' : ℝ) (p q r p' q' r' : ℂ) :
         (β * β' + ⟪p, p'⟫ + ⟪q, q'⟫ + ⟪r, r'⟫) := by ring
     _ = _ := by rw [s₂_sq, s₆_sq]; ring
 
-/-- The five coordinates map real-linearly into the actual Hermitian carrier. -/
+/-- The five coordinates map real-linearly into the traceless Hermitian matrices. -/
 def complexCartanLinear : (ℝ × ℝ × ℂ × ℂ × ℂ) →ₗ[ℝ] TracelessHermitian3 where
   toFun t := complexCartanField t.1 t.2.1 t.2.2.1 t.2.2.2.1 t.2.2.2.2
   map_add' t w := by
@@ -171,18 +171,18 @@ private theorem complexCartanLinear_bijective : Function.Bijective complexCartan
         simp [TracelessHermitian3.independentEntries, complexCartanMatrix, complexSlotMatrix,
           m]
 
-/-- Existence and uniqueness of the normalized coordinates in the actual complex trace carrier. -/
+/-- Existence and uniqueness of the normalized coordinates on the traceless Hermitian matrices. -/
 def complexCartanEquiv : (ℝ × ℝ × ℂ × ℂ × ℂ) ≃ₗ[ℝ] TracelessHermitian3 :=
   LinearEquiv.ofBijective complexCartanLinear complexCartanLinear_bijective
 
 @[simp] theorem complexCartanEquiv_apply (α β : ℝ) (p q r : ℂ) :
     complexCartanEquiv (α, β, p, q, r) = complexCartanField α β p q r := rfl
 
-/-- The normalized cubic of the actual complex trace-free Hermitian model. -/
+/-- The normalized cubic of the complex traceless Hermitian model. -/
 def complexCartanCubic : SymmetricCubic TracelessHermitian3 :=
   Real.sqrt 6 • matrixEqualCubic
 
-/-- The whole cubic is the polarized trace on the actual complex Hermitian matrices. -/
+/-- The whole cubic is the polarized trace on the complex Hermitian matrices. -/
 theorem complexCartanCubic_apply (x y z : TracelessHermitian3) :
     complexCartanCubic.apply x y z =
       Real.sqrt 6 * tracePairing (symmetricMatrixProduct (TracelessHermitian3.toMatrix x)
@@ -192,7 +192,7 @@ theorem complexCartanCubic_apply (x y z : TracelessHermitian3) :
   rw [TracelessHermitian3.inner_eq_tracePairing, TracelessHermitian3.toMatrix_jordan,
     tracePairing_traceFreePart_left _ _ z.trace_eq_zero]
 
-/-- Its diagonal polynomial is `√6 Re tr(X³)` on the actual traceless matrices. -/
+/-- Its diagonal polynomial is `√6 Re tr(X³)` on the traceless matrices. -/
 theorem complexCartanCubic_diagonal (x : TracelessHermitian3) :
     complexCartanCubic.apply x x x =
       Real.sqrt 6 * (Matrix.trace ((TracelessHermitian3.toMatrix x) ^ 3)).re := by
@@ -210,7 +210,7 @@ private theorem s₂_triple_inner (p q r : ℂ) :
   rw [star_smul, star_trivial, smul_mul_smul_comm, real_inner_smul_left, real_inner_smul_right]
   ring
 
-/-- The full normalized Cartan polynomial in the marked complex trace coordinates. -/
+/-- The full normalized Cartan polynomial in these complex coordinates. -/
 theorem complexCartanCubic_normalForm (α β : ℝ) (p q r : ℂ) :
     let x := complexCartanField α β p q r
     complexCartanCubic.apply x x x =

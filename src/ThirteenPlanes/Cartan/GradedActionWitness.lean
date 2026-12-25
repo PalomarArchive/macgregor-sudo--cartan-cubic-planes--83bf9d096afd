@@ -7,7 +7,7 @@ public import ThirteenPlanes.Graded.Characters
 
 set_option backward.privateInPublic true
 
-/-! The original native grading realizes the literal Albert complex character spaces. -/
+/-! The explicit grading of the Albert algebra and its character spaces in the complexification. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -50,7 +50,7 @@ private theorem signedComplexAssembly_star (z : JC) (q : Charge) :
   simp only [signedComplexAssembly, star_add, star_mul', signedCoordinate_star,
     show star Complex.I = -Complex.I from Complex.conj_I, neg_mul, sub_eq_add_neg]
 
-/-- Complex-linear signed coordinates on the same pair carrier used for literal character spaces. -/
+/-- Complex-linear coordinates by grade on the complexified Albert algebra. -/
 def nativeGradeCoordinates : JC ≃ₗ[ℂ] (Charge → ℂ) where
   toFun := signedComplexAssembly
   invFun z := ⟨Graded.nativeSignedCoordinates.symm (signedComplexRe z),
@@ -121,7 +121,7 @@ theorem nativeGradeCoordinates_mem_characterLine (g : Charge) (z : JC) :
       ∀ s : Charge, act Graded.nativeGradingHom s z = gradeCharacter s g • z
   simp only [← nativeGradeCoordinates_equivariant, ← map_smul, nativeGradeCoordinates.injective.eq_iff]
 
-/-- The explicit standard action is a ternary grading on the literal native Albert algebra. -/
+/-- The explicit standard action is a ternary grading on the Albert algebra. -/
 theorem nativeGradingHom_isTernaryGrading : IsTernaryGrading Graded.nativeGradingHom := by
   refine ⟨Graded.nativeGradingHom_injective, fun s =>
     Graded.nativeCharacterAction_product s.toAdd, fun g => ?_⟩

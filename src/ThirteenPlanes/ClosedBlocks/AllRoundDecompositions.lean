@@ -8,7 +8,7 @@ public import ThirteenPlanes.Nonharmonic.Classification
 
 set_option backward.privateInPublic true
 
-/-! Theorem A(ii) for all positive-strength eikonal cubics. -/
+/-! Theorem C of the companion for all eikonal cubics, with any positive eikonal constant. -/
 
 open scoped RealInnerProductSpace
 
@@ -58,10 +58,12 @@ private theorem reducible_dimension_pattern {c : ℝ}
     real_inner_self_eq_norm_sq, ha, inner_zero_right] at hinner
   norm_num at hinner
 
-/-- Every proper closed orthogonal decomposition has one of the four round patterns. -/
-/- The nonharmonic branch uses the proved axial alternative from Vladimir Tkachev's
+/-- Every orthogonal decomposition into at least two closed subspaces has one of the four
+patterns. -/
+/- The nonharmonic branch uses the reducible normal form from Vladimir Tkachev's
 cubic eikonal classification (arXiv:1001.2387v2, Theorem 1.1). The harmonic branch
-uses the separate closed-decomposition classification for harmonic cubics. -/
+uses the separate classification of decompositions into closed subspaces for harmonic
+cubics. -/
 theorem classifyRoundDecompositions {c : ℝ}
     (d : Decomposition h ι) (round : IsRound h c) (proper : 1 < Fintype.card ι) :
     RoundDecompositionPattern c d := by
@@ -151,7 +153,7 @@ private theorem nativeCartan_traceFree : nativeCartanCubic.TraceFree := by
 private theorem sqrt_nativeStrength_ne_zero : Real.sqrt (1 / 6 : ℝ) ≠ 0 :=
   (Real.sqrt_pos.mpr (by norm_num)).ne'
 
-/-- All four cases occur at strength one on the indicated Euclidean and native carriers. -/
+/-- All four cases occur with eikonal constant one on the indicated spaces. -/
 theorem roundDecompositionRealizations :
     (∃ (g : SymmetricCubic (EuclideanSpace ℝ (Fin 4))) (d : Decomposition g (Fin 4)),
       IsRound g 1 ∧ FourLinePattern d) ∧

@@ -7,8 +7,8 @@ public import ThirteenPlanes.Quartic.Square
 /-! Coordinate symmetries behind the rotation invariance of the A-function.
 
 For a symmetric cubic array `c` and an array `X`, put `N(X)_ib = X_ixy c_bxy`. The matrices `N(c)`,
-`N(ins_c M)` and `N(T(c))` are symmetric, where `ins_c M` inserts `M = M(c)` in each slot of `c` and
-`T(c)_ixy = c_ipq c_xqr c_yrp` is the triangle. Contracted with a skew matrix they give zero. -/
+`N(ins_c M)` and `N(T(c))` are symmetric, where `ins_c M` inserts `M = M(c)` in each argument of `c`
+and `T(c)_ixy = c_ipq c_xqr c_yrp` is the triangle. Contracted with a skew matrix they give zero. -/
 
 open BigOperators
 
@@ -25,7 +25,7 @@ variable {ι : Type*} [Fintype ι]
 /-- `N(X)_ib = X_ixy c_bxy`. -/
 def nMat (X c : ι → ι → ι → ℝ) (i b : ι) : ℝ := ∑ x, ∑ y, X i x y * c b x y
 
-/-- Insertion of a matrix in the three slots, `B_di c_dxy + B_dx c_idy + B_dy c_ixd`. -/
+/-- Insertion of a matrix in the three arguments, `B_di c_dxy + B_dx c_idy + B_dy c_ixd`. -/
 def insArr (B : ι → ι → ℝ) (c : ι → ι → ι → ℝ) (i x y : ι) : ℝ :=
   ∑ d, (B d i * c d x y + B d x * c i d y + B d y * c i x d)
 

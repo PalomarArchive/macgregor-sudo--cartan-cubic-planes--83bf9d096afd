@@ -8,8 +8,9 @@ public import ThirteenPlanes.FiniteGroup.Lifts
 
 set_option backward.privateInPublic true
 
-/-! The faithful elementary abelian action and its one-dimensional character spaces
-on the concrete compact first-Tits realization. -/
+/-! The faithful action of `(ℤ/3)³` and its one-dimensional character spaces on the compact Albert
+algebra of Tits's first construction. A grade is an element of `(ℤ/3)³`, that is, a character of
+the grading group. -/
 
 namespace ThirteenPlanes.Graded
 
@@ -59,7 +60,7 @@ theorem characterAction_add (s t : Charge) (z : Charge → ℂ) :
   ext q
   simp only [characterAction_apply, dot_add_left, chargePhase_add, mul_assoc]
 
-/-- The actual common complex character line of each grade. -/
+/-- The complex character space of each grade. -/
 def characterLine (q : Charge) : Submodule ℂ (Charge → ℂ) :=
   ℂ ∙ chargeBasisVector q
 
@@ -109,7 +110,8 @@ private theorem characterAction_real (s : Charge) (z : SignedUnital) :
   simp only [characterAction_apply, dot_neg_right, chargePhase_neg, z.property q,
     star_mul, mul_comm]
 
-/-- The character action restricted to the compact real form in signed coordinates. -/
+/-- The character action restricted to the compact real form in the coordinates of the graded model.
+-/
 def realCharacterAction (s : Charge) : SignedUnital ≃ₗ[ℝ] SignedUnital where
   toFun z := ⟨characterAction s z.val, characterAction_real s z⟩
   invFun z := ⟨characterAction (-s) z.val, characterAction_real (-s) z⟩
@@ -160,7 +162,7 @@ theorem realCharacterAction_one (s : Charge) :
 private def unitalNativeEquiv : SignedUnital ≃ₗ[ℝ] Glennie.Albert :=
   signedUnitalEquiv.trans nativeCompactTitsEquiv.symm.toLinearEquiv
 
-/-- The grading action on the full native real Albert algebra. -/
+/-- The grading action on the full real Albert algebra. -/
 def nativeCharacterAction (s : Charge) : Glennie.Albert ≃ₗ[ℝ] Glennie.Albert :=
   unitalNativeEquiv.symm.trans ((realCharacterAction s).trans unitalNativeEquiv)
 
@@ -225,7 +227,7 @@ private def realPair (g : Charge) : SignedUnital :=
     have h₂ : -q = -g ↔ q = g := neg_inj
     simp [chargeBasisVector, h₁, h₂, add_comm]⟩
 
-/-- Different group elements give different native automorphisms. -/
+/-- Different group elements give different automorphisms. -/
 theorem nativeCharacterAction_injective : Function.Injective nativeCharacterAction := by
   intro s t h
   funext j
@@ -243,7 +245,8 @@ theorem nativeCharacterAction_injective : Function.Injective nativeCharacterActi
   apply FiniteGroup.chargePhase_injective
   simpa only [realCharacterAction_apply, ha, mul_one, e, chargeDot_single] using hz
 
-/-- Real signed coordinates on the native full Albert algebra, compatible with its complex action. -/
+/-- Coordinates of the graded model, with the unit adjoined, on the full Albert algebra, compatible
+with its complex action. -/
 def nativeSignedCoordinates : Glennie.Albert ≃ₗ[ℝ] SignedUnital :=
   unitalNativeEquiv.symm
 
@@ -267,7 +270,7 @@ theorem nativeCharacterAction_coordinates (s : Charge) (x : Glennie.Albert) :
   simp only [nativeSignedCoordinates, LinearEquiv.symm_apply_apply]
   rfl
 
-/-- The coordinate action is an actual homomorphism from the additive ternary grade space. -/
+/-- The coordinate action is a homomorphism from the additive group `(ℤ/3)³`. -/
 def nativeGradingHom : Multiplicative Charge →* (Glennie.Albert ≃ₗ[ℝ] Glennie.Albert) where
   toFun s := nativeCharacterAction s.toAdd
   map_one' := LinearEquiv.ext nativeCharacterAction_zero
@@ -276,8 +279,8 @@ def nativeGradingHom : Multiplicative Charge →* (Glennie.Albert ≃ₗ[ℝ] Gl
 theorem nativeGradingHom_injective : Function.Injective nativeGradingHom :=
   fun _ _ h => Multiplicative.toAdd.injective (nativeCharacterAction_injective h)
 
-/-- The native compact algebra has the explicit faithful three-parameter grading action,
-and the complex common eigenspaces have dimension one. -/
+/-- The compact Albert algebra has the explicit faithful grading action of `(ℤ/3)³`,
+and the complex character spaces have dimension one. -/
 theorem nativeTernaryGrading :
     Function.Injective nativeCharacterAction ∧
     (∀ s t x, nativeCharacterAction (s + t) x = nativeCharacterAction s (nativeCharacterAction t x)) ∧

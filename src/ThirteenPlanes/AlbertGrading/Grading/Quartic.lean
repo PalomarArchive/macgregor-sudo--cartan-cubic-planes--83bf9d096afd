@@ -6,11 +6,12 @@ public import ThirteenPlanes.AlbertGrading.Grading.Complexification
 
 set_option backward.privateInPublic true
 
-/-! # The graded quartic identity `(5-quartic)`
+/-! # The quartic identity: (2.7) of the paper with `c = 1/6`, for the Jordan product
 
 For traceless `a, b, c, d` of the compact Albert algebra and of its complexification,
 `⟨a∘b,c∘d⟩ + ⟨a∘c,b∘d⟩ + ⟨a∘d,b∘c⟩ = ½(⟨a,b⟩⟨c,d⟩ + ⟨a,c⟩⟨b,d⟩ + ⟨a,d⟩⟨b,c⟩)`.
-The real case is the polarized square law of the traceless trace cubic
+Here `∘` is the Jordan product, written • in the paper; the trace parts of the products change the
+factor `1/6` of (2.7) to `1/2`. The real case is the polarized eikonal identity of the cubic
 (`HasSquareLaw.polarized` with `nativeEqualCubic_squareLaw`); the complex case follows
 by multilinearity. -/
 
@@ -103,7 +104,7 @@ theorem tr_eq_zero_iff (z : JC) : tr z = 0 ↔ Glennie.trace z.re = 0 ∧ Glenni
     · exact h₁
     · exact h₂
 
-/-- The quartic identity `(5-quartic)` on the traceless part of the complexification. -/
+/-- The quartic identity on the traceless part of the complexification. -/
 theorem quartic_eq_zero (a b c d : JC) (ha : tr a = 0) (hb : tr b = 0) (hc : tr c = 0)
     (hd : tr d = 0) : quartic a b c d = 0 := by
   obtain ⟨ha₁, ha₂⟩ := (tr_eq_zero_iff a).mp ha

@@ -7,7 +7,8 @@ public import ThirteenPlanes.Quaternionic.CapacityCorollaries
 
 @[expose] public section
 
-/-! The quaternionic fixed-plane theorem and compact orthogonal decomposition obstruction. -/
+/-! The quaternionic theorem on zero weight planes, and the obstruction to an orthogonal
+decomposition in the compact quaternionic case. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -16,7 +17,7 @@ open scoped Matrix BigOperators RealInnerProductSpace
 
 noncomputable section
 
-/-- The seven fixed planes theorem on the quaternionic commutator representation. -/
+/-- Theorem 8.7 of the paper, with seven planes, on the quaternionic commutator representation. -/
 theorem quaternion_frameTypeSplitting_fixedPlanes
     (T : Fin 7 → Submodule ℝ quaternionOperatorAlgebra) (hT : OrthogonalSplit (E := quaternionOperatorAlgebra) T)
     (hType : ∀ i, IsFrameType ((T i).map quaternionRestrictOperators.toLinearMap) 3 (1 / 4)) :
@@ -31,7 +32,7 @@ theorem quaternion_frameTypeSplitting_fixedPlanes
     quaternionFullCasimir hType (by rw [quaternionTraceFree_finrank]; decide)
     quaternion_closedPlane_has_frame
 
-/-- The native compact quaternionic operator decomposition is excluded by the seven-plane theorem. -/
+/-- The compact quaternionic operator decomposition is excluded by the seven-plane theorem. -/
 theorem no_quaternionicOperatorOD :
     ¬ ∃ T : Fin 7 → Submodule ℝ quaternionOperatorAlgebra,
       OrthogonalSplit (E := quaternionOperatorAlgebra) T ∧ ∀ i, IsQuaternionicOperatorCartan (T i) := by

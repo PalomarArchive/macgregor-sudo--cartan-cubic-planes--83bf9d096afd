@@ -9,9 +9,9 @@ public import ThirteenPlanes.SphereMoments.Pairings
 # Sphere averages of quadratic and quartic forms
 
 Forms are given by coefficient arrays in a real orthonormal basis `e`.  We compute the averages of
-quadratic and quartic forms, of products of two quadratic forms, and, for a symmetric trace-free
+quadratic and quartic forms, of products of two quadratic forms, and, for a symmetric traceless
 quartic array `T`, the averages of `T(x,x,x,x)`, `T(x,x,x,x) B(x,x)` and `T(x,x,x,x) S(x,x,x,x)`.
-These are the moments used for the mean and variance of the field energy on the unit sphere.
+These are the moments used for the mean and variance of the potential on the unit sphere.
 -/
 
 open scoped RealInnerProductSpace BigOperators
@@ -152,20 +152,20 @@ theorem sphereAverage_quadraticForm_mul (B C : ι → ι → ℝ) :
 
 variable {T S : ι → ι → ι → ι → ℝ}
 
-/-- A symmetric trace-free quartic form has average zero. -/
+/-- A symmetric traceless quartic form has average zero. -/
 theorem sphereAverage_quarticForm_traceFree (hT : IsSymmetric4 T) (hT0 : IsTraceFree4 T) :
     sphereAverage (quarticForm e T) = 0 := by
   rw [show quarticForm e T = fun x => _ from funext (quarticForm_eq_pi e T),
     sphereAverage_sum_prod, sum_wickSum_basis_four_traceFree e hT hT0, zero_div]
 
-/-- A symmetric trace-free quartic form is orthogonal on the sphere to every quadratic form. -/
+/-- A symmetric traceless quartic form is orthogonal on the sphere to every quadratic form. -/
 theorem sphereAverage_quarticForm_mul_quadraticForm (hT : IsSymmetric4 T) (hT0 : IsTraceFree4 T)
     (B : ι → ι → ℝ) :
     sphereAverage (fun x => quarticForm e T x * quadraticForm e B x) = 0 := by
   simp_rw [quarticForm_mul_quadraticForm_eq_pi]
   rw [sphereAverage_sum_prod, sum_wickSum_basis_six e hT hT0, zero_div]
 
-/-- For `T` symmetric and trace-free and `S` symmetric, the average of `T(x⁴) S(x⁴)` over the unit
+/-- For `T` symmetric and traceless and `S` symmetric, the average of `T(x⁴) S(x⁴)` over the unit
 sphere is `24 ⟨T, S⟩ / (n (n + 2) (n + 4) (n + 6))`. -/
 theorem sphereAverage_quarticForm_mul_quarticForm (hT : IsSymmetric4 T) (hT0 : IsTraceFree4 T)
     (hS : IsSymmetric4 S) :

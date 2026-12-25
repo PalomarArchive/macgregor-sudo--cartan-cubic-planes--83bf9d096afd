@@ -8,7 +8,7 @@ public import ThirteenPlanes.Cartan.GradeRealKilling
 
 @[expose] public section
 
-/-! The complex grades on the complexified native compact Albert derivation algebra. -/
+/-! The complex grades on the complexified compact Albert derivation algebra. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -18,7 +18,7 @@ noncomputable section
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The faithful complexified native action on the literal complex Albert matrices. -/
+/-- The faithful action of the complexified derivations on the complexified Albert algebra. -/
 def albertGradingRep : LieComplex NativeAlbertDerivations →ₗ[ℂ] Module.End ℂ JC :=
   complexAlbertDerivations.toSubmodule.subtype.comp albertDerivationComplexEquiv.toLinearEquiv.toLinearMap
 
@@ -53,7 +53,7 @@ theorem albertGradingDerivations_finrank :
   rw [← albertGradingRep_range hρ, LinearMap.finrank_range_of_inj albertGradingRep_injective]
   exact albertDerivationComplexEquiv.toLinearEquiv.finrank_eq.trans complexAlbertDerivations_finrank
 
-/-- A complex degree space in the scalar extension of the actual real derivation Lie algebra. -/
+/-- A complex degree space in the scalar extension of the real derivation Lie algebra. -/
 def albertComplexGrade (γ : Charge) : Submodule ℂ (LieComplex NativeAlbertDerivations) :=
   ((albertGradingBasis hρ).derivationGrade γ).comap albertGradingRep
 

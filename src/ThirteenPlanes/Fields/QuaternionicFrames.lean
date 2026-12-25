@@ -7,7 +7,7 @@ public import ThirteenPlanes.Quaternionic.NativeTraceModel
 
 set_option backward.privateInPublic true
 
-/-! The unit-idempotent formula on the quaternionic Hermitian carrier. -/
+/-! The unit-idempotent formula for quaternionic Hermitian matrices. -/
 
 open scoped BigOperators RealInnerProductSpace
 
@@ -39,7 +39,7 @@ private theorem quaternion_inclusion_product (x y : TracelessHilbert) :
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- Lemma 2b-frames, for the actual quaternionic Hermitian matrices. -/
+/-- Lemma 3.8 of the paper, for quaternionic Hermitian matrices. -/
 theorem quaternionicFrame_of_three_unit_idempotents (h : SymmetricCubic V)
     (I : V →ₗᵢ[ℝ] TracelessHilbert)
     (product : ∀ x y, I (h.L x y) = Real.sqrt 6 • quaternionTraceCubic.L (I x) (I y))
@@ -76,7 +76,7 @@ theorem quaternionicFrame_of_three_unit_idempotents (h : SymmetricCubic V)
     change fullMat ((1 / 3 : ℝ) • (fullUnit + Real.sqrt 6 • traceInclusion (I (a i)))) = _
     rw [map_smul, map_add, fullMat_fullUnit, map_smul, fullMat_traceInclusion]
 
-/-- Orthogonal source vectors give quaternionic frame points with trace overlap one third. -/
+/-- Orthogonal vectors give quaternionic frame idempotents with trace overlap one third. -/
 theorem quaternionicFrame_formula_unbiased (I : V →ₗᵢ[ℝ] TracelessHilbert) {x y : V}
     (orth : ⟪x,y⟫ = 0) :
     traceForm ((1 / 3 : ℝ) • ((1 : QMat) + Real.sqrt 6 • traceMat (I x)))

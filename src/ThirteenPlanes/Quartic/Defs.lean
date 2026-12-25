@@ -18,7 +18,7 @@ tensor an array `ι → ι → ι → ι → ℝ` and a matrix an array `ι → 
 Kronecker delta, the coefficient inner products, full symmetry of a quartic array, the symmetrized
 `δδ` tensor `Π`, the symmetrization `δ ⊙ B` of `δ_ij B_kl` (sum of its six placements), the
 contraction of the last two indices, the traceless part of a matrix and the quartic and quadratic
-forms. -/
+forms. The double contraction, written `K` in the companion, is `M` here. -/
 
 open BigOperators
 
@@ -89,7 +89,7 @@ def form2 (B : ι → ι → ℝ) (φ : ι → ℝ) : ℝ := ∑ i, ∑ j, B i j
 def sq4 (c : ι → ι → ι → ℝ) (i j k l : ι) : ℝ :=
   ∑ m, (c i j m * c k l m + c i k m * c j l m + c i l m * c j k m)
 
-/-- The strength `x = Σ c_ijk²`. -/
+/-- The squared norm `x = Σ c_ijk²`. -/
 def strength (c : ι → ι → ι → ℝ) : ℝ := cinner c c
 
 /-- The trace vector `v_i = c_iaa`. -/

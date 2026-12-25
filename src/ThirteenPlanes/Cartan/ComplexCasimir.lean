@@ -7,7 +7,7 @@ public import ThirteenPlanes.PilotContractions
 
 set_option backward.privateInPublic true
 
-/-! The full Casimir of the actual special-unitary commutator representation. -/
+/-! The full Casimir of the special-unitary commutator representation. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -16,7 +16,7 @@ open RoundCubics
 
 noncomputable section
 
-/-- Conjugation preserves the actual traceless skew-Hermitian matrix space. -/
+/-- Conjugation preserves the traceless skew-Hermitian matrix space. -/
 def complexConjugatedSkew (U : ComplexUnitary3) (A : complexSkewTracelessMatrices) :
     complexSkewTracelessMatrices :=
   ⟨complexMatrixAd U A.val, by
@@ -27,11 +27,11 @@ def complexConjugatedSkew (U : ComplexUnitary3) (A : complexSkewTracelessMatrice
     · rw [complexMatrixAd_preserves_trace]
       exact A.property.2⟩
 
-/-- The commutator representation on the actual trace kernel. -/
+/-- The commutator representation on the traceless subspace. -/
 def complexRestrictedOperatorAlgebra : Submodule ℝ (SkewOperator complexJordan.traceFree) :=
   LinearMap.range (complexJordan.restrictOperators complexOperatorAlgebra complexOperatorAlgebra_le).toLinearMap
 
-/-- The native traceless restriction of commutation by one skew-Hermitian matrix. -/
+/-- The traceless restriction of commutation by one skew-Hermitian matrix. -/
 def complexRestrictedCommutator (A : complexSkewTracelessMatrices) : SkewOperator complexJordan.traceFree :=
   complexJordan.restrictOperators complexOperatorAlgebra complexOperatorAlgebra_le
     ⟨complexCommutatorLinear A, ⟨A, rfl⟩⟩
@@ -49,7 +49,7 @@ private theorem complexRestrictedOperatorAlgebra_mem (D : SkewOperator complexJo
   · rintro ⟨A, rfl⟩
     exact ⟨⟨complexCommutatorLinear A, ⟨A, rfl⟩⟩, rfl⟩
 
-/-- Actual matrix conjugation intertwines the represented commutators. -/
+/-- Matrix conjugation intertwines the represented commutators. -/
 theorem complex_conjugate_restrictedCommutator (U : ComplexUnitary3) (A : complexSkewTracelessMatrices) :
     conjugateSkew ((complexUnitaryAction U).traceAction complexJordan) (complexRestrictedCommutator A) =
       complexRestrictedCommutator (complexConjugatedSkew U A) := by
@@ -71,7 +71,7 @@ theorem complex_conjugate_restrictedCommutator (U : ComplexUnitary3) (A : comple
   rw [h]
   rfl
 
-/-- All unitary conjugations normalize the actual traceless commutator operators. -/
+/-- All unitary conjugations normalize the traceless commutator operators. -/
 theorem complexRestrictedOperatorAlgebra_normalizes (U : ComplexUnitary3) :
     complexRestrictedOperatorAlgebra.map
       (conjugateSkew ((complexUnitaryAction U).traceAction complexJordan)).toLinearMap =
@@ -95,7 +95,8 @@ theorem complexRestrictedOperatorAlgebra_normalizes (U : ComplexUnitary3) :
     rw [star_star] at h
     exact h
 
-/-- The full complex Casimir is the dimension ratio in the literal trace metric of §7. -/
+/-- The full complex Casimir is the dimension ratio in the operator trace metric of Section 8 of the
+paper. -/
 theorem complex_full_casimir : operatorCasimir complexRestrictedOperatorAlgebra =
     (Module.finrank ℝ complexRestrictedOperatorAlgebra /
       (Module.finrank ℝ complexJordan.traceFree : ℝ)) • LinearMap.id := by
@@ -156,7 +157,7 @@ private theorem complex_skewTraceless_zero_of_commutes (A : complexSkewTraceless
     exact (hdiag i 0).trans hn
   · exact hoff i j hij
 
-/-- Commutation on the full Hermitian carrier is faithful for traceless skew-Hermitian matrices. -/
+/-- Commutation on all Hermitian matrices is faithful for traceless skew-Hermitian matrices. -/
 theorem complexCommutatorLinear_injective : Function.Injective complexCommutatorLinear := by
   apply LinearMap.ker_eq_bot.mp
   rw [Submodule.eq_bot_iff]
@@ -169,7 +170,8 @@ theorem complexCommutatorLinear_injective : Function.Injective complexCommutator
   rw [complexCommutator_matrix, fullMatrix_ofFullMatrix, map_zero] at h
   exact sub_eq_zero.mp h
 
-/-- Multiplication by `i` identifies the actual complex traceless Hermitian and skew-Hermitian carriers. -/
+/-- Multiplication by `i` identifies the spaces of traceless Hermitian and traceless skew-Hermitian
+complex matrices. -/
 def complexTraceToSkewEquiv : TracelessHermitian3 ≃ₗ[ℝ] complexSkewTracelessMatrices where
   toFun x := ⟨Complex.I • TracelessHermitian3.toMatrix x, by
     change (Complex.I • TracelessHermitian3.toMatrix x)ᴴ = -(Complex.I • TracelessHermitian3.toMatrix x) ∧
@@ -219,7 +221,7 @@ theorem complex_full_casimir_eq_id : operatorCasimir complexRestrictedOperatorAl
   rw [complex_full_casimir, hv, hk]
   norm_num
 
-/-- Proposition 7-frames(a) on the actual complex commutator representation. -/
+/-- Proposition 8.5(a) of the paper on the complex commutator representation. -/
 theorem complex_fixedSubalgebra_and_framePlane (T : Submodule ℝ (SkewOperator FullHermitian))
     (hT : T ≤ complexOperatorAlgebra) :
     fixedSpace T = (ℝ ∙ complexJordan.unit) ⊔
@@ -232,7 +234,7 @@ theorem complex_fixedSubalgebra_and_framePlane (T : Submodule ℝ (SkewOperator 
   complexJordan.fixedSubalgebra_and_framePlane complex_closedPlane_has_frame T
     (hT.trans complexOperatorAlgebra_le)
 
-/-- The Cartan-plane theorem on the complex model for a full frame-type splitting. -/
+/-- Theorem 8.7 of the paper on the complex model for a full frame-type splitting. -/
 theorem complex_operatorOD_fixedPlanes (T : Fin 4 → Submodule ℝ complexOperatorAlgebra)
     (hT : OrthogonalSplit (E := complexOperatorAlgebra) T)
     (htypes : ∀ i, IsFrameType ((T i).map

@@ -5,7 +5,7 @@ public import ThirteenPlanes.AlbertGrading.Cubic.TitsCubic
 
 @[expose] public section
 
-/-! # graded cubic expansion, every clause: `Targets.ThirteenPlaneCubicFull` -/
+/-! # Proposition 3.5 of the companion, every clause: `Statements.ThirteenPlaneCubicFull` -/
 
 open AlbertLean.Generic.C1Coordinates
 
@@ -15,7 +15,8 @@ open Grading Tits Cubic
 
 noncomputable section
 
-/-- `(thirteen-field polynomial)` in `J_T` with the explicit exponents `φ_{ghk} = [v,w](l−k')`. -/
+/-- Equation (6.4) of the paper in `J_T`, with the explicit exponents `φ_{ghk} = [v,w](n'−n)` for
+`g = (v,n)`, `h = (w,n')`. -/
 theorem titsThirteenPlaneCubic (sgn : SignedPlaneIndex → Bool) (ζ : SignedPlaneIndex → ℂ)
     (X : CompactTits)
     (hX : CompactTits.coordinates X = ((Real.sqrt 6)⁻¹ : ℂ) •
@@ -49,7 +50,8 @@ theorem titsThirteenPlaneCubic (sgn : SignedPlaneIndex → Bool) (ζ : SignedPla
   rw [← mul_assoc, key]
   ring
 
-/-- Non-vacuity of clause (3): every choice of coordinates `ζ_p` is realized by a field `X ∈ J_T`. -/
+/-- Nonvacuity of clause (3): every choice of coordinates `ζ_p` is realized by a vector
+`X ∈ J_T`. -/
 theorem tits_field_exists (sgn : SignedPlaneIndex → Bool) (ζ : SignedPlaneIndex → ℂ) :
     ∃ X : CompactTits, CompactTits.coordinates X = ((Real.sqrt 6)⁻¹ : ℂ) •
       ∑ p, (ζ p • titsBasis (signedGrade p (sgn p)).val +
@@ -67,7 +69,7 @@ theorem tits_field_exists (sgn : SignedPlaneIndex → Bool) (ζ : SignedPlaneInd
     rw [map_add, compactInvolution_complex_smul, compactInvolution_complex_smul,
       titsBasis_involution, titsBasis_involution, neg_neg, star_star, add_comm]
 
-/-- Graded cubic expansion, every clause. -/
+/-- Proposition 3.5 of the companion, every clause. -/
 theorem thirteenPlaneCubicFull : Statements.ThirteenPlaneCubicFull := by
   refine ⟨thirteenPlaneCubic, ?_, ?_, ?_, titsThirteenPlaneCubic⟩
   · intro fZ fX fφ hZ hX hφ

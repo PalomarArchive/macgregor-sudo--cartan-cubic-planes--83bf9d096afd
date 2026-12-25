@@ -6,7 +6,7 @@ public import ThirteenPlanes.Cartan.ExponentialNormalizer
 
 set_option backward.privateInPublic true
 
-/-! The actual exponential acts by conjugation on real Jordan derivations. -/
+/-! The exponential acts by conjugation on real Jordan derivations. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -22,7 +22,8 @@ variable {J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℝ J] [FiniteDim
 local instance : CompleteSpace J := FiniteDimensional.completeSpace ℝ J
 local instance : NormedAlgebra ℚ (J →L[ℝ] J) := NormedAlgebra.restrictScalars ℚ ℝ _
 
-/-- The inverse of the native exponential automorphism is the operator exponential of minus the derivation. -/
+/-- The inverse of the exponential automorphism is the operator exponential of minus the
+derivation. -/
 theorem expAutomorphism_symm_apply (D : M.skewDerivations) (x : J) :
     (M.expAutomorphism D).action.symm x =
       exp (-LinearMap.toContinuousLinearMap D.val.val) x := by
@@ -45,7 +46,7 @@ private theorem cont_conjugate_expAutomorphism (D : M.skewDerivations) (X : Modu
   rw [M.expAutomorphism_apply, M.expAutomorphism_symm_apply]
   rfl
 
-/-- The actual exponential Jordan automorphism normalizes any real operator subspace
+/-- The exponential Jordan automorphism normalizes any real operator subspace
 preserved by commutation with its derivation. -/
 theorem expAutomorphism_normalizes (D : M.skewDerivations)
     (S : Submodule ℝ (Module.End ℝ J))
@@ -121,7 +122,8 @@ theorem expAutomorphism_normalizes_derivationSubspace (D : M.skewDerivations)
   rw [← Submodule.map_comp, ← h, ← Submodule.map_comp]
   congr 1
 
-/-- Real derivation conjugation agrees with orthogonal conjugation on the trace kernel. -/
+/-- Real derivation conjugation agrees with orthogonal conjugation on the traceless
+subspace. -/
 theorem Automorphism.restrictDerivation_map_conjugate (g : M.Automorphism)
     (S : Submodule ℝ M.skewDerivations) :
     (S.map M.restrictDerivation).map (conjugateSkew (g.traceAction M)).toLinearMap =

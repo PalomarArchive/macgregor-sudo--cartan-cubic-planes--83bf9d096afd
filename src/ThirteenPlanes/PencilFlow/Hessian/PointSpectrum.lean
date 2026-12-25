@@ -4,7 +4,7 @@ public import ThirteenPlanes.PencilFlow.Hessian.Stabilizer
 
 @[expose] public section
 
-/-! Proposition 9-hessian, parts (a) and (b): the Hessian at a normalized harmonic round cubic. -/
+/-! Proposition A.5(a), (b) of the companion: the Hessian at a normalized harmonic eikonal cubic. -/
 
 open Filter Set
 open scoped BigOperators RealInnerProductSpace Topology
@@ -17,7 +17,7 @@ open SymmetricCubic Statements
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- A floor cubic is a zero of the rescaled field (it minimizes the A-function). -/
+/-- A cubic attaining the minimum of the A-function is a zero of the rescaled vector field. -/
 theorem rescaledField_floor (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
     (hfl : aFunction C = floorValue (Module.finrank ℝ V)) : rescaledField C = 0 := by
   have hmin : IsLocalMin aFunction C :=
@@ -35,7 +35,7 @@ namespace ThirteenPlanes.PencilFlow.Proofs
 
 open Statements HessianBridge
 
-/-- Proposition 9-hessian (a). -/
+/-- Proposition A.5(a) of the companion. -/
 theorem roundPointHessianSpectrum (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [Nontrivial V] : Statements.HessianA V := by
   intro h c hT hR
@@ -45,7 +45,7 @@ theorem roundPointHessianSpectrum (V : Type*) [NormedAddCommGroup V] [InnerProdu
     one_lt_traceEigenvalue _, hessianOperator_eigenspace_trace hn hfl, finrank_traceSpace,
     hessianOperator_eigenspace_one hn hfl, rotationAdjoint_projection hn hfl⟩
 
-/-- Proposition 9-hessian (b). -/
+/-- Proposition A.5(b) of the companion. -/
 theorem roundPointHessianMultiplicities (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [Nontrivial V] : Statements.HessianB V := by
   intro h c hT hR

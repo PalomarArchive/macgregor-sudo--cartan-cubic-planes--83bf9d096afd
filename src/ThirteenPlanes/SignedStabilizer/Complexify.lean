@@ -6,8 +6,8 @@ public import ThirteenPlanes.SignedPair
 
 set_option backward.privateInPublic true
 
-/-! Complex matrices of real endomorphisms of the signed carrier, and the fact that the charge
-coordinates of real fields span all complex coordinate vectors. -/
+/-! Complex matrices of real endomorphisms of the graded model, and the fact that the coordinates of
+its vectors span all complex coordinate vectors. -/
 
 open scoped BigOperators
 
@@ -61,7 +61,8 @@ private theorem testCoord_mem (x : NonzeroCharge) (θ : ℂ) : testCoord x θ �
       have h2' : oppositeCharge j ≠ oppositeCharge x := fun h => h1 (oppositeCharge_injective h)
       simp [testCoord, h1, h2, h1', h2']
 
-/-- The real field supported on the grades `x` and `-x`, with coordinate `θ` at `x`. -/
+/-- The vector of the graded model supported on the grades `x` and `-x`, with coordinate `θ` at
+`x`. -/
 def testVec (x : NonzeroCharge) (θ : ℂ) : SignedField := ⟨testCoord x θ, testCoord_mem x θ⟩
 
 theorem coord_testVec (x : NonzeroCharge) (θ : ℂ) (j : NonzeroCharge) :
@@ -117,7 +118,7 @@ theorem two_smul_eq_sum_testVec (u : SignedField) :
   change (2 : ℝ) • signedCoordinates u j = _
   rw [two_smul]
 
-/-- The complex matrix of a real endomorphism in the charge coordinates. -/
+/-- The complex matrix of a real endomorphism in the graded coordinates. -/
 def mat (A : SignedField →ₗ[ℝ] SignedField) : Matrix NonzeroCharge NonzeroCharge ℂ :=
   fun y x => (signedCoordinates (A (testVec x 1)) y -
     Complex.I * signedCoordinates (A (testVec x Complex.I)) y) / 2
@@ -203,7 +204,7 @@ theorem single_eq_testVec (x : NonzeroCharge) :
     · simp [h2, hx, Complex.conj_I]
     · simp [h1, h2]
 
-/-- A complex-linear map vanishing on the coordinates of all real fields is zero. -/
+/-- A complex-linear map vanishing on the coordinates of all vectors of the graded model is zero. -/
 theorem linear_ext_of_real {N : Type*} [AddCommGroup N] [Module ℂ N]
     (φ : (NonzeroCharge → ℂ) →ₗ[ℂ] N) (h : ∀ a : SignedField, φ (signedCoordinates a) = 0) :
     φ = 0 := by
@@ -212,7 +213,7 @@ theorem linear_ext_of_real {N : Type*} [AddCommGroup N] [Module ℂ N]
   rw [Pi.basisFun_apply, single_eq_testVec, map_smul, map_sub, map_smul, h, h]
   simp
 
-/-- A complex-trilinear form vanishing on real fields is zero. -/
+/-- A complex-trilinear form vanishing on the vectors of the graded model is zero. -/
 theorem trilinear_ext_of_real
     (T : (NonzeroCharge → ℂ) →ₗ[ℂ] (NonzeroCharge → ℂ) →ₗ[ℂ] (NonzeroCharge → ℂ) →ₗ[ℂ] ℂ)
     (h : ∀ a b c : SignedField,
@@ -230,7 +231,7 @@ theorem trilinear_ext_of_real
   have := linear_ext_of_real (T Z W) (fun c => h2 Z W c)
   simpa using LinearMap.congr_fun this U
 
-/-- A complex-bilinear form vanishing on real fields is zero. -/
+/-- A complex-bilinear form vanishing on the vectors of the graded model is zero. -/
 theorem bilinear_ext_of_real
     (T : (NonzeroCharge → ℂ) →ₗ[ℂ] (NonzeroCharge → ℂ) →ₗ[ℂ] ℂ)
     (h : ∀ a b : SignedField, T (signedCoordinates a) (signedCoordinates b) = 0) : T = 0 := by

@@ -8,7 +8,8 @@ public import ThirteenPlanes.Cartan.LieCompactConjugation
 
 set_option backward.privateInPublic true
 
-/-! Compact-form compatible Killing-orthogonal Cartan families in complex sp(6). -/
+/-! Killing-orthogonal families of Cartan subalgebras in complex sp(6), compatible with a compact
+form. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -16,8 +17,8 @@ open LieAlgebra
 
 noncomputable section
 
-/-- A complex symplectic Cartan decomposition that is permuted by an arbitrary compact
-conjugation descends, after a complex Lie automorphism, to compact sp(3). -/
+/-- An orthogonal decomposition of complex sp(6) into Cartan subalgebras that is permuted by an
+arbitrary compact conjugation descends, after a complex Lie automorphism, to compact sp(3). -/
 theorem sp6C_cartanOD_descends_to_compactSp3 {ι : Type*} [DecidableEq ι]
     (H : ι → LieSubalgebra ℂ complexSp6) (hH : IsKillingCartanOD H)
     (σ : LieConjugation complexSp6) (hσ : σ.IsCompact) (π : Equiv.Perm ι)
@@ -59,7 +60,7 @@ private theorem compact_conjugation_is_compact : complexSp6CompactConjugation.Is
     compactSp3ComplexEquiv_conjugation, LieEquiv.apply_symm_apply] at h
   exact h
 
-/-- The two existence statements in the compact symplectic corollary are equivalent. -/
+/-- The two existence statements in Corollary 8.9 of the paper are equivalent. -/
 theorem compactSp3_cartanOD_iff_complex_compatible {ι : Type*} [DecidableEq ι] :
     (∃ T : ι → LieSubalgebra ℝ compactSp3, IsKillingCartanOD T) ↔
       ∃ (H : ι → LieSubalgebra ℂ complexSp6) (σ : LieConjugation complexSp6) (π : Equiv.Perm ι),

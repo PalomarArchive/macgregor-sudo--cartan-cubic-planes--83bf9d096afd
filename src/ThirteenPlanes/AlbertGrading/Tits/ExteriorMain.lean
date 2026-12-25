@@ -6,7 +6,7 @@ public import ThirteenPlanes.AlbertGrading.Tits.Exterior
 
 set_option backward.privateInPublic true
 
-/-! Construction of the exterior frame in the compact first Tits model. -/
+/-! Construction of the frame orthogonal to the octet in the compact real form of Tits's first construction. -/
 
 open scoped Matrix RealInnerProductSpace BigOperators
 open AlbertLean.Generic.C1Coordinates
@@ -96,7 +96,7 @@ private theorem exterior_of_order (p : ZMod 3 → CompactTits) (hp : IsTitsFrame
       _ = f (∑ a, p a) := by rw [map_sum]; exact Equiv.sum_comp π (fun a => f (p a))
       _ = CompactTits.one := by rw [hp.2.2, hone]
 
-/-- Exterior frame normal form. -/
+/-- Lemma 5.2 of the companion. -/
 theorem exteriorFrame : Statements.ExteriorFrame := by
   intro p hp horth
   let V : ZMod 3 → Mat3 ℂ := fun a => (3 : ℂ) • (CompactTits.coordinates (p a)).2.1

@@ -222,7 +222,7 @@ private theorem stage4 (hT : IsSymmetric4 T) (hT0 : IsTraceFree4 T) (hS : IsSymm
 private theorem reverse4 (hT : IsSymmetric4 T) (a b c d : ι) : T d c b a = T a b c d := by
   rw [hT.swap₁₂, hT.swap₂₃, hT.swap₃₄, hT.swap₁₂, hT.swap₂₃, hT.swap₁₂]
 
-/-- Pairing sum of eight basis vectors weighted by `T ⊗ S`, with `T` symmetric and trace-free and `S`
+/-- Pairing sum of eight basis vectors weighted by `T ⊗ S`, with `T` symmetric and traceless and `S`
 symmetric: only the `4!` pairings joining the two factors survive. -/
 theorem sum_wickSum_basis_eight (hT : IsSymmetric4 T) (hT0 : IsTraceFree4 T)
     (hS : IsSymmetric4 S) :
@@ -235,7 +235,7 @@ theorem sum_wickSum_basis_eight (hT : IsSymmetric4 T) (hT0 : IsTraceFree4 T)
   simp_rw [← reverse4 hT, ← reverse4 hS]
   ring
 
-/-- Pairing sum of six basis vectors weighted by `T ⊗ B`, with `T` symmetric and trace-free: zero. -/
+/-- Pairing sum of six basis vectors weighted by `T ⊗ B`, with `T` symmetric and traceless: zero. -/
 theorem sum_wickSum_basis_six (hT : IsSymmetric4 T) (hT0 : IsTraceFree4 T) (B : ι → ι → ℝ) :
     ∑ i : Fin 6 → ι, T (i 0) (i 1) (i 2) (i 3) * B (i 4) (i 5) *
         wickSum 6 (fun k => e (i k)) = 0 := by
@@ -278,7 +278,7 @@ theorem sum_wickSum_basis_six (hT : IsSymmetric4 T) (hT0 : IsTraceFree4 T) (B : 
   simp only [z0, z1, z2, zero_mul, Finset.sum_const_zero, zero_add]
   rw [last B, last (fun a b => B b a), add_zero]
 
-/-- Pairing sum of four basis vectors weighted by a symmetric trace-free `T`: zero. -/
+/-- Pairing sum of four basis vectors weighted by a symmetric traceless `T`: zero. -/
 theorem sum_wickSum_basis_four_traceFree (hT : IsSymmetric4 T) (hT0 : IsTraceFree4 T) :
     ∑ i : Fin 4 → ι, T (i 0) (i 1) (i 2) (i 3) * wickSum 4 (fun k => e (i k)) = 0 := by
   rw [sum_mul_wickSum_basis_four]

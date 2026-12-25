@@ -7,18 +7,20 @@ public import Mathlib.Analysis.Calculus.Deriv.Add
 
 set_option backward.privateInPublic true
 
-/-! Fixed strengths and linearized scaling data for the two scalar models. -/
+/-! Fixed points, ratio exponents and field dimensions for the four-plane and thirteen-plane
+pencils. -/
 
 namespace ThirteenPlanes
 
 noncomputable section
 
-/-- The two chart velocities in physical time. -/
+/-- The one-loop vector field in the chart `(a, t)` with `b = a * t`, for the flow parameter
+`ℓ = log (μ₀ / μ)`. -/
 def chartField (lam ε : ℝ) (u : ℝ × ℝ) : ℝ × ℝ :=
   ((flowScale * ε * u.1 - strengthPolynomial lam u.2 * u.1 ^ 3) / (2 * flowScale),
    u.1 ^ 2 * ratioPolynomial lam u.2 / flowScale)
 
-/-- The ordinary derivative of the shape polynomial. -/
+/-- The ordinary derivative of the polynomial `ratioPolynomial`. -/
 def ratioSlope (lam t : ℝ) : ℝ :=
   2 * t * (1 - t) * (1 + lam * t) - t ^ 2 * (1 + lam * t) + t ^ 2 * (1 - t) * lam
 
@@ -57,11 +59,12 @@ theorem hasDerivAt_chartRatio_ratio (lam ε a t : ℝ) :
       (a ^ 2 * ratioSlope lam t / flowScale) t := by
   exact ((hasDerivAt_ratioPolynomial lam t).const_mul (a ^ 2)).div_const flowScale
 
-/-- The one-loop scalar field dimension, with the pair fixed at its chart coordinates. -/
+/-- The one-loop scaling dimension of the fields at the chart point `(a, t)`. -/
 def scalarDimension (lam ε a t : ℝ) : ℝ :=
   1 - ε / 2 + familyM lam (1, t) * (a ^ 2 / flowScale) / 2
 
-/-- In physical time the exponent is the negative of the linearized diagonal entry. -/
+/-- The exponent of the ratio in `ℓ`: minus the derivative of its velocity with respect to the
+ratio. -/
 def ratioExponent (lam a t : ℝ) : ℝ := -(a ^ 2 / flowScale * ratioSlope lam t)
 
 theorem chartLinearization_at_fixed {lam ε a t : ℝ} (ha : a ≠ 0)
@@ -91,7 +94,7 @@ private theorem familyField_fixed_of_lam_pos {lam ε a b : ℝ} (hlam : 0 < lam)
   have hb := (pow_eq_zero_iff (by decide : 3 ≠ 0)).mp (hm.resolve_left hlam.ne')
   exact hu (Prod.ext rfl hb)
 
-/-- Stationarity at nonzero coupling, including exclusion of the pure-mixing axis. -/
+/-- The fixed points at nonzero coupling; none has zero diagonal part. -/
 theorem familyField_fixed_iff_of_ne_zero {lam ε a b : ℝ} (hlam : 0 < lam)
     (hu : (a, b) ≠ 0) :
     familyField lam ε (a, b) = 0 ↔ a ≠ 0 ∧
@@ -104,7 +107,8 @@ theorem familyField_fixed_iff_of_ne_zero {lam ε a b : ℝ} (hlam : 0 < lam)
   exact ⟨fun h ↦ ⟨familyField_fixed_of_lam_pos hlam h hu,
     (key (familyField_fixed_of_lam_pos hlam h hu)).mp h⟩, fun ⟨ha, h⟩ ↦ (key ha).mpr h⟩
 
-/-- The strengths in the four-plane fixed-point table, in the chart `b = a * t`. -/
+/-- The fixed points of the four-plane pencil, with the size of the coupling `a`, in the chart
+`b = a * t`. -/
 theorem eight_fixed_iff {ε a t : ℝ} (ha : a ≠ 0) :
     familyField (1 / 2) ε (a, a * t) = 0 ↔
       (t = 1 ∧ a ^ 2 / flowScale = 2 * ε / 3) ∨
@@ -126,7 +130,8 @@ theorem eight_fixed_iff {ε a t : ℝ} (ha : a ≠ 0) :
     · exact ⟨Or.inr (Or.inr rfl), by norm_num [strengthPolynomial_eq, h]⟩
     · exact ⟨Or.inl rfl, by norm_num [strengthPolynomial_eq, h]⟩
 
-/-- The strengths in the thirteen-plane fixed-point table, in the chart `b = a * t`. -/
+/-- The fixed points of the thirteen-plane pencil, with the size of the coupling `a`, in the chart
+`b = a * t`. -/
 theorem twentySix_fixed_iff {ε a t : ℝ} (ha : a ≠ 0) :
     familyField 2 ε (a, a * t) = 0 ↔
       (t = 1 ∧ a ^ 2 / flowScale = ε / 3) ∨
@@ -147,7 +152,7 @@ theorem twentySix_fixed_iff {ε a t : ℝ} (ha : a ≠ 0) :
     · exact ⟨Or.inr (Or.inr rfl), by norm_num [strengthPolynomial_eq, h]⟩
     · exact ⟨Or.inl rfl, by norm_num [strengthPolynomial_eq, h]⟩
 
-/-- The ratio exponents and field dimensions in the four-plane table. -/
+/-- The ratio exponents and field dimensions at the fixed points of the four-plane pencil. -/
 theorem eight_stationary_scaling {ε a t : ℝ} (ha : a ≠ 0)
     (hfixed : familyField (1 / 2) ε (a, a * t) = 0) :
     (t = 1 ∧ ratioExponent (1 / 2) a t = ε ∧ scalarDimension (1 / 2) ε a t = 1 - 2 * ε / 9) ∨
@@ -162,7 +167,7 @@ theorem eight_stationary_scaling {ε a t : ℝ} (ha : a ≠ 0)
   · exact Or.inr (Or.inr ⟨rfl, by norm_num [ratioExponent, ratioSlope],
       by norm_num [scalarDimension, familyM, h]; ring⟩)
 
-/-- The ratio exponents and field dimensions in the thirteen-plane table. -/
+/-- The ratio exponents and field dimensions at the fixed points of the thirteen-plane pencil. -/
 theorem twentySix_stationary_scaling {ε a t : ℝ} (ha : a ≠ 0)
     (hfixed : familyField 2 ε (a, a * t) = 0) :
     (t = 1 ∧ ratioExponent 2 a t = ε ∧ scalarDimension 2 ε a t = 1 - ε / 9) ∨
@@ -177,7 +182,7 @@ theorem twentySix_stationary_scaling {ε a t : ℝ} (ha : a ≠ 0)
   · exact Or.inr (Or.inr ⟨rfl, by norm_num [ratioExponent, ratioSlope],
       by norm_num [scalarDimension, familyM, h]; ring⟩)
 
-/-- For positive `ε`, any positive strength from either table is attained at both signs. -/
+/-- Any positive value of `a ^ 2 / flowScale` is attained by couplings `a` of both signs. -/
 theorem exists_signed_strength {c : ℝ} (hc : 0 < c) :
     ∃ a : ℝ, 0 < a ∧ a ^ 2 / flowScale = c ∧ (-a) ^ 2 / flowScale = c := by
   have hp := mul_pos hc flowScale_pos
@@ -186,7 +191,8 @@ theorem exists_signed_strength {c : ℝ} (hc : 0 < c) :
   · rw [neg_sq]
     exact (div_eq_iff flowScale_ne_zero).2 (Real.sq_sqrt hp.le)
 
-/-- Every positive stationary chart strength gives the two fixed couplings of opposite signs. -/
+/-- For positive `ε`, a fixed ratio at which `strengthPolynomial` is positive gives two fixed
+points, with couplings of opposite signs. -/
 theorem exists_signed_fixed_of_ratioPolynomial_eq_zero {lam ε t : ℝ} (hε : 0 < ε)
     (ht : ratioPolynomial lam t = 0) (hc : 0 < strengthPolynomial lam t) :
     ∃ a : ℝ, 0 < a ∧ familyField lam ε (a, a * t) = 0 ∧
@@ -197,7 +203,7 @@ theorem exists_signed_fixed_of_ratioPolynomial_eq_zero {lam ε t : ℝ} (hε : 0
   · rw [hp, div_mul_cancel₀ _ hc.ne']
   · rw [hn, div_mul_cancel₀ _ hc.ne']
 
-/-- All three four-plane ratios are attained at positive and negative strength. -/
+/-- All three fixed ratios of the four-plane pencil occur for positive and for negative `a`. -/
 theorem eight_fixed_exists_at_ratio {ε t : ℝ} (hε : 0 < ε)
     (ht : t = 1 ∨ t = -2 ∨ t = 0) :
     ∃ a : ℝ, 0 < a ∧ familyField (1 / 2) ε (a, a * t) = 0 ∧
@@ -206,7 +212,7 @@ theorem eight_fixed_exists_at_ratio {ε t : ℝ} (hε : 0 < ε)
   · rcases ht with rfl | rfl | rfl <;> norm_num [ratioPolynomial]
   · rcases ht with rfl | rfl | rfl <;> norm_num [strengthPolynomial_eq]
 
-/-- All three thirteen-plane ratios are attained at positive and negative strength. -/
+/-- All three fixed ratios of the thirteen-plane pencil occur for positive and for negative `a`. -/
 theorem twentySix_fixed_exists_at_ratio {ε t : ℝ} (hε : 0 < ε)
     (ht : t = 1 ∨ t = -1 / 2 ∨ t = 0) :
     ∃ a : ℝ, 0 < a ∧ familyField 2 ε (a, a * t) = 0 ∧
@@ -215,7 +221,8 @@ theorem twentySix_fixed_exists_at_ratio {ε t : ℝ} (hε : 0 < ε)
   · rcases ht with rfl | rfl | rfl <;> norm_num [ratioPolynomial]
   · rcases ht with rfl | rfl | rfl <;> norm_num [strengthPolynomial_eq]
 
-/-- The four-plane reciprocal-strength forcing is bounded on both basin intervals. -/
+/-- For the four-plane pencil the polynomial in the equation for `1/a²` is bounded for `t` between
+`-2` and `1`. -/
 theorem eight_strengthPolynomial_bounds {t : ℝ} (ht : t ∈ Set.Icc (-2) 1) :
     1 ≤ strengthPolynomial (1 / 2) t ∧ strengthPolynomial (1 / 2) t ≤ 15 := by
   rw [strengthPolynomial_eq]
@@ -226,7 +233,8 @@ theorem eight_strengthPolynomial_bounds {t : ℝ} (ht : t ∈ Set.Icc (-2) 1) :
   · have h := mul_nonneg (show 0 ≤ t + 2 by linarith [ht.1]) ht₂
     nlinarith only [h]
 
-/-- In either open four-plane interval the shape increases. -/
+/-- On either open interval between the fixed ratios `-2`, `0`, `1` of the four-plane pencil the
+ratio increases. -/
 theorem eight_ratioPolynomial_pos {t : ℝ} (hlo : -2 < t) (hhi : t < 1) (ht : t ≠ 0) :
     0 < ratioPolynomial (1 / 2) t := by
   unfold ratioPolynomial

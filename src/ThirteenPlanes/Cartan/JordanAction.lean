@@ -4,7 +4,7 @@ public import ThirteenPlanes.Cartan.Restriction
 
 @[expose] public section
 
-/-! Conjugation of the actual traceless representation by unital Jordan isometries. -/
+/-! Conjugation of the traceless representation by unital Jordan isometries. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -18,7 +18,7 @@ namespace TraceJordanData
 
 variable (M : TraceJordanData J)
 
-/-- A unital Jordan automorphism preserving the trace metric. -/
+/-- A unital Jordan automorphism preserving the trace form. -/
 structure Automorphism where
   action : J ≃ₗᵢ[ℝ] J
   unit_fixed : action M.unit = M.unit

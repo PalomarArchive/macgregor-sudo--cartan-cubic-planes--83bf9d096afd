@@ -4,8 +4,9 @@ public import ThirteenPlanes.PencilFlow.TensorStatements
 
 @[expose] public section
 
-/-! Scalar facts for the Section 9 flow: the dimension of a closed plane system, the positivity
-of `lam = (n - 2)/12`, the fixed ratios and the infrared exponent at the round point. -/
+/-! Scalar facts for the flow of Section 8 of the companion: the dimension of a
+complete system of planes, the positivity of `lam = (n - 2)/12`, the fixed ratios and the infrared
+exponent at the eikonal fixed point. -/
 
 open Filter Set
 open scoped Topology
@@ -18,7 +19,7 @@ open Statements
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Two orthogonal two-planes already give four dimensions. -/
+/-- Two orthogonal two-dimensional subspaces already give four dimensions. -/
 theorem four_le_finrank {m : ℕ} (hm : 2 ≤ m) (planes : PlaneDecomposition V (Fin m)) :
     4 ≤ Module.finrank ℝ V := by
   let i : Fin m := ⟨0, by omega⟩
@@ -67,7 +68,7 @@ namespace ThirteenPlanes.PencilFlow.Proofs
 
 open Statements Dynamics
 
-/-- The one-loop pencil flow, the fixed ratios. -/
+/-- Theorem 8.4(i) of the companion, the fixed ratios. -/
 theorem fixedRatios (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Statements.FixedRatios V := by
   intro m hm h c planes hround _ g hg
@@ -84,7 +85,7 @@ theorem fixedRatios (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     unfold ratioRate
     ring
 
-/-- The one-loop pencil flow, the infrared exponent at the round fixed strength. -/
+/-- Theorem 8.4(iii) of the companion, the infrared exponent at the eikonal fixed point. -/
 theorem infraredExponent (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Statements.InfraredExponent V := by
   intro m hm h c planes hround _ ε g _ hg

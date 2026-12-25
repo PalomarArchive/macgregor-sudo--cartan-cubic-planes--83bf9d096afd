@@ -6,7 +6,8 @@ public import ThirteenPlanes.PencilFlow.Hessian.Floor
 
 set_option backward.privateInPublic true
 
-/-! The Hessian at a floor cubic, its spectrum, kernel, and the orthogonal projection to the rotation tangent. -/
+/-! The Hessian at a cubic attaining the minimum of the A-function: its spectrum, kernel, and the
+orthogonal projection to the tangent space of the rotation orbit. -/
 
 open Filter Set
 open scoped BigOperators RealInnerProductSpace Topology
@@ -91,7 +92,7 @@ theorem tensorPairing_insert_rotationAdjoint (C Y k : SymmetricCubic V) :
   simp only [Finset.mul_sum]
   refine Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
 
-/-- **The explicit Hessian formula** at a floor cubic. -/
+/-- **The explicit Hessian formula** at a cubic attaining the minimum. -/
 theorem hessianOperator_formula (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
     (hfl : aFunction C = floorValue (Module.finrank ℝ V)) (Y : SymmetricCubic V) :
     hessianOperator C Y = Y + (3 * (2 / ((Module.finrank ℝ V : ℝ) + 10))) •

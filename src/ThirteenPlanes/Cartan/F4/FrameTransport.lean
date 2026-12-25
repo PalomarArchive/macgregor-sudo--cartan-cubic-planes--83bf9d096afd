@@ -6,7 +6,7 @@ public import ThirteenPlanes.JordanFrames.Albert
 
 @[expose] public section
 
-/-! Transport the native F₄ torus and its frame by the same Albert automorphism. -/
+/-! Transport a Cartan subalgebra of compact F₄ and its frame by the same Albert automorphism. -/
 
 open scoped RealInnerProductSpace
 
@@ -14,11 +14,11 @@ namespace ThirteenPlanes.Cartan
 
 noncomputable section
 
-/-- The actual map from full native Albert derivations to traceless skew operators. -/
+/-- The map from Albert derivations to skew operators on the traceless elements. -/
 abbrev nativeAlbertRestrictDerivation : NativeAlbertDerivations →ₗ[ℝ] SkewOperator albertJordan.traceFree :=
   albertJordan.restrictDerivation.comp nativeAlbertDerivationSkewEquiv.toLinearMap
 
-/-- The trace representation of a native Lie subalgebra. -/
+/-- The traceless representation of a Lie subalgebra. -/
 abbrev nativeAlbertRestrictedCartan (T : LieSubalgebra ℝ NativeAlbertDerivations) :
     Submodule ℝ (SkewOperator albertJordan.traceFree) :=
   T.toSubmodule.map nativeAlbertRestrictDerivation
@@ -54,7 +54,7 @@ theorem nativeAlbertRestrictedCartan_map (g : Glennie.CompactAutomorphism)
   rw [← Submodule.map_comp, ← Submodule.map_comp]
   congr 1
 
-/-- The restricted common kernel is the literal native fixed space. -/
+/-- The common kernel in `albertJordan.traceFree` is the common kernel in `NativeTraceless`. -/
 theorem nativeAlbertRestrictedCartan_fixed_eq (T : LieSubalgebra ℝ NativeAlbertDerivations) :
     (fixedSpace (nativeAlbertRestrictedCartan T)).map albertTraceEquiv.toLinearMap = albertRealFixed T := by
   ext x
@@ -95,7 +95,7 @@ theorem nativeAlbertRestrictedCartan_casimir_map (g : Glennie.CompactAutomorphis
         (operatorCasimir (nativeAlbertRestrictedCartan T)) := by
   rw [nativeAlbertRestrictedCartan_map, operatorCasimir_conjugate]
 
-/-- The trace metric on the actual traceless derivation representation is preserved. -/
+/-- The operator trace metric on the traceless derivation representation is preserved. -/
 theorem nativeAlbertRestricted_metric_map (g : Glennie.CompactAutomorphism)
     (D E : NativeAlbertDerivations) :
     ⟪nativeAlbertRestrictDerivation (nativeAlbertLieAction g D),
@@ -104,7 +104,7 @@ theorem nativeAlbertRestricted_metric_map (g : Glennie.CompactAutomorphism)
   rw [nativeAlbertRestrictDerivation_map, nativeAlbertRestrictDerivation_map,
     LinearIsometryEquiv.inner_map_map]
 
-/-- All four frame-type data are transported by the actual ambient Jordan automorphism. -/
+/-- All four frame-type data are transported by the ambient Jordan automorphism. -/
 theorem nativeAlbertCartan_frameType_map (g : Glennie.CompactAutomorphism)
     (T : LieSubalgebra ℝ NativeAlbertDerivations) {rank : ℕ} {κ : ℝ}
     (h : IsFrameType (nativeAlbertRestrictedCartan T) rank κ) :

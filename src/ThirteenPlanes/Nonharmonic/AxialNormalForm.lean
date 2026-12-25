@@ -12,7 +12,8 @@ namespace ThirteenPlanes.ClosedBlocks
 
 noncomputable section
 
-/-- Every nonharmonic round cubic has the axial normal form, and its dimension is not two. -/
+/-- Every nonharmonic eikonal cubic has the reducible normal form `√c (s³ - 3s|u|²)`, with
+`s = ⟪x, a⟫` and `u = x - s a` for a unit vector `a`, and its dimension is not two. -/
 /- The nonharmonic alternative in Vladimir Tkachev's theorem on the cubic eikonal equation
 (arXiv:1001.2387v2, Theorem 1.1 and Eq. (3)), with the original positive scale restored. -/
 def TkachevNonharmonic (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]

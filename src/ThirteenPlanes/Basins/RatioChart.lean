@@ -7,7 +7,8 @@ public import ThirteenPlanes.Basins.MixingChart
 /-! The basin of the decoupled fixed point, in the chart `t = b/a`.
 
 For initial ratio `-1/lam < t ≤ 0` the solution keeps `a ≠ 0` and `-1/lam < t ≤ 0`; there
-`K t' = a² t² (1 - t)(1 + lam t) ≥ 0`, so `t` increases to `0` (or stays at `0`). -/
+`K t' = a² t² (1 - t)(1 + lam t) ≥ 0`, so `t` increases to `0` (or stays at `0`). Here `K` is
+`flowScale`. -/
 
 open Set Filter Topology
 
@@ -17,7 +18,7 @@ noncomputable section
 
 variable {lam ε : ℝ} {x : ℝ → ℝ × ℝ}
 
-/-- Lower bound for `a²` from the weighted strength in the chart `t = b/a`. -/
+/-- Lower bound for `a²` from `a² + 3 lam b²` in the chart `t = b/a`. -/
 theorem ratio_sq_lower {lam Rlo B a b : ℝ} (ha : a ≠ 0) (hR : Rlo ≤ weightedStrength lam a b)
     (hB : (b / a) ^ 2 ≤ B) (hlam : 0 ≤ lam) (hpos : 0 < 1 + 3 * lam * B) :
     Rlo / (1 + 3 * lam * B) ≤ a ^ 2 := by

@@ -6,7 +6,7 @@ public import ThirteenPlanes.Quaternionic.JointEigenbasis
 @[expose] public section
 
 /-!
-# Every ordinary quaternionic frame comes from actual basis columns
+# Every ordinary quaternionic frame comes from basis columns
 
 A trace-one Hermitian projection is rank one by positivity: normalize a nonzero
 range column; its rank-one projector has the same range direction, and the
@@ -57,7 +57,7 @@ lemma projector_mul_of_fixed {P : QMat} (hP : P.IsHermitian) (u : QVec)
   have h := congrArg Matrix.conjTranspose hleft
   simpa only [Matrix.conjTranspose_mul, hP.eq, (projector_isHermitian u).eq] using h
 
-/-- An arbitrary trace-one Hermitian projection is the actual projector of a
+/-- An arbitrary trace-one Hermitian projection is the projector of a
 unit quaternion column, including every possible orientation of its range. -/
 theorem trace_one_projection_has_column (P : QMat) (hP : P.IsHermitian)
     (hP2 : P * P = P) (htr : rtrace P = 1) :

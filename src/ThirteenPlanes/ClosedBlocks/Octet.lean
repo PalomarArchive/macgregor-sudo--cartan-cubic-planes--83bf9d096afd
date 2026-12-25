@@ -8,7 +8,8 @@ public import ThirteenPlanes.ClosedBlocks.OctetComplement
 
 set_option backward.privateInPublic true
 
-/-! The arbitrary embedded octet bound and its decomposition consequences. -/
+/-! The dimension bound orthogonal to an octet of the Albert model, and its consequences for
+decompositions. -/
 
 open scoped Matrix RealInnerProductSpace
 
@@ -18,7 +19,8 @@ open RoundCubics Peirce AlbertSequential.NativeAnalysis
 
 noncomputable section
 
-/-- The raw cubic on a harmonic closed eight-space is the actual complex trace cubic. -/
+/-- On a harmonic closed subspace of dimension eight the Albert trace cubic is the complex trace
+cubic, without rescaling. -/
 theorem nativeOctet_matrixEqualCubic {U : Submodule ℝ NativeTraceless}
     (closed : IsClosedPiece nativeEqualCubic U)
     (harmonic : (nativeEqualCubic.pullback (W := ↥U) U.subtype).TraceFree)
@@ -38,7 +40,7 @@ theorem nativeOctet_matrixEqualCubic {U : Submodule ℝ NativeTraceless}
   rw [← mul_assoc, hs, one_mul] at eq
   simpa only [SymmetricCubic.pullback_apply] using eq
 
-/-- Every closed subspace orthogonal to an arbitrary embedded Albert octet has dimension at most two. -/
+/-- Every closed subspace orthogonal to an octet of the Albert model has dimension at most two. -/
 theorem nativeOctetComplement_finrank_le_two {U S : Submodule ℝ NativeTraceless}
     (hu : IsClosedPiece nativeEqualCubic U)
     (hc : (nativeEqualCubic.pullback (W := ↥U) U.subtype).TraceFree)
@@ -111,7 +113,7 @@ private theorem matrixEqualCubic_traceFree : matrixEqualCubic.TraceFree := by
     (isClosedPiece_smul_iff (by positivity : Real.sqrt 6 ≠ 0) (d.piece i)).mp (d.closed i)
   exact traceFree_of_isClosedPlaneSystem hr hc
 
-/-- The octet complement bound stated directly for copies of the raw complex trace cubic. -/
+/-- The same bound, stated for isometric copies of the complex trace cubic without rescaling. -/
 theorem nativeOctetComplement_finrank_le_two_of_trace_isometry {U S : Submodule ℝ NativeTraceless}
     (hu : IsClosedPiece nativeEqualCubic U) (hs : IsClosedPiece nativeEqualCubic S) (ho : U.IsOrtho S)
     (I : U ≃ₗᵢ[ℝ] TracelessHermitian3)
@@ -128,7 +130,7 @@ theorem nativeOctetComplement_finrank_le_two_of_trace_isometry {U S : Submodule 
     simpa using Peirce.finrank_eq_twice_card fourPlaneDecomposition)
   exact nativeOctetComplement_finrank_le_two hu htf hd hs ho
 
-/-- Proposition octet on the actual native model. -/
+/-- Proposition 4.2 of the companion. -/
 theorem complementsOfOctet :
     (∀ U S : Submodule ℝ NativeTraceless, IsClosedPiece nativeEqualCubic U →
       (nativeEqualCubic.pullback (W := ↥U) U.subtype).TraceFree → Module.finrank ℝ U = 8 →

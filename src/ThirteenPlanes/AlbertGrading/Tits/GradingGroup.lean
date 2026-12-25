@@ -7,9 +7,9 @@ public import ThirteenPlanes.AlbertGrading.Tits.GradingAction
 set_option backward.privateInPublic true
 
 /-!
-# first-Tits grading and Weyl basis (iii), second half: the generated group and its characters
+# Lemma 3.4(iii) of the companion, second half: the generated group and its characters
 
-The three printed generators generate the image of the injective homomorphism
+The three generators of the lemma generate the image of the injective homomorphism
 `charHom : 𝔽₃³ → Aut(J_T)`. Every character of `𝔽₃³` is `s ↦ ω^{q·s}`, and its eigenspace on
 `J_T ⊗ ℂ` is exactly the line `ℂ u_q`.
 -/
@@ -185,7 +185,7 @@ theorem span_titsBasis_injective {g q : Charge}
   by_contra hne
   simp [chargeBasisVector, hne] at this
 
-/-! ## The image subgroup is a ternary grading group with character lines `ℂ u_q` -/
+/-! ## The image subgroup is a ternary grading group with character spaces `ℂ u_q` -/
 
 section Range
 
@@ -233,7 +233,7 @@ theorem range_grading :
 
 end Range
 
-/-- First-Tits grading and Weyl basis (iii) for the printed generators. -/
+/-- Lemma 3.4(iii) of the companion, for its three generators. -/
 theorem partThree (fZ fX fφ : CompactTits ≃ₗ[ℝ] CompactTits)
     (hZ : ∀ x, CompactTits.coordinates (fZ x) = adMap clockMatrix (CompactTits.coordinates x))
     (hX : ∀ x, CompactTits.coordinates (fX x) = adMap shiftMatrix⁻¹ (CompactTits.coordinates x))

@@ -7,8 +7,8 @@ public import ThirteenPlanes.CubicMetric
 
 @[expose] public section
 
-/-! Section 9 in physical units, for an arbitrary round cubic with a complete closed system
-of at least two planes. The proposition types below are the interface for the flow proofs. -/
+/-! Section 8 of the companion before rescaling, for an arbitrary eikonal cubic with a complete
+system of at least two planes. The proposition types below are the interface for the flow proofs. -/
 
 open Filter Set
 open scoped Topology
@@ -22,7 +22,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 def pencilLambda (V : Type*) [AddCommGroup V] [Module ℝ V] : ℝ :=
   ((Module.finrank ℝ V : ℝ) - 2) / 12
 
-/-- Coefficients of the infrared vector field at physical strength `c`. -/
+/-- Coefficients of the infrared vector field for eikonal constant `c`. -/
 def physicalCoefficientField (c lam ε : ℝ) (u : ℝ × ℝ) : ℝ × ℝ :=
   let a := u.1
   let b := u.2
@@ -38,14 +38,14 @@ def strengthRate (c lam ε g t : ℝ) : ℝ :=
   (8 * Real.pi ^ 2 * ε * g - 3 * c * g ^ 3 * (1 + 3 * lam * t ^ 2 -
     2 * lam * t ^ 3)) / flowScale
 
-/-- An assertion about the actual pencil constructed from the planes. -/
+/-- An assertion about the pencil constructed from the planes. -/
 abbrev OnClosedPencils (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] (assertion : ℝ → CubicPair V → Prop) : Prop :=
   ∀ {m : ℕ}, 2 ≤ m → ∀ (h : SymmetricCubic V) (c : ℝ)
     (planes : PlaneDecomposition V (Fin m)), IsRound h c → IsClosedPlaneSystem h planes →
     assertion c (planePencil h planes)
 
-/-- The two contractions in Proposition pencil-invariant, in the paper's normalization. -/
+/-- The two contractions in Proposition 8.3 of the companion, in its normalization. -/
 abbrev PencilContractions (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Prop := OnClosedPencils V fun c P =>
   ∀ a b : ℝ, let lam := pencilLambda V
@@ -64,7 +64,7 @@ abbrev PencilInvariant (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ
       IsIntegralCurveOn h (fun _ => oneLoopBeta ε) (Icc 0 T) →
       h 0 ∈ (coupling P).range → ∀ s ∈ Icc 0 T, h s ∈ (coupling P).range
 
-/-- The physical tensor equation gives both coordinate derivatives, including at `a = 0`. -/
+/-- The tensor flow equation gives both coordinate derivatives, including at `a = 0`. -/
 abbrev FlowCoordinates (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Prop := OnClosedPencils V fun c P =>
   ∀ ε : ℝ, 0 < ε → ∀ (u : ℝ → ℝ × ℝ) (s : ℝ),
@@ -108,7 +108,7 @@ abbrev PositiveMixingLimit (V : Type*) [NormedAddCommGroup V] [InnerProductSpace
           Real.sqrt (2 / (c * (n + 10)))) • interactionCubic P 1)) ∧
       Tendsto (fun s => (1 + (t s) ^ 2) / 2) atTop (𝓝 1)
 
-/-- The normalized energy in the last limit is the actual energy of every equal split. -/
+/-- The quantity `(1 + t²) / 2` in the last limit is the normalized energy of every equal split. -/
 abbrev EqualSplitEnergy (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Prop :=
   ∀ {m : ℕ}, 2 ≤ m → ∀ (h : SymmetricCubic V) (c : ℝ)
@@ -118,21 +118,22 @@ abbrev EqualSplitEnergy (V : Type*) [NormedAddCommGroup V] [InnerProductSpace �
         ‖(interactionCubic P t).squareMap ((Real.sqrt 2)⁻¹ • (x + y))‖ ^ 2 / c =
           (1 + t ^ 2) / 2
 
-/-- The two first derivatives of the ratio field at its physical fixed strength. -/
+/-- The two first derivatives of the ratio equation at the eikonal fixed point. -/
 abbrev InfraredExponent (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Prop := OnClosedPencils V fun c _ =>
   ∀ ε g : ℝ, 0 < ε → g ^ 2 / flowScale = 2 * ε / (c * ((Module.finrank ℝ V : ℝ) + 10)) →
     HasDerivAt (ratioRate c (pencilLambda V) g) (-ε) 1 ∧
     HasDerivAt (fun r => ratioRate c (pencilLambda V) r 1) 0 g
 
-/-- The harmonic and isotropic hypotheses of the two-term floor hold on the entire pencil. -/
+/-- The harmonic and isotropic hypotheses of Proposition 8.5(b) of the companion hold
+on the entire pencil. -/
 abbrev PencilFloorConditions (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Prop := OnClosedPencils V fun _ P =>
   ∀ u : ℝ × ℝ, (coupling P u).TraceFree ∧
     ∃ k : ℝ, (coupling P u).doubleContraction = k • (LinearMap.id : V →ₗ[ℝ] V)
 
-/-- The relative spherical variance is invariant under physical rescaling; its derivative
-is strictly negative at each time at which the mixing ratio moves. -/
+/-- The relative spherical variance is invariant under rescaling of the coupling; its derivative
+is strictly negative at each time at which the ratio changes. -/
 abbrev VarianceC (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Prop := OnClosedPencils V fun c P =>
   ∀ ε : ℝ, 0 < ε → ∀ (u : ℝ → ℝ × ℝ) (s : ℝ), (u s).1 ≠ 0 →

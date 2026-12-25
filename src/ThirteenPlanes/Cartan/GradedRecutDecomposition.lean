@@ -6,7 +6,7 @@ public import ThirteenPlanes.Cartan.RotatedSplitting
 
 @[expose] public section
 
-/-! The fixed planes and conjugacy class of a rotation along a native projective line. -/
+/-! The zero weight planes and conjugacy class of a rotation along a projective line. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -16,7 +16,8 @@ noncomputable section
 
 def recutLinePoints (l : SignedPlaneIndex) : Set SignedPlaneIndex := {p | signedPointOnLine p l}
 
-/-- The family with the four planes on the line conjugated in the compact Albert model. -/
+/-- The rotated system: the four planes on the line are moved by an automorphism of the Albert
+algebra. -/
 def recutPointPlanes (ρ : TernaryAction) (l : SignedPlaneIndex) (k : Glennie.CompactAutomorphism) :=
   rotatedSummands (pointPlane ρ) (recutLinePoints l) (albertTracelessAction k)
 
@@ -25,7 +26,8 @@ def permutesGradedLinePlanes (ρ : TernaryAction) (l : SignedPlaneIndex) (k : Gl
   ∃ σ : Equiv.Perm {p // signedPointOnLine p l}, ∀ p : {p // signedPointOnLine p l},
     (pointPlane ρ p.val).map (albertTracelessAction k).toLinearMap = pointPlane ρ (σ p).val
 
-/-- Rotating a line in an Albert Cartan decomposition with graded fixed planes. -/
+/-- Rotating the four summands of a line, in an orthogonal decomposition into Cartan subalgebras
+whose zero weight planes are the graded planes. -/
 theorem recut_decomposition_of_graded_fixedPlanes {ρ : TernaryAction} (hρ : IsTernaryGrading ρ)
     (l : SignedPlaneIndex) (T : SignedPlaneIndex → LieSubalgebra ℝ NativeAlbertDerivations)
     (hT : IsKillingCartanOD T) (fixed : ∀ p, albertRealFixed (T p) = pointPlane ρ p)

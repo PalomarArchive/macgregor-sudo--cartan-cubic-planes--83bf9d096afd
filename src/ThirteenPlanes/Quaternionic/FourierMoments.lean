@@ -9,7 +9,7 @@ public import ThirteenPlanes.Quaternionic.Heron
 # Small exact Fourier moment identities
 
 The mixed real character uses the bijection (b,c)↦(c-b,-c-b) on three residues.
-Keeping these linear moments separate avoids expanding the full native quartic
+Keeping these linear moments separate avoids expanding the full quartic
 weight into one large quaternion-coordinate proof term.
 -/
 noncomputable section

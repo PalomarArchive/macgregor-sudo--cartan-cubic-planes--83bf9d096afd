@@ -4,10 +4,10 @@ public import ThirteenPlanes.AlbertGrading.Grading.Statements
 
 @[expose] public section
 
-/-! The reference grading of the native Albert algebra.
+/-! The reference grading of the Albert algebra.
 
-The action `Graded.nativeGradingHom` of `𝔽₃³` supplies the hypotheses for the graded-system
-theorem and its phase obstruction. -/
+The action `Graded.nativeGradingHom` of `𝔽₃³` satisfies the hypothesis of Propositions 3.3
+and 3.6 of the companion. -/
 
 namespace ThirteenPlanes.AlbertGrading
 
@@ -15,18 +15,18 @@ open Grading Grading.JC ThirteenPlanes.RoundCubics ThirteenPlanes.Graded
 
 noncomputable section
 
-/-- The accepted reference action `Graded.nativeGradingHom`. -/
+/-- The reference action `Graded.nativeGradingHom`. -/
 local notation "ρ₀" => Graded.nativeGradingHom
 
-/-- The accepted reference action is a ternary grading group: injective, by Jordan
+/-- The reference action is a ternary grading group: injective, by Jordan
 automorphisms, with every character space of `J_ℂ` one-dimensional. -/
 def Statements.ReferenceTernaryGrading : Prop := IsTernaryGrading ρ₀
 
-/-- Some ternary grading group exists (the hypothesis of the ternary grading theorem, complex phases of graded plane coefficients is
-satisfiable). -/
+/-- Some ternary grading group exists (the hypothesis of Propositions 3.3 and 3.6 of the companion
+is satisfiable). -/
 def Statements.TernaryGradingExists : Prop := ∃ ρ : TernaryAction, IsTernaryGrading ρ
 
-/-- Ternary grading theorem, all five clauses, for the reference grading. -/
+/-- Proposition 3.3 of the companion, all five clauses, for the reference grading. -/
 def Statements.GradedSystemNative : Prop :=
   -- (i)
   (charSpace ρ₀ 0 = Submodule.span ℂ {one}) ∧
@@ -65,7 +65,7 @@ def Statements.GradedSystemNative : Prop :=
     IsClosedPiece nativeEqualCubic (lineTracelessOf ρ₀ l)) ∧
   (∀ p q : SignedPlaneIndex, ∃ l, signedPointOnLine p l ∧ signedPointOnLine q l)
 
-/-- Complex phases of graded plane coefficients for the reference grading. -/
+/-- Proposition 3.6 of the companion for the reference grading. -/
 def Statements.NoRealPlaneCoordinatesNative : Prop :=
   ∀ ψ : SignedPlaneIndex → (ℂ →ₗ[ℝ] NativeTraceless),
     (∀ p ζ, ψ p ζ ∈ pointPlane ρ₀ p) →

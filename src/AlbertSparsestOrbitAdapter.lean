@@ -12,14 +12,16 @@ namespace Challenge
 
 open ThirteenPlanes ThirteenPlanes.RoundCubics
 
-/-- Map any independently defined family of thirteen pairwise unbiased frames into the native code type. -/
+/-- Carry a family of thirteen pairwise unbiased frames in the Challenge's coordinates to the proof
+library's type of thirteen-plane systems. -/
 def toNativeFrameFamily (F : Fin 13 → Fin 3 → Hermitian3) (frames : ∀ i, AlbertFrame (F i))
     (unbiased : Pairwise (fun i j => AlbertUnbiased (F i) (F j))) : TightNativeCode where
   point i a := glennieAlbertEquiv (F i a)
   frame i := (albertFrame_iff_glennieFrame _).mp (frames i)
   overlap h := (albertUnbiased_iff_inner _ _).mp (unbiased h)
 
-/-- An arbitrary sparse family in independent coordinates realizes a native code with the exact support count. -/
+/-- A family in the Challenge's coordinates with exactly 52 positive shares gives a thirteen-plane
+system of the proof library with exactly 52 positive shares. -/
 theorem sparseAlbertSystem_toNative (F : Fin 13 → Fin 3 → Hermitian3) (hF : SparseAlbertSystem F) :
     ∃ c : TightNativeCode, (∀ i a, c.point i a = glennieAlbertEquiv (F i a)) ∧
       (positivePlaneTriples nativeEqualCubic c.decomposition).card = 52 := by
@@ -48,7 +50,8 @@ theorem sparseAlbertSystem_toNative (F : Fin 13 → Fin 3 → Hermitian3) (hF : 
   rw [equal]
   exact support
 
-/-- Transport of an actual native orbit classification to the independent Albert model. -/
+/-- Transport of the proof library's theorem on the sparsest systems to the Challenge's Albert
+algebra. -/
 theorem albertSparsestSystem_of_native (native : AlbertGrading.Statements.Sparsest) :
     (∃ F : Fin 13 → Fin 3 → Hermitian3, SparseAlbertSystem F) ∧
     (∀ F G : Fin 13 → Fin 3 → Hermitian3, SparseAlbertSystem F → SparseAlbertSystem G →

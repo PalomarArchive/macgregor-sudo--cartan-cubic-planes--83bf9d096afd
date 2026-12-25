@@ -38,8 +38,8 @@ private theorem positive_gram_rootMultiplicity (q t : ℝ) (ht : 0 < t) :
     · rw [hfactor _ h4]
       decide
 
-/-- A positive squared singular value of a skew derivation on the actual five-dimensional
-real trace space has eigenspace dimension at most two. -/
+/-- A positive squared singular value of a skew derivation on the five-dimensional space of
+traceless real symmetric matrices has eigenspace dimension at most two. -/
 theorem realTraceDerivation_gram_eigenspace_finrank_le_two
     (D : Module.End ℝ RealTracelessSymmetric3)
     (hd : ∀ x y, D (realCartanCubic.L x y) = realCartanCubic.L (D x) y + realCartanCubic.L x (D y))

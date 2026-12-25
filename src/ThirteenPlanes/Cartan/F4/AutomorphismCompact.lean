@@ -10,7 +10,7 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 set_option backward.privateInPublic true
 
-/-! Maximizing the represented trace pairing over the actual compact Albert automorphisms. -/
+/-! Maximizing the represented trace pairing over the compact Albert automorphisms. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -29,7 +29,7 @@ local instance : Module.Finite ℝ AlbertContinuousEnd :=
     Module.End ℝ Glennie.Albert ≃ₗ[ℝ] AlbertContinuousEnd).toLinearMap
     LinearMap.toContinuousLinearMap.surjective
 
-/-- Trace as a continuous linear functional on the actual Albert endomorphisms. -/
+/-- Trace as a continuous linear functional on the Albert endomorphisms. -/
 def albertOperatorTrace : AlbertContinuousEnd →L[ℝ] ℝ :=
   ((LinearMap.trace ℝ Glennie.Albert).comp (LinearMap.toContinuousLinearMap :
     Module.End ℝ Glennie.Albert ≃ₗ[ℝ] AlbertContinuousEnd).symm.toLinearMap).toContinuousLinearMap
@@ -80,7 +80,7 @@ private theorem pairingObjective_columns (g : Glennie.CompactAutomorphism) (X Y 
   rfl
 
 /-- The represented trace pairing of a moved derivation with another attains its maximum
-on the actual compact Albert automorphisms. -/
+on the compact Albert automorphisms. -/
 theorem exists_nativeAlbertTracePairing_maximum (X Y : NativeAlbertDerivations) :
     ∃ g : Glennie.CompactAutomorphism, ∀ h : Glennie.CompactAutomorphism,
       nativeAlbertTracePairing (nativeAlbertLieAction h X) Y ≤
@@ -97,7 +97,8 @@ theorem exists_nativeAlbertTracePairing_maximum (X Y : NativeAlbertDerivations) 
   rw [pairingObjective_columns, pairingObjective_columns] at hh
   exact hh
 
-/-- Actual Albert conjugation preserves the trace pairing on the compact derivation algebra. -/
+/-- Conjugation by an Albert automorphism preserves the trace pairing on the compact derivation
+algebra. -/
 theorem nativeAlbertLieAction_tracePairing (g : Glennie.CompactAutomorphism) (X Y : NativeAlbertDerivations) :
     nativeAlbertTracePairing (nativeAlbertLieAction g X) (nativeAlbertLieAction g Y) =
       nativeAlbertTracePairing X Y := by

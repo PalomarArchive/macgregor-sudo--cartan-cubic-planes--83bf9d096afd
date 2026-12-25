@@ -10,7 +10,7 @@ public import ThirteenPlanes.Nonharmonic.TraceCompression
 
 @[expose] public section
 
-/-! The nonharmonic classification for all positive-strength round cubics. -/
+/-! The nonharmonic classification for eikonal cubics with any eikonal constant. -/
 
 open scoped RealInnerProductSpace
 
@@ -22,10 +22,11 @@ noncomputable section
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- A nonharmonic finite-dimensional real eikonal cubic is the scaled axial cubic. -/
+/-- A nonharmonic finite-dimensional real eikonal cubic is the scaled reducible cubic. -/
 /- This proves the nonharmonic alternative of Vladimir Tkachev (arXiv:1001.2387v2,
-Theorem 1.1). A trace contraction of the Peirce pair identity separates the zero-trace
-and scalar-action cases, and an axis rotation gives the axial cubic in the latter case. -/
+Theorem 1.1). A trace contraction of an identity on the Peirce spaces separates the
+zero-trace and scalar-action cases, and an axis rotation gives the reducible cubic in the latter
+case. -/
 theorem tkachevNonharmonic : TkachevNonharmonic V := by
   intro h c round htrace
   by_cases hV : Nontrivial V

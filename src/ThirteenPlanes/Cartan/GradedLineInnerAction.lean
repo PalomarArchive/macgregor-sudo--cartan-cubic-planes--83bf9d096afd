@@ -18,7 +18,8 @@ open NormedSpace
 
 noncomputable section
 
-/-- An isometric automorphism of the Albert trace Jordan algebra as an actual native automorphism. -/
+/-- An isometric automorphism of `albertJordan`, as an automorphism of the library's Albert
+algebra. -/
 def nativeAlbertAutomorphism (g : albertJordan.Automorphism) : Glennie.CompactAutomorphism where
   equiv := g.action.toLinearEquiv
   map_jordan := g.product_map
@@ -26,7 +27,7 @@ def nativeAlbertAutomorphism (g : albertJordan.Automorphism) : Glennie.CompactAu
     change Glennie.trace (g.action x) = Glennie.trace x
     simpa only [albertJordan_trace] using g.trace_map albertJordan x
 
-/-- Conjugation on the literal full Hermitian matrix model. -/
+/-- Conjugation on the full Hermitian matrix model. -/
 def hermitianUnitaryConjugation (U : ComplexSpecialUnitary3) (x : Graded.FullHermitian3) :
     Graded.FullHermitian3 :=
   ⟨U.val * x.val * U.valᴴ, by
@@ -59,7 +60,7 @@ private theorem hermitianCommutator_product (A : complexSkewTracelessMatrices)
 
 variable (Q : Submodule ℝ Glennie.Albert)
 
-/-- The line product on a Jordan-closed subspace, with its literal Albert value. -/
+/-- The Albert product on a subspace closed under it. -/
 def lineProduct (closed : ∀ x y : Q, Glennie.jordan x.val y.val ∈ Q) (x y : Q) : Q :=
   ⟨Glennie.jordan x.val y.val, closed x y⟩
 

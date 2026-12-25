@@ -9,20 +9,22 @@ public import Mathlib.Analysis.InnerProductSpace.Orthogonal
 @[expose] public section
 
 /-!
-# Targets for first-Tits grading and Weyl basis and exterior frame normal form (Section 5)
+# Statements of Lemmas 3.4 and 5.2 of the companion (its Sections 3 and 5)
 
-All statements live on the carriers: the complex first-Tits triples
-`FirstTits ℂ = M₃(ℂ)³` with the compact conjugation `Tits.compactInvolution` (the paper's `σ`),
-the complex bilinear trace form `titsTraceForm` (the paper's `T(,)`), and the compact real form
+The statements are on these spaces: the complex triples `FirstTits ℂ = M₃(ℂ)³` of Tits's first
+construction, with the compact conjugation `Tits.compactInvolution` (the paper's `σ`),
+the complex-bilinear trace form `titsTraceForm` (the paper's `T(,)`), and the compact real form
 `Tits.CompactTits` (the paper's `J_T`) with its polarized product `CompactTits.product`.
 
-The paper's product `(5-tits)` is written out literally as `paperProduct`; the adjugate pairing
-`a # b` is `sharpPair`. The matrices `X`, `Z` and `D_v = ω^{-ab} X^a Z^b` are written literally;
+The product (6.3) of the paper is written out as `firstTitsJordanProduct`; the adjugate pairing
+`a # b` is `sharpPair`. The matrices `X`, `Z` and `D_v = ω^{-ab} X^a Z^b` are written out;
 `ι_k` is `iota`, and `u_g = ι_k(D_v)` is `titsBasis`.
 
 The complexification `J_T ⊗ ℂ` is modelled by `FirstTits ℂ` itself: every `z` is uniquely
 `x + i y` with `x, y` fixed by `σ`, and the complex extension of a real-linear map `f` of `J_T` is
 `complexify f`.
+
+In this file `∘` is the Jordan product, written `•` in the paper.
 -/
 
 open scoped Matrix RealInnerProductSpace
@@ -34,7 +36,7 @@ noncomputable section
 
 open Tits
 
-/-! ## The first Tits construction, as printed -/
+/-! ## Tits's first construction, as in equation (6.3) of the paper -/
 
 /-- The cyclic shift `X e_m = e_{m+1}` on `ℂ³`, indices mod 3. -/
 def shiftMatrix : Matrix (ZMod 3) (ZMod 3) ℂ := fun i j => if i = j + 1 then 1 else 0
@@ -57,7 +59,7 @@ def titsBasis (g : Charge) : FirstTits ℂ := iota (g 2) (weylD (g 0, g 1))
 def sharpPair (a b : Mat3 ℂ) : Mat3 ℂ :=
   a * b + b * a - trace3 a • b - trace3 b • a + (trace3 a * trace3 b - trace3 (a * b)) • (1 : Mat3 ℂ)
 
-/-- The product `x ∘ y = (c₀,c₁,c₂)` of equation `(5-tits)`, term by term. -/
+/-- The product `x ∘ y = (c₀,c₁,c₂)` of equation (6.3) of the paper, term by term. -/
 def firstTitsJordanProduct (x y : FirstTits ℂ) : FirstTits ℂ :=
   ((1 / 2 : ℂ) • (x.1 * y.1 + y.1 * x.1) - (1 / 2 : ℂ) • (x.2.1 * y.2.2 + y.2.1 * x.2.2) +
       ((1 / 2 : ℂ) * trace3 (x.2.1 * y.2.2 + y.2.1 * x.2.2)) • (1 : Mat3 ℂ),
@@ -157,13 +159,13 @@ def exteriorPoint (a : ZMod 3) : CompactTits :=
       congr 1
       simp)
 
-/-- The contrast `u_f = ∑_a ω^a p_{fa} ∈ J_T ⊗ ℂ`. -/
+/-- The clock element `u_f = ∑_a ω^a p_{fa} ∈ J_T ⊗ ℂ`. -/
 def titsContrast (p : ZMod 3 → CompactTits) : FirstTits ℂ :=
   ∑ a, chargePhase a • CompactTits.coordinates (p a)
 
-/-! ## The two targets -/
+/-! ## The two statements -/
 
-/-- First-Tits grading and Weyl basis, all three parts. -/
+/-- Lemma 3.4 of the companion, all three parts. -/
 def Statements.TitsLemma : Prop :=
   -- (i) `Ad_U` for unitary `U`
   (∀ U ∈ Matrix.unitaryGroup (Fin 3) ℂ,
@@ -208,7 +210,7 @@ def Statements.TitsLemma : Prop :=
     (∀ g : Charge, ∃ χ : Subgroup.closure ({fZ, fX, fφ} : Set (CompactTits ≃ₗ[ℝ] CompactTits)) →* ℂˣ,
       characterSpace _ χ = (Submodule.span ℂ {titsBasis g} : Set (FirstTits ℂ))))
 
-/-- Exterior frame normal form. The automorphism `ψ_{V*}` is also recorded to fix `Q₀` pointwise. -/
+/-- Lemma 5.2 of the companion. The automorphism `ψ_{V*}` is also recorded to fix `Q₀` pointwise. -/
 def Statements.ExteriorFrame : Prop :=
   ∀ p : ZMod 3 → CompactTits, IsTitsFrame p → (titsFramePlane p).IsOrtho visibleTraceless →
     ∃ π : Equiv.Perm (ZMod 3), ∃ V ∈ Matrix.specialUnitaryGroup (Fin 3) ℂ,

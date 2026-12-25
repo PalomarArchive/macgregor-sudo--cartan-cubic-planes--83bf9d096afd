@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.DirectSum.Finite
 
 @[expose] public section
 
-/-! Partial conjugation of a Killing-orthogonal Cartan decomposition. -/
+/-! Rotation of some summands of a Killing-orthogonal decomposition into Cartan subalgebras. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -15,14 +15,14 @@ noncomputable section
 
 variable {K ι : Type*} [LieRing K] [LieAlgebra ℝ K] [Fintype ι] [DecidableEq ι]
 
-/-- Apply the Lie automorphism to just the specified Cartan summands. -/
+/-- Apply the Lie automorphism to just the specified Cartan subalgebras. -/
 def rotatedKillingCartans (T : ι → LieSubalgebra ℝ K) (L : Set ι) (e : K ≃ₗ⁅ℝ⁆ K)
     (i : ι) : LieSubalgebra ℝ K := by
   classical
   exact if i ∈ L then (T i).map e.toLieHom else T i
 
-/-- If conjugation preserves the sum of the selected Cartans, partial conjugation preserves
-the Cartan property, pairwise Killing orthogonality and the internal direct sum. -/
+/-- If conjugation preserves the sum of the selected Cartan subalgebras, conjugating only these
+preserves the Cartan property, pairwise Killing orthogonality and the internal direct sum. -/
 theorem rotatedKillingCartans_isOD [Module.Finite ℝ K] (T : ι → LieSubalgebra ℝ K)
     (hT : IsKillingCartanOD T) (L : Set ι) (e : K ≃ₗ⁅ℝ⁆ K)
     (normalizes : (⨆ i : L, (T i.val).toSubmodule).map e.toLinearMap = ⨆ i : L, (T i.val).toSubmodule) :

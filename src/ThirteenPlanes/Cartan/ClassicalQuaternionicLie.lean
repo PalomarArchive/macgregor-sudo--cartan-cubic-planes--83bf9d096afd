@@ -18,7 +18,7 @@ noncomputable section
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- Compact sp(3), with the literal matrix commutator. -/
+/-- Compact sp(3), with the matrix commutator. -/
 abbrev compactSp3 : LieSubalgebra ℝ QMat :=
   { quaternionSkewMatrices with
     lie_mem' := by
@@ -35,7 +35,7 @@ abbrev compactSp3 : LieSubalgebra ℝ QMat :=
 abbrev compactSp3Operators : compactSp3 ≃ₗ[ℝ] quaternionOperatorAlgebra :=
   quaternionCommutatorEquiv
 
-/-- Conjugation through an actual two-sided quaternionic unitary basis. -/
+/-- Conjugation through a two-sided quaternionic unitary basis. -/
 def compactSp3Conjugate (U : QBasis) : compactSp3 ≃ₗ⁅ℝ⁆ compactSp3 :=
   { ((quaternionicPullback U).submoduleMap quaternionSkewMatrices).trans
     (LinearEquiv.ofEq _ quaternionSkewMatrices (by

@@ -70,7 +70,8 @@ private theorem cdToNative_norm_sq (x : CompositionAlgebra.CD (Quaternion ℝ)) 
     x.snd.re ^ 2 + x.snd.imI ^ 2 + x.snd.imJ ^ 2 + x.snd.imK ^ 2 = _
   ring
 
-/-- The Fano-basis octonion of the Hurwitz theorem in native Cayley–Dickson coordinates. -/
+/-- The Fano-basis octonion of the Hurwitz theorem in the proof library's
+Cayley–Dickson coordinates. -/
 def hurwitzOctonionToNative : _root_.Octonion ≃ₗ[ℝ] 𝕆ₙ :=
   CompositionAlgebra.cdQuaternionEquiv.symm.trans cdToNative
 
@@ -86,7 +87,7 @@ theorem hurwitzOctonionToNative_norm_sq (x : _root_.Octonion) :
   change ‖cdToNative (CompositionAlgebra.cdQuaternionEquiv.symm x)‖ ^ 2 = _
   rw [cdToNative_norm_sq, CompositionAlgebra.cdQuaternionEquiv_isCompIso.symm.map_nf]
 
-/-- The coefficient pairing in the native model is the Hurwitz composition form. -/
+/-- The coefficient pairing in the proof library's octonions is the Hurwitz composition form. -/
 theorem hurwitzOctonionToNative_inner (x y : _root_.Octonion) :
     AlbertSequential.octDot (hurwitzOctonionToNative x) (hurwitzOctonionToNative y) =
       CompositionAlgebra.ip x y := by

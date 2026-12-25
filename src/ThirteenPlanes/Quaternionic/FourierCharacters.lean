@@ -4,7 +4,7 @@ public import ThirteenPlanes.Quaternionic.QuaternionComplex
 
 @[expose] public section
 
-/-! Finite complex character arithmetic for the actual Fourier phase entries. -/
+/-! Finite complex character arithmetic for the Fourier phase entries. -/
 noncomputable section
 open scoped BigOperators Matrix
 namespace QuaternionicMUB

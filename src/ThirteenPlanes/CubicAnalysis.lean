@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 set_option backward.privateInPublic true
 
-/-! Smoothness and differential of the one-loop field on the full real cubic space. -/
+/-! Smoothness and differential of the one-loop vector field on the full real cubic space. -/
 
 open scoped ContDiff RealInnerProductSpace BigOperators
 
@@ -84,7 +84,7 @@ end SymmetricCubic
 
 open SymmetricCubic
 
-/-- The physical one-loop field is smooth on the full space of real symmetric cubics. -/
+/-- The one-loop vector field is smooth on the full space of real symmetric cubics. -/
 theorem oneLoopBeta_contDiff (n : ℕ∞ω) (ε : ℝ) :
     ContDiff ℝ n (oneLoopBeta (V := V) ε) := by
   apply contDiff_of_evaluate
@@ -107,8 +107,9 @@ theorem oneLoopBeta_contDiff (n : ℕ∞ω) (ε : ℝ) :
   simp only [oneLoopBeta, apply_smul, apply_sub_cubic, apply_insert]
   fun_prop
 
-/-- For the physical-time normalization, the derivative of beta is minus the A-Hessian
-as a bilinear form, with the factor from the loop normalization. -/
+/-- The derivative of the one-loop vector field `dh/dℓ`, which is minus the beta function of the
+companion, is minus the Hessian of the A-function as a bilinear form, with the factor from the
+loop normalization. -/
 theorem inner_fderiv_normalizedOneLoopBeta (C D k : SymmetricCubic V) :
     ⟪k, fderiv ℝ (oneLoopBeta (16 * Real.pi ^ 2)⁻¹) C D⟫ =
       -(16 * Real.pi^2)⁻¹ * aHessian C D k := by

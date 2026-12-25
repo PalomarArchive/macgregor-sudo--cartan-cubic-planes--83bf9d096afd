@@ -7,7 +7,7 @@ public import ThirteenPlanes.SignedSkewStabilizerTransport
 
 set_option backward.privateInPublic true
 
-/-! The exact native derivation algebra is the skew stabilizer of the signed cubic. -/
+/-! The derivation algebra of the Albert algebra is the skew stabilizer of the graded cubic. -/
 
 namespace ThirteenPlanes
 
@@ -22,7 +22,7 @@ private def signedSkewToDerivation :
   map_add' A B := Subtype.ext (extendSignedEnd.map_add A.val.val B.val.val)
   map_smul' r A := Subtype.ext (extendSignedEnd.map_smul r A.val.val)
 
-/-- The actual signed cubic's skew stabilizer is the native Albert derivation module. -/
+/-- The skew stabilizer of the graded cubic is the space of derivations of the Albert algebra. -/
 def signedSkewStabilizer_nativeDerivationEquiv :
     skewStabilizer signedEqualCubic ≃ₗ[ℝ] AlbertSequential.AlbertDerivation := by
   refine LinearEquiv.ofBijective signedSkewToDerivation ⟨?_, ?_⟩
@@ -43,11 +43,12 @@ def signedSkewStabilizer_nativeDerivationEquiv :
     obtain ⟨hs,hc⟩ := (extendSignedEnd_derivation_iff A).mp h
     exact ⟨⟨⟨A,hs⟩,(insert_zero_iff_centerDerivation signedEqualCubic A hs).mpr hc⟩, Subtype.ext hA⟩
 
-/-- The exact infinitesimal stabilizer dimension of the signed cubic is 52. -/
+/-- The exact infinitesimal stabilizer dimension of the graded cubic is 52. -/
 theorem signedSkewStabilizer_finrank : Module.finrank ℝ (skewStabilizer signedEqualCubic) = 52 :=
   signedSkewStabilizer_nativeDerivationEquiv.finrank_eq.trans AlbertSequential.finrank_albertDerivation
 
-/-- Multiplying the signed cubic by a nonzero strength preserves its exact skew stabilizer rank. -/
+/-- Multiplying the graded cubic by a nonzero number does not change the dimension of its skew
+stabilizer. -/
 theorem signedSkewStabilizer_smul_finrank {r : ℝ} (hr : r ≠ 0) :
     Module.finrank ℝ (skewStabilizer (r • signedEqualCubic)) = 52 := by
   have hsub : skewStabilizer (r • signedEqualCubic) = skewStabilizer signedEqualCubic := by

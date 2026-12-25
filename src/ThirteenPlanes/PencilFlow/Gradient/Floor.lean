@@ -5,14 +5,15 @@ public import ThirteenPlanes.SphereFloorEquality
 
 @[expose] public section
 
-/-! Proposition variance (spherical variance and potential), parts (a) and (b): the floor of the A-function for
+/-! Proposition 8.5(a), (b) of the companion: the lower bound of the A-function for
 every cubic, with the last two squares written as sphere variances of the harmonic parts of the
-scalar potential, and the trace-free isotropic form.
+scalar potential, and the harmonic isotropic form.
 
 The identities are `ThirteenPlanes.aFunction_sub_floor`, `ThirteenPlanes.sphereVariance_energyPart2`,
-`ThirteenPlanes.sphereVariance_energyPart4`, `ThirteenPlanes.sphereVariance_energy`, and the floor
-equality `ThirteenPlanes.aFunction_floor_equality`. The bridge proved here turns the vanishing of the
-coordinate trace vector and traceless double contraction into the basis-free hypotheses. -/
+`ThirteenPlanes.sphereVariance_energyPart4`, `ThirteenPlanes.sphereVariance_energy`, and the
+equality case `ThirteenPlanes.aFunction_floor_equality`. The comparison proved here turns the
+vanishing of the coordinate trace vector and traceless double contraction into the basis-free
+hypotheses. -/
 
 open scoped BigOperators RealInnerProductSpace
 
@@ -28,7 +29,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (e : OrthonormalBasis ι ℝ V)
 
 omit [DecidableEq ι] in
-/-- A vanishing coordinate trace vector means the cubic is trace-free. -/
+/-- A vanishing coordinate trace vector means the cubic is harmonic. -/
 theorem traceFree_of_traceVec_eq_zero (κ : SymmetricCubic V) (hv : κ.traceVec e = 0) :
     κ.TraceFree := by
   have hw : ‖κ.trVector‖ ^ 2 = 0 := by
@@ -58,7 +59,7 @@ theorem doubleContraction_scalar_of_mTraceless_eq_zero (κ : SymmetricCubic V)
 
 end Bridges
 
-/-- Spherical variance and potential (a), for every cubic and every orthonormal basis. -/
+/-- Proposition 8.5(a) of the companion, for every cubic and every orthonormal basis. -/
 theorem potentialFloor (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [Nontrivial V] : Statements.VarianceA V := by
   intro e κ n x v traceSq K₀ R₀ H V₂ V₄
@@ -94,7 +95,8 @@ theorem potentialFloor (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ
       rw [heq.mpr ⟨hx, u, hu⟩]
       simp only [floorValue, floorStrength, n]
 
-/-- Spherical variance and potential (b), the trace-free scalar case with the full sphere variance. -/
+/-- Proposition 8.5(b) of the companion, the harmonic case with scalar double contraction and the
+full sphere variance. -/
 theorem harmonicIsotropicFloor (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [Nontrivial V] : Statements.VarianceB V := by
   intro κ hv m hM n

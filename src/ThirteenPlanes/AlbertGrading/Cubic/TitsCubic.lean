@@ -7,11 +7,12 @@ public import ThirteenPlanes.AlbertGrading.Contrast.Bridge
 
 @[expose] public section
 
-/-! Explicit phase exponents in the compact first Tits model.
+/-! Explicit phase exponents in the compact model of Tits's first construction.
 
 The product table and trace form of the Tits basis determine the coefficients `T(u_g∘u_h,u_k)`.
 Their expansion over zero-sum triples gives the normalized cubic with exponent
-`φ_{ghk} = [v,w](l-k')` for `g = (v,k')` and `h = (w,l)`. -/
+`φ_{ghk} = [v,w](n'-n)` for `g = (v,n)` and `h = (w,n')`.
+Here `∘` is the Jordan product, written • in the paper. -/
 
 open AlbertLean.Generic.C1Coordinates
 
@@ -51,7 +52,7 @@ theorem tf_smul_right (c : ℂ) (x z : FirstTits ℂ) :
 def tfBil : FirstTits ℂ →ₗ[ℂ] FirstTits ℂ →ₗ[ℂ] ℂ :=
   LinearMap.mk₂ ℂ titsTraceForm tf_add_left tf_smul_left tf_add_right tf_smul_right
 
-/-- The printed product as a bilinear map. -/
+/-- The product (6.3) of the paper as a bilinear map. -/
 def ppBil : FirstTits ℂ →ₗ[ℂ] FirstTits ℂ →ₗ[ℂ] FirstTits ℂ :=
   LinearMap.mk₂ ℂ firstTitsJordanProduct
     (fun x y z => by simp only [firstTitsJordanProduct_eq_polar]; exact Contrast.tProd_add_left x y z)

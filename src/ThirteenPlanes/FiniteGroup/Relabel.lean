@@ -7,9 +7,9 @@ public import ThirteenPlanes.ChargeAction
 
 set_option backward.privateInPublic true
 
-/-! Monomial isometries of the signed carrier: a permutation of the nonzero grades compatible with
-opposites, with an odd cube-root phase on each grade.  Such a map preserves the equal-strength
-cubic exactly when the coupling table is invariant. -/
+/-! Monomial isometries of the graded model: a permutation of the nonzero grades compatible with
+opposites, with an odd cube-root phase on each grade.  Such a map preserves the eikonal
+cubic exactly when its coefficient table is invariant. -/
 
 open scoped BigOperators
 
@@ -60,7 +60,7 @@ private theorem coordMap_mem (X : SignedField) : R.coordMap (signedCoordinates X
   simp only [coordMap_apply, perm_symm_opposite, R.phase_opposite, chargePhase_neg,
     signedCoordinates_opposite, star_mul']
 
-/-- The real linear map of the carrier. -/
+/-- The relabelling as a real linear map of the graded model. -/
 def toLinearMap : SignedField →ₗ[ℝ] SignedField where
   toFun X := ⟨R.coordMap (signedCoordinates X), R.coordMap_mem X⟩
   map_add' X Y := by
@@ -88,19 +88,19 @@ theorem norm_toLinearMap (X : SignedField) : ‖R.toLinearMap X‖ = ‖X‖ := 
     exact R.perm.symm.sum_comp (fun x => ‖signedCoordinates X x‖ ^ 2)
   nlinarith [norm_nonneg (R.toLinearMap X), norm_nonneg X]
 
-/-- The relabeling as a linear isometry of the carrier. -/
+/-- The relabelling as a linear isometry of the graded model. -/
 def toIsometry : SignedField ≃ₗᵢ[ℝ] SignedField :=
   LinearIsometry.toLinearIsometryEquiv ⟨R.toLinearMap, R.norm_toLinearMap⟩ rfl
 
 @[simp] theorem toIsometry_apply (X : SignedField) : R.toIsometry X = R.toLinearMap X := rfl
 
-/-- The coupling table is invariant under the relabeling. -/
+/-- The coefficient table of the cubic is invariant under the relabelling. -/
 def TableInvariant : Prop :=
   ∀ x y w : NonzeroCharge,
     chargePhase (R.phase x + R.phase y + R.phase w) *
       signedCoefficient (R.perm x) (R.perm y) (R.perm w) = signedCoefficient x y w
 
-/-- The relabeling preserves the equal-strength cubic. -/
+/-- The relabelling preserves the eikonal cubic. -/
 def PreservesCubic : Prop :=
   ∀ X Y W : SignedField, signedEqualCubic.apply (R.toIsometry X) (R.toIsometry Y) (R.toIsometry W) =
     signedEqualCubic.apply X Y W
@@ -138,8 +138,8 @@ private theorem triForm_coords (X Y W : SignedField) :
   rw [triForm_apply, ← signedPair_at_one]
   exact ctSum_eq_apply 1 X Y W
 
-/-- A complex-trilinear table whose form is unchanged by the relabeling on real fields satisfies the
-table equation. -/
+/-- A complex-trilinear table whose form is unchanged by the relabelling on the graded model
+satisfies the table equation. -/
 theorem table_eq_of_invariant (c : NonzeroCharge → NonzeroCharge → NonzeroCharge → ℂ)
     (hinv : ∀ X Y W : SignedField,
       triForm c (R.coordMap (signedCoordinates X)) (R.coordMap (signedCoordinates Y))
@@ -163,7 +163,7 @@ theorem table_eq_of_invariant (c : NonzeroCharge → NonzeroCharge → NonzeroCh
   rw [chargePhase_add, chargePhase_add]
   linear_combination h
 
-/-- A relabeling preserves the cubic exactly when it preserves the coupling table. -/
+/-- A relabelling preserves the cubic exactly when it preserves its coefficient table. -/
 theorem preservesCubic_iff : R.PreservesCubic ↔ R.TableInvariant := by
   constructor
   · intro h x y w
@@ -189,7 +189,7 @@ theorem preservesCubic_iff : R.PreservesCubic ↔ R.TableInvariant := by
     simp only [toIsometry_apply]
     exact_mod_cast sub_eq_zero.mp this
 
-/-- Relabelings preserve the diagonal cubic. -/
+/-- Relabellings preserve the diagonal part. -/
 theorem preserves_diagonal (X Y W : SignedField) :
     signedDiagonalCubic.apply (R.toIsometry X) (R.toIsometry Y) (R.toIsometry W) =
       signedDiagonalCubic.apply X Y W := by

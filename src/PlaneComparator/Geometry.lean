@@ -8,4 +8,4 @@ public import PlaneComparator.Recovery
 
 @[expose] public section
 
-/-! The geometric comparator proofs for the eight declarations in the independent headline file. -/
+/-! Proofs of the nine declarations on cubics and planes in the Challenge. -/

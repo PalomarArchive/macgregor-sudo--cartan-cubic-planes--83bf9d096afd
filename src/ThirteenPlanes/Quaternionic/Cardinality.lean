@@ -9,7 +9,7 @@ public import Lean.Elab.Tactic.Omega
 
 /-! Finite selection for quaternionic bases.
 
-A finite obstruction to six pairwise unbiased native bases gives the corresponding cardinality
+A finite obstruction to six pairwise unbiased bases gives the corresponding cardinality
 bound for arbitrary sets of bases. -/
 
 noncomputable section
@@ -44,7 +44,7 @@ theorem card_le_five_of_no_six
   obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le hcard
   exact hno (fun k => B (e k)) (hB.comp_embedding e)
 
-/-- Infinite native basis sets also contain six distinct members, so the set
+/-- Infinite sets of bases also contain six distinct members, so the set
 endpoint proves finiteness as well as the numerical ncard bound. -/
 theorem set_finite_card_le_five_of_no_six
     (hno : ∀ B : Fin 6 → QBasis, ¬ IsMUBFamily B)

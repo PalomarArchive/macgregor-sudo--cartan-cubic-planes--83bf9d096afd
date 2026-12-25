@@ -5,10 +5,10 @@ public import ThirteenPlanes.Quaternionic.FourierScale
 @[expose] public section
 
 /-!
-# Exact complex-pair algebra inside the native quaternions
+# Exact complex-pair algebra inside the quaternions
 
 These coordinate identities expose ordinary a+bj multiplication before the
-Fourier phases are specialized. They are proved on the actual quaternion type.
+Fourier phases are specialized. They are proved on the quaternion type.
 -/
 noncomputable section
 namespace QuaternionicMUB
@@ -50,7 +50,7 @@ lemma quaternionComplex_star (a : ℂ) :
     star (quaternionOfComplexPair a 0)=quaternionOfComplexPair (star a) 0 := by
   rw [quaternionOfComplexPair_star, neg_zero]
 
-/-- The literal complex part of p w q*, including the second complex component
+/-- The complex part of p w q*, including the second complex component
 with its necessary conjugated phase. -/
 lemma quaternion_complex_edge (z w : ℂ) (p q : Q) :
     (quaternionOfComplexPair z 0*p*quaternionOfComplexPair w 0*star q).re=

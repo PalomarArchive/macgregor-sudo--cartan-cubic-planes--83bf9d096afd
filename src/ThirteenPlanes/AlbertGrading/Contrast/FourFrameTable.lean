@@ -7,7 +7,7 @@ public import ThirteenPlanes.AlbertGrading.Contrast.Checks
 
 set_option backward.privateInPublic true
 
-/-! The four-plane unitary classification applied to the literal ordered Weyl frames. -/
+/-! The four-plane unitary classification applied to the ordered Weyl frames. -/
 
 open scoped BigOperators Matrix RealInnerProductSpace
 
@@ -44,7 +44,8 @@ private theorem normalize_hermitian_frames (F : Fin 4 → Fin 3 → FullHermitia
   rw [tracePairing_eq_re_trace_jordan]
   exact hO i j hij a b
 
-/-- One unitary and the actual outcome permutations carry any four unbiased frames to the Weyl frames. -/
+/-- One unitary and permutations of the outcomes carry any four unbiased frames to the Weyl
+frames. -/
 theorem qutritFourFrames_fromNativeFrames : FrameProperties.QutritFourFrames := by
   intro F hF hO
   obtain ⟨U, τ, hU⟩ := normalize_hermitian_frames F hF hO
@@ -64,7 +65,7 @@ theorem qutritFourFrames_fromNativeFrames : FrameProperties.QutritFourFrames := 
   change complexConjugate U (F i a).val = complexConjugate V (weylEigenframe (π i) (σ i a)).val at he
   rw [he, ← Unitary.conjStarAlgAut_symm, StarAlgEquiv.symm_apply_apply]
 
-/-- The qutrit contrast table after applying the four-frame theorem. -/
+/-- Lemma 3.2 of the companion, after applying the four-frame theorem. -/
 theorem qutritContrastTable_fromNativeFrames : Statements.QutritContrastTable := qutritContrastTable qutritFourFrames_fromNativeFrames
 
 end

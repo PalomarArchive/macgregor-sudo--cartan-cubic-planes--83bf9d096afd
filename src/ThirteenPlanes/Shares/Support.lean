@@ -19,7 +19,7 @@ def unorderedPlaneShare (h : SymmetricCubic V) (system : PlaneDecomposition V (F
     (t : IncreasingPlaneTriple m) : ℝ :=
   planeShare h system t.val.1 t.val.2.1 t.val.2.2
 
-/-- The unordered triples whose projection shares are positive. -/
+/-- The unordered triples whose shares are positive. -/
 def positivePlaneTriples (h : SymmetricCubic V) (system : PlaneDecomposition V (Fin m)) :
     Finset (IncreasingPlaneTriple m) :=
   Finset.univ.filter (fun t => 0 < unorderedPlaneShare h system t)
@@ -47,7 +47,8 @@ theorem positivePlaneTriples_card_ge (round : IsRound h c) (closed : IsClosedPla
       Finset.sum_le_sum fun t _ => (unorderedPlaneShare_bounds t).2
     _ = _ := by simp
 
-/-- The bound on the number of positive unordered triples is saturated exactly for binary shares. -/
+/-- The number of positive unordered triples attains the bound exactly when every share is 0 or
+1. -/
 theorem positivePlaneTriples_card_eq_iff (round : IsRound h c) (closed : IsClosedPlaneSystem h system) :
     ((positivePlaneTriples h system).card : ℝ) = (m : ℝ) * ((m : ℝ) - 1) / 3 ↔
       ∀ t : IncreasingPlaneTriple m, unorderedPlaneShare h system t = 0 ∨
@@ -69,7 +70,8 @@ theorem positivePlaneTriples_card_eq_iff (round : IsRound h c) (closed : IsClose
     have hp := (Finset.mem_filter.mp ht).2
     rw [(all t).resolve_left (ne_of_gt hp), sub_self]
 
-/-- Binary shares of increasing triples are equivalent to binary shares in every distinct order. -/
+/-- The shares of increasing triples are all 0 or 1 exactly when the shares in every distinct order
+are. -/
 theorem unorderedPlaneShare_binary_iff (round : IsRound h c) (closed : IsClosedPlaneSystem h system) :
     (∀ t : IncreasingPlaneTriple m, unorderedPlaneShare h system t = 0 ∨
       unorderedPlaneShare h system t = 1) ↔
@@ -105,7 +107,7 @@ private theorem thirteenPlane_card_triples : Fintype.card (IncreasingPlaneTriple
   decide
 
 /-- The number of all available triples, their total share, and the lower support bound at m=13.
-This is the thirteen-plane support and incidence theorem (i). -/
+This is Theorem 5.1(i) of the companion. -/
 theorem thirteenPlane_share_counts {system : PlaneDecomposition V (Fin 13)}
     (round : IsRound h c) (closed : IsClosedPlaneSystem h system) :
     Fintype.card (IncreasingPlaneTriple 13) = 286 ∧
@@ -117,7 +119,7 @@ theorem thirteenPlane_share_counts {system : PlaneDecomposition V (Fin 13)}
     norm_num at hc
     exact_mod_cast hc
 
-/-- The thirteen-plane support and incidence theorem (ii)(a) iff (b). -/
+/-- The equivalence of (a) and (b) in Theorem 5.1(ii) of the companion. -/
 theorem thirteenPlane_positive_eq_fifty_two_iff {system : PlaneDecomposition V (Fin 13)}
     (round : IsRound h c) (closed : IsClosedPlaneSystem h system) :
     (positivePlaneTriples h system).card = 52 ↔

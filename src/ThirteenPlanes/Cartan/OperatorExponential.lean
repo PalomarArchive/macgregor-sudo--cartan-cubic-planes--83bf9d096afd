@@ -96,7 +96,7 @@ private theorem exp_rightMultiplication (a x : R) :
   simp only [Function.comp_def, map_smul, f, ContinuousLinearMap.mul_apply'] at hr
   exact hs.unique hr
 
-/-- The adjoint operator on a real normed algebra, given by its literal commutator. -/
+/-- The adjoint operator on a real normed algebra, given by its commutator. -/
 def commutatorOperator (a : R) : R →L[ℝ] R :=
   ContinuousLinearMap.mul ℝ R a - (ContinuousLinearMap.mul ℝ R).flip a
 

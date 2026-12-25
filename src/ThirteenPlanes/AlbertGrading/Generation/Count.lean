@@ -12,10 +12,10 @@ set_option backward.privateInPublic true
 /-! At least seven third planes generate the full Albert algebra
 with any fixed pair in a complete thirteen-plane system.
 
-A proper algebra containing the three frames lies in a quaternionic window, since a line
-subalgebra cannot contain two unbiased frames. The quaternionic lower bound gives a share
-at least `1 - 1/√3 > 2/5`, including for complex subalgebras. The eleven nonnegative shares sum to two, so at most four of the
-third planes give a proper algebra. -/
+A proper algebra containing the three frames lies in a copy of `H₃(ℍ)`, since a line
+subalgebra (see Generation/Classify.lean) cannot contain two unbiased frames. The quaternionic lower
+bound gives a share at least `1 - 1/√3 > 2/5`, including for complex subalgebras. The eleven
+nonnegative shares sum to two, so at most four of the third planes give a proper algebra. -/
 
 noncomputable section
 
@@ -34,8 +34,8 @@ theorem code_closedSystem (c : TightNativeCode) :
   change nativeCenteredJordan x y ∈ nativeFramePlane (c.point i)
   exact nativeFramePlane_closed (c.frame i) hx hy
 
-/-- A proper subalgebra of the compact Albert algebra containing three pairwise unbiased frames lies in a
-quaternionic window, so the quaternionic lower bound applies to their triple traces. -/
+/-- A proper subalgebra of the compact Albert algebra containing three pairwise unbiased frames lies
+in a copy of `H₃(ℍ)`, so the quaternionic lower bound applies to their triple traces. -/
 theorem floor_of_proper {p q r : Fin 3 → Glennie.Albert} (hp : Glennie.Frame p)
     (hq : Glennie.Frame q) (hr : Glennie.Frame r)
     (hpq : ∀ a b, Glennie.inner (p a) (q b) = 1 / 3)
@@ -120,7 +120,7 @@ theorem seven_of_weights (s : Fin 13 → ℝ) {i j : Fin 13} (hij : i ≠ j)
     nlinarith [five_floors_gt_two]
   omega
 
-/-- Generation by triples of closed planes (iii). -/
+/-- Theorem 5.9(iii) of the companion. -/
 theorem generationCount : Statements.GenerationCount := by
   intro c i j hij
   classical

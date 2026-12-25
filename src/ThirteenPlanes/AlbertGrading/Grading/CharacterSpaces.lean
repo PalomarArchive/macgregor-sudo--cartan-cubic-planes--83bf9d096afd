@@ -6,7 +6,7 @@ public import ThirteenPlanes.AlbertGrading.Grading.Quartic
 
 @[expose] public section
 
-/-! # ternary grading theorem (i): the character spaces of an arbitrary ternary grading group -/
+/-! # Proposition 3.3(i) of the companion: the character spaces of any ternary grading group -/
 
 namespace ThirteenPlanes.AlbertGrading.Grading
 
@@ -73,7 +73,7 @@ end Act
 
 theorem act_conj (s : Charge) (z : JC) : act ρ s (conj z) = conj (act ρ s z) := mapC_conj _ z
 
-/-! ## The four assertions of the ternary grading theorem (i) -/
+/-! ## The four assertions of Proposition 3.3(i) of the companion -/
 
 theorem one_mem_charSpace_zero (hρ : IsTernaryGrading ρ) : one ∈ charSpace ρ 0 := by
   intro s
@@ -158,7 +158,7 @@ theorem charSpace_disjoint {g h : Charge} (hgh : g ≠ h) {z : JC}
   have : (gradeCharacter s g - gradeCharacter s h) • z = 0 := by rw [sub_smul, e2, sub_self]
   exact (smul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr hne)
 
-/-- Ternary grading theorem (i). -/
+/-- Proposition 3.3(i) of the companion. -/
 theorem graded_part_one (hρ : IsTernaryGrading ρ) :
     (charSpace ρ 0 = Submodule.span ℂ {one}) ∧
     (∀ g z, z ∈ charSpace ρ g → conj z ∈ charSpace ρ (-g)) ∧

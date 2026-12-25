@@ -26,11 +26,11 @@ theorem yokotaSlot_toMatrix (i : Fin 3) (a : Octonion) :
   have hzero : octConj (0 : Octonion) = 0 := by simp [octConj]
   fin_cases i <;> fin_cases r <;> fin_cases c <;> simp [toMatrix, octScalar, hzero]
 
-/-- The relatedness law on the three literal cyclic slot maps. -/
+/-- The relatedness law on the three maps of the off-diagonal entries, in cyclic order. -/
 def YokotaRelated (α : Fin 3 → OctEquiv) : Prop :=
   ∀ a b, octMul (α 0 a) (α 1 b) = octConj (α 2 (octConj (octMul a b)))
 
-/-- The printed action, tested on arbitrary diagonal and octonion coefficients. -/
+/-- Yokota's action, tested on arbitrary diagonal and octonion coefficients. -/
 def YokotaSlotAction (e : Albert ≃ₗ[ℝ] Albert) (α : Fin 3 → OctEquiv) : Prop :=
   ∀ (ξ : Fin 3 → ℝ) (a : Fin 3 → Octonion),
     e ((∑ i, ξ i • standardFrame i) + ∑ i, yokotaSlot i (a i)) =
@@ -86,7 +86,7 @@ theorem yokotaSlotAction_unique {e f : Albert ≃ₗ[ℝ] Albert}
   rw [← albert_yokotaSlot_sum x] at h
   exact h
 
-/-- Every norm-preserving cyclic related triple acts by an actual compact Albert automorphism. -/
+/-- Every norm-preserving cyclic related triple acts by a compact Albert automorphism. -/
 theorem yokotaRelated_realize (α : Fin 3 → OctEquiv) (hα : ∀ i, OctOrtho (α i))
     (h : YokotaRelated α) :
     ∃ g : CompactAutomorphism, YokotaSlotAction g.equiv α := by
@@ -104,8 +104,8 @@ theorem yokotaRelated_realize (α : Fin 3 → OctEquiv) (hα : ∀ i, OctOrtho (
     · simp [octConj_conj]
     · simp [-octConjMap_apply]
 
-/-- The literal coordinate action of any norm-preserving cyclic triple with the
-conjugated relation is a Jordan automorphism fixing all three diagonal atoms. -/
+/-- The coordinate action of any norm-preserving cyclic triple with the
+conjugated relation is a Jordan automorphism fixing all three diagonal idempotents. -/
 theorem yokotaSlotAction_preserves_jordan (e : Albert ≃ₗ[ℝ] Albert)
     (α : Fin 3 → OctEquiv) (hα : ∀ i, OctOrtho (α i)) (h : YokotaRelated α)
     (ha : YokotaSlotAction e α) :

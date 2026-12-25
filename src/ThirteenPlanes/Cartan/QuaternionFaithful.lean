@@ -45,7 +45,7 @@ private theorem commute_of_commutator_zero (A : quaternionSkewMatrices)
   rw [quaternionCommutator_matrix, fullMat_ofMatrix, map_zero] at hmat
   exact sub_eq_zero.mp hmat
 
-/-- The compact quaternionic matrix algebra acts faithfully on actual unital Hermitian matrices. -/
+/-- The compact quaternionic matrix algebra acts faithfully on the Hermitian matrices. -/
 theorem quaternionCommutatorLinear_injective : Function.Injective quaternionCommutatorLinear := by
   apply (LinearMap.ker_eq_bot).mp
   apply eq_bot_iff.mpr
@@ -97,7 +97,7 @@ theorem quaternionCommutatorLinear_injective : Function.Injective quaternionComm
     · linarith
   · exact offdiag i j hij
 
-/-- The literal commutator representation identifies the two compact operator carriers. -/
+/-- The commutator representation identifies the skew-Hermitian matrices with their operators. -/
 def quaternionCommutatorEquiv : quaternionSkewMatrices ≃ₗ[ℝ] quaternionOperatorAlgebra :=
   LinearEquiv.ofInjective quaternionCommutatorLinear quaternionCommutatorLinear_injective
 
@@ -119,7 +119,7 @@ theorem quaternionCommutator_bracket (A B : quaternionSkewMatrices) :
   simp only [map_sub, quaternionCommutator_matrix, quaternionSkewBracket]
   noncomm_ring
 
-/-- Commutativity is exactly preserved by the faithful native representation. -/
+/-- Commutativity is exactly preserved by the faithful representation. -/
 theorem quaternionCommutator_commute_iff (A B : quaternionSkewMatrices) :
     Commute (quaternionCommutator A) (quaternionCommutator B) ↔ Commute A.val B.val := by
   constructor

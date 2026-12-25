@@ -10,7 +10,7 @@ public import Mathlib.Tactic.NormNum
 # Conjugating an arbitrary unit imaginary quaternion
 
 The witness is explicit: normalize `i + u` away from `u = -i`, and use `j`
-at that exceptional point. This supplies the genuine quaternionic conjugation
+at that exceptional point. This supplies the quaternionic conjugation
 needed by Hadamard normalization; it assumes no normal form or group orbit.
 -/
 
@@ -27,8 +27,8 @@ lemma qi_sq : qi * qi = -1 := by
 lemma qj_normSq : Quaternion.normSq qj = 1 := by
   norm_num [qj, Quaternion.normSq_def']
 
-/-- Every unit imaginary quaternion can be sent to the fixed native `i` by
-conjugation with an actual norm-one quaternion. -/
+/-- Every unit imaginary quaternion can be sent to the fixed `i` by
+conjugation with a norm-one quaternion. -/
 theorem exists_unit_conjugator_to_i (u : Q) (hre : u.re = 0)
     (hn : Quaternion.normSq u = 1) :
     ∃ g : Q, Quaternion.normSq g = 1 ∧ g * u * star g = qi := by

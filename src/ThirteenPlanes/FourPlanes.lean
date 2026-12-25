@@ -9,7 +9,7 @@ public import ThirteenPlanes.Contracts
 
 set_option backward.privateInPublic true
 
-/-! The diagonal and mixed cubics of the four-plane matrix model. -/
+/-! The diagonal part and the mixed part of the cubic of the four-plane matrix model. -/
 
 noncomputable section
 
@@ -26,7 +26,8 @@ def matrixEqualCubic : SymmetricCubic TracelessHermitian3 :=
 def matrixDiagonalCubic : SymmetricCubic TracelessHermitian3 :=
   ∑ k : Fin 4, matrixEqualCubic.pullback (matrixFrameProjection k)
 
-/-- The cubic pair on the actual traceless Hermitian three-by-three matrices. -/
+/-- The diagonal part and the mixed part of the cubic on the traceless Hermitian three-by-three
+matrices. -/
 def fourPlanePair : CubicPair TracelessHermitian3 where
   diagonalCubic := matrixDiagonalCubic
   mixingCubic := matrixEqualCubic - matrixDiagonalCubic

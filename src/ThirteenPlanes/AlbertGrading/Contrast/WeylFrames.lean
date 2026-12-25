@@ -7,8 +7,9 @@ public import ThirteenPlanes.AlbertGrading.Contrast.FrameContrast
 /-!
 # The Weyl eigenframes and the Jordan product of the `D_v`
 
-Matrix facts for qutrit contrast table, on matrices indexed by `𝔽₃ = ZMod 3` (the `weylMatrix`).
-`zIdx` reads a `Fin 3`-indexed matrix with `ZMod 3` indices (the identity on entries).
+Matrix facts for Lemma 3.2 of the companion, on matrices indexed by `𝔽₃ = ZMod 3` (the
+`weylMatrix`). `zIdx` reads a `Fin 3`-indexed matrix with `ZMod 3` indices (the identity on
+entries). Here `∘` is the Jordan product `½(AB + BA)`, written • in the paper.
 -/
 
 open scoped Matrix
@@ -68,7 +69,7 @@ theorem phase_mnegout_one : chargePhase (-1 * outcome 1) = chargeRoot ^ 2 := rfl
 theorem phase_mnegout_two : chargePhase (-1 * outcome 2) = chargeRoot := by
   change chargeRoot ^ 1 = chargeRoot; exact pow_one _
 
-/-- The contrast of the eigenframe of `D_v` is `D_v`. -/
+/-- The clock element of the eigenframe of `D_v` is `D_v`. -/
 theorem weyl_contrast_one (v : WeylLabel) :
     ∑ b : Fin 3, chargePhase (outcome b) • weylEigenMatrix v (outcome b) = weylMatrix v := by
   simp only [weylEigenMatrix, Fin.sum_univ_three, phase_out_zero, phase_out_one, phase_out_two,
@@ -93,7 +94,8 @@ theorem symplecticBracket_swap (v w : WeylLabel) :
     symplecticBracket w v = -symplecticBracket v w := by
   unfold symplecticBracket; ring
 
-/-- `(5-weyl-jordan)`: `D_v ∘ D_w = D_{v+w}` for dependent and `-½ D_{v+w}` for independent `v, w`. -/
+/-- Equation (6.2) of the paper: `D_v ∘ D_w = D_{v+w}` for dependent and `-½ D_{v+w}` for
+independent `v, w`. -/
 theorem weyl_sym (v w : WeylLabel) :
     symZ (weylMatrix v) (weylMatrix w) =
       (if symplecticBracket v w = 0 then (1 : ℂ) else -(1 / 2)) • weylMatrix (v + w) := by

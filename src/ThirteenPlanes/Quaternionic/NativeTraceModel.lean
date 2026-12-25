@@ -9,7 +9,7 @@ public import ThirteenPlanes.Quaternionic.PairProducts
 
 set_option backward.privateInPublic true
 
-/-! The trace-metric cubic of the native quaternionic Hermitian carrier. -/
+/-! The cubic of the quaternionic Hermitian matrices with the trace form. -/
 
 open scoped BigOperators Matrix RealInnerProductSpace
 
@@ -19,11 +19,11 @@ open ThirteenPlanes
 
 noncomputable section
 
-/-- The literal native quaternion matrix of a point of the Hermitian Hilbert space. -/
+/-- The quaternion matrix of a point of the Hermitian Hilbert space. -/
 def fullMat : HermitianHilbert →ₗ[ℝ] QMat :=
   matrixHilbertEquiv.toLinearMap.comp hermitianHilbertSubmodule.subtype
 
-/-- The literal native matrix of a point of the trace-zero Hilbert space. -/
+/-- The matrix of a point of the traceless Hilbert space. -/
 def traceMat : TracelessHilbert →ₗ[ℝ] QMat :=
   matrixHilbertEquiv.toLinearMap.comp tracelessHilbertSubmodule.subtype
 
@@ -39,14 +39,14 @@ theorem traceMat_hermitian (x : TracelessHilbert) : (traceMat x).IsHermitian := 
 
 theorem traceMat_trace (x : TracelessHilbert) : rtrace (traceMat x) = 0 := x.property.2
 
-/-- The isometric inclusion of the trace-zero space into the unital space. -/
+/-- The isometric inclusion of the traceless space into the unital space. -/
 def traceInclusion : TracelessHilbert →ₗᵢ[ℝ] HermitianHilbert :=
   ⟨Submodule.inclusion (fun _ h => h.1), fun _ => rfl⟩
 
 @[simp] theorem fullMat_traceInclusion (x : TracelessHilbert) :
     fullMat (traceInclusion x) = traceMat x := rfl
 
-/-- A Hermitian matrix with its trace metric. -/
+/-- A Hermitian matrix as an element of the space with the trace form. -/
 def fullOfMatrix (A : QMat) (hA : A.IsHermitian) : HermitianHilbert :=
   hermitianHilbertEquiv.symm ⟨A, hA⟩
 
@@ -54,7 +54,7 @@ def fullOfMatrix (A : QMat) (hA : A.IsHermitian) : HermitianHilbert :=
     fullMat (fullOfMatrix A hA) = A :=
   congrArg Subtype.val (hermitianHilbertEquiv.apply_symm_apply ⟨A, hA⟩)
 
-/-- A traceless Hermitian matrix with its trace metric. -/
+/-- A traceless Hermitian matrix as an element of the space with the trace form. -/
 def traceOfMatrix (A : QMat) (hA : A.IsHermitian) (ht : rtrace A = 0) : TracelessHilbert :=
   tracelessHilbertEquiv.symm ⟨A, hA, ht⟩
 
@@ -106,7 +106,7 @@ private def fullJordanBilin : HermitianHilbert →ₗ[ℝ] HermitianHilbert →�
       simp only [fullMat_jordan, map_smul]
       rw [jordan_comm (fullMat x), jordan_smul_left, jordan_comm (fullMat y)])
 
-/-- The actual Jordan product represented as a cubic on the rank-three unital algebra. -/
+/-- The Jordan product represented as a cubic on the rank-three unital algebra. -/
 def quaternionFullCubic : SymmetricCubic HermitianHilbert :=
   SymmetricCubic.ofProduct fullJordanBilin
     (by
@@ -138,7 +138,7 @@ theorem quaternionFullCubic_apply (x y z : HermitianHilbert) :
   rw [fullMat_jordan]
   rfl
 
-/-- The native trace-zero cubic is the induced restriction of the full product. -/
+/-- The cubic on traceless matrices is the induced restriction of the full product. -/
 def quaternionTraceCubic : SymmetricCubic TracelessHilbert :=
   quaternionFullCubic.pullback traceInclusion.toLinearMap
 
@@ -147,7 +147,7 @@ theorem quaternionTraceCubic_apply (x y z : TracelessHilbert) :
       quaternionFullCubic.apply (traceInclusion x) (traceInclusion y) (traceInclusion z) :=
   SymmetricCubic.pullback_apply _ _ _ _ _
 
-/-- Native trace projection onto the traceless summand. -/
+/-- Projection onto the traceless summand. -/
 def centerMatrix (A : QMat) : QMat := A - (rtrace A / 3) • (1 : QMat)
 
 theorem centerMatrix_hermitian {A : QMat} (hA : A.IsHermitian) :
@@ -179,7 +179,7 @@ theorem quaternionTraceCubic_L_matrix (x y : TracelessHilbert) :
   rw [hw]
   exact traceMat_ofMatrix _ _ _
 
-/-- The rank-three trace quartic gives the round strength of the native cubic. -/
+/-- The quartic trace identity shows that the cubic is eikonal with constant `1/6`. -/
 theorem quaternionTraceCubic_round : IsRound quaternionTraceCubic (1 / 6) := by
   refine ⟨by norm_num, fun x => ?_⟩
   let A := traceMat x

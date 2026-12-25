@@ -4,7 +4,7 @@ public import ThirteenPlanes.AlbertGrading.Grading.PhasesMain
 
 @[expose] public section
 
-/-! # complex phases of graded plane coefficients, final step -/
+/-! # Proposition 3.6 of the companion, final step -/
 
 namespace ThirteenPlanes.AlbertGrading
 
@@ -16,7 +16,7 @@ namespace Grading
 
 variable {ρ : TernaryAction}
 
-/-- The three-plane term in coordinates `w_i`. -/
+/-- The three-field term in coordinates `w_i`. -/
 theorem cubic_three (hρ : IsTernaryGrading ρ) {g h : Charge} (hg : g ≠ 0) (hh : h ≠ 0)
     (h₁ : g + h ≠ 0) {B₁ B₂ B₃ : JC} (m₁ : B₁ ∈ charSpace ρ g) (m₂ : B₂ ∈ charSpace ρ h)
     (m₃ : B₃ ∈ charSpace ρ (g + h)) {K : ℂ} (hK : mul B₁ B₂ = K • B₃)
@@ -82,7 +82,7 @@ variable (hρ : IsTernaryGrading ρ) (ψ : SignedPlaneIndex → (ℂ →ₗ[ℝ]
       nativeEqualCubic.apply (ψ p ζ₁) (ψ q ζ₂) (ψ r ζ₃))
 include hρ hψP hnorm hreal
 
-/-- Real three-plane coefficients force real structure constants. -/
+/-- Real coefficients of the three-field terms force real structure constants. -/
 theorem basis_constant_real {g h : Charge} (hg : g ≠ 0) (hh : h ≠ 0) (h₁ : g + h ≠ 0)
     (h₂ : g - h ≠ 0) {K : ℂ}
     (hK : mul (basisElt (ρ := ρ) ψ g) (basisElt (ρ := ρ) ψ h) = K • basisElt (ρ := ρ) ψ (g + h)) :
@@ -109,7 +109,7 @@ theorem basis_constant_real {g h : Charge} (hg : g ≠ 0) (hh : h ≠ 0) (h₁ :
   simp [Complex.mul_re] at e
   linarith
 
-/-- Complex phases of graded plane coefficients, the contradiction. -/
+/-- Proposition 3.6 of the companion, the contradiction. -/
 theorem no_real_coordinates : False := by
   let g₁ : Charge := ![1, 0, 0]
   let g₂ : Charge := ![0, 1, 0]
@@ -197,7 +197,7 @@ end
 
 end Grading
 
-/-- Complex phases of graded plane coefficients. -/
+/-- Proposition 3.6 of the companion. -/
 theorem noRealPlaneCoordinates : Statements.NoRealPlaneCoordinates := by
   intro ρ hρ ψ hψP hnorm _ hreal
   exact Grading.no_real_coordinates hρ ψ hψP hnorm hreal

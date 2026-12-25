@@ -8,7 +8,7 @@ public import ThirteenPlanes.Cartan.SecondRow.Involution
 
 set_option backward.privateInPublic true
 
-/-! The fixed real Lie algebra and the actual Lie subalgebras of the second row. -/
+/-! The fixed real Lie algebra and the Lie subalgebras of the second row. -/
 
 namespace ThirteenPlanes.Cartan.SecondRowCompactRealization
 
@@ -19,7 +19,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℝ J]
   {M : TraceJordanData J} {K : Submodule ℝ (SkewOperator J)} (H : SecondRowCompactRealization M K)
 
-/-- The fixed points of the actual conjugation, with their inherited operator bracket. -/
+/-- The fixed points of the conjugation, with their inherited operator bracket. -/
 def realLie : LieSubalgebra ℝ H.operators where
   carrier := {X | H.theta X = X}
   zero_mem' := by simp
@@ -103,8 +103,8 @@ private def negativeAmbientKilling : LinearMap.BilinForm ℝ H.realLie :=
   -(killingForm ℝ H.operators).compl₁₂
     H.realLie.toSubmodule.subtype H.realLie.toSubmodule.subtype
 
-/-- The ordinary Cartans of the fixed algebra are exactly its maximal commuting
-subspaces in the native real operator coordinates. -/
+/-- The Cartan subalgebras of the fixed algebra are exactly its maximal commuting
+subspaces in the real operator coordinates. -/
 theorem realOperatorCartan_iff (C : LieSubalgebra ℝ H.realLie) :
     IsRepresentedOperatorCartan (C.toSubmodule.comap H.realCoordinates.toLinearMap) ↔
       C.IsCartanSubalgebra := by
@@ -136,7 +136,7 @@ theorem realOperatorCartan_iff (C : LieSubalgebra ℝ H.realLie) :
     · intro hD E
       exact (H.realCoordinates_lie_eq_zero D E).mpr ((h (H.realCoordinates D)).mpr hD _ E.property)
 
-/-- An arbitrary maximal commuting subspace of the native derivations as a Lie Cartan. -/
+/-- An arbitrary maximal commuting subspace of the derivations as a Cartan subalgebra. -/
 def realOperatorCartanSubalgebra (T : Submodule ℝ K)
     (hT : IsRepresentedOperatorCartan T) : LieSubalgebra ℝ H.realLie where
   toSubmodule := T.map H.realCoordinates.toLinearMap
@@ -161,7 +161,7 @@ theorem realOperatorCartanSubalgebra_spec (T : Submodule ℝ K)
       Submodule.comap_map_eq_of_injective H.realCoordinates.injective]
   · exact (H.realCoordinates.submoduleMap T).finrank_eq.symm
 
-/-- View any maximal commuting second-row subspace as a Lie subalgebra of actual operators. -/
+/-- View any maximal commuting second-row subspace as a Lie subalgebra of operators. -/
 def operatorCartanSubalgebra (C : Submodule ℝ (secondRowSpace M K))
     (hC : IsSecondRowOperatorCartan M K C) : LieSubalgebra ℝ H.operators where
   toSubmodule := C.map H.coordinates.toLinearMap

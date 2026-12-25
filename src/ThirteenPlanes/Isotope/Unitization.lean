@@ -16,7 +16,7 @@ variable {S₁ S₂ S₃ : Type*}
   [NormedAddCommGroup S₂] [InnerProductSpace ℝ S₂]
   [NormedAddCommGroup S₃] [InnerProductSpace ℝ S₃]
 
-/-- Identifying the two input slots with the output slot gives a unital product
+/-- Identifying the two input spaces with the output space gives a unital product
 on the output and retains the original bilinear map. -/
 structure OrthogonalProductUnitization (φ : S₁ →ₗ[ℝ] S₂ →ₗ[ℝ] S₃) where
   left : S₁ ≃ₗᵢ[ℝ] S₃
@@ -32,7 +32,7 @@ section
 
 variable [FiniteDimensional ℝ S₁] [FiniteDimensional ℝ S₂] [FiniteDimensional ℝ S₃]
 
-/-- Fixing one unit vector in each input slot makes the two partial products
+/-- Fixing one unit vector in each input space makes the two partial products
 onto isometries. Transport along their inverses supplies the product and unit. -/
 noncomputable def unitizeOrthogonalProductAt
     (φ : S₁ →ₗ[ℝ] S₂ →ₗ[ℝ] S₃)

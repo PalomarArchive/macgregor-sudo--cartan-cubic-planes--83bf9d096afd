@@ -5,7 +5,7 @@ public import ThirteenPlanes.Graded.Frames
 
 @[expose] public section
 
-/-! The native positive-mixing flow on the frames constructed by Fourier inversion. -/
+/-! The one-loop flow from a positive ratio, on the pencil of the graded system. -/
 
 namespace ThirteenPlanes.Graded
 
@@ -14,7 +14,8 @@ open scoped Topology
 
 noncomputable section
 
-/-- Positive mixing on the concrete ternary-graded native Albert pencil. -/
+/-- On the pencil of the graded system, the solution with a positive initial ratio exists for all
+forward time, and its ratio tends monotonically to one. -/
 theorem positiveMixing_tendsToRound
     (ε g₀ t₀ : ℝ) (hε : 0 < ε) (hg₀ : g₀ ≠ 0) (ht₀ : 0 < t₀) :
     let initial := (g₀, g₀ * t₀)
@@ -33,7 +34,8 @@ theorem positiveMixing_tendsToRound
       Tendsto (fun s => (1 + (t s) ^ 2) / 2) atTop (𝓝 1) :=
   nativeCode.positiveMixing_tendsToRound ε g₀ t₀ hε hg₀ ht₀
 
-/-- The graded native frames realize the constructive flow example from mixing ratio (1/2). -/
+/-- On the pencil of the graded system there is a solution with initial ratio `1/2`; it tends to a
+multiple of the eikonal cubic. -/
 theorem exists_positiveMixing_from_half (ε : ℝ) (hε : 0 < ε) :
     ∃ u : ℝ → ℝ × ℝ, u 0 = (1, 1 / 2) ∧
       IsIntegralCurveOn (fun s => coupling nativeCode.cubicPair (u s))

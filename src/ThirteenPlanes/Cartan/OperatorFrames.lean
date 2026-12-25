@@ -17,11 +17,11 @@ noncomputable section
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Commutativity in the literal represented operator algebra. -/
+/-- Commutativity in the represented operator algebra. -/
 def IsCommutativeSpace (T : Submodule ℝ (SkewOperator V)) : Prop :=
   ∀ A B : T, Commute A.val.val B.val.val
 
-/-- Frame type in the trace-normalized model of Definition 7.1. -/
+/-- Frame type for the operator trace metric, as in Definition 8.1(b) of the paper. -/
 def IsFrameType (T : Submodule ℝ (SkewOperator V)) (rank : ℕ) (κ : ℝ) : Prop :=
   IsCommutativeSpace T ∧ Module.finrank ℝ T = rank ∧
     Module.finrank ℝ (fixedSpace T) = 2 ∧
@@ -39,7 +39,7 @@ theorem projection_map_isometry (g : V ≃ₗᵢ[ℝ] V) (U : Submodule ℝ V) :
       g.symm_apply_apply]
     exact (Submodule.mem_orthogonal' _ _).mp (U.sub_starProjection_mem_orthogonal _) y hy
 
-/-- Frame type transports under orthogonal conjugation, along with the actual fixed plane. -/
+/-- Frame type transports under orthogonal conjugation, along with the zero weight plane. -/
 theorem conjugate_frameType_fixed (g : V ≃ₗᵢ[ℝ] V) (T : Submodule ℝ (SkewOperator V))
     {rank : ℕ} {κ : ℝ} (h : IsFrameType T rank κ) :
     IsFrameType (T.map (conjugateSkew g).toLinearMap) rank κ ∧
@@ -84,7 +84,7 @@ namespace TraceJordanData
 
 variable (M : TraceJordanData J)
 
-/-- The cubic defined by the actual traceless Jordan product. -/
+/-- The cubic defined by the traceless Jordan product. -/
 def traceCubic : SymmetricCubic M.traceFree :=
   (SymmetricCubic.ofProduct M.L M.comm (fun x y z => (M.assoc_inner x y z).trans
     (real_inner_comm _ _))).pullback M.traceFree.subtype
@@ -106,7 +106,7 @@ structure Frame where
   mul_point : ∀ a b, M.L (point a) (point b) = if a = b then point a else 0
   sum_unit : ∑ a, point a = M.unit
 
-/-- The plane of a frame is the span of its centered points. -/
+/-- The plane of a frame is the span of its centered idempotents. -/
 def Frame.plane (F : M.Frame) : Submodule ℝ M.traceFree :=
   Submodule.span ℝ (Set.range fun a => M.center (F.point a))
 
@@ -130,7 +130,7 @@ theorem Frame.unbiased_of_ortho (F G : M.Frame) (h : (F.plane M).IsOrtho (G.plan
   linarith
 
 /-- A fixed algebra is unital and closed, and a two-dimensional fixed space is a frame plane
-whenever the actual frame model realizes every closed trace-free two-plane. -/
+whenever every closed plane in the traceless part is the plane of a frame. -/
 theorem fixedSubalgebra_and_framePlane
     (frames : ∀ U : Submodule ℝ M.traceFree, Module.finrank ℝ U = 2 →
       IsClosedPiece M.traceCubic U → ∃ F : M.Frame, U = F.plane M)
@@ -149,7 +149,7 @@ theorem fixedSubalgebra_and_framePlane
     (M.fixedAlgebra_unital_closed hT).2, hc, fun hd => frames _ hd hc⟩
 
 /-- The fixed spaces of a complete frame-type operator splitting are an orthogonal direct sum
-of actual frame planes, with all cross-frame overlaps equal to one third. -/
+of frame planes, with all cross-frame overlaps equal to one third. -/
 theorem operatorOD_fixedPlanes {ι : Type*} [Fintype ι] [DecidableEq ι]
     (K : Submodule ℝ (SkewOperator J)) (hK : K ≤ M.skewDerivations)
     (T : ι → Submodule ℝ K) (hT : OrthogonalSplit T)

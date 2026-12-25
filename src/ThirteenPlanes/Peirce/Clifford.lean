@@ -20,7 +20,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 variable {h : SymmetricCubic V} {a : V}
 variable (round : IsRound h 1) (ha : IsUnitIdempotent h a)
 
-/-- Multiplication by a minus field, restricted to the half space. -/
+/-- Multiplication by a vector of the minus space, restricted to the half space. -/
 def halfAction : minusSpace h a →ₗ[ℝ] Module.End ℝ (halfSpace h a) :=
   LinearMap.mk₂ ℝ
     (fun u y => ⟨h.L (u : V) (y : V), minus_mul_half round ha u.property y.property⟩)
@@ -48,7 +48,7 @@ private theorem halfAction_square (u : minusSpace h a) :
   have hs := congrArg ((1 / 2 : ℝ) • ·) (eq_sub_of_add_eq' hp)
   convert hs using 1 <;> module
 
-/-- Lemma 2b-clifford. -/
+/-- The Clifford relation in the proof of Lemma 3.3 of the paper, before the scaling by `2/√3`. -/
 theorem clifford_relation (u v : minusSpace h a) :
     halfAction round ha u * halfAction round ha v + halfAction round ha v * halfAction round ha u =
       ((3 / 2 : ℝ) * ⟪u, v⟫) • (1 : Module.End ℝ (halfSpace h a)) := by
@@ -65,7 +65,7 @@ theorem clifford_relation (u v : minusSpace h a) :
   change A u * A v + A v * A u = ((3 / 2 : ℝ) * ⟪u, v⟫) • I
   convert he using 1 <;> module
 
-/-- The action scaled so that a unit minus field acts as an involution. -/
+/-- The action scaled so that a unit vector of the minus space acts as an involution. -/
 def scaledHalfAction : minusSpace h a →ₗ[ℝ] Module.End ℝ (halfSpace h a) :=
   (2 / Real.sqrt 3 : ℝ) • halfAction round ha
 

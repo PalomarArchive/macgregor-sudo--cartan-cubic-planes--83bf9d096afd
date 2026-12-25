@@ -134,7 +134,8 @@ theorem radialClamp_lipschitz {r : ℝ} (hr : 0 ≤ r) : LipschitzWith 2 (radial
   · rw [norm_sub_rev (radialClamp r x),norm_sub_rev x]
     exact radialClamp_dist_ordered hr h
 
-/-- Extend a Lipschitz vector field from a closed ball to a bounded global field by retraction. -/
+/-- The field retracted to a closed ball has a global forward solution, if it is Lipschitz and
+bounded on the ball. -/
 theorem exists_forward_of_lipschitz_on_ball [CompleteSpace V] {F : V → V} {r L : ℝ} {K : ℝ≥0}
     (hr : 0 ≤ r) (hF : LipschitzOnWith K F (closedBall 0 r)) (hL : ∀ p ∈ closedBall 0 r, ‖F p‖ ≤ L)
     (x₀ : V) : ∃ u : ℝ → V, u 0=x₀ ∧ ∀ t ∈ Ici (0 : ℝ),

@@ -33,7 +33,7 @@ theorem quaternion_traceCubic_map_L (x y : quaternionJordan.traceFree) :
   simp only [quaternionTraceEquiv_matrix] at hright
   exact traceMat_injective ((quaternionTraceEquiv_matrix _).trans (hleft.trans hright.symm))
 
-/-- Lift an actual quaternionic Jordan frame into the unital trace-metric representation. -/
+/-- A frame of quaternionic Hermitian matrices, as a frame of `quaternionJordan`. -/
 def quaternionJordanFrame (F : QuaternionicMUB.Frame) : quaternionJordan.Frame where
   point a := fullOfMatrix (F.point a) (F.hermitian a)
   trace_one a := by rw [quaternionJordan_trace, fullMat_ofMatrix, F.trace_one]
@@ -51,7 +51,7 @@ def quaternionJordanFrame (F : QuaternionicMUB.Frame) : quaternionJordan.Frame w
     rw [map_sum, fullMat_fullUnit]
     simpa only [fullMat_ofMatrix] using F.sum_points
 
-/-- The frame span constructed in the unital model has exactly the native centered points. -/
+/-- The lifted frame has the same plane as the original frame. -/
 theorem quaternionJordanFrame_plane (F : QuaternionicMUB.Frame) :
     ((quaternionJordanFrame F).plane quaternionJordan).map quaternionTraceEquiv.toLinearMap =
       F.centeredPlane := by
@@ -71,7 +71,7 @@ theorem quaternionJordanFrame_plane (F : QuaternionicMUB.Frame) :
   simp_rw [h]
   rfl
 
-/-- Every closed two-plane of the native quaternionic operator model comes from a frame. -/
+/-- Every closed plane of the quaternionic operator model comes from a frame. -/
 theorem quaternion_closedPlane_has_frame (U : Submodule ℝ quaternionJordan.traceFree)
     (hd : Module.finrank ℝ U = 2) (hc : IsClosedPiece quaternionJordan.traceCubic U) :
     ∃ F : quaternionJordan.Frame, U = F.plane quaternionJordan := by

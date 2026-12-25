@@ -6,7 +6,7 @@ public import ThirteenPlanes.Quaternionic.HadamardPhase
 @[expose] public section
 
 /-!
-# Native order-three Hadamard matrices after dephasing
+# Order-three Hadamard matrices after dephasing
 
 Unitarity and a constant first row and column determine the remaining four
 entries from one quaternion. Equal entry norms supply precisely the two
@@ -44,7 +44,7 @@ lemma dephased_column_sum (K : QBasis)
     ← Finset.smul_sum, Matrix.one_apply, if_neg (Ne.symm hj)] at h
   exact (smul_eq_zero.mp h).resolve_left fourierScale_ne_zero
 
-/-- The whole literal matrix has the one-phase block form. No entry permutation
+/-- The whole matrix has the one-phase block form. No entry permutation
 or residual diagonalizer is part of the hypotheses. -/
 theorem dephased_hadamard_shape (K : QBasis)
     (hr : ∀ j, K.mat 0 j = fourierScale • (1:Q))

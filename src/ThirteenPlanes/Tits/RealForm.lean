@@ -17,7 +17,7 @@ namespace ThirteenPlanes.Tits
 
 noncomputable section
 
-/-- The compact conjugation on the complex first Tits coordinates. -/
+/-- The compact conjugation on the complex coordinates of Tits's first construction. -/
 def compactInvolution : FirstTits ℂ →ₗ[ℝ] FirstTits ℂ where
   toFun x := (x.1ᴴ, x.2.2ᴴ, x.2.1ᴴ)
   map_add' x y := by
@@ -60,7 +60,7 @@ theorem compactInvolution_fixed_iff (x : FirstTits ℂ) :
 def compactTitsSubspace : Submodule ℝ (FirstTits ℂ) :=
   LinearMap.ker (compactInvolution - LinearMap.id)
 
-/-- The fixed real form, equipped separately with its trace metric. -/
+/-- The fixed real form, equipped separately with its trace form. -/
 def CompactTits := ↥compactTitsSubspace
 
 instance : AddCommGroup CompactTits := inferInstanceAs (AddCommGroup ↥compactTitsSubspace)
@@ -182,7 +182,7 @@ abbrev CompactTitsTraceless := ↥compactTitsTracelessSubspace
 
 namespace CompactTits
 
-/-- The trace-free projection along the unit. -/
+/-- The traceless projection along the unit. -/
 def center (x : CompactTits) : CompactTitsTraceless :=
   ⟨x - (trace x / 3) • one, by
     change trace (x - (trace x / 3) • one) = 0
@@ -213,7 +213,7 @@ def ofMatrices (A B : Mat3 ℂ) (hA : A.IsHermitian) (htr : trace3 A = 0) :
   change trace3 (CompactTits.coordinates x.val).1 = 0
   rw [← CompactTits.complex_trace_eq, trace_zero, Complex.ofReal_zero]
 
-/-- The square projected to the traceless compact slice. -/
+/-- The square projected to the traceless subspace. -/
 def square (x : CompactTitsTraceless) : CompactTitsTraceless :=
   CompactTits.center (CompactTits.square x.val)
 

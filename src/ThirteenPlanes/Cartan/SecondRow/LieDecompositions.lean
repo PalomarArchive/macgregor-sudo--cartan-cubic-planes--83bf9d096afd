@@ -48,7 +48,7 @@ theorem secondRow_pairing_vanishes_iff_real (X Y : secondRowSpace M K) :
   rw [secondRow_traceForm, Complex.ofReal_eq_zero, Complex.ofReal_re]
 
 /-- A positive scalar relating the two real forms gives the same orthogonality for
-the literal operator trace and the Killing form on the quoted compact Lie algebra. -/
+the operator trace and the Killing form on the quoted compact Lie algebra. -/
 theorem secondRow_trace_killing_orthogonal
     (proportional : ∃ a : ℝ, 0 < a ∧ ∀ X Y : H.operators,
       (complexTraceForm X.val Y.val).re = a * (-killingForm ℝ H.operators X Y))
@@ -61,7 +61,7 @@ theorem secondRow_trace_killing_orthogonal
   simp [hp.ne']
 
 set_option maxHeartbeats 1000000 in
-/-- A family of Lie subalgebras and a family of operator spaces with the same actual
+/-- A family of Lie subalgebras and a family of operator spaces with the same
 operators satisfy exactly the same Cartan, orthogonality, and stability conditions. -/
 theorem secondRowLieCartanOD_iff (P : ι → Submodule ℝ (secondRowSpace M K))
     (B : ι → LieSubalgebra ℝ H.operators) (same : ∀ i, (P i).map H.coordinates.toLinearMap = (B i).toSubmodule)

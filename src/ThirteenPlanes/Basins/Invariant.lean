@@ -4,12 +4,12 @@ public import ThirteenPlanes.Basins.Bounds
 
 @[expose] public section
 
-/-! Invariant lines and sectors of the homogeneous one-loop flow.
+/-! Invariant lines and sectors of the one-loop flow in the two couplings.
 
-The mixing coordinate `b`, the diagonal gap `b - a` and the gap `lam b + a` each obey a linear
-equation with multiplicative rate along any forward solution, so each keeps its sign and its zero
-set. The three stationary lines are invariant, and so are the open sectors between them, described
-by the signs of `b (b - a)` and `b (lam b + a)`. -/
+The coefficient `b` of the mixed part, the diagonal gap `b - a` and the gap `lam b + a` each obey a
+linear equation with multiplicative rate along any forward solution, so each keeps its sign and its
+zero set. The three stationary lines are invariant, and so are the open sectors between them,
+described by the signs of `b (b - a)` and `b (lam b + a)`. -/
 
 open Set Filter Topology
 
@@ -19,7 +19,7 @@ noncomputable section
 
 variable {lam ε : ℝ} {x : ℝ → ℝ × ℝ}
 
-/-- The multiplicative rate of the mixing coordinate. -/
+/-- The multiplicative rate of the coefficient `b` of the mixed part. -/
 def mixingRate (lam ε : ℝ) (u : ℝ × ℝ) : ℝ :=
   (8 * Real.pi ^ 2 * ε - 3 * familyM lam u / 2 + u.1 * u.2 - (1 - lam) * u.2 ^ 2) / flowScale
 
@@ -35,7 +35,7 @@ theorem continuous_gapRate (lam ε r : ℝ) : Continuous (gapRate lam ε r) := b
   unfold gapRate familyM
   fun_prop
 
-/-- Along a forward solution the mixing coordinate is a positive multiple of its initial value. -/
+/-- Along a forward solution the coefficient `b` is a positive multiple of its initial value. -/
 theorem mixing_eq_pos_mul (hx : IsIntegralCurveOn x (fun _ ↦ familyField lam ε) (Ici 0)) :
     ∀ t, 0 ≤ t → ∃ k > 0, (x t).2 = k * (x 0).2 := by
   apply exists_pos_mul_of_multiplicative (c := fun s ↦ mixingRate lam ε (x s))
@@ -125,7 +125,7 @@ theorem decoupled_invariant (hx : IsIntegralCurveOn x (fun _ ↦ familyField lam
     (h0 : (x 0).2 = 0) : ∀ t, 0 ≤ t → (x t).2 = 0 :=
   zero_of_pos_mul (mixing_eq_pos_mul hx) h0
 
-/-- The equal-strength diagonal `b = a` is invariant. -/
+/-- The eikonal diagonal `b = a` is invariant. -/
 theorem diagonal_invariant (hx : IsIntegralCurveOn x (fun _ ↦ familyField lam ε) (Ici 0))
     (h0 : (x 0).2 = (x 0).1) : ∀ t, 0 ≤ t → (x t).2 = (x t).1 := fun t ht ↦
   sub_eq_zero.mp (zero_of_pos_mul (diagonalGap_eq_pos_mul hx) (sub_eq_zero.mpr h0) t ht)

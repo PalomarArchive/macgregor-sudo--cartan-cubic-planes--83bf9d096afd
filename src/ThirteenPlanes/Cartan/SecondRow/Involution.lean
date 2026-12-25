@@ -7,7 +7,7 @@ public import ThirteenPlanes.Cartan.SecondRowMetric
 
 set_option backward.privateInPublic true
 
-/-! Conjugation on the actual second-row endomorphisms respects their commutator and trace. -/
+/-! Conjugation on the second-row endomorphisms respects their commutator and trace. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -55,7 +55,7 @@ private theorem realImagBracket (A B C D : Module.End ℝ J) :
   simp only [realImagOperator, operatorBracket, LinearMap.baseChange_add, hs, smul_add, smul_sub]
   abel
 
-/-- In a bracket-closed second row, conjugation is a Lie automorphism for the actual
+/-- In a bracket-closed second row, conjugation is a Lie automorphism for the
 operator commutator. This equality can be used before introducing the Lie subtype. -/
 theorem secondRowTheta_preserves_operatorBracket (X Y Z : secondRowSpace M K)
     (hZ : Z.val = operatorBracket X.val Y.val) :

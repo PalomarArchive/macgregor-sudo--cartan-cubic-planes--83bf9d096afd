@@ -6,7 +6,7 @@ public import ThirteenPlanes.PlanePencilEnergy
 
 set_option backward.privateInPublic true
 
-/-! The distance bound and the exact extremal sets of the directional energy. -/
+/-! The distance bound and the exact extremal sets of the normalized energy. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -89,7 +89,7 @@ private theorem energy_eq_one_on_plane (round : IsRound h c)
     exact hone
   rw [normalizedPencilEnergy, he, round.square_norm, hx, one_pow, mul_one, div_self round.positive.ne']
 
-/-- The energy extrema, with the metric distance to the actual union of subspaces. -/
+/-- Proposition 7.7 of the companion, with the distance to the union of the planes. -/
 theorem planePencilExtrema (round : IsRound h c) (closed : IsClosedPlaneSystem h planes)
     (hm : 1 < Fintype.card ι) {t : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≠ 1) :
     let f := normalizedPencilEnergy h planes c t

@@ -6,7 +6,7 @@ public import ThirteenPlanes.Peirce.Count
 
 @[expose] public section
 
-/-! The field count and actual complex and native Albert model identifications. -/
+/-! The number of fields, and the identifications with the complex and Albert models. -/
 
 open scoped InnerProductSpace
 
@@ -16,7 +16,7 @@ noncomputable section
 
 open Peirce
 
-/-- The exclusion and model clauses of Theorem 6-fields, on the actual field space. -/
+/-- The exclusion and model clauses of Theorem 7.2 of the paper. -/
 theorem classify_radial_threeFieldCubic {m : ℕ} (hm : 1 ≤ m) (h : SymmetricCubic (FieldSpace m))
     (form : HasFieldForm h)
     (radial : ∀ x y : FieldSpace m, ‖x‖ = ‖y‖ →

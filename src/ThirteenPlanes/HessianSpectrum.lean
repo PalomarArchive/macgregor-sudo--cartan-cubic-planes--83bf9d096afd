@@ -6,7 +6,8 @@ public import ThirteenPlanes.HessianSpectrum.SquaresInvariance
 
 @[expose] public section
 
-/-! The Hessian of the A-function at a floor cubic: decomposition, eigenvalues and multiplicities.
+/-! The Hessian of the A-function at a cubic attaining its minimum `A*`: decomposition, eigenvalues
+and multiplicities.
 
 At a cubic `C` with `A(C) = A*` in dimension `n ≥ 1`, the space of symmetric cubics (dimension
 `(n+2).choose 3`) is the orthogonal direct sum of the rotation space, the trace space and their
@@ -42,7 +43,7 @@ theorem finrank_rotationSpace_add_skewStabilizer (C : SymmetricCubic V) :
   rw [LinearMap.range_domRestrict, finrank_skewEnd] at h
   exact h
 
-/-- At a floor cubic the three summands have total dimension `(n+2).choose 3`. -/
+/-- At a cubic attaining the minimum the three summands have total dimension `(n+2).choose 3`. -/
 theorem finrank_three_summands (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
     (hfl : aFunction C = floorValue (Module.finrank ℝ V)) :
     Module.finrank ℝ (rotationSpace C) + Module.finrank ℝ (traceSpace V) +
@@ -55,9 +56,9 @@ theorem finrank_three_summands (hn : 0 < Module.finrank ℝ V) {C : SymmetricCub
   rw [finrank_symmetricCubic] at h1
   omega
 
-/-- **Multiplicities, conditional form.** At a floor cubic in dimension `n ≥ 1` whose infinitesimal
-stabilizer has dimension `s`, the eigenvalues `0`, `(3n+14)/(n+10)`, `1` of the Hessian have
-multiplicities `n.choose 2 - s`, `n` and `(n+2).choose 3 - (n.choose 2 - s) - n`. -/
+/-- **Multiplicities, conditional form.** At a cubic attaining the minimum in dimension `n ≥ 1`
+whose infinitesimal stabilizer has dimension `s`, the eigenvalues `0`, `(3n+14)/(n+10)`, `1` of the
+Hessian have multiplicities `n.choose 2 - s`, `n` and `(n+2).choose 3 - (n.choose 2 - s) - n`. -/
 theorem hessian_multiplicities (hn : 0 < Module.finrank ℝ V) {C : SymmetricCubic V}
     (hfl : aFunction C = floorValue (Module.finrank ℝ V)) {s : ℕ}
     (hs : Module.finrank ℝ (skewStabilizer C) = s) :

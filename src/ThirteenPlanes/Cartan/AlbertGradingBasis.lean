@@ -9,7 +9,7 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 set_option backward.privateInPublic true
 
-/-! A normalized basis chosen from the actual character lines of any native ternary grading. -/
+/-! A normalized basis with one vector from each character space of a ternary grading. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -99,7 +99,7 @@ private def gradingRealEquiv : JC ≃ₗ[ℝ] Glennie.Albert × Glennie.Albert :
     map_add' := fun _ _ => rfl
     map_smul' := fun r z => Prod.ext (JC.real_smul_re r z) (JC.real_smul_im r z) }
 
-/-- The actual complexified Albert carrier has dimension 27 over the complexes. -/
+/-- The complexified Albert algebra has dimension 27 over the complex numbers. -/
 theorem albertGrading_finrank : Module.finrank ℂ JC = 27 := by
   have h := gradingRealEquiv.finrank_eq
   rw [finrank_real_of_complex, Module.finrank_prod, Glennie.albert_finrank] at h
@@ -114,13 +114,14 @@ private def gradingBasis : Basis Charge ℂ JC :=
   unfold gradingBasis
   rw [coe_basisOfLinearIndependentOfCardEqFinrank]
 
-/-- The actual polarized Jordan product on the complexified Albert carrier. -/
+/-- The Jordan product of the complexified Albert algebra, as a bilinear map. -/
 def albertGradingProduct : JC →ₗ[ℂ] JC →ₗ[ℂ] JC :=
   LinearMap.mk₂ ℂ mul mul_add_left mul_smul_left mul_add_right mul_smul_right
 
 @[simp] theorem albertGradingProduct_apply (x y : JC) : albertGradingProduct x y = mul x y := rfl
 
-/-- Every actual native ternary grading provides a normalized basis with nonzero independent products. -/
+/-- Every ternary grading provides a normalized basis in which the product of two vectors of
+independent grades is nonzero. -/
 def albertGradingBasis : NormalizedTernaryBasis JC where
   basis := gradingBasis hρ
   product := albertGradingProduct
@@ -150,14 +151,14 @@ def albertGradingBasis : NormalizedTernaryBasis JC where
 @[simp] theorem albertGradingBasis_product (x y : JC) :
     (albertGradingBasis hρ).product x y = mul x y := rfl
 
-/-- Membership in the original eigenline of the actual grading action. -/
+/-- Each basis vector lies in the character space of its grade. -/
 theorem albertGradingBasis_mem_charSpace (g : Charge) :
     (albertGradingBasis hρ).basis g ∈ charSpace ρ g := by
   change gradingBasis hρ g ∈ charSpace ρ g
   rw [gradingBasis_apply]
   exact gradingVector_mem hρ g
 
-/-- The native real conjugation pairs the two chosen opposite character vectors. -/
+/-- Complex conjugation exchanges the two chosen character vectors of opposite grades. -/
 theorem albertGradingBasis_conj (g : Charge) :
     conj ((albertGradingBasis hρ).basis g) = (albertGradingBasis hρ).basis (-g) := by
   change conj (gradingBasis hρ g) = gradingBasis hρ (-g)

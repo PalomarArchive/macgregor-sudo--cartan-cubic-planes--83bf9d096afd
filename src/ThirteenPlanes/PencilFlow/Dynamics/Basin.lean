@@ -6,7 +6,8 @@ public import ThirteenPlanes.Basins.Endpoints
 
 set_option backward.privateInPublic true
 
-/-! The equal-strength basin of the planar field `familyField lam ε` for every `lam > 0`.
+/-! Solutions of the planar vector field `familyField lam ε` that tend to an eikonal fixed point,
+for every `lam > 0`. Here `D` is `radialDamping`, `R` is `weightedStrength` and `K` is `flowScale`.
 
 The basin estimates assume `1/2 ≤ lam` only through the damping bound `D ≤ 3 R²`. For any
 `lam > 0` the bound `D ≤ (3 + 1/lam) R²` holds, which gives the same lower a-priori bound with a
@@ -194,7 +195,8 @@ theorem tendsto_mixing_sq_equalStrength' (hlam : 0 < lam) (hε : 0 < ε)
   have e : mixingStrength lam 1 = 1 + lam := by unfold mixingStrength; ring
   rwa [e] at h
 
-/-- Convergence to the equal-strength point on the side of the initial mixing sign (`lam > 0`). -/
+/-- Convergence to an eikonal fixed point, the one on the side of the initial sign of `b`
+(`lam > 0`). -/
 theorem tendsto_equalStrength_point' (hlam : 0 < lam) (hε : 0 < ε)
     (hx : IsIntegralCurveOn x (fun _ ↦ familyField lam ε) (Ici 0))
     (hq : 0 < (x 0).2 * (lam * (x 0).2 + (x 0).1)) :

@@ -7,7 +7,8 @@ public import ThirteenPlanes.Cartan.SecondRow.NativeDescent
 
 set_option backward.privateInPublic true
 
-/-! The Cartan correspondence for every finite family of individually stable summands. -/
+/-! The correspondence of Cartan subalgebras for every finite family of individually stable
+summands. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -113,7 +114,7 @@ theorem secondRowODCorrespondence_all_indices [Fintype ι] {m rank : ℕ} (posit
   exact ⟨result, fun _ _ => rfl, fun _ _ => rfl⟩
 
 /-- The three represented real algebras admit maximal commuting subspaces, including
-when no orthogonal Cartan decomposition is given. -/
+when no orthogonal decomposition into Cartan subalgebras is given. -/
 theorem exists_representedOperatorCartan : ∃ T : Submodule ℝ K, IsRepresentedOperatorCartan T := by
   have zeroComm : RealOperatorCommutative K ⊥ := by
     intro X Y

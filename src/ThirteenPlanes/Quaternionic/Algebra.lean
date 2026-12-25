@@ -6,9 +6,9 @@ public import Mathlib.Tactic.Ring
 @[expose] public section
 
 /-!
-# Elementary native quaternionic matrix identities
+# Elementary identities for quaternionic matrices
 
-Elementary proofs over the literal native carrier.
+Elementary proofs over the quaternionic three-by-three matrices.
 In particular real-trace cyclicity below is proved from quaternion coordinates;
 it does not use the inapplicable commutative `Matrix.trace_mul_comm` theorem.
 -/

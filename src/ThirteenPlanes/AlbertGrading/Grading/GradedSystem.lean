@@ -6,7 +6,7 @@ public import ThirteenPlanes.AlbertGrading.Grading.GradedLines
 
 set_option backward.privateInPublic true
 
-/-! # ternary grading theorem (The graded system), for every ternary grading group -/
+/-! # Proposition 3.3 of the companion (The graded system), for every ternary grading group -/
 
 namespace ThirteenPlanes.AlbertGrading
 
@@ -31,7 +31,7 @@ private theorem line_through (p q : SignedPlaneIndex) :
   · obtain ⟨l, h, -⟩ := unique_joining_line p q hpq
     exact ⟨l, h⟩
 
-/-- Ternary grading theorem (v): the line algebras. -/
+/-- Proposition 3.3(v) of the companion: the subalgebras `Q_ℓ` of the projective lines. -/
 theorem graded_part_five (hQ : FrameProperties.QutritGeneration) {ρ : TernaryAction}
     (hρ : IsTernaryGrading ρ) (l : SignedPlaneIndex) :
     (∀ x y, x ∈ lineAlgebraOf ρ l → y ∈ lineAlgebraOf ρ l →
@@ -60,7 +60,7 @@ theorem graded_part_five (hQ : FrameProperties.QutritGeneration) {ρ : TernaryAc
   · intro X Y
     simpa using hprod X Y
 
-/-- Ternary grading theorem. -/
+/-- Proposition 3.3 of the companion. -/
 theorem gradedSystem (hQ : FrameProperties.QutritGeneration) : Statements.GradedSystem := by
   intro ρ hρ
   obtain ⟨i1, i2, i3, i4⟩ := graded_part_one hρ

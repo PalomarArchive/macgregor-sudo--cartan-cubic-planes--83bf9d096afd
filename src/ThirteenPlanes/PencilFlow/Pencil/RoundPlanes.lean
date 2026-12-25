@@ -5,7 +5,7 @@ public import ThirteenPlanes.PlaneContractions
 
 @[expose] public section
 
-/-! Compatibility names for round plane geometry used by the pencil flow. -/
+/-! Compatibility names for the plane geometry of eikonal cubics used by the pencil flow. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -18,7 +18,7 @@ open SymmetricCubic PlaneContractions
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 variable {h : SymmetricCubic V} {c : ℝ}
 
-/-- A round cubic is `√(6c)` times a cubic with the normalized square law. -/
+/-- An eikonal cubic is `√(6c)` times a cubic with eikonal constant 1/6. -/
 theorem normalize (round : IsRound h c) :
     ∃ (s : ℝ) (g : SymmetricCubic V), s ^ 2 = 6 * c ∧ 0 < s ∧ h = s • g ∧ HasSquareLaw g := by
   let s := Real.sqrt (6 * c)
@@ -40,7 +40,7 @@ theorem polarized (round : IsRound h c) (x y z w : V) :
       c * (⟪x, y⟫ * ⟪z, w⟫ + ⟪x, z⟫ * ⟪y, w⟫ + ⟪x, w⟫ * ⟪y, z⟫) :=
   RoundCubics.polarized round x y z w
 
-/-- The basis-index form of the polarized round identity. -/
+/-- The basis-index form of the polarized eikonal identity. -/
 theorem polarized_coefficients (round : IsRound h c) {ι : Type*} [Fintype ι] [DecidableEq ι]
     (e : OrthonormalBasis ι ℝ V) (i j k l : ι) :
     Quartic.sq4 (h.coefficient e) i j k l = c * Quartic.piT i j k l :=
@@ -48,21 +48,23 @@ theorem polarized_coefficients (round : IsRound h c) {ι : Type*} [Fintype ι] [
 
 variable [FiniteDimensional ℝ V]
 
-/-- A round cubic in dimension two is harmonic. -/
+/-- An eikonal cubic in dimension two is harmonic. -/
 theorem traceFree_of_round_finrank_two (round : IsRound h c) (hdim : Module.finrank ℝ V = 2) :
     h.TraceFree :=
   RoundCubics.traceFree_of_round_finrank_two round hdim
 
 variable {ι : Type*} {planes : PlaneDecomposition V ι}
 
-/-- Closed plane restrictions inherit the round identity at the same strength. -/
+/-- The restrictions to the planes are eikonal with the same constant. -/
 theorem restriction_isRound (round : IsRound h c) (closed : IsClosedPlaneSystem h planes)
     (i : ι) : IsRound (planes.restriction i h) c :=
   RoundCubics.restriction_isRound round closed i
 
 variable [Fintype ι]
 
-/-- The intrinsic pencil of a closed round plane system has the geometric plane data. -/
+/-- The pencil of an eikonal cubic along a complete system of planes has the plane data: the
+diagonal part is the sum of the restrictions to the planes, each restriction is harmonic, and the
+cubic vanishes on two arguments in a plane and one orthogonal to it. -/
 theorem planePencil_hasPlaneData (round : IsRound h c) (closed : IsClosedPlaneSystem h planes) :
     HasPlaneData (planePencil h planes) planes :=
   RoundCubics.planePencil_hasPlaneData round closed

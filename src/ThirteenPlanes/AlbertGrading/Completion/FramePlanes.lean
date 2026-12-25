@@ -4,9 +4,10 @@ public import ThirteenPlanes.AlbertGrading.Completion.Statements
 
 @[expose] public section
 
-/-! Frame planes of the native Albert algebra: the directions of the Jordan frame and closed-plane correspondence used by the completion,
-proved directly (unbiased frames have orthogonal planes; a frame whose plane is orthogonal to that of
-another frame is unbiased to it; a frame plane determines its frame as an unordered triple). -/
+/-! Frame planes of the Albert algebra: the directions of Proposition 4.1 of the paper used by the
+completion, proved directly (unbiased frames have orthogonal planes; a frame whose plane is
+orthogonal to that of another frame is unbiased to it; a frame plane determines its frame as an
+unordered triple). -/
 
 namespace ThirteenPlanes.AlbertGrading.CompletionO
 

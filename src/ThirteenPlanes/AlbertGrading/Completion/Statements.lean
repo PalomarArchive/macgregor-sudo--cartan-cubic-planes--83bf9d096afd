@@ -5,12 +5,14 @@ public import ThirteenPlanes.Basic
 
 @[expose] public section
 
-/-! Unique completion of twelve unbiased Albert frames, or of twelve orthogonal closed planes.
+/-! Unique completion of twelve unbiased Albert frames, or of twelve orthogonal planes.
+Here `∘` is the Jordan product, written • in the paper, and `*` is the cubic product, written ∘
+there. A plane is a two-dimensional subspace closed under `*`.
 
 Frames are ordered trace-one orthogonal idempotents summing to the unit in `Glennie.Albert`.
 The metric is the trace form `Glennie.inner x y = tr (x ∘ y)`. On `NativeTraceless`,
-`nativeEqualCubic` uses the centered product `x * y = x ∘ y - ⅓⟨x,y⟩e`.
-Uniqueness of the missing frame is up to the ordering of its atoms. -/
+`nativeEqualCubic` uses the cubic product `x * y = x ∘ y - ⅓⟨x,y⟩e`.
+Uniqueness of the missing frame is up to the ordering of its idempotents. -/
 
 namespace ThirteenPlanes.AlbertGrading
 
@@ -20,7 +22,7 @@ open ThirteenPlanes
 def NativeUnbiased (p q : Fin 3 → Glennie.Albert) : Prop :=
   ∀ a b, Glennie.inner (p a) (q b) = 1 / 3
 
-/-- A thirteen-plane system: a set of thirteen pairwise orthogonal closed planes of `H₀(𝕆)`. -/
+/-- A thirteen-plane system: a set of thirteen pairwise orthogonal planes of `H₀(𝕆)`. -/
 def IsThirteenPlaneSystem (S : Set (Submodule ℝ NativeTraceless)) : Prop :=
   ∃ Q : Fin 13 → Submodule ℝ NativeTraceless, Set.range Q = S ∧
     (∀ k, Module.finrank ℝ (Q k) = 2) ∧ (∀ k, IsClosedPiece nativeEqualCubic (Q k)) ∧
@@ -35,14 +37,14 @@ def Statements.CompletionOFrames : Prop :=
       ∀ q' : Fin 3 → Glennie.Albert, Glennie.Frame q' → (∀ i, NativeUnbiased (F i) q') →
         Set.range q' = Set.range q
 
-/-- Second sentence: twelve pairwise orthogonal closed planes lie in exactly one thirteen-plane
+/-- Second sentence, stated as: twelve pairwise orthogonal planes lie in exactly one thirteen-plane
 system. -/
 def Statements.CompletionOPlanes : Prop :=
   ∀ P : Fin 12 → Submodule ℝ NativeTraceless, (∀ i, Module.finrank ℝ (P i) = 2) →
     (∀ i, IsClosedPiece nativeEqualCubic (P i)) → Pairwise (fun i j => (P i).IsOrtho (P j)) →
     ∃! S : Set (Submodule ℝ NativeTraceless), IsThirteenPlaneSystem S ∧ Set.range P ⊆ S
 
-/-- Completion of twelve Albert frames, both sentences. -/
+/-- Proposition 2.4 of the companion, both sentences. -/
 def Statements.CompletionO : Prop := Statements.CompletionOFrames ∧ Statements.CompletionOPlanes
 
 end ThirteenPlanes.AlbertGrading

@@ -4,7 +4,7 @@ public import ThirteenPlanes.AlbertGrading.Grading.GradedPlanes
 
 @[expose] public section
 
-/-! # ternary grading theorem (iv): product spaces and shares of the graded planes -/
+/-! # Proposition 3.3(iv) of the companion: product spaces and shares of the graded planes -/
 
 namespace ThirteenPlanes.AlbertGrading.Grading
 
@@ -180,7 +180,7 @@ theorem pointPlane_of_rep (r : SignedPlaneIndex) {k : Charge}
   · unfold pointPlane; rw [h]
   · unfold pointPlane; rw [h, gradedPlane_neg]
 
-/-- Ternary grading theorem (iv), product spaces. -/
+/-- Proposition 3.3(iv) of the companion, product spaces. -/
 theorem graded_mixed (hρ : IsTernaryGrading ρ) (p q r r' : SignedPlaneIndex) (hpq : p ≠ q)
     (hrr : r ≠ r') (hrp : r ≠ p) (hrq : r ≠ q) (hr'p : r' ≠ p) (hr'q : r' ≠ q)
     (hr : signedCollinear p q r) (hr' : signedCollinear p q r') :
@@ -209,7 +209,7 @@ theorem graded_mixed (hρ : IsTernaryGrading ρ) (p q r r' : SignedPlaneIndex) (
     exact sup_comm (gradedPlane ρ k₁) (gradedPlane ρ k₂)
   · exact (same _ A B).elim
 
-/-- Ternary grading theorem (iv), shares. -/
+/-- Proposition 3.3(iv) of the companion, shares. -/
 theorem graded_share (hρ : IsTernaryGrading ρ) (p q r : SignedPlaneIndex) (hpq : p ≠ q)
     (hpr : p ≠ r) (hqr : q ≠ r) :
     shareOfThreePlanes nativeEqualCubic (pointPlane ρ p) (pointPlane ρ q) (pointPlane ρ r) =

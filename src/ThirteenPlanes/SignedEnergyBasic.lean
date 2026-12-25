@@ -6,7 +6,8 @@ public import ThirteenPlanes.SignedSupport
 
 set_option backward.privateInPublic true
 
-/-! Single- and equal-share energies in the concrete signed carrier. -/
+/-! Normalized energies in the graded model, of a unit vector in one plane and of the equal split of
+two. The normalized energy `unitEnergy` is `6 ‖Q(x)‖²`, with `Q(x)` the square of `x`. -/
 
 open scoped RealInnerProductSpace InnerProductSpace BigOperators
 
@@ -87,7 +88,7 @@ private theorem samePlane_product_of_restriction (h : SymmetricCubic SignedField
     ((signedPlane p).starProjection w) = _
   rw [signedPlane_starProjection_apply, hplane, signedPlaneInclusion_inner_field, star_star]
 
-/-- The equal-strength product of two fields in one plane stays in that plane. -/
+/-- The product of two vectors of one plane under the eikonal cubic stays in that plane. -/
 theorem signedEqualCubic_L_same_plane (p : SignedPlaneIndex) (u v : ℂ) :
     signedEqualCubic.L (signedPlaneInclusion p u) (signedPlaneInclusion p v) =
       signedPlaneInclusion p (star (u * v)) :=
@@ -124,7 +125,8 @@ theorem signedEnergy_expand (a b : ℝ) (x : SignedField) :
   simp only [Real.norm_eq_abs, mul_pow, sq_abs]
   ring
 
-/-- Every unit field in any signed plane has energy `a²` at coupling `(a,b)`. -/
+/-- Every unit vector in a plane of the graded model has normalized energy `a²` at couplings
+`(a, b)`. -/
 theorem signed_singleEnergy {p : SignedPlaneIndex} {x : SignedField}
     (hx : x ∈ signedPlane p) (nx : ‖x‖ = 1) (a b : ℝ) :
     unitEnergy (coupling signedPair (a, b)) x = a ^ 2 := by
@@ -132,7 +134,7 @@ theorem signed_singleEnergy {p : SignedPlaneIndex} {x : SignedField}
   rw [signedEnergy_expand, he, real_inner_self_eq_norm_sq, hn, nx]
   ring
 
-/-- The unit equal share of two orthogonal unit directions. -/
+/-- The equal split of two orthogonal unit vectors. -/
 def signedTwoShare (x y : SignedField) : SignedField := (Real.sqrt 2)⁻¹ • (x + y)
 
 theorem signed_norm_rescaled_by_sqrt (x : SignedField) (N : ℝ) (hN : 0 < N)
@@ -165,7 +167,8 @@ private theorem signedEqualCubic_mixed_inner_zero {p q : SignedPlaneIndex} (hpq 
   exact signedEqualCubic_repeatedPlane p ⟨x, hx⟩ ⟨z, hz⟩
     ⟨y, (signedPlane_pairwise_orthogonal hpq.symm) hy⟩
 
-/-- The equal two-plane share at all homogeneous couplings and all unit angles. -/
+/-- The normalized energy of the equal split of two planes, for all couplings `(a, b)` and all unit
+vectors in the two planes. -/
 theorem signed_twoEnergy (law : HasSquareLaw d) {p q : SignedPlaneIndex} (hpq : p ≠ q)
     {x y : SignedField} (hx : x ∈ signedPlane p) (hy : y ∈ signedPlane q)
     (nx : ‖x‖ = 1) (ny : ‖y‖ = 1) (a b : ℝ) :

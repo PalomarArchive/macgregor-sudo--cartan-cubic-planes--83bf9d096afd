@@ -5,7 +5,8 @@ public import ThirteenPlanes.Cartan.FramePlanes
 
 @[expose] public section
 
-/-! The frame-plane correspondence and capacity for the compact Albert algebra. -/
+/-! The correspondence between frames and planes, and the largest number of pairwise unbiased
+frames, for the compact Albert algebra. -/
 
 open scoped BigOperators RealInnerProductSpace
 
@@ -15,7 +16,7 @@ open RoundCubics
 
 noncomputable section
 
-/-- The native frame chart has the centered frame span as its image. -/
+/-- The plane of a frame is the span of its centered idempotents. -/
 theorem native_framePlane_eq_centered_span {p : Fin 3 → Glennie.Albert}
     (hp : Glennie.Frame p) :
     nativeFramePlane p = Submodule.span ℝ (Set.range fun i => nativeCenter (p i)) := by
@@ -38,7 +39,7 @@ theorem native_framePlane_eq_centered_span {p : Fin 3 → Glennie.Albert}
     refine ⟨v, Subtype.ext ?_⟩
     rw [nativeFrameChart_coe hp, nativeCenter_coe, hv, ← hpoint, nativeFrameSynthesis_centered hp]
 
-/-- The actual trace overlap of two Albert points after centering. -/
+/-- The inner product of two centered frame idempotents is their trace overlap minus one third. -/
 theorem native_frame_centered_inner {p q : Fin 3 → Glennie.Albert}
     (hp : Glennie.Frame p) (hq : Glennie.Frame q) (i j : Fin 3) :
     ⟪nativeCenter (p i), nativeCenter (q j)⟫ = Glennie.inner (p i) (q j) - 1 / 3 := by
@@ -60,7 +61,8 @@ theorem native_framePlane_orthogonal_iff {p q : Fin 3 → Glennie.Albert}
   · rintro h _ ⟨i, rfl⟩ _ ⟨j, rfl⟩
     rw [native_frame_centered_inner hp hq, h, sub_self]
 
-/-- Equality of existing Albert frame planes is precisely equality up to reordering the atoms. -/
+/-- Two Albert frames have the same plane exactly when they agree up to reordering the idempotents.
+-/
 theorem native_framePlane_eq_iff_relabel {p q : Fin 3 → Glennie.Albert}
     (hp : Glennie.Frame p) (hq : Glennie.Frame q) :
     nativeFramePlane p = nativeFramePlane q ↔
@@ -89,8 +91,8 @@ theorem native_framePlane_eq_iff_relabel {p q : Fin 3 → Glennie.Albert}
     · rintro _ ⟨i, rfl⟩
       exact ⟨σ i, by dsimp only; rw [hσ]⟩
 
-/-- A closed two-plane in the native compact Albert trace-zero space is the plane
-of a genuine Jordan frame, unique up to a permutation of its points. -/
+/-- A two-dimensional subspace of the traceless part of the compact Albert algebra is closed exactly
+when it is the plane of a Jordan frame, unique up to a permutation of its idempotents. -/
 theorem native_closedPlane_iff_frame (U : Submodule ℝ NativeTraceless)
     (dim : Module.finrank ℝ U = 2) :
     IsClosedPiece nativeEqualCubic U ↔
@@ -106,7 +108,8 @@ theorem native_closedPlane_iff_frame (U : Submodule ℝ NativeTraceless)
     exact nativeFramePlane_closed hp hx hy
 
 set_option maxHeartbeats 800000 in
-/-- The Albert corollary applies to arbitrary sets of actual frames. -/
+/-- A set of pairwise unbiased Albert frames has at most thirteen members, with equality exactly
+when their planes span the traceless part. -/
 theorem native_frameSet_capacity
     (S : Set {p : Fin 3 → Glennie.Albert // Glennie.Frame p})
     (orth : S.Pairwise fun p q => ∀ i j, Glennie.inner (p.val i) (q.val j) = 1 / 3) :
@@ -119,7 +122,7 @@ by
   intro p hp q hq hpq
   exact (native_framePlane_orthogonal_iff p.property q.property).mpr (orth hp hq hpq)
 
-/-- Every exhaustive orthogonal decomposition into Albert closed planes has thirteen planes. -/
+/-- Every orthogonal decomposition of the traceless part into planes has thirteen planes. -/
 theorem native_completePlane_count {ι : Type*} [Fintype ι]
     (P : PlaneDecomposition NativeTraceless ι) :
     Fintype.card ι = 13 :=

@@ -17,7 +17,7 @@ noncomputable section
 
 variable (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- A real symmetric cubic represented by its metric-raised bilinear product. -/
+/-- A real symmetric cubic represented by its cubic product, which is bilinear. -/
 def symmetricProducts : Submodule ℝ (V →ₗ[ℝ] V →ₗ[ℝ] V) where
   carrier := {μ | (∀ x y, μ x y = μ y x) ∧
     (∀ x y z, ⟪μ x y, z⟫ = ⟪μ x z, y⟫)}
@@ -271,7 +271,7 @@ theorem trace_adjoint_eq (A : V →ₗ[ℝ] V) :
   simp only [trace_eq_sum_inner (stdOrthonormalBasis ℝ V), LinearMap.adjoint_inner_right]
   exact Finset.sum_congr rfl fun i _ => real_inner_comm _ _
 
-/-- The bilinear trace pairing of slices of two cubics. -/
+/-- The bilinear trace pairing of the multiplication operators of two cubics. -/
 def doublePair (h g : SymmetricCubic V) : V →ₗ[ℝ] V →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ (fun x y => LinearMap.trace ℝ V (h.L x * g.L y))
     (by intros; simp [add_mul])
@@ -287,7 +287,7 @@ def doubleContraction (h : SymmetricCubic V) : V →ₗ[ℝ] V :=
     ⟪h.doubleContraction x, y⟫ = LinearMap.trace ℝ V (h.L x * h.L y) :=
   inner_riesz _ _
 
-/-- Trace of the ordered product of three slices. -/
+/-- Trace of the ordered product of three multiplication operators. -/
 def trianglePair (h g k : SymmetricCubic V) :
     V →ₗ[ℝ] V →ₗ[ℝ] V →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ (fun x y => (LinearMap.trace ℝ V).comp
@@ -337,7 +337,7 @@ def tensorPairing (h g : SymmetricCubic V) : ℝ :=
 def TraceFree (h : SymmetricCubic V) : Prop :=
   ∀ x : V, LinearMap.trace ℝ V (h.L x) = 0
 
-/-- The sum of the insertions of one endomorphism in the three cubic slots. -/
+/-- The sum of the insertions of one endomorphism in the three arguments of the cubic. -/
 def insert (h : SymmetricCubic V) (A : V →ₗ[ℝ] V) : SymmetricCubic V := by
   let f : V →ₗ[ℝ] V →ₗ[ℝ] V →ₗ[ℝ] ℝ :=
     h.trilinear.comp A + (h.trilinear.flip.comp A).flip +
@@ -367,7 +367,7 @@ theorem insert_smul_id (h : SymmetricCubic V) (m : ℝ) :
   ring
 
 omit [FiniteDimensional ℝ V] in
-/-- An entry of a multiplication slice in a real orthonormal basis. -/
+/-- An entry of a multiplication operator in a real orthonormal basis. -/
 theorem slice_toMatrix {ι : Type*} [Fintype ι] [DecidableEq ι]
     (e : OrthonormalBasis ι ℝ V) (h : SymmetricCubic V) (x : V) (i j : ι) :
     LinearMap.toMatrix e.toBasis e.toBasis (h.L x) i j = h.apply x (e i) (e j) := by
@@ -425,7 +425,7 @@ structure CubicPair where
   diagonalCubic : SymmetricCubic V
   mixingCubic : SymmetricCubic V
 
-/-- The homogeneous two-coupling pencil. -/
+/-- The pencil spanned by the diagonal part and the mixed part of a cubic. -/
 def coupling (P : CubicPair V) : (ℝ × ℝ) →ₗ[ℝ] SymmetricCubic V where
   toFun u := u.1 • P.diagonalCubic + u.2 • P.mixingCubic
   map_add' u v := by
@@ -450,10 +450,10 @@ theorem coupling_same (P : CubicPair V) (a : ℝ) :
     coupling P (a, a) = a • interactionCubic P 1 := by
   simp [smul_add]
 
-/-- The one-loop tensor vector field in the time `log (μ₀ / μ)`. -/
-/- The one-loop beta tensor is based on the equations of Pedro Liendo and Junchen Rong
-(arXiv:2107.14515, Eqs. (2.1)–(2.2), p. 5), in the tensor and time conventions
-of this development. -/
+/-- The one-loop vector field `dh/dℓ` on cubics, for the flow parameter `ℓ = log (μ₀ / μ)`. -/
+/- This vector field, minus the beta function of the companion, is based on the equations of Pedro
+Liendo and Junchen Rong (arXiv:2107.14515, Eqs. (2.1)–(2.2), p. 5), in the tensor and time
+conventions of this development. -/
 def oneLoopBeta [FiniteDimensional ℝ V] (ε : ℝ) (h : SymmetricCubic V) :
     SymmetricCubic V :=
   (16 * Real.pi ^ 2)⁻¹ •

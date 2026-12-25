@@ -6,7 +6,10 @@ public import ThirteenPlanes.AlbertGrading.Grading.Phase
 
 set_option backward.privateInPublic true
 
-/-! # graded cubic expansion, (S1) concluded: `⟨u_g∘u_h,u_k⟩ ∈ -(3/2) μ₃` for every grading -/
+/-! # Proposition 3.5 of the companion, first step concluded
+
+`⟨u_g∘u_h,u_k⟩ ∈ -(3/2) μ₃` for every grading, with `∘` the Jordan product, written • in the
+paper. -/
 
 namespace ThirteenPlanes.AlbertGrading.Grading
 
@@ -78,7 +81,7 @@ theorem cU_cube {g h : Charge} (hg : g ≠ 0) (hh : h ≠ 0) (h₁ : g + h ≠ 0
     _ = (x * star x) ^ 2 := by ring
     _ = 1 := by rw [hx]; norm_num
 
-/-- (S1): for every ternary grading group, normalized elements of three pairwise independent
+/-- For every ternary grading group, normalized elements of three pairwise independent
 grades with zero sum have `⟨a∘b, c⟩ = -(3/2) ω^φ`. -/
 theorem phase_mu3 {g h : Charge} (hg : g ≠ 0) (hh : h ≠ 0) (h₁ : g + h ≠ 0) (h₂ : g - h ≠ 0)
     {a b c : JC} (ha : a ∈ charSpace ρ g) (han : IsNormalized a) (hb : b ∈ charSpace ρ h)

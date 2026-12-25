@@ -6,7 +6,7 @@ public import ThirteenPlanes.Graded.LineAlgebras
 
 set_option backward.privateInPublic true
 
-/-! Restoring the common trace unit on the line qutrit. -/
+/-! Adjoining the unit to the traceless part of `J_ℓ`, the subalgebra of a projective line. -/
 
 namespace ThirteenPlanes.Graded
 
@@ -203,7 +203,7 @@ private theorem lineJoin_product (l : SignedPlaneIndex)
     Glennie.jordan_smul_right, Glennie.jordan_unit_left, Glennie.jordan_unit_right, hcenter]
   module
 
-/-- The full native projective-line algebra is isomorphic to the literal Hermitian complex
+/-- The full subalgebra `J_ℓ` of a projective line is isomorphic to the Hermitian complex
 three-by-three matrix Jordan algebra. The isomorphism preserves the unit and real trace. -/
 theorem nativeLineHermitianModel (l : SignedPlaneIndex) :
     ∃ I : FullHermitian3 ≃ₗ[ℝ] lineAlgebra l,

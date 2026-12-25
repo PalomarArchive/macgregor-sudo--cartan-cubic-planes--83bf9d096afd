@@ -9,9 +9,9 @@ public import NativeJordanIdentity
 
 set_option backward.privateInPublic true
 
-/-! The cross-plane product has squared scale (1/12) in Appendix
-support bound from pairwise unbiasedness. The native Jordan identity supplies commutation of
-multiplication by elements of a single frame. -/
+/-! The product of two vectors from distinct frame planes has squared length `1/12` of the product
+of their squared lengths: Lemma 3.10 of the paper, at `c = 1/6`. The Jordan identity supplies
+commutation of multiplication by elements of a single frame. -/
 
 noncomputable section
 
@@ -113,7 +113,7 @@ private theorem nativeCrossProduct_inner_swapped (c : TightNativeCode) {f g : Fi
     _ = _ := Glennie.inner_comm _ _
 
 /-- Inner products of products from two distinct frame planes. This is the
-scaled isometry identity on pure tensors in Appendix support bound from pairwise unbiasedness. -/
+scaled isometry identity on pure tensors in Lemma 3.10 of the paper. -/
 theorem TightNativeCode.crossProduct_inner (c : TightNativeCode) {f g : Fin 13}
     (hfg : f ≠ g) (x x' : c.decomposition.plane f) (y y' : c.decomposition.plane g) :
     inner ℝ (nativeCenteredJordan x y) (nativeCenteredJordan x' y') =

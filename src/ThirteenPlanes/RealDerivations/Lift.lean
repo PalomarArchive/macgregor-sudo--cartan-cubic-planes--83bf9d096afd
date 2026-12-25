@@ -43,8 +43,8 @@ private theorem trace_jordan (x y : SymmetricThree) :
   rw [Matrix.trace_smul, Matrix.trace_add, Matrix.trace_mul_comm y.val x.val, smul_eq_mul]
   ring
 
-/-- A skew derivation of the traceless cubic product extends to the unital matrix
-algebra by taking zero on its unit. -/
+/-- Every skew derivation of the traceless cubic product is `x ↦ Tx - xT` for a real skew-symmetric
+matrix `T`. -/
 theorem realTraceDerivation_inner (D : Module.End ℝ V)
     (hd : ∀ x y, D (realCartanCubic.L x y) =
       realCartanCubic.L (D x) y + realCartanCubic.L x (D y))

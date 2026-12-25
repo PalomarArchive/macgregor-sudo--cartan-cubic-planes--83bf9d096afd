@@ -4,7 +4,7 @@ public import ThirteenPlanes.PlaneContractions.Traces
 
 @[expose] public section
 
-/-! The contraction identities of the equal-strength cubic `d` and of its diagonal part `D`
+/-! The contraction identities of the cubic `d = D + M` and of its diagonal part `D`
 under the plane hypotheses and the square law. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
@@ -61,7 +61,7 @@ theorem compress_mul_diag (i : ι) (y : V) (Y : Module.End ℝ V) :
   simp only [LinearMap.comp_assoc]
 
 omit hsq in
-/-- The diagonal cubic is trace-free. -/
+/-- The diagonal cubic is harmonic. -/
 theorem trace_L_diag (z : V) : LinearMap.trace ℝ V (P.diagonalCubic.L z) = 0 := by
   have := trace_diag_mul hP.diagonal_eq z 1
   rw [mul_one] at this
@@ -71,7 +71,7 @@ theorem trace_L_diag (z : V) : LinearMap.trace ℝ V (P.diagonalCubic.L z) = 0 :
   exact hP.traceFree i _
 
 omit hsq in
-/-- The equal-strength cubic is trace-free. -/
+/-- The cubic `d = D + M` is harmonic. -/
 theorem traceFree_interaction : (interactionCubic P 1).TraceFree := by
   intro x
   have hsum : (interactionCubic P 1).L x = (∑ i, planes.proj i) * (interactionCubic P 1).L x := by

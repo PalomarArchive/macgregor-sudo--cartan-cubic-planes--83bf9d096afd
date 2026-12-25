@@ -6,11 +6,13 @@ public import Mathlib.Analysis.ODE.Basic
 
 @[expose] public section
 
-/-! A priori bounds for forward solutions of the homogeneous one-loop flow.
+/-! A priori bounds for forward solutions of the one-loop flow in the two couplings `(a, b)`.
 
 A forward solution is `x : ℝ → ℝ × ℝ` with `IsIntegralCurveOn x (fun _ ↦ familyField lam ε)
-(Ici 0)`: physical time `ℓ ≥ 0`, one-sided derivative at `ℓ = 0`. The weighted squared strength
-`R = a² + 3 lam b²` obeys `K R' = K ε R - D` with `R²/6 ≤ D ≤ 3 R²` (`lam ≥ 1/2`). -/
+(Ici 0)`: the flow parameter is `ℓ = log(μ₀/μ) ≥ 0`, with one-sided derivative at
+`ℓ = 0`. The weighted sum of squares
+`R = a² + 3 lam b²` obeys `K R' = K ε R - D` with `R²/6 ≤ D ≤ 3 R²` (`lam ≥ 1/2`).
+Here `K` is `flowScale`, `D` is `radialDamping`, and the eikonal constant is 1/6. -/
 
 open Set Filter Topology
 
@@ -32,7 +34,7 @@ theorem solution_snd
       HasDerivWithinAt (fun r ↦ (x r).2) (familyField lam ε ((x s).1, (x s).2)).2 (Ici 0) s :=
   fun s hs ↦ (hx s hs).snd
 
-/-- The weighted squared strength along a forward solution. -/
+/-- The derivative of `a² + 3 lam b²` along a forward solution. -/
 theorem hasDerivWithinAt_weightedStrength
     (hx : IsIntegralCurveOn x (fun _ ↦ familyField lam ε) (Ici 0)) :
     ∀ s ∈ Ici (0 : ℝ),
@@ -66,7 +68,7 @@ theorem weightedStrength_pos {lam : ℝ} (hlam : 0 < lam) {a b : ℝ} (h : (a, b
     rw [sq_abs] at this
     positivity
 
-/-- Upper a priori bound: the weighted squared strength never exceeds the larger of its initial
+/-- Upper a priori bound: `a² + 3 lam b²` never exceeds the larger of its initial
 value and `6 K ε`. -/
 theorem weightedStrength_le_of_solution (hlam : 0 ≤ lam)
     (hx : IsIntegralCurveOn x (fun _ ↦ familyField lam ε) (Ici 0)) :
@@ -82,7 +84,7 @@ theorem weightedStrength_le_of_solution (hlam : 0 ≤ lam)
   apply div_neg_of_neg_of_pos _ flowScale_pos
   nlinarith [mul_pos h2 (sub_pos.mpr h1)]
 
-/-- Lower a priori bound (`lam ≥ 1/2`): the weighted squared strength never drops below the
+/-- Lower a priori bound (`lam ≥ 1/2`): `a² + 3 lam b²` never drops below the
 smaller of its initial value and `K ε / 3`. -/
 theorem le_weightedStrength_of_solution (hlam : 1 / 2 ≤ lam)
     (hx : IsIntegralCurveOn x (fun _ ↦ familyField lam ε) (Ici 0)) :

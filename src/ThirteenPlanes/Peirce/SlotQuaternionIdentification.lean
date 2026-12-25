@@ -8,7 +8,7 @@ public import ThirteenPlanes.OrthogonalIsotope
 
 set_option backward.privateInPublic true
 
-/-! Marked identification with the actual quaternion trace cubic. -/
+/-! Identification with the quaternionic trace cubic, with `a` and `b` prescribed. -/
 
 open scoped Quaternion InnerProductSpace RealInnerProductSpace
 
@@ -41,8 +41,8 @@ private theorem hurwitz_quaternion {S₁ S₂ S₃ : Type*}
   · omega
 
 set_option maxHeartbeats 1200000 in
-/-- The marked quaternionic identification of a round cubic with trace-free multiplication at the
-idempotent and three four-dimensional slots. The result is an onto trace isometry. -/
+/-- The quaternionic identification of an eikonal cubic of dimension fourteen, when multiplication
+by the idempotent has trace zero. The result is an onto isometry with `a` and `b` prescribed. -/
 theorem markedRoundCubic_quaternion {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] {h : SymmetricCubic V} {a : V} {b : minusSpace h a}
     (round : IsRound h 1) (ha : IsUnitIdempotent h a) (hb : ‖b‖ = 1)

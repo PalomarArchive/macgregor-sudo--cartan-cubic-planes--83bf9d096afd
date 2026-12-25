@@ -8,7 +8,7 @@ public import ThirteenPlanes.Cartan.SecondRowOrdinaryCartans
 
 set_option backward.privateInPublic true
 
-/-! Both sides of the second-row correspondence as families of actual Lie subalgebras. -/
+/-! Both sides of the second-row correspondence as families of Lie subalgebras. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -18,12 +18,14 @@ variable {ι : Type*} [DecidableEq ι]
   {J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℝ J] [FiniteDimensional ℝ J]
   {M : TraceJordanData J} {K : Submodule ℝ (SkewOperator J)} (H : SecondRowCompactRealization M K)
 
-/-- Definition 7 uses the negative operator trace on the represented real algebra. -/
+/-- Definition 8.1(a) of the paper, as used in Corollary A.2 of the companion, with the negative
+operator trace on the represented real algebra. -/
 def SecondRowRealLieOD (A : ι → LieSubalgebra ℝ H.realLie) : Prop :=
   (∀ i, (A i).IsCartanSubalgebra) ∧
     OrthogonalSplit (fun i => (A i).toSubmodule.comap H.realCoordinates.toLinearMap)
 
-/-- Orthogonality for the ambient Killing form, with each Cartan individually fixed by conjugation. -/
+/-- Orthogonality for the ambient Killing form, with each Cartan subalgebra individually fixed by
+conjugation. -/
 def SecondRowStableLieOD (B : ι → LieSubalgebra ℝ H.operators) : Prop :=
   IsKillingCartanOD B ∧ ∀ i, (B i).toSubmodule.map H.theta.toLinearMap = (B i).toSubmodule
 
@@ -63,7 +65,7 @@ private def stableLieFamilies
   right_inv B := Subtype.ext <| funext fun i => LieSubalgebra.toSubmodule_injective <|
     Submodule.map_comap_eq_of_surjective H.coordinates.surjective (B.val i).toSubmodule
 
-/-- The Lie-theoretic bijection and the actual formulas for both directions. -/
+/-- The Lie-theoretic bijection and the formulas for both directions. -/
 def SecondRowLieODCorrespondence (ι : Type*) [DecidableEq ι] : Prop :=
   ∃ e : {A : ι → LieSubalgebra ℝ H.realLie // SecondRowRealLieOD H A} ≃
       {B : ι → LieSubalgebra ℝ H.operators // SecondRowStableLieOD H B},

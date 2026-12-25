@@ -4,8 +4,9 @@ public import ThirteenPlanes.Contracts
 
 @[expose] public section
 
-/-! Contractions of the polarized square law on an arbitrary finite-dimensional real inner-product
-space: the double contraction is scalar and the triangle contraction is proportional to the cubic. -/
+/-! Contractions of the polarized identity of an eikonal cubic with constant 1/6 (`HasSquareLaw`) on
+an arbitrary finite-dimensional real inner-product space: for a harmonic one the double contraction
+is scalar and the triangle contraction is proportional to the cubic. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -70,7 +71,7 @@ theorem trace_double_eq_sum (g h : SymmetricCubic W) (z w : W) :
 
 end Basis
 
-/-- Trace-free cubics with the square law have scalar double contraction. -/
+/-- Harmonic cubics with the square law have scalar double contraction. -/
 theorem trace_mul_of_squareLaw {h : SymmetricCubic W} (law : HasSquareLaw h) (tf : h.TraceFree)
     (x y : W) :
     LinearMap.trace ℝ W (h.L x * h.L y) =
@@ -96,7 +97,7 @@ theorem trace_mul_of_squareLaw {h : SymmetricCubic W} (law : HasSquareLaw h) (tf
     Fintype.card_fin, nsmul_eq_mul, mul_comm _ ⟪x, y⟫] at hs
   linear_combination hs / 2
 
-/-- The doubly contracted square law, for any second cubic in the first slot. -/
+/-- The doubly contracted square law, for any second cubic in the first argument. -/
 theorem triangle_identity {h : SymmetricCubic W} (law : HasSquareLaw h) (g : SymmetricCubic W)
     (x y z : W) :
     2 * LinearMap.trace ℝ W (g.L z * h.L x * h.L y) +
@@ -145,7 +146,7 @@ theorem triangle_identity {h : SymmetricCubic W} (law : HasSquareLaw h) (g : Sym
   rw [g.apply_swap₂₃ z y x] at hs
   linear_combination hs / 6
 
-/-- Trace-free cubics with the square law have triangle contraction proportional to the cubic. -/
+/-- Harmonic cubics with the square law have triangle contraction proportional to the cubic. -/
 theorem triangleContraction_of_squareLaw {h : SymmetricCubic W} (law : HasSquareLaw h)
     (tf : h.TraceFree) :
     h.triangleContraction = (-((Module.finrank ℝ W : ℝ) - 2) / 24) • h := by

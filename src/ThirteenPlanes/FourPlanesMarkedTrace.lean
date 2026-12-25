@@ -5,7 +5,8 @@ public import ThirteenPlanes.FourPlanesProjectors
 public import ThirteenPlanes.Matrix3
 import Mathlib.Tactic.NoncommRing
 
-/-! The cubic trace of the marked three-plane sum used in plane-share energy formula (c). -/
+/-! The trace of the cube of the sum of three projections, used for the energy of the equal split of
+three planes, a case of equation (7.3) in Theorem 7.5 of the companion. -/
 
 @[expose] public section
 noncomputable section
@@ -82,7 +83,8 @@ theorem markedProjectionSum_trace_cube : Matrix.trace (markedProjectionSum ^ 3) 
       Complex.mul_im]
   ring
 
-/-- The unnormalized cube that gives the marked three-plane energy cross term. -/
+/-- The trace of the cube that gives the cross term in the energy of the equal split of three
+planes. -/
 theorem markedProjectionSum_centeredTraceCube :
     Matrix.trace ((markedProjectionSum - 1) ^ 3) = 1 := by
   rw [show (markedProjectionSum - 1) ^ 3 = markedProjectionSum ^ 3 -

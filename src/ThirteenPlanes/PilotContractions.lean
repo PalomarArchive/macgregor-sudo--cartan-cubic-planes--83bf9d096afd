@@ -9,12 +9,12 @@ namespace ThirteenPlanes
 
 noncomputable section
 
-/-- The real traceless Hermitian carrier of the matrix control has dimension eight. -/
+/-- The real space of traceless Hermitian matrices of the four-plane model has dimension eight. -/
 theorem fourPlane_dimension : Module.finrank ℝ TracelessHermitian3 = 8 := by
   have h := matrixPlane_iSup_finrank
   rwa [matrixPlane_exhaustive, finrank_top] at h
 
-/-- Both contractions for the actual cubics on the four specified matrix frames. -/
+/-- Both contractions for the pencil of the four planes of matrices. -/
 theorem fourPlane_contractionLaws : HasContractionLaws fourPlanePair (1/2 : ℝ) := by
   have h := planeContractionLaws fourPlanePair fourPlaneDecomposition fourPlaneData fourPlane_squareLaw
   rw [fourPlane_dimension] at h

@@ -9,18 +9,19 @@ public import Mathlib.Tactic.Module
 set_option backward.privateInPublic true
 
 /-!
-# The complexification of the native compact Albert algebra
+# The complexification of the compact Albert algebra
 
 `AlbertC` models `J_ℂ = J ⊗_ℝ ℂ` for `J = Glennie.Albert`: an element is a pair `(x, y)` read as
 `x + i y`. The Jordan product and the trace pairing are extended complex-bilinearly, and `conj`
-is the conjugation fixing `J`. This is the setting of Section 5 of the thirteen-planes paper.
+is the conjugation fixing `J`. This is the setting of Section 3 of the companion.
+Here `∘` is the Jordan product, written • in the paper.
 -/
 
 namespace ThirteenPlanes.AlbertGrading.Contrast
 
 noncomputable section
 
-/-- An element `re + i·im` of the complexified native Albert algebra. -/
+/-- An element `re + i·im` of the complexified Albert algebra. -/
 @[ext] structure AlbertC where
   re : Glennie.Albert
   im : Glennie.Albert
@@ -82,12 +83,12 @@ def ofReal (x : Glennie.Albert) : AlbertC := ⟨x, 0⟩
 /-- The conjugation of `J_ℂ` fixing `J`. -/
 def conj (x : AlbertC) : AlbertC := ⟨x.re, -x.im⟩
 
-/-- The complex-bilinear extension of the native Jordan product. -/
+/-- The complex-bilinear extension of the Jordan product. -/
 def jordan (x y : AlbertC) : AlbertC :=
   ⟨Glennie.jordan x.re y.re - Glennie.jordan x.im y.im,
     Glennie.jordan x.re y.im + Glennie.jordan x.im y.re⟩
 
-/-- The complex-linear extension of the native trace. -/
+/-- The complex-linear extension of the trace. -/
 def trace (x : AlbertC) : ℂ := ⟨Glennie.trace x.re, Glennie.trace x.im⟩
 
 /-- The complex-bilinear extension `⟨x, y⟩ = tr (x ∘ y)` of the trace form. -/

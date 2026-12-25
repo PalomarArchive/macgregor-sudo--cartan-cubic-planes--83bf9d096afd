@@ -5,11 +5,12 @@ public import Glennie.Automorphism
 
 @[expose] public section
 
-/-! Coordinate identities in the native compact Albert algebra for a diagonal first argument.
+/-! Coordinate identities in the compact Albert algebra for a diagonal first argument.
 
 For diagonal `X` with diagonal entries `d₀,d₁,d₂` and any `Y`,
 `⟨X², Y²⟩ - ⟨X∘Y, X∘Y⟩ = ½ ∑_{i<j} (dᵢ - dⱼ)² |Y_{ij}|²`. This is the Peirce form of
-`⟨Y, (L_{X²} - L_X²) Y⟩`; no associativity of the octonions is used. -/
+`⟨Y, (L_{X²} - L_X²) Y⟩`; no associativity of the octonions is used.
+Here `∘` is the Jordan product, written • in the paper. -/
 
 namespace ThirteenPlanes.AlbertGrading.CompletionO
 

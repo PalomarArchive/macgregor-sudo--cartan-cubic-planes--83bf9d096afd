@@ -10,8 +10,9 @@ public import ThirteenPlanes.NativeFramesWitnessVerification
 
 set_option backward.privateInPublic true
 
-/-! The exact 39 points of the reference code.
-The finite tests use kernel reduction in the rational-quadratic coefficient algebra. -/
+/-! The 39 idempotents of a reference thirteen-plane system, in exact coordinates.
+The finite tests use kernel reduction in the algebra of the coefficients `r + s√3`,
+with `r` and `s` rational. -/
 
 noncomputable section
 
@@ -30,10 +31,10 @@ private theorem exactUpperPairings (f : Fin 13) :
     ∀ g : Fin 13, f < g → ∀ a b : Fin 3, inner (points f a) (points g b) = rational (1/3) := by
   fin_cases f <;> decide +kernel
 
-/-- An actual tight 39-point code in the compact native carrier. -/
-/- Cohn, Kumar and Minton proved existence of a tight 39-point code in the Cayley plane
-(arXiv:1308.3188, §8.2, Theorem 8.3). This Lean witness uses exact coordinates drawn
-from the earlier global cubic sparsity formalization. -/
+/-- A thirteen-plane system in the compact Albert algebra. -/
+/- Cohn, Kumar and Minton proved existence of a tight 39-point code in the octonionic
+projective plane (arXiv:1308.3188, §8.2, Theorem 8.3). This Lean witness uses the exact coordinates
+of `NativeFramesWitnessPoints`, whose frame and overlap properties are proved above. -/
 def referenceCode : TightNativeCode where
   point := nativePoints
   frame f := native_frame _ (exactFrames f)

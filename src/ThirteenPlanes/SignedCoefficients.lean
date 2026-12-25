@@ -8,10 +8,10 @@ set_option backward.privateInPublic true
 
 namespace ThirteenPlanes
 
-/-- Coefficient of the complex-bilinear trace metric in the full charge basis. -/
+/-- Coefficient of the complex-bilinear trace form in the basis indexed by all grades. -/
 def gradeMetric (x y : Charge) : ℂ := if x + y = 0 then 3 else 0
 
-/-- The equal-strength trace cubic restricted to three nonzero grades. -/
+/-- The coefficient of the eikonal cubic of the graded model on three nonzero grades. -/
 noncomputable def signedCoefficient (x y z : NonzeroCharge) : ℂ :=
   gradedProductCoefficient x.val y.val * gradeMetric (x.val + y.val) z.val
 

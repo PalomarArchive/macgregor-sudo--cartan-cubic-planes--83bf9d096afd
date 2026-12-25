@@ -6,7 +6,7 @@ public import ThirteenPlanes.Quaternionic.Completion
 
 @[expose] public section
 
-/-! Native six-frame completion in the actual traceless quaternionic matrix space. -/
+/-! Completion of six frames in the space of traceless quaternionic Hermitian matrices. -/
 noncomputable section
 open scoped BigOperators Matrix
 namespace QuaternionicMUB
@@ -105,8 +105,8 @@ def traceFormRightLinear (A : QMat) : QMat →ₗ[ℝ] ℝ where
   map_add' B C := traceForm_add_right A B C
   map_smul' r B := by simp only [traceForm_smul_right, RingHom.id_apply, smul_eq_mul]
 
-/-- Every six pairwise unbiased ordinary quaternionic frames admit an actual
-seventh frame. There is no spectral, completion, or normal-form premise. -/
+/-- Every six pairwise unbiased ordinary quaternionic frames admit a
+seventh frame, unbiased to all six. There is no spectral, completion, or normal-form premise. -/
 theorem six_frames_extend (F : Fin 6 → Frame) (hF : IsMUBFrameFamily F) :
     ∃ U : QBasis, ∀ i, (F i).MutuallyUnbiased U.toFrame := by
   let b := sixComplementBasis F hF
@@ -156,7 +156,7 @@ theorem six_frames_extend (F : Fin 6 → Frame) (hF : IsMUBFrameFamily F) :
     exact Submodule.subset_span (Set.mem_range_self c)
   exact hm hu
 
-/-- Basis-level six-completion, obtained from literal column projectors. -/
+/-- Basis-level six-completion, obtained from column projectors. -/
 theorem six_bases_extend (B : Fin 6 → QBasis) (hB : IsMUBFamily B) :
     ∃ U : QBasis, ∀ i, (B i).MutuallyUnbiased U := by
   have hF : IsMUBFrameFamily (fun i => (B i).toFrame) := by

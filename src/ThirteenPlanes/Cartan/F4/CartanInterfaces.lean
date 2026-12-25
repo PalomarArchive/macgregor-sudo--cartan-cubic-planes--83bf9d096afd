@@ -6,7 +6,7 @@ public import ThirteenPlanes.Cartan.F4.Decomposition
 
 @[expose] public section
 
-/-! The ordinary native Lie Cartan and the two exact operator interfaces for F₄. -/
+/-! The Cartan subalgebras of compact F₄, as Lie subalgebras and as spaces of operators. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -14,7 +14,7 @@ noncomputable section
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The native Lie subalgebra underlying a Cartan of the literal skew derivations. -/
+/-- The Lie subalgebra underlying a self-centralizing space of skew derivations. -/
 def nativeAlbertCartanOfRepresented (T : Submodule ℝ albertJordan.skewDerivations)
     (hT : IsRepresentedOperatorCartan T) : LieSubalgebra ℝ NativeAlbertDerivations where
   toSubmodule := T.comap nativeAlbertDerivationSkewEquiv.toLinearMap
@@ -56,7 +56,8 @@ theorem nativeAlbertCartanOfRepresented_restricted_eq
     (albertJordan.restrictDerivation.comp nativeAlbertDerivationSkewEquiv.toLinearMap) = _
   rw [Submodule.map_comp, Submodule.map_comap_eq_of_surjective nativeAlbertDerivationSkewEquiv.surjective]
 
-/-- The frame assertion for ordinary native Lie Cartans gives the represented frame assertion. -/
+/-- If all Cartan subalgebras are of frame type, so are all self-centralizing spaces of skew
+derivations. -/
 theorem albertCartansFrameType_of_native (compact : CompactKilling NativeAlbertDerivations)
     (h : ∀ T : LieSubalgebra ℝ NativeAlbertDerivations, T.IsCartanSubalgebra →
       IsFrameType (nativeAlbertRestrictedCartan T) 4 (1 / 6)) :

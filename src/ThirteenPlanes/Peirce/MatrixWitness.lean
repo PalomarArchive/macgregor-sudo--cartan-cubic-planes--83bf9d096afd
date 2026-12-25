@@ -7,13 +7,13 @@ public import ThirteenPlanes.PlaneContractions.Identities
 
 @[expose] public section
 
-/-! The unit-idempotent and trace-zero hypotheses hold in the four-plane matrix model. -/
+/-! The unit-idempotent and trace hypotheses hold in the four-plane matrix model. -/
 
 namespace ThirteenPlanes.Peirce
 
 open TracelessHermitian3
 
-/-- A matrix corner yields Peirce spaces of dimensions three and four. -/
+/-- A rescaled centered projection `3q - 1` yields Peirce spaces of dimensions three and four. -/
 theorem fourPlane_unitIdempotent :
     ∃ (h : SymmetricCubic TracelessHermitian3) (a : TracelessHermitian3),
       IsRound h 1 ∧ IsUnitIdempotent h a ∧

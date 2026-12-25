@@ -6,7 +6,8 @@ public import ThirteenPlanes.AlbertTriality.YokotaSlots
 
 set_option backward.privateInPublic true
 
-/-! The native Peirce projections and the cyclic slot actions of a diagonal frame fixer. -/
+/-! The Peirce projections, and the action on the off-diagonal entries of an automorphism fixing the
+diagonal frame. -/
 
 namespace ThirteenPlanes.AlbertTriality
 
@@ -50,7 +51,7 @@ private theorem jordan_standardFrame_two (x : Albert) :
   apply Albert.ext <;> simp [standardFrame, jordan_d0, jordan_d1, jordan_d2,
     jordan_o01, jordan_o02, jordan_o12]
 
-/-- Project to a cyclic off-diagonal slot using the two incident diagonal atoms. -/
+/-- Project to an off-diagonal entry, using the two diagonal idempotents incident to it. -/
 theorem yokotaSlot_peirce_projection (i : Fin 3) (x : Albert) :
     (4 : ℝ) • jordan (standardFrame (i + 1)) (jordan (standardFrame (i + 2)) x) =
       yokotaSlot i (yokotaSlotCoord i x) := by
@@ -82,7 +83,7 @@ private theorem frameFixing_slot_mem
         rw [map_smul, he, he, hfix, hfix]
     _ = _ := yokotaSlot_peirce_projection i _
 
-/-- Restrict a diagonal-frame-fixing Jordan automorphism to a literal cyclic slot. -/
+/-- Restrict a diagonal-frame-fixing Jordan automorphism to one off-diagonal entry. -/
 def frameFixing_slotAction
     (e : Albert ≃ₗ[ℝ] Albert)
     (he : ∀ x y, e (jordan x y) = jordan (e x) (e y))
@@ -131,7 +132,7 @@ private theorem yokotaSlot_square (i : Fin 3) (a : Octonion) :
     apply Albert.ext <;> norm_num [standardFrame, jordan_d0, jordan_d1, jordan_d2,
       jordan_o01, jordan_o02, jordan_o12]
 
-/-- The restricted equivalence is orthogonal for the native octonion norm. -/
+/-- The restricted equivalence is orthogonal for the octonion norm. -/
 theorem frameFixing_slotAction_norm
     (e : Albert ≃ₗ[ℝ] Albert)
     (he : ∀ x y, e (jordan x y) = jordan (e x) (e y))

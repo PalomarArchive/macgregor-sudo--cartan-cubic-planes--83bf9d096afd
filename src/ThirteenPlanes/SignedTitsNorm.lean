@@ -37,7 +37,8 @@ private theorem compact_square_inner_eq_of_coordinates
   rw [← hr]
   ring
 
-/-- The signed diagonal evaluation is three times the compact Tits cubic norm. -/
+/-- The graded cubic at a vector is three times the cubic norm of the compact real form of Tits's
+construction. -/
 theorem signedEqualCubic_eq_realTitsNorm (x : SignedField) :
     let X := Tits.CompactTitsTraceless.coordinates (gradedTitsEquiv x)
     signedEqualCubic.apply x x x =

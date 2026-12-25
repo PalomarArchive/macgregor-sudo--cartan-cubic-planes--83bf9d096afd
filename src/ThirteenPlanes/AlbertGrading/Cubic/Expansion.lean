@@ -4,14 +4,15 @@ public import ThirteenPlanes.AlbertGrading.Cubic.Orbit
 
 @[expose] public section
 
-/-! # (S2), abstract form: regrouping a graded cubic into the 52 collinear triples
+/-! # Regrouping a graded cubic into the 52 collinear triples (second step), abstract form
 
 Let `D(a,b,c)` be complex coefficients on triples of nonzero grades, vanishing off `a+b+c = 0`,
 symmetric, conjugated by `k ↦ -k`, with `D(k,k,k) = 3`, and let `Z_k` be coordinates with
 `Z_{-k} = Z̄_k`. Then `Re Σ_{a,b,c} D(a,b,c) Z_a Z_b Z_c = 3 Σ_k Re Z_k³ - 18 Σ_t T_t`, the second
 sum over the 52 collinear triples `t`, with `T_t = Re(-(2/3) D(g,h,k) Z_g Z_h Z_k)` at any zero-sum
 representative `(g,h,k)` of `t`. The expression is independent of the representative and
-applies both to the abstract grading and to Tits's model. 
+applies both to the abstract grading and to Tits's model. Here `∘` is the Jordan product, written •
+in the paper.
 -/
 
 namespace ThirteenPlanes.AlbertGrading.Cubic

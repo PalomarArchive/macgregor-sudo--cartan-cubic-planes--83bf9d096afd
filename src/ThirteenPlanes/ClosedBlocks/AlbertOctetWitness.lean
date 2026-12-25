@@ -9,7 +9,7 @@ public import ThirteenPlanes.Shares.PairCompletions
 
 set_option backward.privateInPublic true
 
-/-! An actual octet with nine planes in the graded native Albert model. -/
+/-! An octet with nine planes in the graded Albert model. -/
 
 open scoped BigOperators InnerProductSpace
 
@@ -26,7 +26,7 @@ private theorem finrank_sup_of_isOrtho {V : Type*} [NormedAddCommGroup V] [Inner
   rw [orth.disjoint.eq_bot, finrank_bot, add_zero] at h
   exact h
 
-/-- A literal graded Albert decomposition into one complex Cartan octet and nine closed planes. -/
+/-- A graded Albert decomposition into one octet and nine planes. -/
 theorem exists_nativeAlbert_octet_nine_planes :
     ∃ d : Decomposition nativeEqualCubic (Fin 10),
       Module.finrank ℝ (d.piece 0) = 8 ∧

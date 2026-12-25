@@ -16,8 +16,8 @@ variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {J : V →ₗᵢ[ℝ] E} {e : E} {S : Submodule ℝ V}
 
-/-- A rank-three trace frame with its associated plane. The points are orthonormal
-in the ambient trace metric and sum to the unit. Their centered points span the plane. -/
+/-- A trace frame of three elements with its associated plane. The three elements are orthonormal
+for the trace form of the ambient space and sum to the unit. Once centered, they span the plane. -/
 structure CenteredTraceFrame (J : V →ₗᵢ[ℝ] E) (e : E) (S : Submodule ℝ V) where
   point : Fin 3 → E
   orthonormal : Orthonormal ℝ point
@@ -47,7 +47,7 @@ theorem centered_inner_unit (a : Fin 3) : ⟪J (F.centered a : V), e⟫ = 0 := b
   rw [F.centered_eq, inner_sub_left, real_inner_smul_left, F.point_inner_unit, F.unit_inner_self]
   norm_num
 
-/-- The Gram matrix of the three centered points. -/
+/-- The Gram matrix of the three centered frame elements. -/
 theorem centered_inner (a b : Fin 3) :
     ⟪F.centered a, F.centered b⟫ = (if a = b then (1 : ℝ) else 0) - 1 / 3 := by
   change ⟪(F.centered a : V), (F.centered b : V)⟫ = _
@@ -65,7 +65,7 @@ private theorem centered_sum : (∑ a, F.centered a) = 0 := by
   simp only [Fin.sum_univ_three]
   module
 
-/-- Centered points of a rank-three trace frame reconstruct each vector of its plane. -/
+/-- The centered elements of a trace frame reconstruct each vector of its plane. -/
 theorem reconstruction (x : S) : (∑ a, ⟪F.centered a, x⟫ • F.centered a) = x := by
   let L : Module.End ℝ S :=
     ∑ a, (LinearMap.toSpanSingleton ℝ S (F.centered a)).comp (innerₗ S (F.centered a))
@@ -167,7 +167,7 @@ private theorem centered_trace_offset
     e₁, e₂, e₃, hxy, hxz, hyz, hxe, hey, hez, F.unit_inner_self]
   ring
 
-/-- The point formula for three centered frame planes in a trace-normalized unital
+/-- The formula in the frame elements for three centered frame planes in a trace-normalized unital
 metric algebra. The frame hypotheses supply the centered spanning sets. -/
 theorem shareOfThreePlanes_eq_centered_frame_trace (round : IsRound h (1 / 6))
     (orth : U.IsOrtho U') (orthW : U.IsOrtho W) (orth'W : U'.IsOrtho W)

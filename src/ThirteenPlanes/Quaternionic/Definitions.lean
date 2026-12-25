@@ -9,12 +9,10 @@ public import Mathlib.Data.Set.Card
 @[expose] public section
 
 /-!
-# Native quaternionic qutrit objects
+# Quaternionic orthonormal bases and Jordan frames in dimension three
 
-Native objects for the source mathematics:
-`original/quaternionic_mub_bound.tex`, Definitions and results, equation (1).
 The scalar field of the geometry is real; the entries and column inner product
-are the literal, noncommutative quaternions. No diagonalization or bound is a
+are quaternions, which do not commute. No diagonalization or bound is a
 field of any definition. Matrix multiplication keeps its ordinary order.
 -/
 
@@ -38,13 +36,13 @@ instance realQuaternionStarModule : StarModule ℝ Q where
 def qInner (u v : QVec) : Q :=
   ∑ i, star (u i) * v i
 
-/-- The actual rank-one matrix `u uᴴ`; it is a projector when `u` is unit. -/
+/-- The rank-one matrix `u uᴴ`; it is a projector when `u` is unit. -/
 def projector (u : QVec) : QMat :=
   fun i j => u i * star (u j)
 
 /-- An ordered quaternionic orthonormal basis, stored as its column matrix.
-Both ordinary unitarity equations are explicit. Equivalence with the usual
-column Gram condition is a theorem obligation, not additional basis data. -/
+Both ordinary unitarity equations are explicit. Orthonormality of the
+columns is the theorem `column_gram`, not additional basis data. -/
 structure QBasis where
   mat : QMat
   adjoint_mul : matᴴ * mat = 1
@@ -60,7 +58,7 @@ def point (U : QBasis) (a : Outcome) : QMat := projector (U.column a)
 def MutuallyUnbiased (U V : QBasis) : Prop :=
   ∀ a b, Quaternion.normSq (qInner (U.column a) (V.column b)) = (1 / 3 : ℝ)
 
-/-- The coordinate basis supplies a basic nonvacuity witness for the carrier. -/
+/-- The coordinate basis shows that the definition is not vacuous. -/
 def coordinate : QBasis where
   mat := 1
   adjoint_mul := by simp
@@ -72,16 +70,17 @@ end QBasis
 not used: its usual cyclicity theorem would be false here. -/
 def rtrace (A : QMat) : ℝ := ∑ i, (A i i).re
 
-/-- The source half Jordan product, using central real scalar multiplication. -/
+/-- The Jordan product, using central real scalar multiplication. -/
 def jordan (A B : QMat) : QMat := (1 / 2 : ℝ) • (A * B + B * A)
 
-/-- The source trace pairing. Positivity on Hermitian matrices remains to prove. -/
+/-- The trace pairing. It is nonnegative on Hermitian matrices, by `traceForm_self_eq_frobeniusSq`
+and `frobeniusSq_nonneg`. -/
 def traceForm (A B : QMat) : ℝ := rtrace (jordan A B)
 
-/-- The literal real Frobenius square, defined for arbitrary matrices. -/
+/-- The real Frobenius square, defined for arbitrary matrices. -/
 def frobeniusSq (A : QMat) : ℝ := ∑ i, ∑ j, Quaternion.normSq (A i j)
 
-/-- The real linear subspace of actual Hermitian quaternionic matrices. -/
+/-- The real linear subspace of Hermitian quaternionic matrices. -/
 def hermitianSubmodule : Submodule ℝ QMat where
   carrier := {A | A.IsHermitian}
   zero_mem' := Matrix.isHermitian_zero
@@ -99,13 +98,14 @@ def rtraceLinear : QMat →ₗ[ℝ] ℝ where
 
 abbrev Herm3 := hermitianSubmodule
 
-/-- The native traceless Hermitian real subspace. Its dimension is an obligation. -/
+/-- The real subspace of traceless Hermitian matrices. Its dimension is computed in
+`finrank_TracelessHilbert`. -/
 def tracelessHermitianSubmodule : Submodule ℝ QMat :=
   hermitianSubmodule ⊓ rtraceLinear.ker
 
 abbrev J0 := tracelessHermitianSubmodule
 
-/-- A positive quaternionic Jordan frame: only the ordinary source axioms.
+/-- A positive quaternionic Jordan frame: only the ordinary axioms.
 No columns, diagonalizer, frame plane dimension, or completion is supplied. -/
 structure Frame where
   point : Outcome → QMat
@@ -117,22 +117,22 @@ structure Frame where
 
 namespace Frame
 
-/-- The ordinary trace-overlap definition; the basis dictionary must identify it
-with squared quaternionic column overlaps. -/
+/-- Unbiasedness by trace overlaps. For frames of bases it agrees with the squared column overlaps,
+by `QBasis.mutuallyUnbiased_iff_toFrame`. -/
 def MutuallyUnbiased (F G : Frame) : Prop :=
   ∀ a b, traceForm (F.point a) (G.point b) = (1 / 3 : ℝ)
 
 end Frame
 
-/-- All 27 entries of the exact centered source tensor. -/
+/-- All 27 entries of the centered tensor. -/
 def centeredTensor (F G H : Outcome → QMat) (a b c : Outcome) : ℝ :=
   traceForm (jordan (F a) (G b)) (H c) - (1 / 9 : ℝ)
 
-/-- The squared centered tensor, with no replacement scalar or certificate. -/
+/-- The squared norm of the centered tensor. -/
 def w (F G H : Outcome → QMat) : ℝ :=
   ∑ a, ∑ b, ∑ c, (centeredTensor F G H a b c) ^ 2
 
-/-- The source rescaling of the literal weight. -/
+/-- The share: six times the squared norm of the centered tensor. -/
 def s (F G H : Outcome → QMat) : ℝ := 6 * w F G H
 
 def basisW (U V W : QBasis) : ℝ := w U.point V.point W.point
@@ -151,7 +151,7 @@ def IsMUBFamily {ι : Type*} (B : ι → QBasis) : Prop :=
 def IsMUBFrameFamily {ι : Type*} (F : ι → Frame) : Prop :=
   Pairwise (fun i j => (F i).MutuallyUnbiased (F j))
 
-/-- Real diagonal matrices in the literal quaternionic matrix carrier. -/
+/-- Real diagonal matrices among the quaternionic matrices. -/
 def realDiagonal (d : Outcome → ℝ) : QMat :=
   Matrix.diagonal (fun i => (d i : Q))
 

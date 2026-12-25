@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 @[expose] public section
 
-/-! # Native quaternionic simultaneous unitary diagonalization -/
+/-! # Quaternionic simultaneous unitary diagonalization -/
 
 noncomputable section
 
@@ -31,7 +31,7 @@ lemma exists_unit_joint_eigenvector_on {A B : QMat}
   · rw [map_smul, hb, smul_comm]
 
 /-- Three normalized common quaternion columns, including all repeated-eigenvalue
-cases. Two actual quaternion lines are removed in real dimensions 12→8→4. -/
+cases. Two quaternion lines are removed in real dimensions 12→8→4. -/
 lemma exists_orthonormal_joint_columns {A B : QMat}
     (hA : A.IsHermitian) (hB : B.IsHermitian) (hAB : Commute A B) :
     ∃ v : Outcome → QHilbert, ∃ a b : Outcome → ℝ,
@@ -95,7 +95,7 @@ lemma exists_orthonormal_joint_columns {A B : QMat}
   · intro i
     fin_cases i <;> assumption
 
-/-- The second native unitarity equation follows from the first using finite real
+/-- The second unitarity equation follows from the first using finite real
 endomorphisms and the faithful action; no commutative quaternion determinant. -/
 lemma mul_adjoint_of_adjoint_mul (U : QMat) (hU : Uᴴ * U = 1) : U * Uᴴ = 1 := by
   apply realAction_injective
@@ -138,9 +138,8 @@ lemma adjoint_conjugate_eq_diagonal (U : QBasis) (A : QMat) (a : Outcome → ℝ
     _ = (U.matᴴ * U.mat) * realDiagonal a := (mul_assoc _ _ _).symm
     _ = realDiagonal a := by rw [U.adjoint_mul, one_mul]
 
-/-- Every commuting pair of actual quaternionic Hermitian qutrit matrices is
-simultaneously diagonalized by an actual two-sided quaternionic unitary.
-This is the native spectral return, with no simple-spectrum assumption. -/
+/-- Every commuting pair of quaternionic Hermitian 3×3 matrices is simultaneously diagonalized by a
+two-sided quaternionic unitary, with no assumption that the spectra are simple. -/
 theorem commuting_hermitian_simultaneous_diagonalization
     (A B : QMat) (hA : A.IsHermitian) (hB : B.IsHermitian) (hAB : Commute A B) :
     ∃ U : QBasis, ∃ a b : Outcome → ℝ,

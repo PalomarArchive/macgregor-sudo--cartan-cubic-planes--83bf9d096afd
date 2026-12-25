@@ -49,7 +49,7 @@ variable {J Q : Type*} [NormedAddCommGroup J] [InnerProductSpace ℝ J] [FiniteD
   (M : TraceJordanData J)
 
 /-- If the restriction of a derivation is a matrix commutator in the given coordinates,
-its exponential on that algebra is the literal conjugation by the matrix exponential. -/
+its exponential on that algebra is conjugation by the matrix exponential. -/
 theorem expAutomorphism_on_inner_action (D : M.skewDerivations) (i : Q →L[ℝ] J)
     (ψ : Q →L[ℝ] R) (B : Q →L[ℝ] Q) (a : R)
     (restriction : ∀ x, i (B x) = D.val.val (i x))

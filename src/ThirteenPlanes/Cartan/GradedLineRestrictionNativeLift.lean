@@ -6,7 +6,7 @@ public import ThirteenPlanes.Cartan.GradedLineRestrictionNativeCore
 
 set_option backward.privateInPublic true
 
-/-! Complexification of arbitrary real derivations of the actual graded line. -/
+/-! Complexification of arbitrary real derivations of the subalgebra J_ℓ of a projective line ℓ. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -23,7 +23,7 @@ local notation "Qc" => NormalizedTernaryBasis.gradedLineSubspace (albertGradingB
 local notation "μ" => NormalizedTernaryBasis.gradedLineProduct (albertGradingBasis hρ) (signedProjectiveLine l)
 
 include hρ in
-/-- The underlying real graded line is closed under the actual Albert product. -/
+/-- The subalgebra J_ℓ is closed under the Albert product. -/
 theorem nativeGradedLine_productClosed (x y : Q) : Glennie.jordan x.val y.val ∈ Q := by
   apply (of_mem_gradedLineSubspace_iff hρ l _).mp
   rw [← of_mul]
@@ -44,7 +44,7 @@ def realLineProduct (x y : Q) : Q :=
 
 @[simp] theorem ofLine_coe (x : Q) : (ofLine hρ l x).val = of x.val := rfl
 
-/-- Extension acting separately on the real and imaginary coordinates of the actual line. -/
+/-- Extension acting separately on the real and imaginary parts of the complexified J_ℓ. -/
 def extendGradedLineOperator (B : Module.End ℝ Q) : Module.End ℂ Qc where
   toFun z := ofLine hρ l (B (realCoord hρ l z)) + Complex.I • ofLine hρ l (B (imagCoord hρ l z))
   map_add' z w := by
@@ -73,7 +73,8 @@ def extendGradedLineOperator (B : Module.End ℝ Q) : Module.End ℂ Qc where
   apply JC.ext <;> simp [hr, hi]
 
 set_option maxHeartbeats 900000 in
-/-- The arbitrary real Leibniz law extends to the actual complex product of the line. -/
+/-- The complex extension of a real derivation of J_ℓ is a derivation of the complexified
+product. -/
 theorem extendGradedLineOperator_mem_derivations (B : Module.End ℝ Q)
     (hB : ∀ x y : Q, (B (realLineProduct hρ l x y)).val =
       Glennie.jordan (B x).val y.val + Glennie.jordan x.val (B y).val) :

@@ -9,10 +9,10 @@ namespace ThirteenPlanes
 open AlbertSequential
 noncomputable section
 
-/-- Identify a qutrit outcome with its Weyl coordinate in (\mathbb Z/3). -/
+/-- The index of a standard basis vector of `ℂ³`, as an element of `ℤ/3`. -/
 def qutritResidue (i : Fin 3) : ZMod 3 := i
 
-/-- The ordinary outcome underlying a Weyl coordinate. -/
+/-- The index in `Fin 3` of an element of `ℤ/3`. -/
 def qutritIndex (i : ZMod 3) : Fin 3 := i
 
 @[simp] theorem qutritResidue_index (i : ZMod 3) :
@@ -30,7 +30,7 @@ theorem qutritCharacter_eq_chargePhase (b : Fin 3) :
     change chargeRoot = chargeRoot ^ 1
     simp
 
-/-- The three Fourier bases use the quadratic characters on F₃. -/
+/-- The three Fourier bases are cube-root phases with quadratic exponent. -/
 theorem fourierVector_as_phase (a b i : Fin 3) :
     qutritFourierVector (qutritCharacter a) b i =
       (Real.sqrt (1/3) : ℂ) * chargePhase ((qutritResidue a) *
@@ -61,7 +61,7 @@ theorem weylMatrix_mulVec (v : WeylLabel) (f : ZMod 3 → ℂ) (i : ZMod 3) :
     simp [weylMatrix, hij]
   · simp
 
-/-- The published Fourier vector, expressed as a function on Weyl coordinates. -/
+/-- The Fourier vector, expressed as a function on `ℤ/3`. -/
 def qutritWeylVector (a b : Fin 3) (i : ZMod 3) : ℂ :=
   qutritFourierVector (qutritCharacter a) b (qutritIndex i)
 
@@ -70,7 +70,8 @@ theorem qutritWeylVector_as_phase (a b : Fin 3) (i : ZMod 3) :
       chargePhase (qutritResidue a * i ^ 2 + qutritResidue b * i) := by
   rw [qutritWeylVector, fourierVector_as_phase, qutritResidue_index]
 
-/-- The Fourier basis indexed by a diagonalizes the Weyl direction (1,2a). -/
+/-- The Fourier basis indexed by `a` diagonalizes the displacement (Weyl) matrix with
+label `(1, 2a)`. -/
 theorem fourierVector_weylEigen (a b : Fin 3) :
     (weylMatrix (1, 2 * qutritResidue a)).mulVec (qutritWeylVector a b) =
       chargePhase (-qutritResidue b) • qutritWeylVector a b := by

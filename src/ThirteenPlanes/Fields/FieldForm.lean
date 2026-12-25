@@ -10,7 +10,7 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 set_option backward.privateInPublic true
 
-/-! Complex coordinate planes and the real three-field trilinear interaction. -/
+/-! Complex coordinate planes and the real trilinear three-field terms. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -18,14 +18,14 @@ namespace ThirteenPlanes.Fields
 
 noncomputable section
 
-/-- The actual real Hilbert product of `m` complex field coordinates. -/
+/-- The real Euclidean space of `m` complex coordinates. -/
 abbrev FieldSpace (m : ℕ) := PiLp 2 (fun _ : Fin m => ℂ)
 
 abbrev IncreasingTriple (m : ℕ) := {t : Fin m × Fin m × Fin m // t.1 < t.2.1 ∧ t.2.1 < t.2.2}
 
 abbrev RealTrilinear := ℂ →ₗ[ℝ] ℂ →ₗ[ℝ] ℂ →ₗ[ℝ] ℝ
 
-/-- Coordinate insertion in the actual field Hilbert space. -/
+/-- The inclusion of one complex coordinate in this space. -/
 def axis {m : ℕ} (i : Fin m) : ℂ →ₗᵢ[ℝ] FieldSpace m where
   toLinearMap :=
     { toFun := PiLp.single 2 (β := fun _ : Fin m => ℂ) i
@@ -46,7 +46,7 @@ private theorem sum_axis {m : ℕ} (x : FieldSpace m) : (∑ i : Fin m, axis i (
   rw [map_sum, Finset.sum_apply]
   simp [axis_apply]
 
-/-- The exhaustive orthogonal system of coordinate two-planes. -/
+/-- The orthogonal decomposition into the coordinate planes. -/
 def coordinatePlanes (m : ℕ) : PlaneDecomposition (FieldSpace m) (Fin m) where
   plane i := (axis i).toLinearMap.range
   dimension i := by
@@ -69,11 +69,11 @@ def coordinatePlanes (m : ℕ) : PlaneDecomposition (FieldSpace m) (Fin m) where
     rw [← sum_axis x]
     exact Submodule.sum_mem _ (fun i _ => (le_iSup (fun j => (axis j).toLinearMap.range) i) ⟨x i, rfl⟩)
 
-/-- The exact polynomial from the prescribed single-field and distinct three-field terms. -/
+/-- The polynomial with the single-field terms `Re zᵢ³` and the given three-field terms. -/
 def polynomial {m : ℕ} (T : IncreasingTriple m → RealTrilinear) (z : FieldSpace m) : ℝ :=
   (∑ i, ((z i) ^ 3).re) + ∑ t, T t (z t.1.1) (z t.1.2.1) (z t.1.2.2)
 
-/-- The actual symmetric cubic representing the prescribed field polynomial. -/
+/-- The symmetric cubic is given by such a polynomial. -/
 def HasFieldForm {m : ℕ} (h : SymmetricCubic (FieldSpace m)) : Prop :=
   ∃ T : IncreasingTriple m → RealTrilinear, ∀ z, h.apply z z z = polynomial T z
 
@@ -160,7 +160,7 @@ private theorem inner_axis_right {m : ℕ} (x : FieldSpace m) (i : Fin m) (z : �
     simp [hji.symm]
   · simp
 
-/-- An actual three-field polynomial makes the coordinate planes closed. -/
+/-- For a cubic given by such a polynomial the coordinate planes are closed. -/
 theorem fieldForm_coordinatePlanes_closed {m : ℕ} (h : SymmetricCubic (FieldSpace m)) (hh : HasFieldForm h) :
     IsClosedPlaneSystem h (coordinatePlanes m) := by
   intro i
@@ -203,7 +203,8 @@ private theorem axis_one_square {m : ℕ} (h : SymmetricCubic (FieldSpace m)) (h
   rw [hz]
   simp [Complex.inner]
 
-/-- The true real gradient of `W(z)=d(z,z,z)` is three times the cubic square. -/
+/-- The real gradient of `W(z)=d(z,z,z)` is three times the square of `z` in the
+cubic product. -/
 theorem field_hasGradientAt {m : ℕ} (h : SymmetricCubic (FieldSpace m)) (x : FieldSpace m) :
     HasGradientAt (fun z => h.apply z z z) ((3 : ℝ) • h.squareMap x) x := by
   apply hasGradientAt_iff_hasFDerivAt.mpr
@@ -213,7 +214,8 @@ theorem field_hasGradientAt {m : ℕ} (h : SymmetricCubic (FieldSpace m)) (x : F
   simp [SymmetricCubic.squareMap, InnerProductSpace.toDual_apply_apply,
     smul_eq_mul]
 
-/-- Lemma 6-fields. Radial length of the real gradient fixes the round strength to one. -/
+/-- Lemma 7.1 of the paper. If the length of the real gradient depends only on the norm, the cubic
+is harmonic and eikonal with eikonal constant one. -/
 theorem fieldForm_round_of_radial_gradient {m : ℕ} (hm : 1 ≤ m) (h : SymmetricCubic (FieldSpace m))
     (hh : HasFieldForm h)
     (radial : ∀ x y : FieldSpace m, ‖x‖ = ‖y‖ →

@@ -35,7 +35,8 @@ def mixedSpace (d : Cubic V) (U W : Submodule ℝ V) : Submodule ℝ V :=
 
 variable [FiniteDimensional ℝ V] {ι : Type*} [Fintype ι]
 
-/-- One half of the overlap trace of the plane and mixed-product projections. -/
+/-- Half the trace of the product of the projections onto a plane and onto the product space of two
+others. -/
 def share (d : Cubic V) (U : ι → Submodule ℝ V) (i j k : ι) : ℝ :=
   (1 / 2) * LinearMap.trace ℝ V
     ((U k).starProjection.toLinearMap.comp (mixedSpace d (U i) (U j)).starProjection.toLinearMap)
@@ -94,13 +95,13 @@ def TracelessHermitian3 : Submodule ℝ Hermitian3 := jordanTraceLinear.ker
 section CartanForms
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- A complex Hermitian trace cube, transported by an isometry for the trace metric. -/
+/-- A complex Hermitian trace cube, transported by an isometry for the trace form. -/
 def ComplexCartanForm (W : V → ℝ) (scale : ℝ) : Prop :=
   ∃ I : V ≃ₗ[ℝ] TracelessComplexHermitian3,
     (∀ x y, ⟪x, y⟫_ℝ = (Matrix.trace (complexMatrix (I x) * complexMatrix (I y))).re) ∧
     ∀ x, W x = scale * (Matrix.trace (complexMatrix (I x) ^ 3)).re
 
-/-- An octonionic Hermitian trace cube, transported by an isometry for the trace metric. -/
+/-- An octonionic Hermitian trace cube, transported by an isometry for the trace form. -/
 def AlbertCartanForm (W : V → ℝ) (scale : ℝ) : Prop :=
   ∃ I : V ≃ₗ[ℝ] TracelessHermitian3,
     (∀ x y, ⟪x, y⟫_ℝ = jordanTrace (jordanMul (I x) (I y))) ∧
@@ -129,7 +130,8 @@ structure AlbertFrame (p : Fin 3 → Hermitian3) : Prop where
 def AlbertUnbiased (p q : Fin 3 → Hermitian3) : Prop :=
   ∀ a b, jordanTrace (jordanMul (p a) (q b)) = 1 / 3
 
-/-- A real two-plane in the Albert trace kernel closed under the traceless Jordan product. -/
+/-- A plane of the Albert algebra: a two-dimensional space of traceless elements, closed under the
+traceless Jordan product. -/
 def ClosedAlbertPlane (P : Submodule ℝ TracelessHermitian3) : Prop :=
   Module.finrank ℝ P = 2 ∧ ∀ x ∈ P, ∀ y ∈ P, ∃ z ∈ P,
     (z : Hermitian3) = jordanMul x y - (jordanTrace (jordanMul x y) / 3) • hermitianOne

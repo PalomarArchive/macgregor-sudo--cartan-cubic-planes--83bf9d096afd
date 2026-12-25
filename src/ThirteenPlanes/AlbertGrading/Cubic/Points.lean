@@ -8,7 +8,8 @@ set_option backward.privateInPublic true
 
 /-! # Points, signs and zero-sum triples of nonzero grades
 
-Bookkeeping for graded cubic expansion: a nonzero grade `k ∈ 𝔽₃³` is a point of `PG(2,3)` (`pointOfNZ`) with a sign; a zero-sum triple of nonzero grades is either `(k,k,k)` or
+Bookkeeping for Proposition 3.5 of the companion: a nonzero grade `k ∈ 𝔽₃³` is a point of `PG(2,3)`
+(`pointOfNZ`) with a sign; a zero-sum triple of nonzero grades is either `(k,k,k)` or
 consists of three distinct collinear points, and the zero-sum triples over a fixed collinear
 triple of points are the twelve reorderings of `(g,h,k)` and `(-g,-h,-k)`. -/
 

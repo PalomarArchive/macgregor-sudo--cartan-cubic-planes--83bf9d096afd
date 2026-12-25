@@ -8,7 +8,7 @@ public import ThirteenPlanes.Shares.ComplexTraceFrames
 
 set_option backward.privateInPublic true
 
-/-! The unit-idempotent formula on the complex Hermitian carrier. -/
+/-! The unit-idempotent formula for complex Hermitian matrices. -/
 
 open scoped BigOperators RealInnerProductSpace
 
@@ -48,7 +48,7 @@ private theorem complexFrame_formula_point (X : TracelessHermitian3) :
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- Lemma 2b-frames, for the actual complex Hermitian matrices. -/
+/-- Lemma 3.8 of the paper, for complex Hermitian matrices. -/
 theorem complexFrame_of_three_unit_idempotents (h : SymmetricCubic V)
     (I : V →ₗᵢ[ℝ] TracelessHermitian3)
     (product : ∀ x y, I (h.L x y) = Real.sqrt 6 • matrixEqualCubic.L (I x) (I y))
@@ -94,7 +94,7 @@ theorem complexFrame_of_three_unit_idempotents (h : SymmetricCubic V)
         rfl }
   exact ⟨F, fun i => complexFrame_formula_point (I (a i))⟩
 
-/-- Orthogonality of two source vectors gives trace overlap one third for their frame points. -/
+/-- Two orthogonal vectors give frame idempotents with trace overlap one third. -/
 theorem complexFrame_formula_unbiased (I : V →ₗᵢ[ℝ] TracelessHermitian3) {x y : V}
     (orth : ⟪x,y⟫ = 0) :
     tracePairing
@@ -109,7 +109,7 @@ theorem complexFrame_formula_unbiased (I : V →ₗᵢ[ℝ] TracelessHermitian3)
   norm_num [Matrix.smul_mul, Matrix.mul_smul, add_mul, mul_add, Matrix.trace_smul,
     Matrix.trace_add, Matrix.trace_one, Complex.real_smul, Complex.mul_re, Complex.add_re, hxy]
 
-/-- The exact traceless component of a complex point supplied by the frame formula. -/
+/-- The traceless part of a frame idempotent given by the formula of the lemma above. -/
 theorem complexFrame_center_of_formula (F : ComplexTraceFrame3) (i : Fin 3) (x : TracelessHermitian3)
     (hp : F.point i = (1 / 3 : ℝ) • ((1 : ComplexMatrix3) + Real.sqrt 6 • TracelessHermitian3.toMatrix x)) :
     F.center i = (Real.sqrt 6 / 3 : ℝ) • x := by
@@ -121,7 +121,7 @@ theorem complexFrame_center_of_formula (F : ComplexTraceFrame3) (i : Fin 3) (x :
   push_cast
   module
 
-/-- Every closed complex Hermitian two-plane is the centered span of an actual Jordan frame. -/
+/-- Every plane of traceless complex Hermitian matrices is the centered span of a Jordan frame. -/
 theorem complexClosedPlane_has_frame (S : Submodule ℝ TracelessHermitian3)
     (dim : Module.finrank ℝ S = 2) (closed : IsClosedPiece matrixEqualCubic S) :
     ∃ F : ComplexTraceFrame3, S = F.plane := by

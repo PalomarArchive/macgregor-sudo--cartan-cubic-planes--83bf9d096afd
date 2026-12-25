@@ -8,10 +8,10 @@ public import ThirteenPlanes.AllCubicSquares
 set_option backward.privateInPublic true
 
 /-!
-# Equality case of the floor identity
+# Equality case of the lower bound on the A-function
 
-For a trace-free real symmetric cubic `κ` with scalar double contraction, `A(κ) ≥ A* = -x*/8`, with
-equality exactly when `x = ⟨κ,κ⟩ = x*` and the field energy `U_κ = ‖Q_κ‖²/8` is the same in every
+For a harmonic real symmetric cubic `κ` with scalar double contraction, `A(κ) ≥ A* = -x*/8`, with
+equality exactly when `x = ⟨κ,κ⟩ = x*` and the potential `U_κ = ‖Q_κ‖²/8` is the same in every
 direction, i.e. constant on the unit sphere. The variance of `U_κ` over the unit sphere is
 nonnegative and vanishes exactly when `U_κ` is constant there.
 -/
@@ -27,7 +27,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 open SymmetricCubic
 
-/-- Under the hypotheses of the floor identity, `S - λΠ` with `λ = 2m/(N+2)` is trace-free. -/
+/-- Under the hypotheses of the identity for `A - A*`, `S - λΠ` with `λ = 2m/(N+2)` is traceless. -/
 private theorem harmonic_traceFree (κ : SymmetricCubic V) (hv : κ.TraceFree) {m : ℝ}
     (hM : κ.doubleContraction = m • (LinearMap.id : V →ₗ[ℝ] V)) :
     IsTraceFree4 fun a b c d => κ.symmetrizedArray (stdOrthonormalBasis ℝ V) a b c d -
@@ -41,8 +41,8 @@ private theorem harmonic_traceFree (κ : SymmetricCubic V) (hv : κ.TraceFree) {
   field_simp
   ring
 
-/-- The sphere variance of the field energy is nonnegative, and it vanishes exactly when the field
-energy is constant on the unit sphere (trace-free cubic with scalar double contraction). -/
+/-- The sphere variance of the potential is nonnegative, and it vanishes exactly when the potential
+is constant on the unit sphere (harmonic cubic with scalar double contraction). -/
 theorem sphereVariance_energy_nonneg_and_eq_zero_iff (κ : SymmetricCubic V) (hv : κ.TraceFree)
     (hM : ∃ m : ℝ, κ.doubleContraction = m • (LinearMap.id : V →ₗ[ℝ] V)) :
     0 ≤ sphereVariance (fun φ => ‖κ.squareMap φ‖ ^ 2 / 8) ∧
@@ -79,9 +79,9 @@ theorem sphereVariance_energy_nonneg_and_eq_zero_iff (κ : SymmetricCubic V) (hv
     rw [havg, sphereAverage_congr_sphere (g := fun _ => (0 : ℝ))
       (fun φ hφ => by simp only; rw [hc φ hφ]; ring), sphereAverage_const]
 
-/-- **Floor inequality and its equality case.** For a real symmetric cubic `κ` in `N ≥ 1`
-variables with vanishing trace vector and scalar double contraction, `A(κ) ≥ A* = -x*/8`, with
-equality exactly when `⟨κ,κ⟩ = x* = N(N+2)/(N+10)` and the field energy `‖Q_κ(φ)‖²/8` is the same
+/-- **Lower bound on the A-function and its equality case.** For a real symmetric cubic `κ` in
+`N ≥ 1` variables with vanishing trace vector and scalar double contraction, `A(κ) ≥ A* = -x*/8`,
+with equality exactly when `⟨κ,κ⟩ = x* = N(N+2)/(N+10)` and the potential `‖Q_κ(φ)‖²/8` is the same
 at every unit vector `φ`. -/
 theorem aFunction_floor_equality (κ : SymmetricCubic V) (hv : κ.TraceFree)
     (hM : ∃ m : ℝ, κ.doubleContraction = m • (LinearMap.id : V →ₗ[ℝ] V)) :

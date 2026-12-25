@@ -6,9 +6,10 @@ public import ThirteenPlanes.NativeFrames
 @[expose] public section
 
 /-! Two orthonormal traceless Albert elements with `x² + y² = (2/3)e` lie in the span of one frame.
+Here `∘` is the Jordan product, written • in the paper.
 
-The round quartic identity
-gives `⟨x²,y²⟩ = ⟨x∘y,x∘y⟩`. After the native diagonalization of `x` by an actual automorphism,
+The eikonal identity
+gives `⟨x²,y²⟩ = ⟨x∘y,x∘y⟩`. After an automorphism diagonalizes `x`,
 this difference is `½ ∑_{i<j} (λᵢ-λⱼ)² |y_{ij}|²`, so `y` has no entry between distinct eigenvalues
 of `x`. If the eigenvalues are distinct, both elements are diagonal. If two coincide, the remaining
 `2×2` block of `y` squares to half its unit and gives the frame explicitly. -/
@@ -23,7 +24,8 @@ noncomputable section
 set_option maxHeartbeats 1000000
 set_option linter.unusedSimpArgs false
 
-/-- An explicit frame from a split idempotent block. -/
+/-- An explicit frame from complementary idempotents `P` of trace two and `R` of trace one, and a
+traceless `T` in the `2×2` block of `P` whose square is a quarter of `P`. -/
 theorem frame_of_quarter (P T R : Albert)
     (hPP : jordan P P = P) (hPT : jordan P T = T) (hTT : jordan T T = (1 / 4 : ℝ) • P)
     (hRR : jordan R R = R) (hPR : jordan P R = 0) (hTR : jordan T R = 0)

@@ -18,7 +18,7 @@ noncomputable section
 variable {A : Type*} [AddCommGroup A] [Module ℂ A] [FiniteDimensional ℂ A]
 variable (M : NormalizedTernaryBasis A)
 
-/-- The sum of the two character spaces defining the complexification of a Cartan summand. -/
+/-- The sum of the two character spaces defining the complexification of a Cartan subalgebra. -/
 def gradePair (γ : Charge) : Submodule ℂ (Module.End ℂ A) :=
   M.derivationGrade γ ⊔ M.derivationGrade (-γ)
 
@@ -50,7 +50,7 @@ theorem gradePair_finrank (hRank : Module.finrank ℂ M.derivations = 52)
     M.derivationGrade_finrank_eq_two hRank (neg_ne_zero.mpr hγ)] at h
   exact h
 
-/-- The unital fixed subspace corresponding to the projective point of γ. -/
+/-- The span of the unit and the two character vectors of the projective point of γ. -/
 def gradeAxis (γ : Charge) : Submodule ℂ A :=
   Submodule.span ℂ {M.basis 0, M.basis γ, M.basis (-γ)}
 

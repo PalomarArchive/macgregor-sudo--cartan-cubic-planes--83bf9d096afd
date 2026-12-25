@@ -6,11 +6,11 @@ public import ThirteenPlanes.Quaternionic.Quartic
 @[expose] public section
 
 /-!
-# Native spectral step in one-missing-frame completion
+# Spectral step in one-missing-frame completion
 
 This module starts with the exact pair criterion supplied by the two-dimensional
 complement: norm-one orthogonal traceless Hermitian X,Y with X²+Y²=(2/3)I.
-It proves the literal matrix commutator vanishes, rather than assuming a common
+It proves the matrix commutator vanishes, rather than assuming a common
 quaternion eigenbasis. SixCompletion proves the six-frame geometric construction.
 -/
 
@@ -20,7 +20,7 @@ open scoped BigOperators Matrix
 
 namespace QuaternionicMUB
 
-/-- The square-sum complement criterion forces actual quaternion matrices to
+/-- The square-sum complement criterion forces quaternion matrices to
 commute. Constants are obtained from the universal quartic and its polarization. -/
 lemma square_sum_pair_commutes (X Y : QMat)
     (hX : X.IsHermitian) (hY : Y.IsHermitian)

@@ -9,7 +9,7 @@ public import Mathlib.LinearAlgebra.TensorProduct.Lift
 
 set_option backward.privateInPublic true
 
-/-! The two complex second-row factors are exchanged by the native conjugation. -/
+/-! The two complex second-row factors are exchanged by conjugation. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -188,7 +188,8 @@ variable (D : LieSubalgebra ℝ (Module.End ℂ E))
 private def coordOnSpace : D ≃ₗ[ℝ] secondRowSpace complexJordan complexOperatorAlgebra :=
   LinearEquiv.ofEq _ _ hD
 
-/-- The actual complexification operators have the two native compact matrix factors. -/
+/-- The complex case of the second row is the product of two copies of the compact matrix algebra
+su(3). -/
 def complexSecondRowFactorEquiv : D ≃ₗ⁅ℝ⁆ (secondRowCompactSU 3 × secondRowCompactSU 3) := by
   let f := (coordOnSpace D hD).trans factorCoordinates
   refine { f with map_lie' := ?_ }
@@ -216,7 +217,7 @@ def complexSecondRowFactorEquiv : D ≃ₗ⁅ℝ⁆ (secondRowCompactSU 3 × sec
       matrixComplexification z * ((f U).2.val * (f V).2.val - (f V).2.val * (f U).2.val)
   noncomm_ring
 
-/-- The actual second-row conjugation swaps the two matrix factors. -/
+/-- The second-row conjugation swaps the two matrix factors. -/
 theorem complexSecondRowFactorEquiv_theta (X : D) :
     complexSecondRowFactorEquiv D hD (secondRowLieTheta complexJordan complexOperatorAlgebra D hD X) =
       (complexSecondRowFactorEquiv D hD X).swap := by

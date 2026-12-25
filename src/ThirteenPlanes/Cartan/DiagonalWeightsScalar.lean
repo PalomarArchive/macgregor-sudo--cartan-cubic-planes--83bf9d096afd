@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 @[expose] public section
 
-/-! The real rotation blocks of the diagonal Cartan actions. -/
+/-! The real rotation blocks of the actions of the diagonal Cartan subalgebras. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -15,7 +15,7 @@ open scoped BigOperators Matrix RealInnerProductSpace
 
 noncomputable section
 
-/-- The literal action (x mapsto a i x - x b i) on one quaternionic entry. -/
+/-- The action `x ↦ a i x - x b i` on one quaternionic entry. -/
 def quaternionWeight (a b : ℝ) : Module.End ℝ Q where
   toFun x := (a • qi) * x - x * (b • qi)
   map_add' x y := by simp only [mul_add, add_mul]; abel
@@ -31,7 +31,8 @@ theorem quaternionWeight_apply (a b : ℝ) (x : Q) :
     simp [qi] <;>
     ring
 
-/-- The two real rotation planes in a quaternionic slot have speeds (a-b) and (a+b). -/
+/-- The two real rotation planes in a quaternionic off-diagonal entry have speeds (a-b) and
+(a+b). -/
 theorem quaternionWeight_comp_apply (a b c d : ℝ) (x : Q) :
     (quaternionWeight a b * quaternionWeight c d) x =
       ⟨-((a - b) * (c - d)) * x.re, -((a - b) * (c - d)) * x.imI,

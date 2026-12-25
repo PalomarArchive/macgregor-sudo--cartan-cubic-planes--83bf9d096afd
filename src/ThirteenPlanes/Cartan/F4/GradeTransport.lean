@@ -8,7 +8,7 @@ public import ThirteenPlanes.Cartan.GradeRealAlbertOD
 
 set_option backward.privateInPublic true
 
-/-! Covariance of the actual opposite-character Cartans under grading symmetries. -/
+/-! Covariance of the Cartan subalgebras of opposite grades under symmetries of the grading. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -21,7 +21,7 @@ private abbrev nativeρ := Graded.nativeGradingHom
 private theorem nativeρ_grading : IsTernaryGrading nativeρ :=
   nativeGradingHom_isTernaryGrading
 
-/-- The complex linear extension of an actual Albert automorphism. -/
+/-- The complex-linear extension of an Albert automorphism. -/
 def albertAutomorphismComplex (g : Glennie.CompactAutomorphism) : JC ≃ₗ[ℂ] JC :=
   { JC.mapC g.equiv.toLinearMap with
     invFun := JC.mapC g.equiv.symm.toLinearMap
@@ -43,7 +43,7 @@ theorem albertAutomorphismComplex_mul (g : Glennie.CompactAutomorphism) (x y : J
       JC.mul (albertAutomorphismComplex g x) (albertAutomorphismComplex g y) :=
   JC.mapC_mul _ g.map_jordan x y
 
-/-- Native covariance data relating the grading parameters and grades. -/
+/-- Covariance data relating the grading parameters and grades. -/
 def AlbertGradingCovariance (g : Glennie.CompactAutomorphism) (t u : Charge → Charge) : Prop :=
   (∀ s x, Graded.nativeCharacterAction s (g.equiv x) =
     g.equiv (Graded.nativeCharacterAction (t s) x)) ∧
@@ -123,7 +123,7 @@ private theorem gradingRep_native_conj (g : Glennie.CompactAutomorphism)
   rw [conj_apply]
   apply JC.ext <;> simp [LinearEquiv.conj_apply_apply]
 
-/-- A symmetry preserving the two opposite charges maps the native Cartan into itself. -/
+/-- A symmetry preserving the two opposite grades maps their Cartan subalgebra into itself. -/
 theorem AlbertGradingCovariance.maps_gradedCartan
     {g : Glennie.CompactAutomorphism} {t u : Charge → Charge} (h : AlbertGradingCovariance g t u)
     (p : SignedPlaneIndex) (hp : u p.val.val = p.val.val) (hn : u (-p.val.val) = -p.val.val)
@@ -137,7 +137,8 @@ theorem AlbertGradingCovariance.maps_gradedCartan
   rw [gradingRep_native_conj, ← hXY, map_add]
   exact Submodule.mem_sup.mpr ⟨_, hp ▸ h.grade_map _ hX, _, hn ▸ h.grade_map _ hY, rfl⟩
 
-/-- A symmetry with this parameter change carries each complex character line to its relabeling. -/
+/-- A symmetry with this parameter change carries each complex character space to its
+relabelling. -/
 theorem AlbertGradingCovariance.maps_charSpace
     {g : Glennie.CompactAutomorphism} {t u : Charge → Charge} (h : AlbertGradingCovariance g t u)
     (q : Charge) {x : JC} (hx : x ∈ charSpace nativeρ q) :
@@ -145,7 +146,8 @@ theorem AlbertGradingCovariance.maps_charSpace
   intro s
   rw [h.complex, hx (t s), map_smul, h.2]
 
-/-- The induced real action maps the actual point planes along the two opposite charges. -/
+/-- The induced real action maps the plane of one point to the plane of another when it carries the
+two opposite grades of the first to those of the second. -/
 theorem AlbertGradingCovariance.maps_pointPlane
     {g : Glennie.CompactAutomorphism} {t u : Charge → Charge} (h : AlbertGradingCovariance g t u)
     (q r : SignedPlaneIndex) (hr : u q.val.val = r.val.val) (hn : u (-q.val.val) = -r.val.val)

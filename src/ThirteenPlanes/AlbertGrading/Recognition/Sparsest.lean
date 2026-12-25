@@ -7,8 +7,8 @@ public import ThirteenPlanes.AlbertGrading.Recognition.Transport
 /-! Existence and uniqueness up to automorphism at 52 positive shares.
 
 The reference graded example is `Graded.native_frames_exist_fifty_two_shares`.
-The native-to-first-Tits isomorphism `nativeCompactTitsEquiv` and the normalization
-`core_normalize` carry each extremal system to the reference system. Composing the two
+The isomorphism `nativeCompactTitsEquiv` from the Albert algebra to `J_T` and the normalization
+`core_normalize` carry each sparsest system to the reference system. Composing the two
 normalizations gives one automorphism matching all 39 idempotents up to relabelling
 the frames and their outcomes. The required pair normalization follows from the
 octonionic normal form and transitivity on imaginary octonion units. -/
@@ -22,7 +22,7 @@ noncomputable section
 
 open Tits RoundCubics
 
-/-- The graded system of the first-Tits grading and Weyl basis, pulled back to `𝔸`. -/
+/-- The graded system of Lemma 3.4 of the companion, pulled back to `𝔸`. -/
 def refPoint (m : Fin 13) (b : Fin 3) : Glennie.Albert :=
   nativeCompactTitsEquiv.symm (gradedFrame (pointRep m) b)
 

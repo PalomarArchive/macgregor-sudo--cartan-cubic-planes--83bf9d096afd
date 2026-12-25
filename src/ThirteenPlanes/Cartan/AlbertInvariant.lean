@@ -8,7 +8,8 @@ public import Mathlib.Tactic.Linarith
 
 set_option backward.privateInPublic true
 
-/-! Scalar commutants for the genuine native compact Albert automorphism action. -/
+/-! The commutant of the automorphisms of the compact Albert algebra on the traceless elements is
+scalar. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -16,7 +17,8 @@ open scoped RealInnerProductSpace
 
 noncomputable section
 
-/-- The native compact automorphism acting on the actual trace-free Hilbert space. -/
+/-- An automorphism of the compact Albert algebra, acting on the Hilbert space of traceless
+elements. -/
 def albertTracelessAction (g : Glennie.CompactAutomorphism) : NativeTraceless ≃ₗᵢ[ℝ] NativeTraceless where
   toFun x := ⟨g.equiv x.val, (g.map_trace x.val).trans x.property⟩
   invFun x := ⟨g.symm.equiv x.val, (g.symm.map_trace x.val).trans x.property⟩
@@ -127,8 +129,8 @@ private theorem swappedDiagonalDifference :
   rw [albertTracelessAction_val, swap02_coordinates]
   simp [diagonalDifference, Glennie.octConj]
 
-/-- A real operator commuting with every actual native compact Albert automorphism is scalar
-on the real trace-free Albert representation. Symmetry is unnecessary here. -/
+/-- A real operator commuting with every automorphism of the compact Albert algebra is scalar
+on the real traceless Albert representation. Symmetry is unnecessary here. -/
 theorem albert_commuting_eq_smul_id (S : Module.End ℝ NativeTraceless)
     (hS : ∀ (g : Glennie.CompactAutomorphism) (x : NativeTraceless),
       S (albertTracelessAction g x) = albertTracelessAction g (S x)) :

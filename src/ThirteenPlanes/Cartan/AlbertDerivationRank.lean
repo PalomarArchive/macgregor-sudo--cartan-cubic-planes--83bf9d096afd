@@ -8,7 +8,7 @@ public import CompanionIltyakovAction
 
 set_option backward.privateInPublic true
 
-/-! The dimension of the actual trace-skew Albert derivation algebra. -/
+/-! The dimension of the trace-skew Albert derivation algebra. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -35,7 +35,7 @@ private theorem albertLeftTrace (x : Glennie.Albert) :
     ← AlbertSequential.NativeAnalysis.recoveredCoordinateEquiv_trace,
     nativeCoordinates.apply_symm_apply]
 
-/-- Every native real Albert derivation is automatically trace-skew. -/
+/-- Every real Albert derivation is automatically trace-skew. -/
 theorem albertDerivation_isSkew {D : Module.End ℝ Glennie.Albert} (hD : albertJordan.IsDerivation D) :
     IsSkew D := by
   have ht (x : Glennie.Albert) : albertJordan.trace (D x) = 0 := by
@@ -73,7 +73,8 @@ private theorem albertDerivation_native_iff (D : Module.End ℝ Glennie.Albert) 
       AlbertSequential.NativeAnalysis.recoveredCoordinateEquiv_jordanMul] at hp'
     exact hp'
 
-/-- The native trace-skew Albert derivations have real dimension 52. -/
+/-- The trace-skew derivations, identified with the type `AlbertDerivation` of the pinned
+package. -/
 def albertDerivationEquiv : albertJordan.skewDerivations ≃ₗ[ℝ] AlbertSequential.AlbertDerivation where
   toFun D := ⟨nativeCoordinates.symm.conj D.val.val, (albertDerivation_native_iff D.val.val).mp D.property⟩
   invFun E := by
@@ -91,7 +92,8 @@ def albertDerivationEquiv : albertJordan.skewDerivations ≃ₗ[ℝ] AlbertSeque
 
 /- The classical dimension 52 of the Albert derivations is given by the description
 in Baez, The Octonions, §4.1, Eq. (19), and Yokota, Exceptional Lie Groups,
-Theorem 2.10.2. This theorem establishes the dimension of the concrete operator space. -/
+Theorem 2.10.2. This theorem establishes the dimension of this space of operators. -/
+/-- The Albert derivations have real dimension 52. -/
 theorem albertDerivationOperators_finrank : Module.finrank ℝ albertDerivationOperators = 52 := by
   rw [LinearMap.finrank_range_of_inj albertJordan.restrictDerivation_injective]
   exact albertDerivationEquiv.finrank_eq.trans AlbertSequential.finrank_albertDerivation

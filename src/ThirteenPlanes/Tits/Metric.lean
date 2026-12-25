@@ -49,7 +49,7 @@ instance : NormedAddCommGroup CompactTits :=
 instance : InnerProductSpace ℝ CompactTits :=
   InnerProductSpace.induced embedding
 
-/-- The real first Tits trace form on the compact fixed locus. -/
+/-- The trace form of Tits's first construction on the compact real form. -/
 def tracePairing (x y : CompactTits) : ℝ :=
   (Matrix.trace ((coordinates x).1 * (coordinates y).1)).re +
     2 * (Matrix.trace ((coordinates x).2.1 * (coordinates y).2.1ᴴ)).re
@@ -93,7 +93,7 @@ theorem tracePairing_pos (x : CompactTits) (hx : x ≠ 0) : 0 < tracePairing x x
   rw [← norm_sq_eq_tracePairing]
   exact sq_pos_of_pos (norm_pos_iff.mpr hx)
 
-/-- The metric is the restriction of the complex bilinear trace form. -/
+/-- The inner product is the restriction of the complex-bilinear trace form. -/
 theorem inner_eq_complexTrace_re (x y : CompactTits) :
     ⟪x, y⟫ = (trace3 ((coordinates x).1 * (coordinates y).1) +
       trace3 ((coordinates x).2.1 * (coordinates y).2.2) +

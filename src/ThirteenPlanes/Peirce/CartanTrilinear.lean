@@ -6,7 +6,7 @@ public import ThirteenPlanes.Peirce.SlotTransport
 
 set_option backward.privateInPublic true
 
-/-! All marked trace coefficients from the full diagonal polynomial of a concrete model. -/
+/-! All coefficients of the trilinear form from the full diagonal polynomial of a concrete model. -/
 
 open scoped InnerProductSpace RealInnerProductSpace
 
@@ -61,7 +61,7 @@ private theorem diagonal_polarize (h : SymmetricCubic V) (x y z : V) :
   ring
 
 set_option maxHeartbeats 800000 in
-/-- The diagonal determines the exact trilinear coefficients on all five actual coordinates. -/
+/-- The diagonal determines the exact trilinear coefficients on all five coordinates. -/
 theorem cartanCoordinateTriple_of_normalForm (h : SymmetricCubic V)
     (e : CartanCoordinates K ≃ₗ[ℝ] V) (φ : K →ₗ[ℝ] K →ₗ[ℝ] K)
     (hpoly : ∀ (α β : ℝ) (u p q : K), let x := e (α, β, u, p, q)
@@ -89,8 +89,8 @@ theorem cartanCoordinateTriple_of_normalForm (h : SymmetricCubic V)
   simp only [real_inner_comm] at hp ⊢
   linear_combination (1 / 6 : ℝ) * hp
 
-/-- The literal N1–N3 assertions on the image of the two scalar axes and the three
-coordinate slots. Since `e` is onto, the stated orthogonal pairing gives their decomposition. -/
+/-- The conditions of `SlotNormalConditions`, on the image of the two scalar axes and the three
+coordinate spaces. Since `e` is onto, the stated orthogonal pairing gives their decomposition. -/
 structure CartanCoordinateConditions (h : SymmetricCubic V) (e : CartanCoordinates K ≃ₗ[ℝ] V)
     (φ : K →ₗ[ℝ] K →ₗ[ℝ] K) : Prop where
   pairing : ∀ x y : CartanCoordinates K,
@@ -119,7 +119,8 @@ structure CartanCoordinateConditions (h : SymmetricCubic V) (e : CartanCoordinat
     h.apply (e (0, 0, u, 0, 0)) (e (0, 0, 0, p, 0)) (e (0, 0, 0, 0, q)) =
       (Real.sqrt 3 / 2) * ⟪φ u p, q⟫
 
-/-- The normalized coordinate metric and polynomial give all N1–N3 coefficients. -/
+/-- The normalized coordinate norm and polynomial give all the coefficients in
+`CartanCoordinateConditions`. -/
 theorem cartanCoordinateConditions_of_normalForm (h : SymmetricCubic V)
     (e : CartanCoordinates K ≃ₗ[ℝ] V) (φ : K →ₗ[ℝ] K →ₗ[ℝ] K)
     (he : ∀ (α β : ℝ) (u p q : K), ‖e (α, β, u, p, q)‖ ^ 2 =

@@ -221,9 +221,9 @@ private theorem coordinateLine_surjective :
     (coordinateLine_injective round closed cover A)
 
 include round closed cover in
-/-- The actual closed quartets of a quartet-covered thirteen-plane system are the lines
+/-- If every pair of planes of a thirteen-plane system lies in a quartet, the quartets are the lines
 of PG(2,3), with an incidence-preserving bijection on points and lines. -/
-/- The paper uses uniqueness of the order-three projective plane, as treated by Marshall
+/- The companion uses uniqueness of the order-three projective plane, as treated by Marshall
 Hall, Jr., Combinatorial Theory (1986), and D. R. Hughes and F. C. Piper, Projective
 Planes (1973). Here affine coordinates give an explicit incidence isomorphism with
 PG(2,3). -/
@@ -246,8 +246,9 @@ theorem thirteenPlane_quartets_isomorphic_pgThree :
     ⟨coordinateLine_injective round closed cover axes, coordinateLine_surjective round closed cover axes⟩,
     coordinate_incidence round closed cover axes⟩
 
-/-- Quartet coverage is equivalent to the actual quartet incidence being that of PG(2,3).
-This is the thirteen-plane support and incidence theorem (ii)(c) iff (d), including the explicit incidence isomorphism. -/
+/-- Every pair of planes lies in a quartet exactly when the incidence of planes and quartets is that
+of PG(2,3). This is the equivalence of (c) and (d) in Theorem 5.1(ii) of the companion, with an
+explicit incidence isomorphism. -/
 theorem thirteenPlane_quartet_cover_iff_pgThree (round : IsRound h c)
     (closed : IsClosedPlaneSystem h system) :
     (∀ i j : Fin 13, i ≠ j → ∃ B, IsPlaneQuartet h system B ∧ i ∈ B ∧ j ∈ B) ↔
@@ -263,7 +264,8 @@ theorem thirteenPlane_quartet_cover_iff_pgThree (round : IsRound h c)
     rw [p.apply_symm_apply] at hi' hj'
     exact ⟨(L B).val, (L B).property, hi', hj'⟩
 
-/-- Quartet coverage is also equivalent to the standard projective-plane axioms and exact order. -/
+/-- Every pair of planes lies in a quartet exactly when the planes and quartets satisfy the standard
+axioms of a projective plane, of order three. -/
 theorem thirteenPlane_quartet_cover_iff_projective (round : IsRound h c)
     (closed : IsClosedPlaneSystem h system) :
     (∀ i j : Fin 13, i ≠ j → ∃ B, IsPlaneQuartet h system B ∧ i ∈ B ∧ j ∈ B) ↔

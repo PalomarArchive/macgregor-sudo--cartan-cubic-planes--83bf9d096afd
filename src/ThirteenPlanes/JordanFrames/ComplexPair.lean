@@ -274,7 +274,7 @@ private theorem complex_flat_orthogonal_fourier (P : ComplexMatrix3)
         Complex.mul_im, Complex.div_re, Complex.div_im] <;> ring
 
 set_option maxHeartbeats 1000000 in
-/-- A common unitary carries the two actual complex frames to the standard diagonal
+/-- A common unitary carries two unbiased complex frames to the standard diagonal
 frame and the Fourier frame, with independent outcome permutations. -/
 theorem complex_normalize_unbiased_pair (F G : ComplexTraceFrame3)
     (h : ∀ i j, tracePairing (F.point i) (G.point j) = 1 / 3) :

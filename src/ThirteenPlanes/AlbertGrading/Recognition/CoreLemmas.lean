@@ -9,7 +9,7 @@ public import ThirteenPlanes.AlbertGrading.Tits.ExteriorMain
 set_option backward.privateInPublic true
 
 /-!
-# Lemmas in `J_T` for recognition of systems with 52 positive shares
+# Lemmas in `J_T` for Theorem 5.4 of the companion
 
 The unit, the trace form and its coefficients, automorphisms carrying systems of frames, and the
 complexified product space of two graded planes.
@@ -82,7 +82,7 @@ private theorem trace3_add'' (a b : Mat3 ℂ) : trace3 (a + b) = trace3 a + trac
 private theorem trace3_smul'' (c : ℂ) (a : Mat3 ℂ) : trace3 (c • a) = c * trace3 a := by
   simp only [trace3, Matrix.smul_apply, smul_eq_mul]; ring
 
-/-- The trace form `T(,)` as a complex bilinear map. -/
+/-- The trace form `T(,)` as a complex-bilinear map. -/
 def traceBilin : FirstTits ℂ →ₗ[ℂ] FirstTits ℂ →ₗ[ℂ] ℂ :=
   LinearMap.mk₂ ℂ titsTraceForm
     (fun x x' y => by

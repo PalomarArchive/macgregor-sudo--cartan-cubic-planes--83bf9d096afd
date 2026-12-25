@@ -6,7 +6,7 @@ public import ThirteenPlanes.Cartan.GradedLineRestrictionCore
 
 set_option backward.privateInPublic true
 
-/-! Homogeneous components on the line are projections of the actual line product. -/
+/-! Homogeneous components on the line are projections of the line product. -/
 
 open scoped BigOperators
 open Module
@@ -24,7 +24,7 @@ local notation "Q" => M.gradedLineSubspace L
 local notation "b" => M.gradedLineBasis L
 local notation "μ" => M.gradedLineProduct L
 
-/-- Extend a linear operator on the line by zero on the remaining character lines. -/
+/-- Extend a linear operator on the line by zero on the remaining character spaces. -/
 def gradedLineExtend (D : Module.End ℂ Q) : Module.End ℂ A := by
   classical
   exact M.basis.constr ℂ fun g => if hg : g ∈ L then (D (b ⟨g, hg⟩) : A) else 0
@@ -47,7 +47,7 @@ theorem gradedLineBasis_coord (g : L) (x : Q) :
   simp only [LinearMap.comp_apply, Submodule.subtype_apply, M.gradedLineBasis_coe,
     Basis.coord_apply, Basis.repr_self, Finsupp.single_apply, Subtype.ext_iff]
 
-/-- The degree-γ part of an actual endomorphism of the line. -/
+/-- The degree-γ part of an endomorphism of the line. -/
 def gradedLineDegreeProjection (γ : L) (D : Module.End ℂ Q) : Module.End ℂ Q :=
   (M.degreeProjection γ.val (M.gradedLineExtend L D)).comp (Q).subtype |>.codRestrict Q
     (fun x => M.grade_preserves_line L (M.degreeProjection_hasDegree _ _) x.property)

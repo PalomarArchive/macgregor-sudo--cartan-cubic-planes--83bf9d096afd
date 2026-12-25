@@ -5,7 +5,7 @@ public import ThirteenPlanes.Cartan.GradedLineRestrictionNativeCore
 
 @[expose] public section
 
-/-! Exponential normalization of the actual graded Albert line derivations. -/
+/-! Exponential normalization of the derivations whose grades lie on a projective line. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -15,7 +15,7 @@ noncomputable section
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- Exponential normalization on the actual real Albert line operator space. -/
+/-- Exponential normalization of the real operators whose grades lie on a projective line. -/
 theorem albertExp_normalizes_rawGradingLine {ρ : TernaryAction} (hρ : IsTernaryGrading ρ)
     (l : SignedPlaneIndex) (D : NativeAlbertDerivations)
     (hD : D.val ∈ (albertGradingBasis hρ).realLineDerivations (signedProjectiveLine l)) :
@@ -26,7 +26,7 @@ theorem albertExp_normalizes_rawGradingLine {ρ : TernaryAction} (hρ : IsTernar
     ((albertGradingBasis hρ).realLineDerivations (signedProjectiveLine l))
     (fun _ hX => (albertGradingBasis hρ).realLineDerivations_bracket (signedProjectiveLine l) hD hX)
 
-/-- Exponential normalization of the actual real line as a subspace of native derivations. -/
+/-- The same normalization for these operators as a subspace of the Albert derivations. -/
 theorem nativeAlbertExp_normalizes_realLineDerivations {ρ : TernaryAction} (hρ : IsTernaryGrading ρ)
     (l : SignedPlaneIndex) (D : NativeAlbertDerivations)
     (hD : D.val ∈ (albertGradingBasis hρ).realLineDerivations (signedProjectiveLine l)) :

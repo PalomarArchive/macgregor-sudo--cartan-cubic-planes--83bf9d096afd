@@ -7,7 +7,8 @@ public import ThirteenPlanes.Cartan.AlbertDerivationComplex
 
 @[expose] public section
 
-/-! The dimensions and lifted Cartans for the complex, quaternionic and Albert operators. -/
+/-! The dimensions and lifted Cartan subalgebras for the complex, quaternionic and Albert
+operators. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -30,7 +31,8 @@ theorem representedCartan_dimensions_fromFrameType (M : TraceJordanData J)
 
 end FrameType
 
-/-- Frame type for all compact Albert Cartans on the actual operator representation. -/
+/-- Frame type for all Cartan subalgebras of the compact Albert derivations on the traceless
+representation. -/
 def AlbertCartansFrameType : Prop :=
   ∀ T : Submodule ℝ albertJordan.skewDerivations, IsRepresentedOperatorCartan T →
     IsFrameType (T.map albertJordan.restrictDerivation) 4 (1 / 6)
@@ -96,7 +98,7 @@ theorem quaternion_secondRow_k_finrank : Module.finrank ℝ quaternionOperatorAl
 theorem albert_secondRow_k_finrank : Module.finrank ℝ albertJordan.skewDerivations = 52 :=
   nativeAlbertDerivationSkewEquiv.finrank_eq.symm.trans nativeAlbertDerivations_finrank
 
-/-- The actual row has the two dimensions of its real and imaginary coordinate summands. -/
+/-- The row has the two dimensions of its real and imaginary coordinate summands. -/
 theorem secondRowSpace_finrank {J : Type*} [NormedAddCommGroup J]
     [InnerProductSpace ℝ J] [FiniteDimensional ℝ J]
     (M : TraceJordanData J) (K : Submodule ℝ (SkewOperator J)) :

@@ -14,8 +14,8 @@ noncomputable section
 
 variable {K : Type*} [LieRing K] [LieAlgebra ℝ K] [Module.Finite ℝ K]
 
-/-- The compact Cartans of a finite-dimensional real Lie algebra with negative-definite
-Killing form are conjugate by a Lie automorphism. -/
+/-- The Cartan subalgebras (abelian and self-centralizing) of a finite-dimensional real Lie algebra
+with negative-definite Killing form are conjugate by a Lie automorphism. -/
 theorem compactCartans_conjugate (hK : CompactKilling K)
     (T U : LieSubalgebra ℝ K) (hT : IsCompactCartan T) (hU : IsCompactCartan U) :
     ∃ g : K ≃ₗ⁅ℝ⁆ K, T.map g.toLieHom = U := by
@@ -39,7 +39,7 @@ theorem compactCartans_conjugate (hK : CompactKilling K)
   change ⁅g a, g b⁆ = 0
   rw [← g.map_lie, (hT a).2 ha b hb, map_zero]
 
-/-- In a compact real Lie algebra all compact Cartans have the same dimension. -/
+/-- In a compact real Lie algebra all Cartan subalgebras have the same dimension. -/
 theorem compactCartans_finrank_eq (hK : CompactKilling K)
     (T U : LieSubalgebra ℝ K) (hT : IsCompactCartan T) (hU : IsCompactCartan U) :
     Module.finrank ℝ T = Module.finrank ℝ U := by
@@ -53,7 +53,7 @@ theorem compactCartanSubalgebras_conjugate (hK : CompactKilling K)
   compactCartans_conjugate hK T U ((compactCartan_iff_cartan hK T).mpr hT)
     ((compactCartan_iff_cartan hK U).mpr hU)
 
-/-- The equal-dimension theorem for the ordinary nilpotent self-normalizing Cartan predicate. -/
+/-- The equal-dimension theorem for Cartan subalgebras defined as nilpotent and self-normalizing. -/
 theorem compactCartanSubalgebras_finrank_eq (hK : CompactKilling K)
     (T U : LieSubalgebra ℝ K) (hT : T.IsCartanSubalgebra) (hU : U.IsCartanSubalgebra) :
     Module.finrank ℝ T = Module.finrank ℝ U :=

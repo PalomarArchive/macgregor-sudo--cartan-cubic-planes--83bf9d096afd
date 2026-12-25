@@ -10,7 +10,7 @@ public import NativeJordanIdentity
 
 set_option backward.privateInPublic true
 
-/-! Frame extraction from the compact Albert spectral theorem and round binary geometry. -/
+/-! Frame extraction from the compact Albert spectral theorem and eikonal binary cubics. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -19,7 +19,7 @@ open RoundCubics
 
 noncomputable section
 
-/-- An individual spectral theorem suffices to recover the entire closed binary plane.
+/-- An individual spectral theorem suffices to recover the entire closed plane.
 One unit member with vanishing cubic and its orthogonal nonzero square span it. -/
 theorem closedTwoPlane_eq_spectralPlane
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
@@ -111,7 +111,7 @@ private theorem nativeJordanIdentity (x y : Glennie.Albert) :
     Glennie.jordan_comm (Glennie.jordan x x) (Glennie.jordan x y)]
   exact h
 
-/-- Actual native compact Albert unital multiplication and its trace metric. -/
+/-- The unital product of the compact Albert algebra and its trace form. -/
 def albertJordan : TraceJordanData Glennie.Albert where
   L := Glennie.jordanLinear
   unit := 1
@@ -150,7 +150,7 @@ private theorem nativeSpectral_cover (x : NativeTraceless) :
   rw [nativeFrameChart_coe hf, hv]
   exact hA.symm
 
-/-- A closed native Albert plane is the plane of a genuine native Jordan frame. -/
+/-- A closed plane in the traceless part of the Albert algebra is the plane of a Jordan frame. -/
 theorem nativeClosedPlane_has_frame (U : Submodule ℝ NativeTraceless)
     (dim : Module.finrank ℝ U = 2) (closed : IsClosedPiece nativeEqualCubic U) :
     ∃ p : Fin 3 → Glennie.Albert, Glennie.Frame p ∧ U = nativeFramePlane p := by

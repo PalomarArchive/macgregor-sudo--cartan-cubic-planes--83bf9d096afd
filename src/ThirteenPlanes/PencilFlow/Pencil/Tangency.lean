@@ -4,8 +4,8 @@ public import ThirteenPlanes.PencilFlow.Pencil.Contractions
 
 @[expose] public section
 
-/-! The one-loop invariance of the pencil, tangency: on the intrinsic pencil, the tensor one-loop
-field is the pencil image of the physical coefficient field. -/
+/-! Proposition 8.3 of the companion, tangency: on the pencil, the one-loop vector field is the
+image of the coefficient vector field for the eikonal constant `c`. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -22,7 +22,8 @@ theorem apply_sub_cubic (h g : SymmetricCubic V) (x y z : V) :
     (h - g).apply x y z = h.apply x y z - g.apply x y z := by
   simp [SymmetricCubic.apply, SymmetricCubic.L, inner_sub_left]
 
-/-- The one-loop field restricted to the pencil of a closed round plane system. -/
+/-- The one-loop vector field restricted to the pencil of an eikonal cubic with a system of
+planes. -/
 theorem closedPencil_tangent {m : ℕ} (h : SymmetricCubic V) (c : ℝ)
     (planes : PlaneDecomposition V (Fin m)) (round : IsRound h c)
     (closed : IsClosedPlaneSystem h planes) (ε : ℝ) (u : ℝ × ℝ) :

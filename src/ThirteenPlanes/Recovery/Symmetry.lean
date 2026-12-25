@@ -19,7 +19,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 abbrev OrthogonalMap (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] :=
   V ≃ₗᵢ[ℝ] V
 
-/-- The orthogonal stabilizer of the symmetric trilinear form. -/
+/-- An orthogonal map preserves the symmetric trilinear form. -/
 def cubicPreserved (h : SymmetricCubic V) (g : OrthogonalMap V) : Prop :=
   h.pullback g.toLinearMap = h
 
@@ -44,7 +44,7 @@ theorem cubicPreserved_iff (g : OrthogonalMap V) :
     rw [SymmetricCubic.pullback_apply]
     exact he x y z
 
-/-- The group of orthogonal symmetries of the round cubic that permute its planes. -/
+/-- The group of orthogonal symmetries of the eikonal cubic that permute its planes. -/
 def planeCubicStabilizer (h : SymmetricCubic V) (P : PlaneDecomposition V ι) :
     Subgroup (OrthogonalMap V) where
   carrier := {g | cubicPreserved h g ∧ permutesPlanes P g}
@@ -62,7 +62,7 @@ def planeCubicStabilizer (h : SymmetricCubic V) (P : PlaneDecomposition V ι) :
     · change a.symm x ∈ P.plane i ↔ x ∈ P.plane (e.symm i)
       simpa using (he (e.symm i) (a.symm x)).symm
 
-/-- The orthogonal symmetries of the energy on the unit sphere. -/
+/-- The orthogonal symmetries of the normalized energy on the unit sphere. -/
 def pencilEnergyStabilizer (h : SymmetricCubic V) (P : PlaneDecomposition V ι) (c t : ℝ) :
     Subgroup (OrthogonalMap V) where
   carrier := {g | energyPreserved h P c t g}
@@ -166,7 +166,8 @@ private theorem energy_recovery_of_mem (round : IsRound h c) (closed : IsClosedP
   · simp only [interactionCubic_pencil_pullback] at signs
     exact signs
 
-/-- The orthogonal pencil-cubic stabilizer is the plane-permuting round-cubic group. -/
+/-- For `t > 0`, `t ≠ 1` and more than one plane, the orthogonal stabilizer of the pencil's cubic is
+the group of symmetries of the eikonal cubic that permute the planes. -/
 theorem pencilCubic_stabilizer_eq (round : IsRound h c) (closed : IsClosedPlaneSystem h P)
     (m : 1 < Fintype.card ι) (ht : 0 < t) (ht₁ : t ≠ 1) (g : OrthogonalMap V) :
     cubicPreserved (interactionCubic (planePencil h P) t) g ↔ g ∈ planeCubicStabilizer h P := by
@@ -189,7 +190,8 @@ private theorem cubic_pullback_neg (q : SymmetricCubic V) (g : OrthogonalMap V) 
 private theorem neg_mem_pencilEnergyStabilizer :
     LinearIsometryEquiv.neg ℝ ∈ pencilEnergyStabilizer h P c t := fun x _ => energy_even x
 
-/-- The plane-permuting cubic group and its negative exhaust the energy stabilizer. -/
+/-- For `t > 0`, `t ≠ 1` and more than one plane, the group of symmetries of the cubic that permute
+the planes and its negative exhaust the energy stabilizer. -/
 theorem pencilEnergy_stabilizer_mem_iff (round : IsRound h c) (closed : IsClosedPlaneSystem h P)
     (m : 1 < Fintype.card ι) (ht : 0 < t) (ht₁ : t ≠ 1) (g : OrthogonalMap V) :
     g ∈ pencilEnergyStabilizer h P c t ↔
@@ -244,8 +246,8 @@ private theorem sign_commutes (a : OrthogonalMap V) (b : signIsometries V) :
     ext x
     exact a.map_neg x
 
-/-- For positive unequal couplings the energy stabilizer is the direct product with
-the two central signs, via multiplication of the actual isometries. -/
+/-- For positive ratio `t ≠ 1` and more than one plane, the energy stabilizer is the direct product
+with the two central signs, via multiplication of the isometries. -/
 def pencilEnergy_stabilizer_mulEquiv (round : IsRound h c) (closed : IsClosedPlaneSystem h P)
     (m : 1 < Fintype.card ι) (ht : 0 < t) (ht₁ : t ≠ 1) :
     planeCubicStabilizer h P × signIsometries V ≃* pencilEnergyStabilizer h P c t := by
@@ -305,7 +307,7 @@ def pencilEnergy_stabilizer_mulEquiv (round : IsRound h c) (closed : IsClosedPla
       change (g.val * LinearIsometryEquiv.neg ℝ) * LinearIsometryEquiv.neg ℝ = g.val
       rw [mul_assoc, sign_mul_self, mul_one]
 
-/-- The full orthogonal group preserves the energy exactly at the round endpoint. -/
+/-- The full orthogonal group preserves the energy exactly at `t = 1`, the eikonal cubic. -/
 theorem pencilEnergy_stabilizer_top_iff (round : IsRound h c) (closed : IsClosedPlaneSystem h P)
     (m : 1 < Fintype.card ι) :
     pencilEnergyStabilizer h P c t = ⊤ ↔ t = 1 := by
@@ -329,7 +331,7 @@ theorem pencilEnergy_stabilizer_top_iff (round : IsRound h c) (closed : IsClosed
     intro g _ x _
     rw [normalizedPencilEnergy_one round, normalizedPencilEnergy_one round, g.norm_map]
 
-/-- Every orthogonal map preserving each plane preserves the energy at zero coupling. -/
+/-- Every orthogonal map preserving each plane preserves the energy at ratio zero. -/
 theorem pencilEnergy_zero_stabilizer (round : IsRound h c) (closed : IsClosedPlaneSystem h P)
     (g : OrthogonalMap V) (hg : ∀ i x, g x ∈ P.plane i ↔ x ∈ P.plane i) :
     g ∈ pencilEnergyStabilizer h P c 0 := by

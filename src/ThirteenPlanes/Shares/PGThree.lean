@@ -38,7 +38,8 @@ def pgThreeIncidence : PGThreePoint → PGThreeLine → Prop
 instance (p : PGThreePoint) (L : PGThreeLine) : Decidable (pgThreeIncidence p L) := by
   cases p <;> cases L <;> unfold pgThreeIncidence <;> infer_instance
 
-/-- Homogeneous point representatives, with the last available coordinate normalized to one. -/
+/-- Homogeneous point representatives: `(x, y, 1)` for affine points, and `(0, 1, 0)`, `(1, 0, 0)`,
+`(1, ±1, 0)` at infinity. -/
 def PGThreePoint.coords : PGThreePoint → ZMod 3 × ZMod 3 × ZMod 3
   | .affine x y => (x, y, 1)
   | .rowInfinity => (0, 1, 0)

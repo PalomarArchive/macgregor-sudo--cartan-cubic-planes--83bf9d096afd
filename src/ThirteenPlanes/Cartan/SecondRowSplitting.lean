@@ -7,7 +7,7 @@ public import ThirteenPlanes.Cartan.SecondRowMetric
 
 set_option backward.privateInPublic true
 
-/-! The centralizer and orthogonal splitting in the actual second-row operator space. -/
+/-! The centralizer and orthogonal splitting in the second-row operator space. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -118,7 +118,8 @@ structure SecondRowSplitting {ι : Type*} [DecidableEq ι]
   orthogonal : ∀ i j, i ≠ j → ∀ X Y, X ∈ secondRowPiece M (T i) → Y ∈ secondRowPiece M (T j) →
     complexTraceForm X Y = 0
 
-/-- Proposition 7.9(b) after the native invariant pairing and frame-space conclusions. -/
+/-- Proposition A.1(b) of the companion, given the invariant pairing and the splitting into zero
+weight planes. -/
 theorem secondRow_operatorOD {ι : Type*} [DecidableEq ι]
     (M : TraceJordanData J) (K : Submodule ℝ (SkewOperator J)) (hK : K ≤ M.skewDerivations)
     (T : ι → Submodule ℝ K) (hT : OrthogonalSplit T)

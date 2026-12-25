@@ -21,8 +21,8 @@ lemma hadamard_phase_real_part (a : Q) (ha : Quaternion.normSq a = 1)
   norm_num [Quaternion.normSq_def'] at ha hb
   nlinarith
 
-/-- The phase and its conjugate in every dephased order-three Hadamard block
-can be normalized simultaneously by a literal unit quaternion. -/
+/-- The phase and its conjugate in every dephased order-three Hadamard matrix
+can be normalized simultaneously by a unit quaternion. -/
 theorem hadamard_phase_conjugator (a : Q) (ha : Quaternion.normSq a = 1)
     (hb : Quaternion.normSq (-1-a) = 1) :
     ∃ g : Q, Quaternion.normSq g = 1 ∧ g*a*star g = omega := by

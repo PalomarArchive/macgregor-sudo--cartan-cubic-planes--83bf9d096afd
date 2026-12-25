@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 @[expose] public section
 
-/-! # Actual quaternion lines inside the real column Hilbert space -/
+/-! # Quaternion lines inside the real column Hilbert space -/
 
 noncomputable section
 
@@ -32,7 +32,7 @@ lemma qInner_self_eq_norm_sq (v : QHilbert) :
     _ = ((‖v‖ ^ 2 : ℝ) : Q) := by
       rw [← hilbert_inner_eq_qInner_re, real_inner_self_eq_norm_sq]
 
-/-- A real-linear map whose range is the literal right quaternion line vH. -/
+/-- A real-linear map whose range is the right quaternion line vH. -/
 def rightLineMap (v : QHilbert) : Q →ₗ[ℝ] QHilbert where
   toFun q := rightMultiply q v
   map_add' p q := by
@@ -117,7 +117,7 @@ lemma rightStable_top : RightStable (⊤ : Submodule ℝ QHilbert) := by
   intro v hv q
   trivial
 
-/-- A common real eigenvector's quaternion line is invariant, since native
+/-- The quaternion line of an eigenvector with real eigenvalue is invariant, since the
 matrix action commutes with every right quaternion scalar. -/
 lemma rightLine_invariant {A : QMat} {v : QHilbert} {a : ℝ}
     (ha : realAction A v = a • v) : ∀ z ∈ rightLine v, realAction A z ∈ rightLine v := by

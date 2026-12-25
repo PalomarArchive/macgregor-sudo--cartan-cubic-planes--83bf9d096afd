@@ -8,19 +8,19 @@ public import Mathlib.Tactic.Linarith
 @[expose] public section
 
 /-!
-# Literal quaternionic Fourier basis in dimension three
+# The quaternionic Fourier basis in dimension three
 
-The entries are actual quaternions. The positive scale sqrt(3)/3 is equal to
+The entries are quaternions. The positive scale sqrt(3)/3 is equal to
 1/sqrt(3). Conjugating the explicit cubic root of unity gives its square, so
 the displayed symmetric matrix is the ordinary normalized Fourier matrix.
-The unitary and unbiasedness claims below concern the native QBasis carrier.
+The unitary and unbiasedness claims below concern the structure QBasis.
 -/
 
 noncomputable section
 open scoped BigOperators Matrix
 namespace QuaternionicMUB
 
-/-- The specified complex cube root inside the literal quaternion algebra. -/
+/-- The specified complex cube root inside the quaternion algebra. -/
 def omega : Q := ⟨-1/2, Real.sqrt 3/2, 0, 0⟩
 
 def fourierScale : ℝ := Real.sqrt 3/3
@@ -81,7 +81,7 @@ lemma fourierMatrix_mul_adjoint : fourierMatrix * fourierMatrixᴴ=1 := by
       Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul] <;>
     ring_nf <;> norm_num [hs, hs4]
 
-/-- An actual ordered quaternionic orthonormal basis. -/
+/-- The Fourier basis, an ordered quaternionic orthonormal basis. -/
 def fourierBasis : QBasis where
   mat := fourierMatrix
   adjoint_mul := fourierMatrix_adjoint_mul
@@ -102,7 +102,7 @@ lemma coordinate_column_inner (V : QBasis) (a b : Outcome) :
     qInner (QBasis.coordinate.column a) (V.column b) = V.mat a b := by
   simp [qInner, QBasis.column, QBasis.coordinate, Matrix.one_apply, apply_ite]
 
-/-- A native two-basis witness, used before constructing any attaining triple. -/
+/-- Two unbiased bases, used before constructing any attaining triple. -/
 theorem coordinate_fourier_mutuallyUnbiased : QBasis.coordinate.MutuallyUnbiased fourierBasis := by
   intro a b
   rw [coordinate_column_inner]

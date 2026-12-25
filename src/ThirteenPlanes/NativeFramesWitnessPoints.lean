@@ -4,11 +4,13 @@ module
 public import ThirteenPlanes.NativeFramesWitnessAlgebra
 
 /-!
-# Explicit native reference coefficient data
+# Explicit coefficients of the reference system
 
-Field coefficients [a,b] mean a+b*omega. The exact real coordinates
-are a-b/2 and (b/2)*sqrt(3). The native cyclic slots and signed B-row gauge
-are those of the fromTitsCoordinates definition. The literal data carry no
+A pair [a,b] of rational numbers means a+b*omega. The exact real coordinates
+are a-b/2 and (b/2)*sqrt(3). The cyclic order of the off-diagonal entries and the
+signs of the rows of the second component are those of the definition
+`fromTitsCoordinates` in the earlier tight 39-point formalization (repository
+`macgregor-sudo/tight-39-code`, commit 46f01c1, `Challenge.lean`). The data carry no
 proof; every algebraic claim about them is checked by Lean.
 -/
 
@@ -18,7 +20,7 @@ namespace ThirteenPlanes.NativeWitness.Data
 
 open ExactAlgebra
 
-/-- Thirteen explicitly labelled triples, as exact rational-square-root native coordinates. -/
+/-- Thirteen explicitly labelled triples, in exact coordinates `r + s√3` of the Albert algebra. -/
 def points : Fin 13 → Fin 3 → Element :=
 ![  ![⟨⟨1/3,0⟩,⟨1/3,0⟩,⟨1/3,0⟩,(⟨0,0,0,0⟩,⟨0,0,⟨-1/3,0⟩,0⟩),(⟨0,0,0,0⟩,⟨⟨1/3,0⟩,0,0,0⟩),(⟨0,0,⟨-1/3,0⟩,0⟩,⟨0,0,0,0⟩)⟩,
     ⟨⟨1/3,0⟩,⟨1/3,0⟩,⟨1/3,0⟩,(⟨0,0,0,0⟩,⟨0,0,⟨1/6,0⟩,⟨0,-1/6⟩⟩),(⟨0,0,0,0⟩,⟨⟨-1/6,0⟩,⟨0,-1/6⟩,0,0⟩),(⟨0,0,⟨1/6,0⟩,⟨0,1/6⟩⟩,⟨0,0,0,0⟩)⟩,
@@ -60,7 +62,8 @@ def points : Fin 13 → Fin 3 → Element :=
     ⟨⟨1/3,0⟩,⟨1/3,0⟩,⟨1/3,0⟩,(⟨0,0,0,0⟩,⟨⟨1/6,0⟩,⟨0,-1/6⟩,0,0⟩),(⟨0,0,⟨-1/6,0⟩,⟨0,-1/6⟩⟩,⟨0,0,0,0⟩),(⟨0,0,0,0⟩,⟨0,0,⟨-1/3,0⟩,0⟩)⟩,
     ⟨⟨1/3,0⟩,⟨1/3,0⟩,⟨1/3,0⟩,(⟨0,0,0,0⟩,⟨⟨1/6,0⟩,⟨0,1/6⟩,0,0⟩),(⟨0,0,⟨1/3,0⟩,0⟩,⟨0,0,0,0⟩),(⟨0,0,0,0⟩,⟨0,0,⟨1/6,0⟩,⟨0,1/6⟩⟩)⟩]]
 
-/-- Actual native points, through the independently proved product-evaluation homomorphism. -/
+/-- The same triples as elements of the Albert algebra, through the evaluation map, which is
+proved to preserve products. -/
 noncomputable def nativePoints (f : Fin 13) (i : Fin 3) : Glennie.Albert :=
   evaluateElement (points f i)
 

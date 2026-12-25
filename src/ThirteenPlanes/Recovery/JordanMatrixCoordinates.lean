@@ -25,8 +25,8 @@ private def matrixJordan (M N : FullMatrix (D := D)) : FullMatrix (D := D) :=
     rw [selfAdjoint.mem_iff, star_smul, star_add, star_mul, star_mul, M.property,
       N.property, star_trivial, add_comm]⟩
 
-/-- The actual Hermitian matrices over the real, complex, and quaternionic coefficient
-algebras map onto the corresponding native carriers. -/
+/-- The Hermitian matrices over the real, complex, and quaternionic coefficient algebras map onto
+the corresponding subalgebras of the Albert algebra. -/
 def matrixHermitianCoordinates (A : AssocCD D) :
     FullMatrix (D := D) ≃ₗ[ℝ] hermitianTraceCarrier (jordanSubalgebraH3 A.subalgebra) :=
   (assocHermEquiv A).trans (hermitianCoordinates (jordanSubalgebraH3 A.subalgebra))
@@ -66,7 +66,7 @@ theorem matrixHermitianCoordinates_preserves (A : AssocCD D) :
 
 end AssociativeModels
 
-/-- The three associative coefficient choices agree with the corresponding literal matrix carriers. -/
+/-- The three associative coefficient choices give the corresponding matrix algebras. -/
 theorem associativeHermitianCarriers_eq :
     jordanSubalgebraH3 assocCD_R.subalgebra = H3Subalgebra .R ∧
     jordanSubalgebraH3 assocCD_C.subalgebra = H3Subalgebra .C ∧

@@ -6,7 +6,7 @@ public import ThirteenPlanes.ClosedBlocks.Dimensions
 
 set_option backward.privateInPublic true
 
-/-! Closed decompositions of the reducible eikonal cubic. -/
+/-! Decompositions into closed subspaces of the reducible eikonal cubic. -/
 
 open scoped BigOperators RealInnerProductSpace
 
@@ -16,7 +16,7 @@ noncomputable section
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The metric product of the reducible cubic with distinguished axis `a`. -/
+/-- The cubic product of the reducible cubic with distinguished axis `a`. -/
 private def axisProduct (a : V) : V →ₗ[ℝ] V →ₗ[ℝ] V :=
   LinearMap.mk₂ ℝ (fun x y =>
       (4 * ⟪a, x⟫ * ⟪a, y⟫ - ⟪x, y⟫) • a - ⟪a, x⟫ • y - ⟪a, y⟫ • x)
@@ -115,8 +115,9 @@ private theorem oriented_generator (ha : ‖a‖ = 1) (d : ClosedBlocks.Decompos
   nlinarith [norm_nonneg v]
 
 omit [FiniteDimensional ℝ V] in
-/-- Every proper closed orthogonal decomposition of the reducible cubic is the four
-lines over the vertices of a regular tetrahedron in the complement of its axis. -/
+/-- Every orthogonal decomposition of the reducible cubic into at least two closed subspaces
+consists of the four lines over the vertices of a regular tetrahedron in the complement of its
+axis. -/
 theorem four_lines {a : V} (ha : ‖a‖ = 1) (d : ClosedBlocks.Decomposition (cubic a) ι)
     (proper : 1 < Fintype.card ι) :
     Module.finrank ℝ V = 4 ∧ Fintype.card ι = 4 ∧
@@ -180,7 +181,7 @@ theorem four_lines {a : V} (ha : ‖a‖ = 1) (d : ClosedBlocks.Decomposition (c
     field_simp
     nlinarith
 
-/-- In dimension four every unit axis has a proper closed decomposition. -/
+/-- In dimension four every unit axis has a proper decomposition into closed subspaces. -/
 theorem exists_four_lines {a : V} (ha : ‖a‖ = 1) (dim : Module.finrank ℝ V = 4) :
     Nonempty (ClosedBlocks.Decomposition (cubic a) (Fin 4)) := by
   classical

@@ -32,8 +32,9 @@ private theorem complexTriplePolynomial_sum_sq (a₀ a₁ a₂ a₃ : ℂ) :
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] {h : SymmetricCubic V} {U U' W : Submodule ℝ V}
 
-/-- The share equals the sum of squared moduli of the four normalized complex coefficients.
-The mixed cubic on the three planes is six times the polarized form on their three inputs. -/
+/-- The share equals the sum of squared moduli of the four normalized complex coefficients. The
+three-field part of the cubic on the three planes is six times the polarized form on their three
+inputs. -/
 theorem shareOfThreePlanes_eq_sum_complex_coefficients (round : IsRound h 1)
     (orth : U.IsOrtho U') (closed : IsClosedPiece h U) (closed' : IsClosedPiece h U')
     (zi : U ≃ₗᵢ[ℝ] ℂ) (zj : U' ≃ₗᵢ[ℝ] ℂ) (zk : W ≃ₗᵢ[ℝ] ℂ) (a₀ a₁ a₂ a₃ : ℂ)

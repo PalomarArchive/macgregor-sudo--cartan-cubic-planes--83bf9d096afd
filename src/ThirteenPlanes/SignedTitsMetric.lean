@@ -25,7 +25,7 @@ theorem weylSynthesis_trace_mul (z w : WeylLabel → ℂ) :
   rw [Matrix.smul_mul, Matrix.trace_smul, h, smul_eq_mul]
   ring
 
-/-- The complex bilinear trace form in matrix coordinates. -/
+/-- The complex-bilinear trace form in matrix coordinates. -/
 def titsTraceForm (x y : FirstTits ℂ) : ℂ :=
   trace3 (x.1 * y.1) + trace3 (x.2.1 * y.2.2) + trace3 (x.2.2 * y.2.1)
 
@@ -62,7 +62,7 @@ theorem gradedTitsCoordinates_traceForm (z w : Charge → ℂ) :
   simp only [← chargeFrom_neg, neg_zero, hn₁, hn₂]
   ring
 
-/-- Extend real signed fields to the trace-free complex charge coordinates. -/
+/-- Extend a vector of the graded model by zero at grade zero. -/
 def signedExtend : SignedField →ₗ[ℝ] (Charge → ℂ) where
   toFun z x := if h : x = 0 then 0 else signedCoordinates z ⟨x, h⟩
   map_add' x y := by
@@ -188,7 +188,8 @@ private theorem signedToTits_norm (x : SignedField) : ‖signedToTits x‖ = ‖
     signedExtend_neg, Complex.star_def, Complex.mul_conj', ← Complex.ofReal_pow,
     Complex.ofReal_re, signedExtend_norm_sum]
 
-/-- The signed real field space and the traceless compact Tits form are linearly isometric. -/
+/-- The graded model and the traceless part of the compact real form of Tits's construction are
+linearly isometric. -/
 def gradedTitsEquiv : SignedField ≃ₗᵢ[ℝ] Tits.CompactTitsTraceless where
   toLinearEquiv := LinearEquiv.ofBijective signedToTitsLinear
     ⟨signedToTitsLinear_injective, signedToTitsLinear_surjective⟩

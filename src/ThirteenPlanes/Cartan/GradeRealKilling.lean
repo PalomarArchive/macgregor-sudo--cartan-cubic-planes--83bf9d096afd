@@ -32,7 +32,7 @@ theorem trace_eq_zero_of_gradeShift (W : Γ → Submodule ℂ E) (hW : DirectSum
 
 variable {G : Type*} [LieRing G] [LieAlgebra ℂ G] [Module.Finite ℂ G]
 
-/-- Two homogeneous elements pair to zero for the actual Killing form unless
+/-- Two homogeneous elements pair to zero for the Killing form unless
 their degrees add to zero. -/
 theorem killing_eq_zero_of_grade (W : Γ → Submodule ℂ G) (hW : DirectSum.IsInternal W)
     (hLie : ∀ g h x y, x ∈ W g → y ∈ W h → ⁅x, y⁆ ∈ W (g + h))

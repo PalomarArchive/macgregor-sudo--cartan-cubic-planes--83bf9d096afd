@@ -8,7 +8,8 @@ public import ThirteenPlanes.Cartan.SecondRowNativeCartans
 
 set_option backward.privateInPublic true
 
-/-! Native complex, quaternionic and Albert Cartan-decomposition correspondences. -/
+/-! The correspondence of orthogonal decompositions into Cartan subalgebras in the complex,
+quaternionic and Albert cases. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -31,8 +32,8 @@ theorem maximalSecondRowCartan_iff_represented (C : Submodule ℝ (secondRowSpac
 
 variable [FiniteDimensional ℝ J]
 
-/-- The forward map uses the actual second-row operators and the inverse intersects each
-individually stable Cartan with the fixed real algebra. -/
+/-- The forward map uses the second-row operators and the inverse intersects each
+individually stable Cartan subalgebra with the fixed real algebra. -/
 def SecondRowODCorrespondence (m : ℕ) : Prop :=
   ∃ e : {T : Fin m → Submodule ℝ K // RealOperatorCartanOD K T} ≃
       {C : Fin m → Submodule ℝ (secondRowSpace M K) // StableSecondRowCartanOD M K C},

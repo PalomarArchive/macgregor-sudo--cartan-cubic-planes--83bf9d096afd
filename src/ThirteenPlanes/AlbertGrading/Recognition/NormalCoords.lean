@@ -4,7 +4,7 @@ public import ThirteenPlanes.AlbertGrading.Recognition.Sparsest
 
 @[expose] public section
 
-/-! Native diagonal and Fourier frames in first Tits coordinates.
+/-! The diagonal and Fourier frames in the coordinates of Tits's first construction.
 
 The diagonal frame is the eigenframe of `ι₀(Z)`. The Fourier frame over `ℂ_i` is the
 eigenframe of `ι₀(X)`, as an unordered set. -/
@@ -24,7 +24,7 @@ theorem zmod3_cases (t : ZMod 3) : t = 0 ∨ t = 1 ∨ t = 2 := by
 theorem val2 : (2 : ZMod 3).val = 2 := rfl
 theorem val1 : (1 : ZMod 3).val = 1 := rfl
 
-/-- Native coordinates in the compact first Tits model. -/
+/-- The first complex coordinate of an octonion, for the coordinates on `J_T`. -/
 def octHead' (q : Glennie.Octonion) : ℂ := ⟨q.1.re, q.1.imI⟩
 def octTail' (q : Glennie.Octonion) : Fin 3 → ℂ :=
   ![⟨-q.1.imJ, q.1.imK⟩, ⟨-q.2.re, q.2.imI⟩, ⟨-q.2.imJ, -q.2.imK⟩]

@@ -4,7 +4,7 @@ module
 public import ThirteenPlanes.Matrix3Metric
 import Mathlib.LinearAlgebra.BilinearMap
 
-/-! The centered Jordan product on the trace-free Hermitian matrix carrier. -/
+/-! The centered Jordan product on the space of traceless Hermitian matrices. -/
 
 @[expose] public section
 noncomputable section

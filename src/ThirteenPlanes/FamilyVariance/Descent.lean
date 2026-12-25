@@ -5,13 +5,15 @@ public import ThirteenPlanes.Basins.Invariant
 
 @[expose] public section
 
-/-! Descent of the relative variance of the field energy along the planar one-loop flow.
+/-! Descent of the relative variance of the potential `‖Q_h(x)‖²/8` along the planar one-loop
+flow.
 
 Along any solution of `u' = familyField lam ε u` with `u ≠ 0`, the relative variance `D` of the
-field energy of `a D + b C` has derivative `-κ w² / (16π² W³)`, where `w = b²(a-b)(a+lam b)` is the
-wedge polynomial and `W = a² + 3 lam b²`. It is strictly negative exactly off the three stationary
-lines `b = 0`, `a = b`, `a = -lam b`; these lines are invariant, so along every solution starting off
-them `D` is strictly decreasing on `[0, ∞)`, whether or not the strength is at a fixed value. -/
+potential of `a D + b C` (there `D` is the diagonal part and `C` the mixed part) has derivative
+`-κ w² / (16π² W³)`, where `w = b²(a-b)(a+lam b)` is the wedge polynomial and `W = a² + 3 lam b²`.
+It is strictly negative exactly off the three stationary lines `b = 0`, `a = b`, `a = -lam b`; these
+lines are invariant, so along every solution starting off them `D` is strictly decreasing on
+`[0, ∞)`, whether or not the size of the coupling `a` is at a fixed value. -/
 
 open Set Filter Topology
 
@@ -76,7 +78,7 @@ theorem anisotropyRational_hasDerivWithinAt_flow {n : ℝ} (hn : 0 < n) (hlam : 
 variable [Nontrivial V]
 
 /-- **Rate of change along the flow.** Along a solution of the planar one-loop flow with
-`u(s) ≠ 0`, the relative variance of the field energy has derivative `-κ w² / (16π² W³)` at `s`
+`u(s) ≠ 0`, the relative variance of the potential has derivative `-κ w² / (16π² W³)` at `s`
 (right derivative at `s = 0`). -/
 theorem familyAnisotropy_hasDerivWithinAt_flow (hlaws : HasContractionLaws P lam)
     (hD : P.diagonalCubic.TraceFree) (hC : P.mixingCubic.TraceFree) (hlam : 0 < lam)
@@ -92,7 +94,7 @@ theorem familyAnisotropy_hasDerivWithinAt_flow (hlaws : HasContractionLaws P lam
   exact anisotropyRational_hasDerivWithinAt_flow hn hlam (hx s hs) hxs
 
 /-- **Strict decrease off the stationary ratios.** Along a solution with `u(s) ≠ 0`, the
-derivative of the relative variance of the field energy is strictly negative exactly when the
+derivative of the relative variance of the potential is strictly negative exactly when the
 ratio at time `s` is not one of the three stationary ratios. -/
 theorem familyAnisotropy_flow_deriv_neg_iff (hlaws : HasContractionLaws P lam)
     (hD : P.diagonalCubic.TraceFree) (hC : P.mixingCubic.TraceFree) (hlam : 0 < lam)
@@ -122,7 +124,7 @@ theorem not_stationaryRatio_of_solution (hlam : 0 < lam)
   refine ⟨hb', fun h => hab' (by rw [h]; ring), fun h => hc' (by rw [h]; ring)⟩
 
 /-- **Monotone descent.** Along every forward solution of the planar one-loop flow starting off the
-three stationary lines, the relative variance of the field energy is strictly decreasing on
+three stationary lines, the relative variance of the potential is strictly decreasing on
 `[0, ∞)`. -/
 theorem familyAnisotropy_strictAntiOn (hlaws : HasContractionLaws P lam)
     (hD : P.diagonalCubic.TraceFree) (hC : P.mixingCubic.TraceFree) (hlam : 0 < lam)
@@ -141,8 +143,8 @@ theorem familyAnisotropy_strictAntiOn (hlaws : HasContractionLaws P lam)
   rw [((hd s hs').hasDerivAt (Ici_mem_nhds (mem_Ioi.mp hs))).deriv]
   exact (anisotropyFlowRate_neg_iff hn hlam (hinv s hs').2).mpr (hinv s hs').1
 
-/-- **Descent from weak positive mixing.** Along every forward solution starting with ratio
-`0 < t < 1`, the relative variance of the field energy is strictly decreasing on `[0, ∞)`. -/
+/-- **Descent from a ratio between zero and one.** Along every forward solution starting with ratio
+`0 < t < 1`, the relative variance of the potential is strictly decreasing on `[0, ∞)`. -/
 theorem familyAnisotropy_strictAntiOn_of_ratio (hlaws : HasContractionLaws P lam)
     (hD : P.diagonalCubic.TraceFree) (hC : P.mixingCubic.TraceFree) (hlam : 0 < lam)
     {x : ℝ → ℝ × ℝ} (hx : IsIntegralCurveOn x (fun _ ↦ familyField lam ε) (Ici 0))

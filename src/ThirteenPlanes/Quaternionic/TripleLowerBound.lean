@@ -6,10 +6,10 @@ public import ThirteenPlanes.Quaternionic.FourierPolynomials
 @[expose] public section
 
 /-!
-# The native sharp lower inequality for arbitrary quaternionic MUB triples
+# The sharp lower inequality for arbitrary triples of mutually unbiased quaternionic bases
 
 All hypotheses below are ordinary basis overlap equations. The two complex
-correlations and the scalar Heron inequality are derived only after the native
+correlations and the scalar Heron inequality are derived only after the
 weight-preserving reduction, and the bound is on the full original cubic tensor.
 Attainment is a separate explicit construction.
 -/
@@ -82,7 +82,8 @@ lemma phasePairEnergy_unit (p : Outcome → Q)
   simp only [phasePairEnergy, phaseZ, hb]
   ring
 
-/-- The source scalar expression equals the actual native 27-entry weight. -/
+/-- The share of the phased triple is `(3 + z₀ z₁ + z₁ z₂ + z₂ z₀) / 6`, with `z` the values of
+`phaseZ`. -/
 lemma basisS_phased_formula (p : Outcome → Q)
     (hp : ∀ i, Quaternion.normSq (p i)=1)
     (ha : Heron.correlation (phaseA p)=0) (hb : Heron.correlation (phaseB p)=0) :
@@ -92,7 +93,7 @@ lemma basisS_phased_formula (p : Outcome → Q)
   simp [hp, phaseCorrelationEnergy, ha, hb]
   <;> ring
 
-/-- Native lower bound for every three mutually unbiased quaternionic bases. -/
+/-- Lower bound for every three mutually unbiased quaternionic bases. -/
 theorem triple_lower_bound (U V W : QBasis)
     (hUV : U.MutuallyUnbiased V) (hUW : U.MutuallyUnbiased W)
     (hVW : V.MutuallyUnbiased W) :
@@ -106,7 +107,7 @@ theorem triple_lower_bound (U V W : QBasis)
   rw [hweight, basisS_phased_formula p hp ha hb]
   exact hscalar
 
-/-- The identical lower inequality in the unrescaled source tensor norm. -/
+/-- The same bound for the squared norm of the centered tensor, one sixth of the share. -/
 theorem triple_weight_lower_bound (U V W : QBasis)
     (hUV : U.MutuallyUnbiased V) (hUW : U.MutuallyUnbiased W)
     (hVW : V.MutuallyUnbiased W) :

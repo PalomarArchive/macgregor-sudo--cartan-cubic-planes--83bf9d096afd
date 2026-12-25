@@ -14,14 +14,14 @@ noncomputable section
 
 variable {J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℝ J] [FiniteDimensional ℝ J]
 
-/-- The kernel of the trace represented by the unit in the trace metric. -/
+/-- The kernel of the trace represented by the unit in the trace form. -/
 def traceZero (e : J) : Submodule ℝ J := (innerSL ℝ e).toLinearMap.ker
 
 omit [FiniteDimensional ℝ J] in
 theorem traceZero_inner {e : J} (x : traceZero e) : ⟪e, (x : J)⟫ = 0 :=
   x.property
 
-/-- The unscaled trace cubic on the actual trace kernel. -/
+/-- The unscaled trace cubic on the traceless elements. -/
 def traceCubic (p : SymmetricCubic J) (e : J) : SymmetricCubic (traceZero e) :=
   p.pullback (traceZero e).subtype
 

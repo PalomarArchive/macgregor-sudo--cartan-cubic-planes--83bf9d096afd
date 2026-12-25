@@ -9,7 +9,7 @@ public import Mathlib.Data.Finset.Powerset
 
 set_option backward.privateInPublic true
 
-/-! The projective incidence and cubic support of the signed ternary model. -/
+/-! The projective incidence and the support of the cubic of the graded model. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -17,7 +17,7 @@ namespace ThirteenPlanes
 
 noncomputable section
 
-/-- The signed carrier's actual orthogonal decomposition, for the contraction interface. -/
+/-- The orthogonal decomposition of the graded model into its thirteen planes. -/
 def signedPlaneDecomposition : PlaneDecomposition SignedField SignedPlaneIndex where
   plane := signedPlane
   dimension := signedPlane_finrank
@@ -28,13 +28,13 @@ def signedPlaneDecomposition : PlaneDecomposition SignedField SignedPlaneIndex w
     signedPlaneDecomposition.proj p x = signedPlaneInclusion p (signedPlaneCoordinates x p) :=
   signedPlane_starProjection_apply p x
 
-/-- Dot product over the charge field, using the three declared charges. -/
+/-- Dot product on `(ℤ/3)³`. -/
 def chargeDot (x y : Charge) : ZMod 3 := ∑ i, x i * y i
 
 theorem chargeDot_neg_left (x y : Charge) : chargeDot (-x) y = -chargeDot x y := by
   simp [chargeDot, Pi.neg_apply, neg_mul, Finset.sum_neg_distrib]
 
-/-- The linear functional determined by a charge normal. -/
+/-- The linear functional determined by a normal in `(ℤ/3)³`. -/
 def chargeLinearDot (normal : Charge) : Charge →ₗ[ZMod 3] ZMod 3 where
   toFun := chargeDot normal
   map_add' x y := by simp [chargeDot, Pi.add_apply, mul_add, Finset.sum_add_distrib]
@@ -65,7 +65,7 @@ private theorem chargeLinearDot_ne_zero (normal : NonzeroCharge) :
 private theorem charge_finrank : Module.finrank (ZMod 3) Charge = 3 := by
   rw [Module.finrank_pi, Fintype.card_fin]
 
-/-- A projective line is the two-dimensional charge subspace with a specified normal. -/
+/-- A projective line is the two-dimensional subspace of `(ℤ/3)³` with a specified normal. -/
 def signedProjectiveLine (l : SignedPlaneIndex) : Submodule (ZMod 3) Charge :=
   LinearMap.ker (chargeLinearDot l.val.val)
 
@@ -160,7 +160,7 @@ instance (p q r : SignedPlaneIndex) : Decidable (signedCollinear p q r) :=
 def signedLinePoints (l : SignedPlaneIndex) : Finset SignedPlaneIndex :=
   Finset.univ.filter (fun p ↦ signedPointOnLine p l)
 
-/-- The unordered triples, each represented by a three-element set of point labels. -/
+/-- The unordered collinear triples, each represented by a three-element set of point labels. -/
 def signedCollinearTriples : Finset (Finset SignedPlaneIndex) :=
   Finset.univ.biUnion fun l ↦ (signedLinePoints l).powersetCard 3
 
@@ -187,7 +187,7 @@ theorem mem_signedCollinearTriples_iff (p q r : SignedPlaneIndex)
   simp [signedCollinearTriples, signedLinePoints, signedCollinear, Finset.mem_powersetCard,
     Finset.insert_subset_iff, hcard]
 
-/-- The grade selected from a projective plane by a Boolean sign. -/
+/-- The grade selected from a coordinate plane by a Boolean sign. -/
 def signedGrade (p : SignedPlaneIndex) (sign : Bool) : NonzeroCharge :=
   signedPlaneGradeEquiv (p, sign)
 
@@ -245,7 +245,8 @@ private theorem signedCollinear_of_completion (p q r : SignedPlaneIndex)
   apply (collinear_completion_check p q r h).1.mpr
   exact Finset.card_pos.mpr ⟨s, (mem_signedCompletions p q r s).mpr hs⟩
 
-/-- A collinear triple of distinct points admits exactly one signed completion fixing the first sign. -/
+/-- A triple of distinct points is collinear exactly when, for a fixed first sign, exactly one
+choice of the other two signs gives grades with sum zero. -/
 theorem signedCollinear_iff_unique_completion (p q r : SignedPlaneIndex)
     (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r) :
     signedCollinear p q r ↔ ∃ s : Bool × Bool,
@@ -402,7 +403,7 @@ private theorem signedCoefficient_zero_of_not_completion (p q r : SignedPlaneInd
     signedCoefficient p.val (signedGrade q s.1) (signedGrade r s.2) = 0 :=
   signedCoefficient_zero_of_grade_sum_ne_zero _ _ _ h
 
-/-- A distinct triple of actual real planes supports the cubic exactly when it is collinear. -/
+/-- A distinct triple of planes supports the cubic exactly when it is collinear. -/
 theorem signedEqualCubic_plane_support_iff_collinear (p q r : SignedPlaneIndex)
     (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r) :
     (∃ (x : signedPlane p) (y : signedPlane q) (z : signedPlane r),
@@ -464,7 +465,7 @@ theorem signedEqualCubic_on_same_plane (p : SignedPlaneIndex) (x y z : ℂ) :
   norm_num
   ring
 
-/-- A term with two fields on one plane and a third on a distinct plane vanishes. -/
+/-- A term with two vectors in one plane and a third on a distinct plane vanishes. -/
 theorem signedEqualCubic_on_exactly_two_planes {p q : SignedPlaneIndex} (hpq : p ≠ q)
     (x y z : ℂ) :
     signedEqualCubic.apply (signedPlaneInclusion p x) (signedPlaneInclusion p y)
@@ -513,7 +514,7 @@ theorem signedDiagonalCubic_rep_sum (x y z : SignedField) :
     ← signedPlaneCoordinates_apply, ← two_mul, ← Finset.mul_sum]
   ring
 
-/-- The signed diagonal coupling is the sum of the thirteen pulled-back restrictions. -/
+/-- The diagonal part is the sum of the thirteen pulled-back restrictions. -/
 theorem signedPair_diagonal_eq_sum_restrictions :
     signedPair.diagonalCubic = ∑ p, (interactionCubic signedPair 1).pullback
       (signedPlaneDecomposition.proj p) := by
@@ -561,7 +562,7 @@ private theorem signedPlaneEquiv_coe (p : SignedPlaneIndex) (z : ℂ) :
     (signedPlaneEquiv p z : SignedField) = signedPlaneInclusion p z :=
   LinearEquiv.ofInjective_apply _ _
 
-/-- Multiplication by a fixed field in a single plane is conjugate complex multiplication. -/
+/-- Multiplication by a fixed vector in a single plane is conjugate complex multiplication. -/
 theorem signedPlane_restriction_L (p : SignedPlaneIndex) (x y : ℂ) :
     (signedPlaneDecomposition.restriction p signedEqualCubic).L
       (signedPlaneEquiv p x) (signedPlaneEquiv p y) = signedPlaneEquiv p (star (x * y)) := by
@@ -578,7 +579,7 @@ theorem signedPlane_restriction_L (p : SignedPlaneIndex) (x y : ℂ) :
     ⟪(signedPlaneEquiv p (star (x * y)) : SignedField), (signedPlaneEquiv p z : SignedField)⟫_ℝ
   rw [signedPlaneEquiv_coe, signedPlaneEquiv_coe, signedPlaneInclusion_inner, star_star]
 
-/-- The real two-dimensional slices of the single-plane cubic have trace zero. -/
+/-- The restrictions of the cubic to the single planes are harmonic. -/
 theorem signedPlane_restriction_traceFree (p : SignedPlaneIndex) :
     (signedPlaneDecomposition.restriction p signedEqualCubic).TraceFree := by
   intro w
@@ -602,7 +603,9 @@ theorem signedPlane_restriction_traceFree (p : SignedPlaneIndex) :
   simp [LinearMap.toMatrix_apply, Complex.coe_basisOneI, Complex.coe_basisOneI_repr, hT,
     Complex.mul_im]
 
-/-- The geometric plane data consumed by the common tensor contraction proof. -/
+/-- The plane data of the graded model: the diagonal part is the sum of the restrictions to the
+planes, each restriction is harmonic, and the cubic vanishes on two arguments in a plane and one
+orthogonal to it. -/
 theorem signedPair_hasPlaneData : HasPlaneData signedPair signedPlaneDecomposition where
   diagonal_eq := signedPair_diagonal_eq_sum_restrictions
   traceFree p := by rw [signedPair_at_one]; exact signedPlane_restriction_traceFree p

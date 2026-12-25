@@ -7,7 +7,7 @@ public import ThirteenPlanes.Cartan.AlbertDerivationComplexCoordinates
 
 set_option backward.privateInPublic true
 
-/-! Conjugation, trace skewness, and the compact trace metric of the native derivations. -/
+/-! Conjugation, trace skewness, and the operator trace metric of the Albert derivations. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -21,7 +21,7 @@ def conjAlbertDerivation (D : ComplexAlbertDerivations) : ComplexAlbertDerivatio
   extendAlbertDerivation (complexDerivationRealPart D) -
     Complex.I • extendAlbertDerivation (complexDerivationImagPart D)
 
-/-- Conjugation acts on the actual endomorphism by the real-structure involution on both sides. -/
+/-- Conjugation acts on the endomorphism by the real-structure involution on both sides. -/
 theorem conjAlbertDerivation_apply (D : ComplexAlbertDerivations) (x : JC) :
     (conjAlbertDerivation D).val x = JC.conj (D.val (JC.conj x)) := by
   let A := (complexDerivationRealPart D).val
@@ -63,7 +63,7 @@ theorem extendAlbertDerivation_realPart_of_conj_fixed (D : ComplexAlbertDerivati
   rw [extendAlbertDerivation_val, JC.mapC_of, complexDerivationRealPart_apply]
   exact hc.symm
 
-/-- Native real derivations act faithfully on the literal traceless representation. -/
+/-- The real derivations act faithfully on the traceless elements of the Albert algebra. -/
 def nativeAlbertDerivationTraceEquiv : NativeAlbertDerivations ≃ₗ[ℝ] albertDerivationOperators :=
   nativeAlbertDerivationSkewEquiv.trans
     (LinearEquiv.ofInjective albertJordan.restrictDerivation albertJordan.restrictDerivation_injective)
@@ -73,7 +73,7 @@ def nativeAlbertDerivationTraceEquiv : NativeAlbertDerivations ≃ₗ[ℝ] alber
     ((nativeAlbertDerivationTraceEquiv D).val.val x).val = D.val x.val :=
   rfl
 
-/-- The faithful traceless action carries the native bracket to the operator commutator. -/
+/-- The faithful traceless action carries the Lie bracket to the operator commutator. -/
 theorem nativeAlbertDerivationTraceEquiv_bracket (D E : NativeAlbertDerivations) :
     (nativeAlbertDerivationTraceEquiv ⁅D, E⁆).val.val =
       operatorBracket (nativeAlbertDerivationTraceEquiv D).val.val
@@ -111,7 +111,7 @@ theorem complexAlbertDerivation_unit_zero (D : ComplexAlbertDerivations) : D.val
   rw [JC.one_mul, JC.mul_one, JC.one_mul] at hh
   exact left_eq_add.mp hh
 
-/-- The actual complex derivations preserve the trace kernel. -/
+/-- The complex derivations preserve the traceless subspace. -/
 theorem complexAlbertDerivation_trace_zero (D : ComplexAlbertDerivations) (x : JC) :
     JC.tr (D.val x) = 0 := by
   have h := complexAlbertDerivation_ip_skew D JC.one x

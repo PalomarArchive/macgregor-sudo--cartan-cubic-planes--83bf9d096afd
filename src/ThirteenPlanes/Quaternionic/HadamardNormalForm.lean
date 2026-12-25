@@ -7,9 +7,9 @@ public import ThirteenPlanes.Quaternionic.Dephasing
 /-!
 # Unrestricted quaternionic Hadamard normalization in dimension three
 
-Every native coordinate-unbiased basis is sent to the literal Fourier matrix
+Every basis unbiased to the coordinate basis is sent to the Fourier matrix
 by explicit left diagonal unit quaternions and independent right column phases.
-The common quaternion conjugation is absorbed into those actual phases.
+The common quaternion conjugation is absorbed into those phases.
 -/
 noncomputable section
 open scoped BigOperators Matrix

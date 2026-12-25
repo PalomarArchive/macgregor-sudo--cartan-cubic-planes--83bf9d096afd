@@ -6,10 +6,11 @@ public import ThirteenPlanes.AlbertGrading.Contrast.QutritTable
 
 set_option backward.privateInPublic true
 
-/-! Examples for the qutrit contrast table.
+/-! Examples for Lemma 3.2 of the companion.
 
-The four Weyl eigenframes in `Herm₃(ℂ)` are pairwise unbiased. A graded line algebra supplies
-a complex Hermitian copy containing four native Albert frames with these hypotheses. -/
+The four Weyl eigenframes in `Herm₃(ℂ)` are pairwise unbiased. The subalgebra `Q_ℓ` of a projective
+line in the graded system is a copy of `H₃(ℂ)` containing four Albert frames with these
+hypotheses. -/
 
 open scoped Matrix
 
@@ -179,8 +180,8 @@ private theorem point_inner_cross {p q : SignedPlaneIndex} (hpq : p ≠ q) (a b 
   rw [Glennie.inner, Glennie.jordan_unit_left, Glennie.trace_unit]
   norm_num
 
-/-- Every hypothesis of `Targets.QutritContrastTable` can hold: the line algebra of the
-graded model, its isomorphism with `Herm₃(ℂ)`, and the four native frames on the line. -/
+/-- Every hypothesis of `Statements.QutritContrastTable` can hold: the subalgebra of a projective
+line in the graded model, its isomorphism with `Herm₃(ℂ)`, and the four frames on the line. -/
 theorem qutritTable_hypotheses_satisfiable :
     ∃ (Q : Submodule ℝ Glennie.Albert) (F : Fin 4 → Fin 3 → Glennie.Albert),
       (1 : Glennie.Albert) ∈ Q ∧ (∀ x y, x ∈ Q → y ∈ Q → Glennie.jordan x y ∈ Q) ∧

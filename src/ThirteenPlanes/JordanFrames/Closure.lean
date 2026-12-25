@@ -7,7 +7,7 @@ public import ThirteenPlanes.Fields.RealFrames
 
 set_option backward.privateInPublic true
 
-/-! The real and complex cases of the correspondence between closed planes and frames. -/
+/-! The real and complex cases of the correspondence between planes and frames. -/
 
 open scoped BigOperators Matrix RealInnerProductSpace
 
@@ -17,8 +17,8 @@ open RoundCubics Peirce
 
 noncomputable section
 
-/-- A closed two-plane in the complex trace-zero space is the plane of a unique
-complex Jordan frame up to reordering. -/
+/-- A two-dimensional subspace of the traceless complex Hermitian matrices is closed exactly when it
+is the plane of a complex Jordan frame, unique up to reordering. -/
 theorem complex_closedPlane_iff_frame (S : Submodule ℝ TracelessHermitian3)
     (dim : Module.finrank ℝ S = 2) :
     IsClosedPiece matrixEqualCubic S ↔
@@ -32,10 +32,10 @@ theorem complex_closedPlane_iff_frame (S : Submodule ℝ TracelessHermitian3)
     exact F.plane_closed
 
 /-- Real symmetric frames represented by their entrywise inclusion into the
-complex Hermitian carrier. -/
+complex Hermitian matrices. -/
 abbrev RealTraceFrame3 := {F : ComplexTraceFrame3 // ∀ a i j, (F.point a i j).im = 0}
 
-/-- The actual real matrix of a real symmetric frame point. -/
+/-- The real matrix of an idempotent of a real symmetric frame. -/
 def realFramePoint (F : RealTraceFrame3) (i : Fin 3) : RealMatrix3 :=
   (F.val.point i).map Complex.re
 
@@ -119,7 +119,7 @@ private theorem realFramePlane_range (F : RealTraceFrame3) : F.val.plane ≤ rea
   rw [← hxy]
   exact y.property
 
-/-- The centered frame plane in the actual real trace-zero space. -/
+/-- The centered frame plane in the traceless real symmetric matrices. -/
 def realFramePlane (F : RealTraceFrame3) : Submodule ℝ RealTracelessSymmetric3 :=
   F.val.plane.comap realTraceIsometry.toLinearMap
 
@@ -136,7 +136,8 @@ theorem realFramePlane_dim (F : RealTraceFrame3) : Module.finrank ℝ (realFrame
   exact (Submodule.equivMapOfInjective realTraceIsometry.toLinearMap realTraceIsometry.injective
     (realFramePlane F)).finrank_eq
 
-/-- A closed real symmetric two-plane has a unique actual frame up to permutation. -/
+/-- A two-dimensional subspace of the traceless real symmetric matrices is closed exactly when it is
+the plane of a real symmetric frame, unique up to a permutation. -/
 theorem real_closedPlane_iff_frame (S : Submodule ℝ RealTracelessSymmetric3)
     (dim : Module.finrank ℝ S = 2) :
     IsClosedPiece realCartanCubic S ↔
@@ -162,7 +163,7 @@ theorem real_closedPlane_iff_frame (S : Submodule ℝ RealTracelessSymmetric3)
     rw [realTraceIsometry_product]
     exact F.val.plane.smul_mem _ (F.val.plane_closed hx hy)
 
-/-- The original real trace overlap of two points equals their complex trace pairing. -/
+/-- The original real trace overlap of two frame idempotents equals their complex trace pairing. -/
 theorem realFramePoint_tracePairing (F G : RealTraceFrame3) (i j : Fin 3) :
     Matrix.trace (realFramePoint F i * realFramePoint G j) =
       tracePairing (F.val.point i) (G.val.point j) := by

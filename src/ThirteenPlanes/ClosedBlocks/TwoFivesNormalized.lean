@@ -8,7 +8,8 @@ public import ThirteenPlanes.ClosedBlocks.CartanPieces
 
 set_option backward.privateInPublic true
 
-/-! The two isometric slot maps and rotation compression in the standard real chart. -/
+/-! The two isometries given by off-diagonal entries, and the compressed rotation, in the standard
+real model. -/
 
 open scoped RealInnerProductSpace ThirteenPlanes.MarkedPlane.NativeOctonionEuclidean
 
@@ -164,8 +165,8 @@ private theorem normalizedSlot_diagonal_orth
   rw [real_inner_smul_left, real_inner_smul_right, MarkedPlane.nativeOctonion_inner,
     inner_slots12 x closed hd hr, mul_zero, mul_zero]
 
-/-- Compression to a closed block in the standard real orthogonal complement is
-two-thirds of the overlap of its second and third slot isometries. -/
+/-- The rotation compressed to a closed subspace orthogonal to the standard real matrices is two
+thirds of `F* G`, for two linear isometries `F` and `G` into the imaginary octonions. -/
 theorem normalizedRealComplement_compressedRotation
     (closed : IsClosedPiece nativeEqualCubic S)
     (hd : ∀ (x : S) (i : Fin 3), (nativeCoordinates x.val).1 i = 0)
@@ -209,8 +210,8 @@ theorem normalizedRealComplement_compressedRotation
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 500000 in
-/-- The five-dimensional Gram eigenspace obstruction once the real Cartan
-derivation bound is supplied on its actual traceless carrier. -/
+/-- No harmonic closed subspace of dimension five is orthogonal to the standard real matrices, given
+the eigenspace bound for skew derivations of Cartan's real cubic. -/
 theorem noFiveInStandardRealComplement_of_derivation_bound
     (closed : IsClosedPiece nativeEqualCubic S)
     (hd : ∀ (x : S) (i : Fin 3), (nativeCoordinates x.val).1 i = 0)

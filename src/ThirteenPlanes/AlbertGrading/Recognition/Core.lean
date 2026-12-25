@@ -5,17 +5,17 @@ public import ThirteenPlanes.AlbertGrading.Recognition.ExteriorStep
 @[expose] public section
 
 /-!
-# The core of the recognition of systems with 52 positive shares in `J_T`
+# The core of the proof of Theorem 5.4 of the companion in `J_T`
 
 A system of thirteen frames of `J_T` with every pair in a quartet (`TitsSystem`) is carried by a
 trace-preserving automorphism onto the graded system, frame by frame as sets, with the frames
 matched bijectively to the thirteen points.
 
 Pair normalization moves two frames of a quartet to the eigenframes of `ι₀(Z)` and `ι₀(X)`. The other two lie in their product space and are the eigenframes of `ι₀(XZ)`
-and `ι₀(XZ²)` by `graded_of_planes`. An exterior frame is unbiased to the four eigenframes,
-hence orthogonal to `Q₀⁰` by `exterior_orthogonal`. The exterior frame normal form moves it
+and `ι₀(XZ²)` by `graded_of_planes`. A frame outside the quartet is unbiased to the four
+eigenframes, hence orthogonal to `Q₀⁰` by `exterior_orthogonal`. Lemma 5.2 of the companion moves it
 to `(1, ω^a, ω^{-a})/3` by an automorphism fixing `Q₀`. For each eigenframe, the two other
-frames of its quartet with the exterior frame lie in their product space. Applying
+frames of its quartet with that frame lie in their product space. Applying
 `graded_of_planes` again identifies the remaining graded frames.
 
 

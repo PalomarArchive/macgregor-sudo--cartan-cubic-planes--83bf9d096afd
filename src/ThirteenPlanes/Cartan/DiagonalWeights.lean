@@ -9,7 +9,7 @@ public import ThirteenPlanes.Peirce.SlotQuaternionModel
 
 set_option backward.privateInPublic true
 
-/-! The standard Cartan acting on the native traceless quaternionic Hermitian matrices. -/
+/-! The standard Cartan subalgebra acting on the traceless quaternionic Hermitian matrices. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -34,14 +34,14 @@ def quaternionStandardFull : (Fin 3 → ℝ) →ₗ[ℝ] quaternionOperatorAlgeb
 @[simp] theorem quaternionSkewDiagonal_matrix (a : Fin 3 → ℝ) :
     (quaternionSkewDiagonal a).val = quaternionicStandardDiagonal a := rfl
 
-/-- The standard diagonal Cartan in the unital quaternionic operator algebra. -/
+/-- The standard diagonal Cartan subalgebra in the unital quaternionic operator algebra. -/
 def quaternionStandardCartan : Submodule ℝ quaternionOperatorAlgebra :=
   quaternionStandardFull.range
 
 private abbrev V := quaternionJordan.traceFree
 private abbrev qmat (x : V) := fullMat x.val
 
-/-- The standard diagonal action restricted to the actual traceless matrices. -/
+/-- The standard diagonal action restricted to the traceless matrices. -/
 def quaternionStandardRestricted : (Fin 3 → ℝ) →ₗ[ℝ] SkewOperator V :=
   (quaternionJordan.restrictOperators quaternionOperatorAlgebra quaternionOperatorAlgebra_le).toLinearMap.comp
     quaternionStandardFull
@@ -51,7 +51,7 @@ theorem quaternionStandardRestricted_range :
       (quaternionJordan.restrictOperators quaternionOperatorAlgebra quaternionOperatorAlgebra_le).toLinearMap := by
   rw [quaternionStandardRestricted, LinearMap.range_comp, quaternionStandardCartan]
 
-/-- Each native entry carries the two quaternionic weights of its row and column. -/
+/-- Each entry carries the two quaternionic weights of its row and column. -/
 theorem quaternionStandardRestricted_matrix (a : Fin 3 → ℝ) (x : V) (i j : Fin 3) :
     qmat ((quaternionStandardRestricted a).val x) i j =
       quaternionWeight (a i) (a j) (qmat x i j) := by
@@ -173,7 +173,7 @@ private theorem quaternionStandardRestricted_injective : Function.Injective quat
   · exact h
   · exact h
 
-/-- The actual quaternionic Cartan has dimension three. -/
+/-- The standard quaternionic Cartan subalgebra has dimension three. -/
 theorem quaternionStandardCartan_dim : Module.finrank ℝ quaternionStandardCartan = 3 := by
   rw [quaternionStandardCartan, LinearMap.finrank_range_of_inj, Module.finrank_pi_fintype]
   · simp
@@ -198,7 +198,7 @@ private def diagonalInclusion : (ℝ × ℝ) →ₗ[ℝ] V :=
 private theorem diagonalInclusion_apply (d e : ℝ) :
     diagonalInclusion (d, e) = coordinates (d, e, 0, 0, 0) := rfl
 
-/-- The traceless real diagonal plane in the quaternion Jordan model. -/
+/-- The traceless real diagonal plane in the quaternionic Jordan model. -/
 def quaternionDiagonalPlane : Submodule ℝ V := diagonalInclusion.range
 
 theorem quaternionDiagonalPlane_dim : Module.finrank ℝ quaternionDiagonalPlane = 2 := by
@@ -244,7 +244,7 @@ theorem quaternionStandardFixedSpace :
     exact coordinates.map_zero
 
 
-/-- Membership in the fixed plane means that every native off-diagonal entry vanishes. -/
+/-- Membership in the zero weight plane means that every off-diagonal entry vanishes. -/
 theorem mem_quaternionDiagonalPlane_iff (x : quaternionJordan.traceFree) :
     x ∈ quaternionDiagonalPlane ↔ ∀ i j : Fin 3, i ≠ j → fullMat x.val i j = 0 := by
   constructor
@@ -339,7 +339,7 @@ theorem quaternionStandardRestricted_casimir :
   · module
   · module
 
-/-- The standard quaternionic Cartan is of frame type for the actual trace normalization. -/
+/-- The standard quaternionic Cartan subalgebra is of frame type for the operator trace metric. -/
 theorem quaternionStandardFrameType :
     IsFrameType (quaternionStandardCartan.map
       (quaternionJordan.restrictOperators quaternionOperatorAlgebra quaternionOperatorAlgebra_le).toLinearMap)

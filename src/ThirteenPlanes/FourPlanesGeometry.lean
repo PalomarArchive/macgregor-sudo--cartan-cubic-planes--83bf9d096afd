@@ -4,7 +4,7 @@ module
 public import ThirteenPlanes.FourPlanesProjectors
 public import ThirteenPlanes.Matrix3Jordan
 
-/-! The planes of trace-free matrices diagonal in the four qutrit bases. -/
+/-! The planes of traceless matrices diagonal in the four unbiased bases of `ℂ³`. -/
 
 @[expose] public section
 noncomputable section
@@ -15,7 +15,7 @@ open scoped ComplexOrder
 open AlbertSequential
 open TracelessHermitian3
 
-/-- Form a matrix with real diagonal entries in the given qutrit basis. -/
+/-- Form a matrix with real diagonal entries in the given one of the four bases. -/
 def matrixFrameSynthesis (k : Fin 4) : (Fin 3 → ℝ) →ₗ[ℝ] ComplexMatrix3 where
   toFun u := ∑ b, u b • qutritMUBProjection k b
   map_add' := by intros; simp [add_smul, Finset.sum_add_distrib]
@@ -115,7 +115,7 @@ theorem matrixFrameAnalysis_synthesis (k l : Fin 4) (u : Fin 3 → ℝ) (b : Fin
       _ = (∑ c, u c) * 3⁻¹ := by simp only [Finset.sum_mul, one_div]
       _ = _ := (div_eq_mul_inv _ _).symm
 
-/-- Orthogonal projection onto the plane of trace-free diagonals in one basis. -/
+/-- Orthogonal projection onto the plane of traceless matrices diagonal in one basis. -/
 def matrixFrameProjectionValue (k : Fin 4) (x : TracelessHermitian3) :
     TracelessHermitian3 :=
   ofMatrix (matrixFrameSynthesis k (matrixFrameAnalysis k (toMatrix x)))

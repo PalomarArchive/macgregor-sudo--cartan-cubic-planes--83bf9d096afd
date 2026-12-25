@@ -10,7 +10,8 @@ public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
-/-! Linear identification of the first Tits and Tau Ceti coordinates. -/
+/-! Linear identification of the coordinates of Tits's first construction and the Tau Ceti
+coordinates. -/
 
 noncomputable section
 namespace AlbertLean.Generic.TitsLinear
@@ -43,7 +44,7 @@ variable {R : Type*}
       funext j
       fin_cases j <;> simp [fromTauRaw, toTauRaw]
 
-/-- The exported signed coordinate permutation as a linear equivalence. -/
+/-- The coordinate permutation, with signs, as a linear equivalence. -/
 def toTau [CommRing R] : FirstTits R ≃ₗ[R] Albert R where
   toFun := toTauRaw
   invFun := fromTauRaw
@@ -72,7 +73,7 @@ def toTau [CommRing R] : FirstTits R ≃ₗ[R] Albert R where
     fin_cases i <;> apply TauCeti.Octonion.ext <;>
       simp [toTau, toTauRaw, firstTitsOne]
 
-/-- Tau's linear trace reads exactly the trace of the first matrix slot. -/
+/-- The Tau Ceti linear trace is the trace of the first matrix component. -/
 theorem tauTrace_toTau [CommRing R] (z : FirstTits R) :
     TauCeti.AlbertAlgebra.trace (toTau (R := R) z) = Matrix.trace z.1 := by
   simp [toTau, toTauRaw, TauCeti.AlbertAlgebra.trace_apply,

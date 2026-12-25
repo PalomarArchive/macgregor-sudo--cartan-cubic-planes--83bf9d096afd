@@ -8,7 +8,7 @@ set_option backward.privateInPublic true
 
 /-! # The complexification of the compact Albert algebra
 
-`J_ℂ = J ⊗ ℂ` is modelled by pairs `x + i y` of elements of the native compact carrier
+`J_ℂ = J ⊗ ℂ` is modelled by pairs `x + i y` of elements of the compact Albert algebra
 `Glennie.Albert`. The Jordan product, the trace and the trace form are extended
 complex-bilinearly, and `conj` is the conjugation fixing `J`. -/
 

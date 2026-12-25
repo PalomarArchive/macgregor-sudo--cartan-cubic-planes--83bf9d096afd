@@ -35,7 +35,7 @@ def derivations : Submodule ℂ (Module.End ℂ A) where
 @[simp] theorem mem_derivations {D : Module.End ℂ A} :
     D ∈ M.derivations ↔ M.IsDerivation D := Iff.rfl
 
-/-- The projection to a single character line, in the normalized character basis. -/
+/-- The projection to a single character space, in the normalized character basis. -/
 def vectorProjection (g : Charge) : A →ₗ[ℂ] A :=
   (M.basis.coord g).smulRight (M.basis g)
 
@@ -115,7 +115,7 @@ theorem degreeProjection_derivation_on_basis {D : Module.End ℂ A}
   rw [hc, map_smul, M.degreeProjection_basis]
   exact hEq
 
-/-- Taking one homogeneous component of an actual derivation preserves the derivation rule. -/
+/-- Taking one homogeneous component of a derivation preserves the derivation rule. -/
 theorem degreeProjection_mem_derivationGrade {D : Module.End ℂ A}
     (hd : M.IsDerivation D) (γ : Charge) :
     M.degreeProjection γ D ∈ M.derivationGrade γ := by

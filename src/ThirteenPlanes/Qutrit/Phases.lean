@@ -7,7 +7,8 @@ public import Mathlib.Algebra.Star.UnitaryStarAlgAut
 
 set_option backward.privateInPublic true
 
-/-! Diagonal quaternionic unitary extensions by conjugacy of marked quaternionic windows. -/
+/-! Diagonal quaternionic unitary extensions by conjugacy of subalgebras isomorphic to `H₃(ℍ)` with
+a chosen embedding of `ℍ`. -/
 
 namespace ThirteenPlanes.JordanFrames
 
@@ -138,7 +139,8 @@ private theorem conjugateHermitian_diagAtom (d : Fin 3 → Quaternion ℝ)
     rw [quatDiagonal_apply]
     simp [quatDiagonalAtom, Matrix.diagonal_apply_ne _ e]
 
-/-- Quaternionic diagonal phases extend to an Albert automorphism fixing the three diagonal atoms. -/
+/-- Quaternionic diagonal phases extend to an Albert automorphism fixing the three diagonal
+idempotents. -/
 theorem extendQuaternionicDiagonal (φ : Quaternion ℝ →ₗ[ℝ] Octonion) (hφ : IsQuatEmbedding φ)
     (d : Fin 3 → Quaternion ℝ)
     (hd : ∀ i, d i * star (d i) = 1 ∧ star (d i) * d i = 1) :

@@ -8,7 +8,7 @@ public import Mathlib.LinearAlgebra.Matrix.Permutation
 
 set_option backward.privateInPublic true
 
-/-! Quaternionic unitary conjugation on the actual Jordan model. -/
+/-! Quaternionic unitary conjugation on the Jordan model. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -43,7 +43,7 @@ private theorem quaternionConjugate_leftInv (U : QBasis) (x : HermitianHilbert) 
     ← mul_assoc, U.mul_adjoint, one_mul]
   rw [mul_assoc, U.mul_adjoint, mul_one]
 
-/-- The actual quaternionic unitary group acting by conjugation with U*. -/
+/-- The quaternionic unitary group acting by conjugation with U*. -/
 def quaternionJordanAction (U : QBasis) : quaternionJordan.Automorphism where
   action :=
     { toFun := quaternionConjugate U

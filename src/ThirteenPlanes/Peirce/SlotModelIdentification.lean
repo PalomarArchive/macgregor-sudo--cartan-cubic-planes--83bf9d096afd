@@ -9,7 +9,7 @@ public import ThirteenPlanes.Peirce.PlaneCounts
 
 set_option backward.privateInPublic true
 
-/-! Marked identifications with the actual complex Hermitian and native Albert cubics. -/
+/-! Identifications with the complex Hermitian and Albert cubics, with `a` and `b` prescribed. -/
 
 open scoped Quaternion InnerProductSpace RealInnerProductSpace ThirteenPlanes.MarkedPlane.NativeOctonionEuclidean
 
@@ -38,8 +38,8 @@ private theorem hurwitz_complex {S₁ S₂ S₃ : Type*}
   · omega
 
 set_option maxHeartbeats 1200000 in
-/-- The marked complex identification of a round cubic with trace-free multiplication at the
-idempotent and three two-dimensional slots. The result is an onto trace isometry. -/
+/-- The complex identification of an eikonal cubic of dimension eight, when multiplication by the
+idempotent has trace zero. The result is an onto isometry with `a` and `b` prescribed. -/
 theorem markedRoundCubic_complex {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] {h : SymmetricCubic V} {a : V} {b : minusSpace h a}
     (round : IsRound h 1) (ha : IsUnitIdempotent h a) (hb : ‖b‖ = 1)
@@ -108,8 +108,9 @@ private theorem hurwitz_native {S₁ S₂ S₃ : Type*}
   · exact h.2
 
 set_option maxHeartbeats 1200000 in
-/-- The marked octonionic identification is an onto isometry to the actual trace-free
-native Albert space, intertwining the whole normalized Jordan trace cubic. -/
+/-- The octonionic identification, in dimension 26, is an onto isometry to the traceless part of
+the Albert algebra, carrying the cubic to the normalized Jordan trace cubic, with `a` and `b`
+prescribed. -/
 theorem markedRoundCubic_native {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] {h : SymmetricCubic V} {a : V} {b : minusSpace h a}
     (round : IsRound h 1) (ha : IsUnitIdempotent h a) (hb : ‖b‖ = 1)

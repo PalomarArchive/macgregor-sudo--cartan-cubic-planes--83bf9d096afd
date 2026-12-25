@@ -76,7 +76,7 @@ theorem exponentialPullback_contDiff (C : SymmetricCubic V) (n : ℕ∞ω) :
   simp_rw [← clmTrilinear_apply C]
   exact (((clmTrilinear C).contDiff.comp (hv x)).clm_apply (hv y)).clm_apply (hv z)
 
-/-- The derivative at the identity is the infinitesimal insertion action in all three slots. -/
+/-- The derivative at the identity is the infinitesimal insertion action in all three arguments. -/
 theorem exponentialPullback_hasFDerivAt (C : SymmetricCubic V) :
     HasFDerivAt C.exponentialPullback
       (((insertLin C).comp (ContinuousLinearMap.coeLM ℝ)).toContinuousLinearMap) 0 := by
@@ -107,7 +107,7 @@ theorem exponentialPullback_hasFDerivAt (C : SymmetricCubic V) :
 
 end SymmetricCubic
 
-/-- Orthogonal pullback commutes with the actual one-loop field. -/
+/-- Orthogonal pullback commutes with the one-loop vector field. -/
 theorem oneLoopBeta_pullback_isometry (U : V ≃ₗᵢ[ℝ] V) (ε : ℝ) (h : SymmetricCubic V) :
     oneLoopBeta ε (h.pullback U.toLinearMap) = (oneLoopBeta ε h).pullback U.toLinearMap := by
   have eq (D : SymmetricCubic V) : D.pullback U.toLinearMap = extendCubic U.symm.toLinearIsometry D := by

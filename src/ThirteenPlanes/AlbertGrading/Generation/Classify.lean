@@ -8,10 +8,11 @@ public import ThirteenPlanes.AlbertGrading.Generation.ComplexTrace
 /-! Classification of a proper subalgebra of dimension at least nine containing two unbiased
 frames: it is a copy of `H₃(ℂ)` (dimension 9) or of `H₃(ℍ)` (dimension 15).
 
-Route: the dichotomy `lem_five_sub .O` puts the subalgebra in a quaternionic window (line
-subalgebras are excluded by the two unbiased frames); transported to the standard quaternionic
-window, `lem_five_sub .H` either gives the whole window, or a line (excluded again), or a copy of
-`H₃(ℂ)`, which the dimension bound fills. -/
+Route: by the dichotomy `lem_five_sub .O` the subalgebra lies in a copy of `H₃(ℍ)` or in a line
+subalgebra, that is, the set of all `x` whose Jordan product with a fixed trace-one idempotent `q`
+is a multiple of `q`. The two unbiased frames exclude the second case. After transport to the
+standard copy of `H₃(ℍ)`, `lem_five_sub .H` gives the whole copy, or a line subalgebra (excluded
+again), or a copy of `H₃(ℂ)`, which the dimension bound fills. -/
 
 noncomputable section
 
@@ -48,7 +49,7 @@ theorem transport_inner {ι₁ ι₂ : QuaternionHermitian3 →ₗ[ℝ] Glennie.
     Glennie.inner (ι₂ M) (ι₂ N) = Glennie.inner (ι₁ M) (ι₁ N) := by
   rw [← traceForm_coe_eq h₂, traceForm_coe_eq h₁]
 
-/-- A copy of `H₃(ℂ)` inside the standard quaternionic window, filling the transport of `B`,
+/-- A copy of `H₃(ℂ)` inside the standard copy of `H₃(ℍ)`, filling the transport of `B`,
 makes `B` a copy of `H₃(ℂ)`. -/
 theorem complexCopy_of_window (W : QuaternionicWindow) (B : NativeJordanSubalgebra)
     (hBW : B.carrier ≤ LinearMap.range W.embedding) (Q : NativeJordanSubalgebra)

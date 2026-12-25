@@ -142,7 +142,7 @@ def ComplexTraceFrame3.center (F : ComplexTraceFrame3) (a : Fin 3) : TracelessHe
   TracelessHermitian3.ofMatrix (traceFreePart (F.point a))
     (traceFreePart_hermitian (F.hermitian a)) (trace_traceFreePart _)
 
-/-- The actual traceless span of the frame points. -/
+/-- The plane of the frame: the span of its centered idempotents. -/
 def ComplexTraceFrame3.plane (F : ComplexTraceFrame3) : Submodule ℝ TracelessHermitian3 :=
   Submodule.span ℝ (Set.range F.center)
 
@@ -210,7 +210,7 @@ private theorem ComplexTraceFrame3.centerProduct (F : ComplexTraceFrame3) (a b :
   rw [hs]
   split_ifs <;> simp only [map_sub, map_smul, map_add, map_zero] <;> rfl
 
-/-- The span of the centered complex frame points is closed under the traceless Jordan product. -/
+/-- The plane of a frame is closed under the traceless Jordan product. -/
 theorem ComplexTraceFrame3.plane_closed (F : ComplexTraceFrame3) :
     IsClosedPiece matrixEqualCubic F.plane := by
   let S := F.plane
@@ -243,7 +243,7 @@ private theorem ComplexTraceFrame3.center_inner (F : ComplexTraceFrame3) (a b : 
     inner ℝ (F.center a).val (F.center b).val = (if a = b then (1 : ℝ) else 0) - 1 / 3 :=
   (complexFrameData F).centered_inner a b
 
-/-- Every ordered complex matrix frame defines a genuinely two-dimensional centered span. -/
+/-- The plane of every ordered complex frame is two-dimensional. -/
 theorem ComplexTraceFrame3.plane_dimension (F : ComplexTraceFrame3) :
     Module.finrank ℝ F.plane = 2 := by
   let v : Fin 2 → TracelessHermitian3 := ![F.center 0, F.center 1]
@@ -288,7 +288,7 @@ theorem ComplexTraceFrame3.plane_dimension (F : ComplexTraceFrame3) :
   rw [hS]
   exact (finrank_span_eq_card hli).trans (Fintype.card_fin 2)
 
-/-- The actual matrix Jordan product on the full complex trace Hilbert space. -/
+/-- The matrix Jordan product on the full complex trace Hilbert space. -/
 theorem fullMatrix_complexFullCubic_product (x y : FullHermitian) :
     fullMatrix (complexFullCubic.L x y) = symmetricMatrixProduct (fullMatrix x) (fullMatrix y) :=
   complexFullJordan_matrix x y
@@ -300,7 +300,8 @@ private theorem fullCubic_apply_trace (x y z : FullHermitian) :
   change inner ℝ (complexFullJordan x y) z = _
   rw [fullInner_eq_tracePairing, complexFullJordan_matrix, tracePairing_eq_re_trace_jordan]
 
-/-- The literal trace-of-three-points formula for standalone complex Hermitian frame planes. -/
+/-- The share of the planes of three complex Hermitian frames, in terms of the traces of products of
+three frame idempotents. -/
 theorem complex_shareOfThreePlanes_eq_frame_trace
     (F G H : ComplexTraceFrame3)
     (orth : Submodule.IsOrtho (𝕜 := ℝ) (E := TracelessHermitian3) F.plane G.plane)

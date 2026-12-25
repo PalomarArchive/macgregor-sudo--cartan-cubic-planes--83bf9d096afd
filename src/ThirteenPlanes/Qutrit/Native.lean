@@ -5,7 +5,7 @@ public import ThirteenPlanes.Qutrit.NativeData
 
 @[expose] public section
 
-/-! The generated qutrit for arbitrary frames in the compact Albert algebra. -/
+/-! The generated copy of `H₃(ℂ)` for arbitrary frames in the compact Albert algebra. -/
 
 open scoped RealInnerProductSpace
 
@@ -15,7 +15,7 @@ open RoundCubics Peirce AlbertSequential
 
 noncomputable section
 
-/-- Proposition qutrit on the native compact Albert algebra, including both marked frames. -/
+/-- Proposition 4.5 of the paper for the compact Albert algebra, with both frames named. -/
 theorem native_framePair_generated_qutrit {p q : Fin 3 → Glennie.Albert}
     (hp : Glennie.Frame p) (hq : Glennie.Frame q)
     (orth : (nativeFramePlane p).IsOrtho (nativeFramePlane q)) :

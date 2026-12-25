@@ -7,10 +7,10 @@ public import Mathlib.Tactic.Linarith
 @[expose] public section
 
 /-!
-# Native quaternionic frame geometry
+# Quaternionic frame geometry
 
-The basis-to-frame dictionary and centered trace pairing below concern the actual
-quaternionic matrices in Definitions. No dimension, positivity, capacity or
+The basis-to-frame dictionary and centered trace pairing below concern the
+quaternionic matrices in Definitions. No dimension, positivity, bound on the number of frames or
 spectral conclusion is included as a hypothesis or definition field.
 -/
 
@@ -71,7 +71,7 @@ lemma point_trace_one (U : QBasis) (a : Outcome) : rtrace (U.point a) = 1 := by
       rtrace_projector_mul _ _
     _ = 1 := by rw [U.column_gram]; simp
 
-/-- The actual three column projectors satisfy exactly the source frame axioms. -/
+/-- The three column projectors satisfy the frame axioms. -/
 def toFrame (U : QBasis) : Frame where
   point := U.point
   hermitian := U.point_isHermitian
@@ -108,7 +108,7 @@ lemma traceForm_points (F : Frame) (a b : Outcome) :
     simp
   · rw [traceForm, F.orthogonal a b hab, rtrace_zero, if_neg hab]
 
-/-- Centering takes place inside the literal native quaternionic matrix space. -/
+/-- Centering takes place inside the space of quaternionic matrices. -/
 def centeredPointMatrix (F : Frame) (a : Outcome) : QMat :=
   F.point a - (1 / 3 : ℝ) • 1
 
@@ -123,7 +123,7 @@ lemma centeredPointMatrix_trace_zero (F : Frame) (a : Outcome) :
     rtrace (F.centeredPointMatrix a) = 0 := by
   simp [centeredPointMatrix, rtrace_sub, rtrace_smul, F.trace_one]
 
-/-- Actual centered projectors, valued in the native trace-zero submodule. -/
+/-- The centered projectors, as elements of the space of traceless Hermitian matrices. -/
 def centeredPoint (F : Frame) (a : Outcome) : J0 :=
   ⟨F.centeredPointMatrix a,
     F.centeredPointMatrix_isHermitian a, F.centeredPointMatrix_trace_zero a⟩

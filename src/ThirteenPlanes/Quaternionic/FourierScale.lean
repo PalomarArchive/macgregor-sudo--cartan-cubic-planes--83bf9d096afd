@@ -4,7 +4,7 @@ public import ThirteenPlanes.Quaternionic.FourierCoordinateDefs
 
 @[expose] public section
 
-/-! Remove the common normalization before native coordinate algebra. -/
+/-! Remove the common normalization before coordinate algebra. -/
 noncomputable section
 open scoped BigOperators Matrix
 namespace QuaternionicMUB

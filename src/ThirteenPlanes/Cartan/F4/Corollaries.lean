@@ -6,7 +6,7 @@ public import ThirteenPlanes.Cartan.SecondRow.MagicSquare
 
 @[expose] public section
 
-/-! The compact F₄ torus theorem discharges the former inputs of both corollaries. -/
+/-! The two corollaries with their frame-type hypothesis for compact F₄ proved. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -14,8 +14,9 @@ open RoundCubics JordanFrames
 
 noncomputable section
 
-/-- Every operator-trace orthogonal decomposition of compact F₄ gives thirteen mutually
-unbiased native frames whose zero-weight planes fill the traceless representation. -/
+/-- Every operator-trace orthogonal decomposition of compact F₄ into Cartan subalgebras gives
+thirteen mutually unbiased frames, whose planes are the zero weight planes of the summands and fill
+the traceless representation. -/
 theorem compactF4_cartanDecomposition_byFramePlanes
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (T : ι → Submodule ℝ albertJordan.skewDerivations)

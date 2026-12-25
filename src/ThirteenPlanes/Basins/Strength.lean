@@ -4,11 +4,12 @@ public import ThirteenPlanes.Basins.Invariant
 
 @[expose] public section
 
-/-! Convergence of the strength once the direction converges.
+/-! Convergence of the squared couplings `a²` and `b²` once their ratio converges.
 
 In the chart `u = a/b` (where `b ≠ 0`) the reciprocal `1/b²` obeys a linear equation
 `v' = -ε v + mixingStrength(u)/K`; in the chart `t = b/a` (where `a ≠ 0`) the reciprocal `1/a²`
-obeys `w' = -ε w + strengthPolynomial(t)/K`. Convergent forcing gives convergent strength. -/
+obeys `w' = -ε w + strengthPolynomial(t)/K`. Here `K` is `flowScale`. If the forcing term
+converges, so does the squared coupling. -/
 
 open Set Filter Topology
 
@@ -18,7 +19,7 @@ noncomputable section
 
 variable {lam ε : ℝ} {x : ℝ → ℝ × ℝ}
 
-/-- Strength coefficient in the chart `b = h`, `a = h * u`. -/
+/-- The polynomial in `u` that drives `1/b²` in the chart `b = h`, `a = h * u`. -/
 def mixingStrength (lam u : ℝ) : ℝ := u ^ 2 - 2 * u + 2 + lam
 
 theorem mixingStrength_pos {lam : ℝ} (hlam : 0 ≤ lam) (u : ℝ) : 0 < mixingStrength lam u := by
@@ -35,7 +36,8 @@ theorem continuous_strengthPolynomial (lam : ℝ) : Continuous (strengthPolynomi
   rw [this]
   fun_prop
 
-/-- The reciprocal squared mixing coordinate obeys a forced linear equation. -/
+/-- The reciprocal `1/b²` for the coefficient `b` of the mixed part obeys a forced linear
+equation. -/
 theorem hasDerivWithinAt_inv_mixing_sq
     (hx : IsIntegralCurveOn x (fun _ ↦ familyField lam ε) (Ici 0))
     (hb : ∀ s, 0 ≤ s → (x s).2 ≠ 0) :
@@ -52,7 +54,7 @@ theorem hasDerivWithinAt_inv_mixing_sq
   field_simp
   ring
 
-/-- The reciprocal squared decoupled coordinate obeys a forced linear equation. -/
+/-- The reciprocal `1/a²` for the diagonal coupling `a` obeys a forced linear equation. -/
 theorem hasDerivWithinAt_inv_diag_sq
     (hx : IsIntegralCurveOn x (fun _ ↦ familyField lam ε) (Ici 0))
     (ha : ∀ s, 0 ≤ s → (x s).1 ≠ 0) :

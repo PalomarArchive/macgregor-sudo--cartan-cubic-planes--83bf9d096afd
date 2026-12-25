@@ -9,7 +9,8 @@ public import ThirteenPlanes.ClosedBlocks.Transport
 
 set_option backward.privateInPublic true
 
-/-! The compact Albert Cartan-decomposition corollary under the quoted maximal-torus result. -/
+/-! Orthogonal decompositions of the compact Albert derivations into Cartan subalgebras, assuming
+that these are of frame type. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -20,11 +21,11 @@ noncomputable section
 
 local notation "𝔣" => albertJordan.skewDerivations
 
-/-- Pairwise commutation on the actual compact real Albert derivations. -/
+/-- Pairwise commutation on the compact real Albert derivations. -/
 def IsAlbertCommutative (T : Submodule ℝ 𝔣) : Prop :=
   ∀ X ∈ T, ∀ Y ∈ T, Commute X.val.val Y.val.val
 
-/-- A compact Cartan is a maximal commutative subalgebra of the actual derivation algebra. -/
+/-- A Cartan subalgebra is a maximal commutative subalgebra of the derivation algebra. -/
 def IsAlbertCompactCartan (T : Submodule ℝ 𝔣) : Prop :=
   IsAlbertCommutative T ∧ ∀ S : Submodule ℝ 𝔣, T ≤ S → IsAlbertCommutative S → S = T
 
@@ -33,7 +34,7 @@ def CompactF4ToriFrameType : Prop :=
   ∀ T : Submodule ℝ 𝔣, IsAlbertCompactCartan T →
     IsFrameType (T.map albertJordan.restrictDerivation) 4 (1 / 6)
 
-/-- The operator-trace pairing of the actual 26-dimensional representation. -/
+/-- The operator-trace pairing of the 26-dimensional representation. -/
 def albertTracelessOperatorTrace (X Y : 𝔣) : ℝ :=
   -LinearMap.trace ℝ albertJordan.traceFree
     ((albertJordan.restrictDerivation X).val * (albertJordan.restrictDerivation Y).val)
@@ -43,7 +44,7 @@ theorem albertTracelessOperatorTrace_eq_inner (X Y : 𝔣) :
   change -LinearMap.trace ℝ albertJordan.traceFree _ = ⟪X.val,Y.val⟫
   rw [← albertJordan.restrictDerivation_inner X Y, skewOperator_inner]
 
-/-- The zero-weight space is the common zero eigenspace on the literal native trace kernel. -/
+/-- The zero weight space is the common zero eigenspace on the traceless elements. -/
 def albertZeroWeightPlane (T : Submodule ℝ 𝔣) : Submodule ℝ NativeTraceless :=
   (albertJordan.fixedTraceless (T.map albertJordan.skewDerivations.subtype)).map albertTraceEquiv.toLinearMap
 
@@ -85,8 +86,9 @@ private theorem compactF4_cartan_rank (quoted : CompactF4ToriFrameType)
     (quoted T hT).2.1
 
 set_option maxHeartbeats 900000 in
-/-- Under the quoted compact-torus theorem, every operator-trace orthogonal Cartan decomposition
-has thirteen actual closed zero-weight planes, filled by mutually unbiased native frames. -/
+/-- Assuming that every Cartan subalgebra is of frame type (proved in F4/Tori.lean), every
+operator-trace orthogonal decomposition into Cartan subalgebras has thirteen zero weight planes,
+which are the planes of mutually unbiased frames. -/
 theorem compactF4_cartanDecomposition_fixedPlanes (quoted : CompactF4ToriFrameType)
     {ι : Type*} [Fintype ι] [DecidableEq ι] (T : ι → Submodule ℝ 𝔣)
     (hCartan : ∀ i, IsAlbertCompactCartan (T i))

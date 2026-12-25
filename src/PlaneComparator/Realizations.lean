@@ -10,7 +10,8 @@ public import ThirteenPlanes.ClosedBlocks.DecompositionPatterns
 
 set_option backward.privateInPublic true
 
-/-! Realize the four proper closed decomposition patterns on real Euclidean spaces. -/
+/-! Realize the four patterns of proper decompositions into closed subspaces on real Euclidean
+spaces. -/
 
 namespace Challenge
 

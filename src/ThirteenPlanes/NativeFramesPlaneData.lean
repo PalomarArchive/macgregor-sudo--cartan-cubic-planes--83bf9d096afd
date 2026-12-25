@@ -6,7 +6,8 @@ public import ThirteenPlanes.NativeFrames
 
 @[expose] public section
 
-/-! The concrete native Albert input to the common plane contraction proof. -/
+/-! A thirteen-plane system of the compact Albert algebra satisfies the hypotheses of the common
+contraction proof for planes. -/
 
 noncomputable section
 

@@ -7,8 +7,8 @@ public import ThirteenPlanes.NativeFrames
 
 @[expose] public section
 
-/-! Contrast formulas on the native Albert algebra
-and its first Tits coordinates.
+/-! Clock elements in the Albert algebra
+and in the coordinates of Tits's first construction.
 
 The centered span of a frame agrees with `nativeFramePlane` in the traceless part, and unbiasedness
 is the overlap condition of `TightNativeCode`. The complexification of the compact algebra
@@ -28,7 +28,7 @@ namespace Contrast
 
 /-! ## 1. The plane of a frame -/
 
-/-- `U_F` as used here is the native frame plane, included in `J`. -/
+/-- `U_F` as used here is the plane `nativeFramePlane` of the frame, included in `J`. -/
 theorem framePlane_eq_native {p : Fin 3 → Glennie.Albert} (hp : Glennie.Frame p) :
     framePlane p = (nativeFramePlane p).map (LinearMap.ker Glennie.traceLinear).subtype := by
   apply le_antisymm
@@ -55,7 +55,7 @@ theorem unbiased_iff_inner (p q : Fin 3 → Glennie.Albert) :
 
 end Contrast
 
-/-- Fourier contrast identities with the native frame plane and overlap form. -/
+/-- Lemma 3.1 of the companion, with `nativeFramePlane` and the overlap condition. -/
 theorem frameContrast_native :
     (∀ p : Fin 3 → Glennie.Albert, Glennie.Frame p →
       jordan (contrast p) (contrast p) = conj (contrast p) ∧
@@ -78,7 +78,7 @@ theorem frameContrast_native :
   obtain ⟨a1, a2, a3, a4, a5, a6, a7⟩ := h1 p hp
   exact ⟨a1, a2, a3, a4, a5, by rw [← framePlane_eq_native hp]; exact a6, a7⟩
 
-/-- Qutrit contrast table with unbiasedness written as the overlap condition. -/
+/-- Lemma 3.2 of the companion, with unbiasedness written as the overlap condition. -/
 theorem qutritContrastTable_inner (h3 : FrameProperties.QutritFourFrames) :
     ∀ Q : Submodule ℝ Glennie.Albert, (1 : Glennie.Albert) ∈ Q →
       (∀ x y, x ∈ Q → y ∈ Q → Glennie.jordan x y ∈ Q) →
@@ -99,7 +99,7 @@ namespace Contrast
 
 /-! ## 2. The complexification -/
 
-/-- The accepted polarized product on `FirstTits ℂ`. -/
+/-- The polarized product on `FirstTits ℂ`. -/
 abbrev tProd (x y : FirstTits ℂ) : FirstTits ℂ := polarProduct firstTitsSquare x y
 
 theorem toTau_tProd (x y : FirstTits ℂ) :
@@ -135,7 +135,8 @@ def toFT (z : AlbertC) : FirstTits ℂ :=
   CompactTits.coordinates (nativeCompactTitsEquiv z.re) +
     Complex.I • CompactTits.coordinates (nativeCompactTitsEquiv z.im)
 
-/-- The inverse in first Tits coordinates uses the real and imaginary parts. -/
+/-- The inverse in the coordinates of Tits's first construction uses the real and imaginary
+parts. -/
 def ofFT (w : FirstTits ℂ) : AlbertC :=
   ⟨nativeCompactTitsEquiv.symm (realPart w), nativeCompactTitsEquiv.symm (imagPart w)⟩
 
@@ -186,7 +187,8 @@ theorem toFT_smul (c : ℂ) (z : AlbertC) : toFT (c • z) = c • toFT z := by
   linear_combination (norm := module)
     (-(c.im : ℂ) * Complex.I_sq) • CompactTits.coordinates (nativeCompactTitsEquiv z.im)
 
-/-- `J_ℂ` (pairs) is complex-linearly the complex first Tits algebra. -/
+/-- `J_ℂ` (pairs) is complex-linearly isomorphic to the complex algebra of Tits's first
+construction. -/
 def albertCEquiv : AlbertC ≃ₗ[ℂ] FirstTits ℂ where
   toFun := toFT
   invFun := ofFT
@@ -208,7 +210,8 @@ theorem albertCEquiv_jordan (z w : AlbertC) :
   rw [toFT, toFT, toFT, tProd_expand]
   simp only [jordan_re, jordan_im, map_sub, map_add, coordinates_native_jordan]
 
-/-- The isomorphism respects the explicit first Tits product `(5-tits)`. -/
+/-- The isomorphism respects the explicit product of Tits's first construction, equation (6.3) of
+the paper. -/
 theorem albertCEquiv_firstTitsJordanProduct (z w : AlbertC) :
     albertCEquiv (jordan z w) = firstTitsJordanProduct (albertCEquiv z) (albertCEquiv w) := by
   rw [albertCEquiv_jordan, firstTitsJordanProduct_eq_polar]
@@ -229,7 +232,8 @@ theorem albertCEquiv_conj (z : AlbertC) :
   rw [compactInvolution_toFT, toFT, conj_re, conj_im, map_neg, map_neg, smul_neg,
     ← sub_eq_add_neg]
 
-/-- The first Tits map `complexify f` agrees with complex linear extension through the isomorphism. -/
+/-- The map `complexify f` on `FirstTits ℂ` agrees with complex-linear extension through the
+isomorphism. -/
 theorem complexify_albertCEquiv (f : CompactTits →ₗ[ℝ] CompactTits) (z : AlbertC) :
     complexify f (albertCEquiv z) =
       albertCEquiv ⟨nativeCompactTitsEquiv.symm (f (nativeCompactTitsEquiv z.re)),

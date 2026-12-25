@@ -6,7 +6,8 @@ public import SubalgebraCoordsAndLine
 
 set_option backward.privateInPublic true
 
-/-! A six-dimensional native unital subalgebra with a frame and a balanced atom is a real window. -/
+/-! A six-dimensional unital subalgebra containing a frame and an idempotent of trace one unbiased
+to it is a copy of `H₃(ℝ)`. -/
 
 namespace ThirteenPlanes.ClosedBlocks
 
@@ -68,8 +69,8 @@ private theorem standardReal_le (B : NativeJordanSubalgebra) (d : ∀ i, diagAto
     (B.carrier.add_mem (B.carrier.add_mem (B.carrier.smul_mem _ s01) (B.carrier.smul_mem _ s02))
       (B.carrier.smul_mem _ s12))
 
-/-- A framed six-dimensional native subalgebra containing an atom with all frame overlaps
-one third is conjugate to the real symmetric window. -/
+/-- A six-dimensional unital subalgebra of the Albert algebra containing a frame and an idempotent
+of trace one unbiased to it is conjugate to the standard copy of `H₃(ℝ)`. -/
 theorem nativeFramedRealWindow_to_standard (B : NativeJordanSubalgebra)
     (dim : Module.finrank ℝ B.carrier = 6)
     (F : NativeJordanFrame) (hF : ∀ i, F.atom i ∈ B.carrier)

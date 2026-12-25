@@ -6,12 +6,12 @@ public import ThirteenPlanes.Basins.Strength
 
 set_option backward.privateInPublic true
 
-/-! The basin of the equal-strength diagonal, in the chart `u = a/b`.
+/-! The basin of the eikonal diagonal `b = a`, in the chart `u = a/b`.
 
 The open region `b (lam b + a) > 0` is invariant and contains the diagonal. On it `b ≠ 0`, the chart
 `u = a/b` satisfies `K u' = b² (1 - u)(u + lam)` with `u + lam > 0`, and `u - 1` keeps its sign;
-so `u` moves monotonically to `1`. The region contains the pure-mixing axis `a = 0`, which the
-chart treats like any other direction. -/
+so `u` moves monotonically to `1`. The region contains the axis `a = 0`, which the
+chart treats like any other direction. Here `K` is `flowScale`. -/
 
 open Set Filter Topology
 
@@ -21,7 +21,7 @@ noncomputable section
 
 variable {lam ε : ℝ} {x : ℝ → ℝ × ℝ}
 
-/-- Lower bound for `b²` from the weighted strength in the chart `u = a/b`. -/
+/-- Lower bound for `b²` from `a² + 3 lam b²` in the chart `u = a/b`. -/
 theorem mixing_sq_lower {lam Rlo B a b : ℝ} (hb : b ≠ 0) (hR : Rlo ≤ weightedStrength lam a b)
     (hB : (a / b) ^ 2 ≤ B) (hpos : 0 < B + 3 * lam) : Rlo / (B + 3 * lam) ≤ b ^ 2 := by
   rw [div_le_iff₀ hpos]
@@ -153,11 +153,11 @@ theorem tendsto_mixing_sq_equalStrength (hlam : 1 / 2 ≤ lam) (hε : 0 < ε)
   have e : mixingStrength lam 1 = 1 + lam := by unfold mixingStrength; ring
   rwa [e] at h
 
-/-- The common coordinate of the equal-strength fixed point, `√(K ε / (1 + lam))`. -/
+/-- The common coordinate of the eikonal fixed point, `√(K ε / (1 + lam))`. -/
 def equalStrengthLevel (lam ε : ℝ) : ℝ := Real.sqrt (flowScale * ε / (1 + lam))
 
-/-- Every forward solution in the region `b (lam b + a) > 0` converges to the equal-strength fixed
-point on the side of its initial mixing sign. -/
+/-- Every forward solution in the region `b (lam b + a) > 0` converges to the eikonal fixed
+point on the side given by the initial sign of `b`. -/
 theorem tendsto_equalStrength_point (hlam : 1 / 2 ≤ lam) (hε : 0 < ε)
     (hx : IsIntegralCurveOn x (fun _ ↦ familyField lam ε) (Ici 0))
     (hq : 0 < (x 0).2 * (lam * (x 0).2 + (x 0).1)) :
@@ -183,7 +183,7 @@ theorem tendsto_equalStrength_point (hlam : 1 / 2 ≤ lam) (hε : 0 < ε)
     exact (ha hbc).prodMk_nhds hbc
 
 /-- A solution in the region `b (lam b + a) > 0` that starts with `a/b < 0` crosses the
-pure-mixing axis `a = 0` at a positive time. -/
+axis `a = 0` at a positive time. -/
 theorem exists_pureMixing_crossing (hlam : 1 / 2 ≤ lam) (hε : 0 < ε)
     (hx : IsIntegralCurveOn x (fun _ ↦ familyField lam ε) (Ici 0))
     (hq : 0 < (x 0).2 * (lam * (x 0).2 + (x 0).1)) (hu0 : (x 0).1 / (x 0).2 < 0) :
@@ -209,7 +209,7 @@ theorem exists_pureMixing_crossing (hlam : 1 / 2 ≤ lam) (hε : 0 < ε)
 def thirdLineLevel (lam ε : ℝ) : ℝ := Real.sqrt (flowScale * ε / ((lam + 1) * (lam + 2)))
 
 /-- A forward solution starting on the third stationary line `a = -lam b`, `b ≠ 0`, stays on it
-and converges to the fixed point there on the side of its initial mixing sign. -/
+and converges to the fixed point there on the side given by the initial sign of `b`. -/
 theorem tendsto_thirdLine_point (hlam : 1 / 2 ≤ lam) (hε : 0 < ε)
     (hx : IsIntegralCurveOn x (fun _ ↦ familyField lam ε) (Ici 0))
     (hline : (x 0).1 = -lam * (x 0).2) :

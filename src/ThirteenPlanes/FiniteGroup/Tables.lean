@@ -6,8 +6,8 @@ public import ThirteenPlanes.FiniteGroup.Relabel
 
 set_option backward.privateInPublic true
 
-/-! Complex coefficient tables of real linear functionals and real trilinear forms on the signed
-carrier, in the charge coordinates. -/
+/-! Complex coefficient tables of real linear functionals and real trilinear forms on the graded
+model, in the coordinates indexed by grades. -/
 
 open scoped BigOperators
 
@@ -21,7 +21,7 @@ open SignedStabilizer
 
 local notation "z" => signedCoordinates
 
-/-- The coefficient of a real-linear complex functional on the charge coordinate `x`. -/
+/-- The coefficient of a real-linear complex functional on the coordinate of grade `x`. -/
 def fcoef (f : SignedField →ₗ[ℝ] ℂ) (x : NonzeroCharge) : ℂ :=
   (f (testVec x 1) - Complex.I * f (testVec x Complex.I)) / 2
 
@@ -30,7 +30,7 @@ private theorem pair_alg (f1 fI ζ : ℂ) :
       (ζ.re : ℂ) * f1 + (ζ.im : ℂ) * fI := by
   apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im] <;> ring
 
-/-- Every real-linear complex functional is a complex combination of the charge coordinates. -/
+/-- Every real-linear complex functional is a complex combination of the grade coordinates. -/
 theorem functional_eq_sum (f : SignedField →ₗ[ℝ] ℂ) (u : SignedField) :
     f u = ∑ x, fcoef f x * z u x := by
   set f1 : NonzeroCharge → ℂ := fun x => f (testVec x 1)
@@ -102,10 +102,10 @@ private def l1 (j k : NonzeroCharge) : SignedField →ₗ[ℝ] ℂ where
       smul_eq_mul, Complex.ofReal_mul, RingHom.id_apply, Complex.real_smul]
     ring
 
-/-- The complex coefficient table of a real trilinear form in the charge coordinates. -/
+/-- The complex coefficient table of a real trilinear form in the grade coordinates. -/
 def tableOf (i j k : NonzeroCharge) : ℂ := fcoef (l1 f j k) i
 
-/-- A real trilinear form is the complex trilinear form of its table on real fields. -/
+/-- A real trilinear form is the complex trilinear form of its table on the graded model. -/
 theorem trilinear_eq_triForm (X Y W : SignedField) :
     (f X Y W : ℂ) = triForm (tableOf f) (z X) (z Y) (z W) := by
   rw [triForm_apply]

@@ -13,8 +13,8 @@ noncomputable section
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The four-plane theorem (ii) for an arbitrary complete system of closed planes in
-the actual traceless complex Hermitian 3-by-3 model. -/
+/-- Theorem 4.9(ii) of the paper for an arbitrary complete system of planes in the space of
+traceless complex Hermitian 3-by-3 matrices. -/
 theorem complex_closedPlaneSystem_four
     (system : PlaneDecomposition TracelessHermitian3 ι)
     (closed : IsClosedPlaneSystem matrixEqualCubic system) :

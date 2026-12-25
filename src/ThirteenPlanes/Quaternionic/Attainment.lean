@@ -9,7 +9,7 @@ public import ThirteenPlanes.Quaternionic.ImaginaryConjugation
 
 /-! The explicit witness for equality in the quaternionic lower bound.
 
-The phase quaternions use the same native imaginary coordinates as the Fourier basis.
+The phase quaternions use the same imaginary coordinates as the Fourier basis.
 They have unit norms and satisfy both complex autocorrelation identities. -/
 
 noncomputable section
@@ -18,7 +18,7 @@ open scoped BigOperators Matrix
 
 namespace QuaternionicMUB
 
-/-- The complex image of the same actual quaternion Fourier cube root. -/
+/-- The complex number corresponding to the cube root of unity in the quaternionic Fourier basis. -/
 def attainmentOmega : ℂ := ⟨-1 / 2, Real.sqrt 3 / 2⟩
 
 def attainmentPhases : Outcome → Q :=
@@ -164,7 +164,7 @@ lemma attainment_z_two :
   ring
 
 
-/-- The actual source witness as a literal ordered quaternionic basis. -/
+/-- The third basis of the attaining triple. -/
 def attainingBasis : QBasis :=
   phasedFourierBasis attainmentPhases attainmentPhases_unit
 
@@ -204,8 +204,8 @@ lemma attaining_basisW :
   rw [hi] at h
   linarith
 
-/-- An actual unrestricted quaternionic MUB triple attains both native source
-bounds. The quantified objects are the original QBasis, not phase certificates. -/
+/-- Three pairwise unbiased quaternionic bases attain both lower bounds: the share `basisS`, and
+`basisW`, one sixth of it, the squared norm of the centered tensor. -/
 theorem triple_bound_attained :
     ∃ U V W : QBasis,
       U.MutuallyUnbiased V ∧ U.MutuallyUnbiased W ∧ V.MutuallyUnbiased W ∧

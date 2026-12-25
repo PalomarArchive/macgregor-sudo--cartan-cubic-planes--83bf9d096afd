@@ -207,7 +207,7 @@ theorem sphereAverage_inner_four [Nontrivial V] (a b c d : V) :
   simp only [Fin.prod_univ_four, wickSum_four] at h
   simpa [mul_assoc] using h
 
-/-- The average of an odd power of a linear form vanishes. -/
+/-- The average of a linear form vanishes. -/
 theorem sphereAverage_inner_odd [Nontrivial V] (a : V) :
     sphereAverage (fun x => ⟪a, x⟫) = 0 := by
   have h := sphereAverage_prod_inner_odd 0 ![a]

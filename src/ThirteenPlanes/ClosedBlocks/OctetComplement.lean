@@ -8,7 +8,7 @@ public import FrameSlotNormalizers
 
 set_option backward.privateInPublic true
 
-/-! The matrix Gram bound in the standard Albert octet chart. -/
+/-! The dimension bound orthogonal to the standard octet, from a Gram matrix. -/
 
 open scoped Matrix BigOperators
 
@@ -21,7 +21,8 @@ noncomputable section
 private def perpendicularToComplex (x : Octonion) : Prop :=
   x.1.re = 0 ∧ x.1.imI = 0
 
-/-- Complex coordinates on the complement of the standard complex octonion line. -/
+/-- Complex coordinates on the orthogonal complement of the standard copy of `ℂ` in the octonions.
+-/
 private def complexColumn (x : Octonion) : Fin 3 → ℂ :=
   ![⟨x.1.imJ, x.1.imK⟩, ⟨x.2.re, x.2.imI⟩, ⟨x.2.imJ, -x.2.imK⟩]
 
@@ -183,8 +184,8 @@ private theorem imaginary_of_ortho_window (x : Albert)
     exact hh
   exact ⟨by simpa using hsmall 1, by simpa using hsmall Complex.I⟩
 
-/-- A real subspace orthogonal to the standard complex window and
-closed under the centered Albert square has dimension at most two. -/
+/-- A real subspace orthogonal to the standard copy of `H₃(ℂ)` and
+closed under the traceless part of the Jordan square has dimension at most two. -/
 theorem standardOctetComplement_finrank_le_two (S : Submodule ℝ Albert)
     (orthogonal : ∀ x ∈ S, ∀ y, standardComplexWindow.Contains y → AlbertSequential.tracePairing x y = 0)
     (closedSquare : ∀ x ∈ S, jordanMul x x - (albertTrace (jordanMul x x) / 3) • albertUnit ∈ S) :

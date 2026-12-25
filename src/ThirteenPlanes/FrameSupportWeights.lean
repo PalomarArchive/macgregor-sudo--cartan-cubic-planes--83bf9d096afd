@@ -8,7 +8,7 @@ public import ThirteenPlanes.FrameSupportProduct
 
 set_option backward.privateInPublic true
 
-/-! The weights of the native frame triples from Appendix support bound from pairwise unbiasedness. -/
+/-! The shares of the triples of frames in Theorem 5.1(i) of the companion. -/
 
 noncomputable section
 
@@ -60,7 +60,8 @@ theorem TightNativeCode.scaledCrossVector_orthonormal (c : TightNativeCode) {f g
     ← mul_assoc, hs, c.crossVector_inner hfg]
   split_ifs <;> norm_num
 
-/-- Six times the squared tensor norm of the native equal-strength cubic on three planes. -/
+/-- The share of three planes, computed as six times the squared norm of the cubic restricted to
+them. -/
 def TightNativeCode.frameWeight (c : TightNativeCode) (f g h : Fin 13) : ℝ :=
   6 * ∑ i : Fin 2, ∑ a : Fin 2 × Fin 2,
     (inner ℝ (c.crossVector f g a) (c.frameVector h i)) ^ 2
@@ -164,7 +165,8 @@ theorem TightNativeCode.frameWeight_pair_sum (c : TightNativeCode) {f g : Fin 13
   simp only [hnorm, Finset.sum_const, Finset.card_univ, Fintype.card_prod, Fintype.card_fin, nsmul_eq_mul]
   norm_num
 
-/-- The fixed pair has total weight two over the other eleven frames. -/
+/-- The shares of a fixed pair with the other eleven frames add up to two (Theorem 4.8 of the
+paper). -/
 theorem TightNativeCode.frameWeight_pair_sum_distinct (c : TightNativeCode) {f g : Fin 13}
     (hfg : f ≠ g) :
     (∑ h ∈ Finset.univ.filter (fun h : Fin 13 => h ≠ f ∧ h ≠ g), c.frameWeight f g h) = 2 := by

@@ -6,7 +6,8 @@ public import ThirteenPlanes.PeirceDecomposition
 
 set_option backward.privateInPublic true
 
-/-! The printed frame formula, using the full unital product and its trace-zero part. -/
+/-! The frame formula of Lemma 3.8 of the paper, using the full unital product and its traceless
+part. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -17,14 +18,14 @@ noncomputable section
 variable {V J : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup J] [InnerProductSpace ℝ J]
 
-/-- An ordered trace-one Jordan frame for the metric product and specified unit. -/
+/-- An ordered Jordan frame of idempotents of trace one, for the product of `g` and the unit `e`. -/
 structure TraceJordanFrame (g : SymmetricCubic J) (e : J) (p : Fin 3 → J) : Prop where
   trace_one : ∀ i, ⟪e, p i⟫ = 1
   idempotent : ∀ i, g.L (p i) (p i) = p i
   orthogonal : ∀ i j, i ≠ j → g.L (p i) (p j) = 0
   sum_unit : ∑ i, p i = e
 
-/-- The literal formula of Lemma 2b-frames. -/
+/-- The formula for a frame element in Lemma 3.8 of the paper. -/
 def framePoint (F : V →ₗᵢ[ℝ] J) (e : J) (a : V) : J :=
   (1 / 3 : ℝ) • (e + Real.sqrt 6 • F a)
 
@@ -59,8 +60,8 @@ private theorem unitIdempotent_three_pairs {h : SymmetricCubic V} {a : Fin 3 →
   · exact hc 2 1 0 (by linear_combination (norm := abel) hs)
   · exact (hij rfl).elim
 
-/-- The three unit idempotents yield the actual normalized Jordan frame in the full model. The
-product equality is the raw product split into its centered part and its scalar trace component. -/
+/-- The three unit idempotents yield the Jordan frame in the full model. The hypothesis `product`
+splits the product of two traceless elements into its traceless part and its trace part. -/
 theorem frame_of_three_unit_idempotents (h : SymmetricCubic V) (g : SymmetricCubic J) (e : J)
     (F : V →ₗᵢ[ℝ] J) (unit : ∀ x, g.L e x = x) (rank : ⟪e, e⟫ = 3)
     (tf : ∀ x, ⟪e, F x⟫ = 0)
@@ -101,7 +102,7 @@ theorem frame_of_three_unit_idempotents (h : SymmetricCubic V) (g : SymmetricCub
       Finset.sum_const, Finset.card_univ, Fintype.card_fin]
     module
 
-/-- Orthogonal source planes give trace overlap `1/3` for every pair of the printed frame points. -/
+/-- Orthogonal vectors give frame elements with trace pairing `1/3`. -/
 theorem framePoint_inner_of_orthogonal (F : V →ₗᵢ[ℝ] J) (e : J) (rank : ⟪e, e⟫ = 3)
     (tf : ∀ x, ⟪e, F x⟫ = 0) {x y : V} (orth : ⟪x, y⟫ = 0) :
     ⟪framePoint F e x, framePoint F e y⟫ = 1 / 3 := by

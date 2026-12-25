@@ -9,7 +9,7 @@ namespace ThirteenPlanes
 
 noncomputable section
 
-/-- Real fields with the kinetic metric of the signed model. -/
+/-- The space of the graded model, with the trace form as inner product. -/
 def SignedField := ↥signedFields
 
 instance : AddCommGroup SignedField := inferInstanceAs (AddCommGroup ↥signedFields)

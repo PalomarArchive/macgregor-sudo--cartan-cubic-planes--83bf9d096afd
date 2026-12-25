@@ -6,13 +6,14 @@ public import Mathlib.Analysis.ODE.Gronwall
 
 @[expose] public section
 
-/-! The one-loop invariance of the pencil, invariance: a solution of the ambient tensor equation on
+/-! Proposition 8.3 of the companion, invariance: a solution of the ambient tensor equation on
 `[0, T]` that starts in the pencil stays in it.
 
 Route (different from the printed one-line remark, which leaves uniqueness implicit): let `π` be
-the orthogonal projection onto the pencil `W` in the coefficient metric, and `e = h - π h`. Since
-the smooth field `F` maps `W` into `W`, `e' = (1 - π)(F h - F (π h))`, so `‖e'‖ ≤ 2K‖e‖` with `K` a
-Lipschitz constant of `F` on a ball containing the compact trajectory; Grönwall gives `e = 0`. -/
+the orthogonal projection onto the pencil `W` for the coefficient inner product, and `e = h - π h`.
+Since the smooth vector field `F` maps `W` into `W`, `e' = (1 - π)(F h - F (π h))`, so
+`‖e'‖ ≤ 2K‖e‖` with `K` a Lipschitz constant of `F` on a ball containing the compact trajectory;
+Grönwall gives `e = 0`. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
 open Set Metric
@@ -23,7 +24,7 @@ noncomputable section
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- A smooth autonomous field that maps a subspace into itself leaves it invariant along any
+/-- A smooth autonomous vector field that maps a subspace into itself leaves it invariant along any
 solution on a compact forward interval. -/
 theorem subspace_invariant_of_tangent {F : E → E} (hF : ContDiff ℝ 1 F) (W : Submodule ℝ E)
     (htan : ∀ y ∈ W, F y ∈ W) {T : ℝ} {γ : ℝ → E}
@@ -85,7 +86,7 @@ namespace ThirteenPlanes.PencilFlow.Proofs
 
 open Statements
 
-/-- The one-loop invariance of the pencil: tangency and invariance of the pencil. -/
+/-- Proposition 8.3 of the companion: tangency and invariance of the pencil. -/
 theorem pencilInvariant (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Statements.PencilInvariant V := by
   intro m _ h c planes round closed ε

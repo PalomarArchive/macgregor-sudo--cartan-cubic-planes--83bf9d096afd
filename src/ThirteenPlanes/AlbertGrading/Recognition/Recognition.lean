@@ -5,14 +5,16 @@ public import ThirteenPlanes.AlbertGrading.Recognition.Lines
 @[expose] public section
 
 /-!
-# recognition in `J_T`
+# Proposition 5.3 of the companion: recognition in `J_T`
 
 The set `M` of the lines `ℂe`, `ℂu_f`, `ℂσu_f` has at most 27
-members. It contains `ℂ ι₀(D_v)` (the eigenframes) and `ℂ ι₁(1)`, `ℂ ι₂(1)` (the exterior frame).
+members. It contains `ℂ ι₀(D_v)` (the eigenframes) and `ℂ ι₁(1)`, `ℂ ι₂(1)` (the frame
+`exteriorPoint`, orthogonal to the octet `Q₀⁰`).
 The product `ι₀(D_v) ∘ ι₁(1) = -½ ι₁(D_v)` and the hypothesis put the nine lines `ℂ ι₁(D_v)` in `M`,
 and `σ` the nine lines `ℂ ι₂(D_v)`. These are 27 distinct lines, so `M` is the set of lines `ℂu_g`;
 `frame_of_line` (the relations `u∘u = σu`, `u∘σu = e` and Fourier inversion) finishes.
-The hypothesis is used only for the four pairs (eigenframe, exterior frame).
+The hypothesis is used only for the four pairs (eigenframe, `exteriorPoint`).
+In this file `∘` is the Jordan product, written `•` in the paper.
 -/
 
 open scoped Matrix BigOperators
@@ -112,7 +114,7 @@ theorem recognition : Statements.Recognition := by
       Set (FirstTits ℂ)) → x ∈ M := by
     rintro i x (rfl | rfl)
     exacts [hM1 i, hM2 i]
-  -- the exterior frame
+  -- the frame orthogonal to the octet
   obtain ⟨j0, hj0⟩ := hExt
   have hne02 : chargeFrom 0 2 ≠ 0 := by
     intro h

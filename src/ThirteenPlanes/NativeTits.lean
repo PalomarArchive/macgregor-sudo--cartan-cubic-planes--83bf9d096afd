@@ -1,7 +1,7 @@
 /- SPDX-License-Identifier: Apache-2.0
 The compact coordinates specialize TitsS.titsOfNative from tight-39-code,
 Proofs/TitsForm.lean at 46f01c135aacea9003435e7f1dc99b4a69568e83, in the
-pinned native carrier. The third slot here is the conjugate transpose. -/
+Albert algebra of the pinned package. The third component here is the conjugate transpose. -/
 module
 
 public import ThirteenPlanes.SignedTits
@@ -68,7 +68,8 @@ private theorem nativeTitsB_smul (r : ℝ) (x : Glennie.Albert) :
   change nativeTitsB (r • x) i j = r • nativeTitsB x i j
   fin_cases i <;> fin_cases j <;> apply Complex.ext <;> simp [nativeTitsB, octTail]
 
-/-- The explicit native Cayley–Dickson coordinates in the compact first Tits carrier. -/
+/-- The Cayley–Dickson coordinates of the Albert algebra, written in the compact form of Tits's
+first construction. -/
 def nativeToCompactTits : Glennie.Albert →ₗ[ℝ] Tits.CompactTits where
   toFun := nativeTitsValue
   map_add' x y := Tits.CompactTits.ext (by
@@ -172,7 +173,7 @@ private theorem nativeProduct_polar (x y : Glennie.Albert) :
   rw [hp, ← two_smul ℝ, smul_smul]
   norm_num
 
-/-- The explicit coordinate map preserves the full native Jordan product. -/
+/-- The explicit coordinate map preserves the full Jordan product. -/
 theorem nativeToCompactTits_product (x y : Glennie.Albert) :
     nativeToCompactTits (Glennie.jordan x y) =
       Tits.CompactTits.product (nativeToCompactTits x) (nativeToCompactTits y) := by
@@ -213,7 +214,7 @@ theorem compactTits_finrank : Module.finrank ℝ Tits.CompactTits = 27 := by
   rw [hker] at hd
   omega
 
-/-- The compact first-Tits real form is the actual native octonionic Albert algebra. -/
+/-- The compact real form of Tits's first construction is the octonionic Albert algebra. -/
 def nativeCompactTitsEquiv : Glennie.Albert ≃ₗᵢ[ℝ] Tits.CompactTits := by
   let f : Glennie.Albert →ₗᵢ[ℝ] Tits.CompactTits :=
     ⟨nativeToCompactTits, nativeToCompactTits_norm⟩
@@ -223,10 +224,10 @@ def nativeCompactTitsEquiv : Glennie.Albert ≃ₗᵢ[ℝ] Tits.CompactTits := b
     ⟨f.injective, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp f.injective⟩
   exact ⟨e, nativeToCompactTits_norm⟩
 
-/- This identifies the product on the native Albert algebra with Jacques Tits's first
+/- This identifies the product on the Albert algebra with Jacques Tits's first
 construction in compact coordinates. See Yokota, Exceptional Lie Groups, §2.12
-(arXiv:0902.0431), and the earlier AI-generated paper hexagon:2611.00340v2, §4.2, Eqs. (10)–(11),
-and Appendix A.1. -/
+(arXiv:0902.0431v1), and the author's earlier paper on the tight 39-point code,
+hexagon:2611.00340v2, §4.2, Eqs. (10)–(11), and Appendix A.1. -/
 theorem nativeCompactTitsEquiv_product (x y : Glennie.Albert) :
     nativeCompactTitsEquiv (Glennie.jordan x y) =
       Tits.CompactTits.product (nativeCompactTitsEquiv x) (nativeCompactTitsEquiv y) :=

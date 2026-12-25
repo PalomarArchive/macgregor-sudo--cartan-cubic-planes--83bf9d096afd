@@ -5,7 +5,7 @@ public import ThirteenPlanes.Cartan.QuaternionFrames
 
 @[expose] public section
 
-/-! The fixed-plane and second-row conclusions on the actual native carriers. -/
+/-! The conclusions on zero weight planes for the compact Albert and quaternionic algebras. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -17,7 +17,7 @@ noncomputable section
 theorem albertTraceFree_finrank : Module.finrank ℝ albertJordan.traceFree = 26 :=
   albertTraceEquiv.toLinearEquiv.finrank_eq.trans nativeTraceless_finrank
 
-/-- Proposition 7.4(a) on the compact Albert representation. -/
+/-- Proposition 8.5(a) of the paper on the compact Albert representation. -/
 theorem albert_fixedSubalgebra_and_framePlane
     (T : Submodule ℝ albertJordan.skewDerivations) :
     let A := T.map albertJordan.skewDerivations.subtype
@@ -31,7 +31,7 @@ theorem albert_fixedSubalgebra_and_framePlane
   rintro _ ⟨D, _, rfl⟩
   exact D.property
 
-/-- Proposition 7.4(a) on the actual quaternionic commutator representation. -/
+/-- Proposition 8.5(a) of the paper on the quaternionic commutator representation. -/
 theorem quaternion_fixedSubalgebra_and_framePlane
     (T : Submodule ℝ quaternionOperatorAlgebra) :
     let A := T.map quaternionOperatorAlgebra.subtype
@@ -45,7 +45,7 @@ theorem quaternion_fixedSubalgebra_and_framePlane
   rintro _ ⟨D, _, rfl⟩
   exact quaternionOperatorAlgebra_le D.property
 
-/-- The thirteen fixed planes theorem on the compact Albert space of skew derivations. -/
+/-- Theorem 8.7 of the paper on the compact Albert space of skew derivations. -/
 theorem albert_frameTypeSplitting_fixedPlanes
     (T : Fin 13 → Submodule ℝ albertJordan.skewDerivations) (hT : OrthogonalSplit (E := albertJordan.skewDerivations) T)
     (hType : ∀ i, IsFrameType ((T i).map albertJordan.restrictDerivation) 4 (1 / 6)) :

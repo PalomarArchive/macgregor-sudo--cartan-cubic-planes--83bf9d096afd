@@ -11,8 +11,9 @@ namespace ThirteenPlanes.Cartan
 
 noncomputable section
 
-/-- The complex symplectic obstruction with compact conjugation. No seven-Cartan Killing-orthogonal decomposition of the
-actual complex symplectic matrices is permuted by any compact conjugation. -/
+/-- The complex symplectic obstruction with compact conjugation. No Killing-orthogonal decomposition
+of the complex symplectic matrices into seven Cartan subalgebras is permuted by any compact
+conjugation. -/
 theorem no_sp6C_OD_permuted_by_compactConjugation :
     ¬ ∃ (H : Fin 7 → LieSubalgebra ℂ complexSp6) (σ : LieConjugation complexSp6) (π : Equiv.Perm (Fin 7)),
       IsKillingCartanOD H ∧ σ.IsCompact ∧ ∀ i, σ '' (H i : Set complexSp6) = H (π i) :=

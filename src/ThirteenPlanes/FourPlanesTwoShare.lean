@@ -6,7 +6,7 @@ public import ThirteenPlanes.FourPlanesEnergy
 
 @[expose] public section
 
-/-! The equal-share energy for arbitrary unit directions in two distinct matrix planes. -/
+/-! The energy of the equal split of any two unit vectors in distinct matrix planes. -/
 
 noncomputable section
 
@@ -40,7 +40,7 @@ theorem inner_jordan_zero_of_planes (k l : Fin 4) (hkl : k ≠ l)
   rw [inner_jordan_swap]
   exact matrixFrameOrthogonality k l hkl _ _ (project_jordan_of_fixed k x z hx hz) hy
 
-/-- The normalized equal share of the unit fields in two different matrix planes. -/
+/-- The equal split of the unit vectors in two different matrix planes. -/
 def matrixTwoShare (x y : TracelessHermitian3) : TracelessHermitian3 :=
   (Real.sqrt 2)⁻¹ • (x + y)
 

@@ -53,8 +53,8 @@ private theorem point_notOn_two_lines (B D : PlaneQuartetLine h system) :
       omega)
   exact ⟨p, fun h => hp (Finset.mem_union_left _ h), fun h => hp (Finset.mem_union_right _ h)⟩
 
-/-- The actual closed quartets form a projective plane, whenever they cover all pairs.
-The point type is the thirteen planes and the line type is the actual closed quartets. -/
+/-- If every pair of planes lies in a quartet, the quartets form a projective plane. Its points are
+the thirteen planes and its lines are the quartets. -/
 @[instance_reducible]
 def planeQuartets_projectivePlane : Configuration.ProjectivePlane (Fin 13) (PlaneQuartetLine h system) where
   exists_point B := by
@@ -96,7 +96,7 @@ def planeQuartets_projectivePlane : Configuration.ProjectivePlane (Fin 13) (Plan
     obtain ⟨l₁, h₂₁, h₃₁⟩ := line_notThrough_pair round closed cover p₂ p₃
     exact ⟨p₁, p₂, p₃, l₁, l₂, l₃, h₁₂, h₁₃, h₂₁, hp₂, hD'.2, h₃₁, hp₃, hnot⟩
 
-/-- The projective plane of actual quartets has order three. -/
+/-- The projective plane of quartets has order three. -/
 theorem planeQuartets_projectivePlane_order :
     @Configuration.ProjectivePlane.order (Fin 13) (PlaneQuartetLine h system) _
       (planeQuartets_projectivePlane round closed cover) = 3 := by

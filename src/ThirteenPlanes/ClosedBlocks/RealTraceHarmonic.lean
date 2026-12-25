@@ -7,7 +7,7 @@ public import ThirteenPlanes.ClosedBlocks.Transport
 
 set_option backward.privateInPublic true
 
-/-! Trace-freeness of the actual real matrix cubic. -/
+/-! Cartan's real cubic is harmonic. -/
 
 open scoped Matrix BigOperators
 
@@ -29,7 +29,7 @@ private theorem centered_product_matrix (x y : RealTracelessSymmetric3) :
   rw [traceMatrix_readTraceZero, centerLinear_apply]
   rfl
 
-/-- The real trace cubic is harmonic for the actual trace metric. -/
+/-- Cartan's real cubic is harmonic for the trace form. -/
 theorem realCartanCubic_traceFree : realCartanCubic.TraceFree := by
   intro x
   have hcoord (i : Fin 5) : traceCoord (coordBasis i) = Pi.single i 1 := by

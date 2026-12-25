@@ -14,7 +14,8 @@ noncomputable section
 
 variable {J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℝ J] [FiniteDimensional ℝ J]
 
-/-- The trace of the composed left multiplications is scalar on any scalar-commutant model. -/
+/-- The trace form of the left multiplications is a constant multiple of the inner product whenever
+the commutant consists of scalars. -/
 theorem leftMul_trace_eq_inner (M : TraceJordanData J) {G : Type*}
     (act : G → M.Automorphism)
     (commutant : ∀ S : Module.End ℝ M.traceFree,

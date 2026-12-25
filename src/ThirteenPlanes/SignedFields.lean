@@ -18,7 +18,8 @@ def oppositeCharge (x : NonzeroCharge) : NonzeroCharge := ⟨-x.val, neg_ne_zero
   apply Subtype.ext
   exact neg_neg _
 
-/-- The real locus of the charge coordinates, using both members of each opposite pair. -/
+/-- The space of the graded model: the functions `z` on the nonzero grades with `z (-x)` the
+conjugate of `z x`. A grade is an element of the group `(ℤ/3)³`. -/
 def signedFields : Submodule ℝ (NonzeroCharge → ℂ) where
   carrier := {z | ∀ x, z (oppositeCharge x) = star (z x)}
   zero_mem' := by intro x; simp

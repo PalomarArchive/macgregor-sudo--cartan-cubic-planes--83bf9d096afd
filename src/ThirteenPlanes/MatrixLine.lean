@@ -82,7 +82,8 @@ private theorem coupling_signedPair_sub (a b : ℝ) :
   simp only [coupling_apply, signedPair, SymmetricCubic.apply_add, SymmetricCubic.apply_smul, hs]
   ring
 
-/-- The whole ambient square intertwines the representative matrix line at every coupling. -/
+/-- On the matrix line, the image of the traceless Hermitian matrices in the graded model, the
+square for any couplings `(a, b)` is the square in the four-plane complex Hermitian model. -/
 theorem matrixLineEmbed_coupling_square (u : ℝ × ℝ) (x : TracelessHermitian3) :
     (coupling signedPair u).squareMap (matrixLineEmbed x) =
       matrixLineEmbed ((coupling fourPlanePair u).squareMap x) := by
@@ -91,12 +92,13 @@ theorem matrixLineEmbed_coupling_square (u : ℝ × ℝ) (x : TracelessHermitian
   simp only [SymmetricCubic.squareMap_add, SymmetricCubic.squareMap_smul, map_add, map_smul,
     matrixLineEmbed_diagonalSquare, matrixLineEmbed_equalSquare]
 
-/-- Unit-normalized energy agrees with the pilot on every field of the representative line. -/
+/-- The normalized energy on the matrix line agrees with that of the four-plane complex Hermitian
+model. -/
 theorem matrixLineEmbed_coupling_energy (u : ℝ × ℝ) (x : TracelessHermitian3) :
     unitEnergy (coupling signedPair u) (matrixLineEmbed x) = unitEnergy (coupling fourPlanePair u) x := by
   rw [unitEnergy, unitEnergy, matrixLineEmbed_coupling_square, matrixLineEmbed.norm_map]
 
-/-- The representative matrix line is exactly the support on third charge zero. -/
+/-- The matrix line consists of the vectors supported on the grades with third coordinate zero. -/
 theorem mem_matrixLineEmbed_range_iff (x : SignedField) :
     x ∈ LinearMap.range matrixLineEmbed.toLinearMap ↔
       ∀ q : NonzeroCharge, q.val 2 ≠ 0 → signedCoordinates x q = 0 := by

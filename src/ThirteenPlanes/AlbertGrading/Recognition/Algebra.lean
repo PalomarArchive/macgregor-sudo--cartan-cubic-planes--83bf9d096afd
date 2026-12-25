@@ -7,11 +7,13 @@ public import ThirteenPlanes.AlbertGrading.Recognition.Statements
 set_option backward.privateInPublic true
 
 /-!
-# Contrast algebra in `J_T ⊗ ℂ`
+# Clock elements of frames in `J_T ⊗ ℂ`
 
-The basis `u_g` gives coefficient functionals for the bilinear first-Tits product.
-The frame relations give the contrast identities in `J_T`. A contrast on the line `ℂ u_k`
-then identifies the frame with the graded frame of `{±k}`.
+The basis `u_g` gives coefficient functionals for the bilinear product of Tits's first construction.
+The clock element of a frame `p` is `∑_a ω^a p_a`; the frame relations give its products with itself
+and its conjugate in `J_T ⊗ ℂ`. A clock element in the character space `ℂ u_k` then identifies the
+frame with the graded frame of `{±k}`. A grade is an element of the group `(ℤ/3)³`, that is, a
+character of the grading group.
 
 -/
 
@@ -24,7 +26,7 @@ noncomputable section
 
 open Tits
 
-/-! ## The product is complex bilinear -/
+/-! ## The product is complex-bilinear -/
 
 private theorem trace3_add' (a b : Mat3 ℂ) : trace3 (a + b) = trace3 a + trace3 b := by
   simp only [trace3, Matrix.add_apply]; ring
@@ -61,7 +63,7 @@ theorem firstTitsJordanProduct_smul_left (c : ℂ) (x y : FirstTits ℂ) :
     trace3_smul']
   refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> dsimp only <;> module
 
-/-- The product `(5-tits)` as a complex bilinear map. -/
+/-- The product of equation (6.3) of the paper as a complex-bilinear map. -/
 def firstTitsJordanBilinear : FirstTits ℂ →ₗ[ℂ] FirstTits ℂ →ₗ[ℂ] FirstTits ℂ :=
   LinearMap.mk₂ ℂ firstTitsJordanProduct firstTitsJordanProduct_add_left firstTitsJordanProduct_smul_left
     (fun x y y' => by
@@ -121,7 +123,7 @@ theorem tr1_titsBasis (g : Charge) : tr1 (titsBasis g) = if g = 0 then 3 else 0 
 theorem tr1_one : tr1 firstTitsOne = 3 := by
   rw [← titsBasis_zero, tr1_titsBasis]; simp
 
-/-! ## Elementary facts on `ω` and charges -/
+/-! ## Elementary facts on `ω` and grades -/
 
 theorem chargePhase_ne_zero' (a : ZMod 3) : chargePhase a ≠ 0 :=
   pow_ne_zero _ chargeRoot_ne_zero
@@ -190,7 +192,7 @@ theorem titsBasis_indep (g h : Charge) (hd : ¬ F3Dependent g h) :
   exact ⟨_, mul_ne_zero (by norm_num) (chargePhase_ne_zero' _),
     titsBasis_product_independent _ _ _ _ hd⟩
 
-/-! ## Contrasts of frames of `J_T` -/
+/-! ## Clock elements of frames of `J_T` -/
 
 section Frame
 
@@ -274,8 +276,8 @@ theorem contrast_ne_zero (hP : IsTitsFrame P) : titsContrast P ≠ 0 := by
   rw [h, ← firstTitsJordanBilinear_apply, map_zero, LinearMap.zero_apply] at this
   exact firstTitsOne_ne_zero this.symm
 
-/-- The last step of the proof of the recognition of the graded frame system: a contrast on the line `ℂ u_k`, `k ≠ 0`,
-is `ω^j u_k`, and Fourier inversion gives `p_a = p_{k,a-j}`. -/
+/-- The last step of the proof of Proposition 5.3 of the companion: a clock element in `ℂ u_k`,
+`k ≠ 0`, is `ω^j u_k`, and Fourier inversion gives `p_a = p_{k,a-j}`. -/
 theorem frame_of_line (hP : IsTitsFrame P) {k : Charge} {l : ℂ}
     (hu : titsContrast P = l • titsBasis k) :
     ∃ j : ZMod 3, ∀ a, P a = gradedFrame k (a - j) := by

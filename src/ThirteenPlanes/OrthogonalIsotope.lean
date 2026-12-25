@@ -7,7 +7,9 @@ public import ThirteenPlanes.Isotope.NativeOctonion
 
 set_option backward.privateInPublic true
 
-/-! The three-slot isometry in the norm-composition isotope. -/
+/-! An orthogonal multiplication between three Euclidean spaces of the same positive dimension is,
+up to three isometries, the multiplication of the reals, the complex numbers, the quaternions or
+the octonions. -/
 
 namespace ThirteenPlanes.MarkedPlane
 
@@ -51,11 +53,11 @@ private theorem OrthogonalProductUnitization.isotopyOfOutputEquiv
 
 variable [FiniteDimensional ℝ S₁] [FiniteDimensional ℝ S₂] [FiniteDimensional ℝ S₃]
 
-/-- A norm-multiplicative product on three Euclidean slots is intertwined by
+/-- A norm-multiplicative product on three Euclidean spaces is intertwined by
 three onto isometries with multiplication on the Hurwitz algebra of their
 common positive dimension. -/
 /- Adolf Hurwitz's dimension restriction for norm-preserving bilinear maps is obtained here
-by giving the output slot a unit and applying `CompositionAlgebra.hurwitz_classification`
+by giving the output space a unit and applying `CompositionAlgebra.hurwitz_classification`
 from Bryan Ehrlich's composition-algebra formalization, as ported in Albert Sequential
 Measurements. See Hurwitz (1898), pp. 309–316, and Baez, The Octonions, §1.1, Theorem 1. -/
 theorem orthogonalProduct_isotopicToHurwitz

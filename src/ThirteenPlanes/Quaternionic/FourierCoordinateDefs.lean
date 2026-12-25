@@ -4,12 +4,12 @@ public import ThirteenPlanes.Quaternionic.FourierMoments
 
 @[expose] public section
 
-/-! Literal native Fourier columns and their complex coordinate expressions. -/
+/-! Fourier columns and their complex coordinate expressions. -/
 noncomputable section
 open scoped BigOperators Matrix
 namespace QuaternionicMUB
 
-/-- The actual complex coefficients of p=a+bj in the fixed quaternion basis. -/
+/-- The complex coefficients of p=a+bj in the fixed quaternion basis. -/
 def phaseA (p : Outcome → Q) (i : Outcome) : ℂ := ⟨(p i).re, (p i).imI⟩
 def phaseB (p : Outcome → Q) (i : Outcome) : ℂ := ⟨(p i).imJ, (p i).imK⟩
 

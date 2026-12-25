@@ -8,7 +8,7 @@ public import ThirteenPlanes.ClosedBlocks.Transport
 
 set_option backward.privateInPublic true
 
-/-! An unchanged affine complement determines the four original graded line planes. -/
+/-! The nine graded planes off a projective line determine the four on it. -/
 
 open scoped RealInnerProductSpace
 
@@ -102,7 +102,7 @@ private theorem isOrtho_sup_cancel {A P Q : Submodule ℝ V} (hoP : P.IsOrtho A)
 
 end Metric
 
-/-- The actual compact Albert action preserves the native cubic. -/
+/-- The automorphisms of the compact Albert algebra preserve its cubic. -/
 theorem albertTracelessAction_preserves_cubic (G : Glennie.CompactAutomorphism) :
     nativeEqualCubic = nativeEqualCubic.pullback (albertTracelessAction G).toLinearMap := by
   apply SymmetricCubic.ext
@@ -112,7 +112,7 @@ theorem albertTracelessAction_preserves_cubic (G : Glennie.CompactAutomorphism) 
     Glennie.inner (Glennie.traceless (Glennie.jordan (G.equiv x.val) (G.equiv y.val))) (G.equiv z.val)
   rw [← G.map_jordan, ← G.map_traceless, G.inner_map]
 
-/-- If a family agrees with the native graded planes off one projective line
+/-- If a family agrees with the graded planes off one projective line
 and is a cubic-isometric reindexing of the original family, its planes on that
 line must be a permutation of the four original line planes. -/
 theorem recutLine_permuted_of_planeConjugacy {ρ : TernaryAction} (hρ : IsTernaryGrading ρ)

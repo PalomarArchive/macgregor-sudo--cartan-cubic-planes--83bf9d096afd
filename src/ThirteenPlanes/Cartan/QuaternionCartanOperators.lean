@@ -7,7 +7,7 @@ public import ThirteenPlanes.Cartan.DiagonalWeights
 
 set_option backward.privateInPublic true
 
-/-! Conjugacy and frame type of the actual compact quaternionic Cartan subalgebras. -/
+/-! Conjugacy and frame type of the compact quaternionic Cartan subalgebras. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -16,7 +16,7 @@ open scoped Matrix BigOperators RealInnerProductSpace
 
 noncomputable section
 
-/-- Maximal commutativity in the literal compact quaternionic operator algebra. -/
+/-- Maximal commutativity in the compact quaternionic operator algebra. -/
 def IsQuaternionicOperatorCartan (T : Submodule ℝ quaternionOperatorAlgebra) : Prop :=
   (∀ A B : T, Commute A.val.val.val B.val.val.val) ∧
     ∀ D : quaternionOperatorAlgebra, (∀ H : T, Commute D.val.val H.val.val.val) → D ∈ T
@@ -29,7 +29,7 @@ private theorem quaternionEquiv_symm_commutator (D : quaternionOperatorAlgebra) 
   congrArg (fun E : quaternionOperatorAlgebra => E.val.val)
     (quaternionCommutatorEquiv.apply_symm_apply D)
 
-/-- The displayed quaternionic diagonal torus is an actual Cartan subalgebra. -/
+/-- The standard quaternionic diagonal subspace is a Cartan subalgebra. -/
 theorem quaternionStandardCartan_isCartan :
     IsQuaternionicOperatorCartan quaternionStandardCartan := by
   constructor
@@ -50,9 +50,9 @@ theorem quaternionStandardCartan_isCartan :
     exact ⟨a, (congrArg quaternionCommutatorEquiv he).trans
       (quaternionCommutatorEquiv.apply_symm_apply D)⟩
 
-/-- Every maximal commutative quaternionic operator subspace is conjugate to the standard torus
-by one actual quaternionic unitary. -/
-/- This proves compact Cartan conjugacy in the quaternionic three-by-three matrix model
+/-- Every maximal commutative quaternionic operator subspace is conjugate to the standard Cartan
+subalgebra by one quaternionic unitary matrix. -/
+/- This proves the conjugacy of Cartan subalgebras in the quaternionic three-by-three matrix model
 by simultaneous diagonalization. For the general compact conjugacy theorem cited in
 the paper, see Anthony Knapp, Structure Theory of Semisimple Lie Groups (1997),
 Theorem 3.6, p. 16. -/

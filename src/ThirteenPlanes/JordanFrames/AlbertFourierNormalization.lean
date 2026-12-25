@@ -9,7 +9,7 @@ public import FrameSlotNormalizers
 
 set_option backward.privateInPublic true
 
-/-! Ordered unbiased compact Albert frame pairs in a fixed Fourier slice. -/
+/-! Ordered unbiased pairs of compact Albert frames, carried to a fixed Fourier frame. -/
 
 namespace ThirteenPlanes.JordanFrames
 

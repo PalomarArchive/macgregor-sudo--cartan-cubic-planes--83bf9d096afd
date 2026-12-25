@@ -8,7 +8,7 @@ public import ThirteenPlanes.SignedProduct
 
 set_option backward.privateInPublic true
 
-/-! The phase condition for lifting a relabeling of the charges, its solution for every matrix of
+/-! The phase condition for lifting a relabelling of the grades, its solution for every matrix of
 determinant one over the field with three elements, and uniqueness up to a linear function.
 Pure arithmetic over `ZMod 3`. -/
 
@@ -18,7 +18,7 @@ namespace ThirteenPlanes
 
 namespace FiniteGroup
 
-/-- Three-by-three matrices acting on the charges. -/
+/-- Three-by-three matrices acting on the grades. -/
 abbrev ChargeMatrix := Matrix (Fin 3) (Fin 3) (ZMod 3)
 
 /-- An odd phase function. -/

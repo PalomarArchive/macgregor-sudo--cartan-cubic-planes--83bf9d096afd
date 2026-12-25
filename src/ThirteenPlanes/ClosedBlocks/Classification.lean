@@ -10,13 +10,14 @@ public import ThirteenPlanes.RealWindow.Normalize
 
 set_option backward.privateInPublic true
 
-/-! The closed-block exclusions and classifications on their actual models. -/
+/-! Exclusions and classifications of closed summands. -/
 
 namespace ThirteenPlanes.ClosedBlocks
 
 open RoundCubics Peirce
 
-/-- Two orthogonal embedded real Cartan five-spaces cannot occur in the Albert model. -/
+/-- Two orthogonal five-dimensional closed subspaces carrying Cartan's real cubic cannot occur in
+the Albert model. -/
 theorem nativeNoTwoFives : NativeNoTwoFives :=
   nativeNoTwoFives_of_normalization_and_derivation_bound
     (fun _ closed I hc => nativeRealBlock_to_standard closed I hc)
@@ -38,7 +39,8 @@ private theorem actualRealBlock_harmonic {U : Submodule ℝ NativeTraceless}
   · rw [I.toLinearEquiv.finrank_eq, ← realCartanEquiv.finrank_eq]
     norm_num [Module.finrank_prod]
 
-/-- Two orthogonal copies of the real trace cubic cannot be embedded as closed blocks in Albert. -/
+/-- Two orthogonal copies of the real trace cubic cannot be embedded as closed subspaces in the
+Albert model. -/
 theorem noTwoOrthogonalRealQutrits {U S : Submodule ℝ NativeTraceless}
     (hu : IsClosedPiece nativeEqualCubic U) (hs : IsClosedPiece nativeEqualCubic S) (ho : U.IsOrtho S)
     (I : U ≃ₗᵢ[ℝ] RealTracelessSymmetric3) (J : S ≃ₗᵢ[ℝ] RealTracelessSymmetric3)
@@ -51,17 +53,20 @@ theorem noTwoOrthogonalRealQutrits {U S : Submodule ℝ NativeTraceless}
   obtain ⟨htS, hdS⟩ := actualRealBlock_harmonic J hJ
   exact nativeNoTwoFives U S hu hs ho htU htS hdU hdS
 
-/-- A proper closed Albert decomposition contains no real or quaternionic block. -/
+/-- A proper decomposition of the Albert model into closed subspaces has no summand of dimension 5
+or 14, the dimensions of the real and quaternionic models. -/
 theorem noRealOrQuaternionicBlock {ι : Type*} [Fintype ι]
     (d : Decomposition nativeEqualCubic ι) (proper : 1 < Fintype.card ι) (i : ι) :
     Module.finrank ℝ (d.piece i) ≠ 5 ∧ Module.finrank ℝ (d.piece i) ≠ 14 :=
   noRealOrQuaternionicBlock_of_noTwoFives nativeNoTwoFives d proper i
 
-/-- The exhaustive closed-block classification for the four Hermitian trace models. -/
+/-- The classification of decompositions into closed subspaces for the four Hermitian trace models.
+-/
 theorem classifyHermitianBlockDecompositions : HermitianBlockClassification :=
   classifyHermitianBlockDecompositions_of_noTwoFives nativeNoTwoFives
 
-/-- Every proper harmonic round decomposition is four planes, thirteen planes, or an octet and nine planes. -/
+/-- Every proper decomposition of a harmonic eikonal cubic into closed subspaces is four planes,
+thirteen planes, or an octet and nine planes. -/
 theorem classifyHarmonicRoundDecompositions
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     {h : SymmetricCubic V} {c : ℝ} {ι : Type*} [Fintype ι]

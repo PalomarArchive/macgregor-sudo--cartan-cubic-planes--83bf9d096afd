@@ -40,7 +40,7 @@ theorem adjugate_eq_square_sub_trace_smul
       Fin.sum_univ_three] <;> ring
 
 /-- Determinant one and the quadratic alone force a complex scalar matrix.
-Characteristic zero is used when the trace-zero case would force `3 = 0`. -/
+Characteristic zero is used when the case `tr R = 0` would force `3 = 0`. -/
 theorem exists_scalar_of_det_eq_one_of_quadratic
     (R : Matrix (Fin 3) (Fin 3) ℂ)
     (hdet : R.det = 1) (hquad : R * R + R + 1 = 0) :

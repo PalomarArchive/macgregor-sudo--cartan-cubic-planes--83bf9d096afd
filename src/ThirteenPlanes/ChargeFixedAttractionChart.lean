@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 
 set_option backward.privateInPublic true
 
-/-! Transport the local attraction theorem through an actual smooth chart. -/
+/-! Transport the local attraction theorem through a smooth chart. -/
 
 open Filter Set Metric
 open scoped ContDiff Topology RealInnerProductSpace

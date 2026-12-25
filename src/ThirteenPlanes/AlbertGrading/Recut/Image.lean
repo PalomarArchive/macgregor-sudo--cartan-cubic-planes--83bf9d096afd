@@ -5,11 +5,12 @@ public import ThirteenPlanes.Shares.ThirteenIncidence
 
 @[expose] public section
 
-/-! Automorphisms preserve the quartet cover of a graded system.
+/-! Automorphisms preserve the property of a graded system that every pair of planes lies in a
+quartet.
 
-An automorphism taking the graded planes to the rotated planes carries every line algebra
-to the unital subalgebra spanned by the corresponding four planes. Thus each pair of rotated
-planes lies in a closed quartet. The quartet criterion gives exactly 52 positive shares,
+An automorphism taking the graded planes to the rotated planes carries the subalgebra of every
+projective line to the unital subalgebra spanned by the corresponding four planes. Thus each pair of
+rotated planes lies in a quartet. The quartet criterion gives exactly 52 positive shares,
 which is equivalent to the line automorphism permuting its four planes. -/
 
 namespace ThirteenPlanes.AlbertGrading.Recut
@@ -24,7 +25,7 @@ theorem jordanAut_one {ψ : Glennie.Albert ≃ₗ[ℝ] Glennie.Albert} (hψ : Is
   rw [Glennie.jordan_unit_left, LinearEquiv.apply_symm_apply, Glennie.jordan_unit_right] at h
   exact h.symm
 
-/-- The generic form of "`ψ` carries the graded system onto the re-cut system". -/
+/-- The generic form of "`ψ` carries the graded system onto the rotated system". -/
 def CarriesG (P : SignedPlaneIndex → Fin 3 → Glennie.Albert)
     (ψ : Glennie.Albert ≃ₗ[ℝ] Glennie.Albert) (R : SignedPlaneIndex → Fin 3 → Glennie.Albert) :
     Prop :=
@@ -48,7 +49,7 @@ variable {P : SignedPlaneIndex → Fin 3 → Glennie.Albert} (hF : ∀ p, Glenni
       (nativeFramePlane (P r)) = if signedCollinear p q r then 1 else 0)
 
 include hF hU hclosedAll hφ hmix hshare in
-/-- Rotation of four planes on a graded line (ii), second sentence, for the generic re-cut. -/
+/-- Proposition 5.5(ii) of the companion, second sentence, for the rotated system `recutG`. -/
 theorem recutG_not_image (hnot : ¬ PermutesG P l φ) :
     ¬ ∃ ψ : Glennie.Albert ≃ₗ[ℝ] Glennie.Albert, IsJordanAutomorphism ψ ∧
       CarriesG P ψ (recutG (lineQ P l) φ P l) := by
@@ -74,7 +75,7 @@ theorem recutG_not_image (hnot : ¬ PermutesG P l φ) :
   let c := codeOf R hRF hRU e
   have hc : ∀ i, c.point i = R (e i) := fun _ => rfl
   have hcP (i : Fin 13) : c.decomposition.plane i = nativeFramePlane (R (e i)) := rfl
-  -- every pair of re-cut planes lies in a quartet
+  -- every pair of rotated planes lies in a quartet
   have cover : ∀ i j : Fin 13, i ≠ j →
       ∃ B, IsPlaneQuartet nativeEqualCubic c.decomposition B ∧ i ∈ B ∧ j ∈ B := by
     intro i j _

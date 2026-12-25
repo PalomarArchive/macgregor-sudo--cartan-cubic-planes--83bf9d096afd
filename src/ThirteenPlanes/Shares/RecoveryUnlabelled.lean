@@ -76,8 +76,8 @@ private theorem plane_cover_from_unit_levels (P : PlaneDecomposition V ι) (Q : 
     rw [show u = ‖x‖⁻¹ • x from rfl, smul_smul, mul_inv_cancel₀ hn, one_smul] at hu'
     exact hu'
 
-/-- The full unlabelled assertion of the energy recovery theorem (iii), for independently indexed
-complete systems and their actual normalized pencil energy. -/
+/-- The full assertion of Theorem 7.10(iii) of the companion, for unlabelled planes: independently
+indexed complete systems and their normalized energies. -/
 theorem planePencil_unlabelled_recovery (P : PlaneDecomposition V ι) (Q : PlaneDecomposition V κ)
     (rh : IsRound h c) (rg : IsRound g c)
     (ch : IsClosedPlaneSystem h P) (cg : IsClosedPlaneSystem g Q)

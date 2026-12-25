@@ -9,7 +9,7 @@ public import ThirteenPlanes.Graded.Incidence
 
 set_option backward.privateInPublic true
 
-/-! Realizing actual orthogonal closed plane systems in the three-field polynomial form. -/
+/-! Writing a cubic with an orthogonal decomposition into planes as a three-field polynomial. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -103,8 +103,8 @@ omit [FiniteDimensional ℝ V] in
 private theorem tripleForm_apply (h : SymmetricCubic V) (i j k : ℂ →ₗ[ℝ] V) (x y z : ℂ) :
     tripleForm h i j k x y z = 6 * h.apply (i x) (j y) (k z) := rfl
 
-/-- Any normalized closed plane system is realized by genuine complex fields and
-real trilinear terms with three distinct field indices. -/
+/-- A cubic of eikonal constant one with an orthogonal decomposition into planes has, in complex
+coordinates, the single-field terms and real trilinear terms with three distinct field indices. -/
 theorem realization_of_closedPlanes {m : ℕ} {h : SymmetricCubic V} {P : PlaneDecomposition V (Fin m)}
     (round : IsRound h 1) (closed : IsClosedPlaneSystem h P) :
     ∃ I : FieldSpace m ≃ₗᵢ[ℝ] V,
@@ -188,7 +188,7 @@ theorem realization_of_closedPlanes {m : ℕ} {h : SymmetricCubic V} {P : PlaneD
 
 end
 
-/-- Every normalized field cubic has radial real-gradient energy. -/
+/-- For a cubic of eikonal constant one the length of the real gradient depends only on the norm. -/
 theorem radial_gradient_of_round {m : ℕ} {h : SymmetricCubic (FieldSpace m)} (round : IsRound h 1) :
     ∀ x y : FieldSpace m, ‖x‖ = ‖y‖ →
       ‖gradient (fun z => h.apply z z z) x‖ = ‖gradient (fun z => h.apply z z z) y‖ := by
@@ -198,7 +198,8 @@ theorem radial_gradient_of_round {m : ℕ} {h : SymmetricCubic (FieldSpace m)} (
   apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
   rw [round.square_norm, round.square_norm, hxy]
 
-/-- Both proper field numbers in Theorem 6-fields are realized on the actual complex and Albert models. -/
+/-- Four and thirteen fields, as in Theorem 7.2 of the paper, are realized by the complex and Albert
+models. -/
 theorem four_and_thirteen_field_realizations :
     (∃ h : SymmetricCubic (FieldSpace 4), HasFieldForm h ∧ IsRound h 1) ∧
     (∃ h : SymmetricCubic (FieldSpace 13), HasFieldForm h ∧ IsRound h 1) := by

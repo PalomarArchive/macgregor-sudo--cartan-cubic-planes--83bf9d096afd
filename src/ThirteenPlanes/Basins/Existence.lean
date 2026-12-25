@@ -5,10 +5,10 @@ public import Mathlib.Analysis.ODE.ExistUnique
 
 @[expose] public section
 
-/-! Global forward existence and uniqueness for the homogeneous one-loop flow.
+/-! Global forward existence and uniqueness for the one-loop flow in the two couplings.
 
 Mathlib provides local Picard–Lindelöf and Grönwall uniqueness, but no continuation theorem.
-We truncate the field outside a box that contains the a priori region `R ≤ C + 1`, solve the
+We truncate the vector field outside a box that contains the a priori region `R ≤ C + 1`, solve the
 globally Lipschitz truncated problem on every `[0, n]`, glue by uniqueness, and use the a priori
 bound to show that the glued solution never leaves the box, where the two fields agree. -/
 
@@ -63,8 +63,8 @@ theorem hasDerivWithinAt_Ici_of_Icc {f : ℝ → ℝ × ℝ} {f' : ℝ × ℝ} {
   h.mono_of_mem_nhdsWithin (mem_of_superset (inter_mem_nhdsWithin (Ici t) (Iic_mem_nhds htT))
     fun _ hr ↦ ⟨le_trans ht hr.1, hr.2⟩)
 
-/-- A globally Lipschitz, bounded autonomous field has a forward solution on `[0, ∞)` from every
-initial point. -/
+/-- A globally Lipschitz, bounded autonomous vector field has a forward solution on `[0, ∞)` from
+every initial point. -/
 theorem exists_forward_of_lipschitz {g : ℝ × ℝ → ℝ × ℝ} {K : ℝ≥0} {L : ℝ}
     (hg : LipschitzWith K g) (hL : ∀ u, ‖g u‖ ≤ L) (x₀ : ℝ × ℝ) :
     ∃ y : ℝ → ℝ × ℝ, y 0 = x₀ ∧ ∀ t ∈ Ici (0 : ℝ), HasDerivWithinAt y (g (y t)) (Ici 0) t := by

@@ -9,7 +9,7 @@ public import Glennie.Native.Triality
 
 set_option backward.privateInPublic true
 
-/-! The marked trace coordinates and cubic of the actual native Albert model. -/
+/-! The coordinates and cubic of the Albert model. -/
 
 open scoped InnerProductSpace RealInnerProductSpace ThirteenPlanes.MarkedPlane.NativeOctonionEuclidean
 
@@ -49,14 +49,14 @@ private theorem nativeOctonion_norm_sq_glennie (x : 𝕆ₙ) : ‖x‖ ^ 2 = Gle
   rw [← real_inner_self_eq_norm_sq, nativeOctonion_inner_glennie]
   exact Glennie.octDot_self x
 
-/-- Normalized native coordinates in the actual traceless Albert carrier, with off-diagonal
+/-- Normalized coordinates in the traceless part of the Albert algebra, with off-diagonal
 entries in positions 23, 13, and 12 in that order. -/
 def nativeCartanField (α β : ℝ) (p q r : 𝕆ₙ) : NativeTraceless :=
   ⟨⟨2 * (s₆ * α), -(s₆ * α) + s₂ * β, -(s₆ * α) - s₂ * β,
      s₂ • r, s₂ • q, s₂ • p⟩, by change 2 * (s₆ * α) + (-(s₆ * α) + s₂ * β) +
        (-(s₆ * α) - s₂ * β) = 0; ring⟩
 
-/-- The coordinate map uses the raw Jordan trace metric. -/
+/-- The coordinate map is an isometry for the Jordan trace form, without rescaling. -/
 theorem nativeCartanField_inner (α β α' β' : ℝ) (p q r p' q' r' : 𝕆ₙ) :
     ⟪nativeCartanField α β p q r, nativeCartanField α' β' p' q' r'⟫ =
       α * α' + β * β' + ⟪p, p'⟫ + ⟪q, q'⟫ + ⟪r, r'⟫ := by
@@ -74,7 +74,7 @@ theorem nativeCartanField_norm_sq (α β : ℝ) (p q r : 𝕆ₙ) :
   rw [← real_inner_self_eq_norm_sq, nativeCartanField_inner]
   simp only [real_inner_self_eq_norm_sq, pow_two]
 
-/-- Normalized coordinates as a real linear map to the actual trace kernel. -/
+/-- Normalized coordinates as a real linear map to the traceless elements. -/
 def nativeCartanLinear : (ℝ × ℝ × 𝕆ₙ × 𝕆ₙ × 𝕆ₙ) →ₗ[ℝ] NativeTraceless where
   toFun t := nativeCartanField t.1 t.2.1 t.2.2.1 t.2.2.2.1 t.2.2.2.2
   map_add' t w := by
@@ -138,14 +138,14 @@ private theorem nativeCartanLinear_bijective : Function.Bijective nativeCartanLi
     · change s₂ • (Real.sqrt 2 • X.o02) = X.o02; rw [smul_smul, h₂, one_smul]
     · change s₂ • (Real.sqrt 2 • X.o12) = X.o12; rw [smul_smul, h₂, one_smul]
 
-/-- The actual traceless Albert matrices have unique normalized marked coordinates. -/
+/-- The traceless Albert matrices have unique normalized coordinates. -/
 def nativeCartanEquiv : (ℝ × ℝ × 𝕆ₙ × 𝕆ₙ × 𝕆ₙ) ≃ₗ[ℝ] NativeTraceless :=
   LinearEquiv.ofBijective nativeCartanLinear nativeCartanLinear_bijective
 
 @[simp] theorem nativeCartanEquiv_apply (α β : ℝ) (p q r : 𝕆ₙ) :
     nativeCartanEquiv (α, β, p, q, r) = nativeCartanField α β p q r := rfl
 
-/-- The native trace cubic at the round normalization `c=1`. -/
+/-- The trace cubic of the Albert algebra, scaled to eikonal constant `c=1`. -/
 def nativeCartanCubic : SymmetricCubic NativeTraceless := Real.sqrt 6 • nativeEqualCubic
 
 theorem nativeCartanCubic_apply (x y z : NativeTraceless) :
@@ -156,7 +156,7 @@ theorem nativeCartanCubic_apply (x y z : NativeTraceless) :
   rw [nativeInner_center_left]
   rfl
 
-/-- The raw cubic trace formula on the actual binary Jordan-matrix product. -/
+/-- The cubic trace formula for the binary Jordan-matrix product. -/
 theorem nativeAlbert_trace_cube (a b d : ℝ) (p q r : Glennie.Octonion) :
     let x : Glennie.Albert := ⟨a, b, d, r, q, p⟩
     Glennie.inner (Glennie.jordan x x) x =
@@ -191,7 +191,7 @@ private theorem s₂_triple_inner (p q r : 𝕆ₙ) :
   rw [hs, real_inner_smul_left, real_inner_smul_right]
   ring
 
-/-- The full normalized Albert polynomial with the actual off-diagonal product `q * conj p`. -/
+/-- The full normalized Albert polynomial with the off-diagonal product `q * conj p`. -/
 theorem nativeCartanCubic_normalForm (α β : ℝ) (p q r : 𝕆ₙ) :
     let x := nativeCartanField α β p q r
     nativeCartanCubic.apply x x x =

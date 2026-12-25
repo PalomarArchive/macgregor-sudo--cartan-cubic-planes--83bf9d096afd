@@ -8,7 +8,8 @@ namespace ThirteenPlanes
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The named diagonal and mixing cubics give genuine coordinates on the model family. -/
+/-- The diagonal part and the mixed part are linearly independent, so the couplings `(a, b)` are
+coordinates on the pencil. -/
 theorem modelCubics_independent {P : CubicPair V} {p q r : V} (h : EnergyTests P p q r) :
     LinearIndependent ℝ ![P.diagonalCubic, P.mixingCubic] := by
   apply (LinearIndependent.pair_iff (R := ℝ) (M := SymmetricCubic V)).mpr
@@ -25,7 +26,7 @@ theorem modelCubics_independent {P : CubicPair V} {p q r : V} (h : EnergyTests P
   have hb₀ : b ^ 2 = 0 := by rw [ha₀] at hb; linarith
   exact ⟨ha₀, (pow_eq_zero_iff (by decide : 2 ≠ 0)).mp hb₀⟩
 
-/-- The pure-plane and equal two-plane tests distinguish both homogeneous coupling coordinates. -/
+/-- The map from the couplings `(a, b)` to the cubic `aD + bM` is injective. -/
 theorem modelCoupling_injective {P : CubicPair V} {p q r : V} (h : EnergyTests P p q r) :
     Function.Injective (coupling P) := coupling_injective P (modelCubics_independent h)
 

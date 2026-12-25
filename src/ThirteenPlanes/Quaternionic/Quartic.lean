@@ -8,12 +8,12 @@ public import Mathlib.Tactic.Linarith
 @[expose] public section
 
 /-!
-# The native traceless quaternionic quartic identity
+# The traceless quaternionic quartic identity
 
-Diagonalize the actual Hermitian matrix using the unrestricted proved spectral
-return, preserve real traces under its two-sided quaternion unitary, and use
+Diagonalize the Hermitian matrix using the quaternionic spectral
+theorem, preserve real traces under its two-sided quaternion unitary, and use
 the elementary identity for three real eigenvalues summing to zero.
-No Albert embedding or supplied quartic certificate is assumed.
+No Albert embedding is assumed.
 -/
 
 noncomputable section
@@ -63,7 +63,7 @@ lemma real_triple_quartic (a : Outcome → ℝ) (ha : ∑ i, a i = 0) :
   simp only [Fin.sum_univ_three, h2]
   ring
 
-/-- Every actual traceless quaternionic Hermitian three-by-three matrix
+/-- Every traceless quaternionic Hermitian three-by-three matrix
 satisfies the universal rank-three quartic trace identity. -/
 theorem traceless_quartic (X : QMat) (hX : X.IsHermitian) (ht : rtrace X = 0) :
     rtrace (X ^ 4) = (1 / 2 : ℝ) * (rtrace (X ^ 2)) ^ 2 := by
@@ -128,7 +128,7 @@ lemma rtrace_square_sub (X Y : QMat) :
   simp only [pow_two, sub_mul, mul_sub, rtrace_sub, rtrace_mul_comm Y X]
   ring
 
-/-- Polarization is on arbitrary actual trace-zero Hermitian matrices, with no
+/-- Polarization is on arbitrary traceless Hermitian matrices, with no
 orthogonality or normalization assumption hidden in the statement. -/
 theorem traceless_quartic_polarized (X Y : QMat)
     (hX : X.IsHermitian) (hY : Y.IsHermitian) (htX : rtrace X = 0) (htY : rtrace Y = 0) :
@@ -146,7 +146,8 @@ theorem traceless_quartic_polarized (X Y : QMat)
   simp only [traceForm_eq_rtrace_mul, ← pow_two] at *
   nlinarith
 
-/-- The literal quaternionic matrix commutator has its actual Frobenius square. -/
+/-- For Hermitian `X`, `Y`, the squared Frobenius norm of `XY - YX` is
+`4 (Re tr(X²Y²) - ⟨X•Y, X•Y⟩)`, with `•` the Jordan product. -/
 theorem commutator_frobeniusSq (X Y : QMat)
     (hX : X.IsHermitian) (hY : Y.IsHermitian) :
     frobeniusSq (X * Y - Y * X) =

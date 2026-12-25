@@ -9,7 +9,7 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 /-! Quaternionic spectral theory through real joint eigenspaces.
 
 The real joint-eigenspace theorem is applied on invariant subspaces. Right quaternion stability
-allows the resulting eigenvectors to be assembled into a native unitary basis. -/
+allows the resulting eigenvectors to be assembled into a unitary basis. -/
 
 noncomputable section
 
@@ -18,7 +18,7 @@ open Module.End
 
 namespace QuaternionicMUB
 
-/-- A commuting native Hermitian pair has a nonzero common eigenvector in every
+/-- A commuting Hermitian pair has a nonzero common eigenvector in every
 nonzero invariant real subspace. Eigenvalue multiplicities are unrestricted. -/
 lemma exists_joint_eigenvector_on {A B : QMat}
     (hA : A.IsHermitian) (hB : B.IsHermitian) (hAB : Commute A B)

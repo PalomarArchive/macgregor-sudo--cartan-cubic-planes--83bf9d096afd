@@ -6,7 +6,7 @@ public import ThirteenPlanes.Quaternionic.Definitions
 
 @[expose] public section
 
-/-! The radial-gradient defect and the six-frame quaternionic overlap defect.
+/-! The defect of a cubic in `m` complex fields, and the overlap defect of six quaternionic frames.
 
 For `m ≥ 1` let `𝒲_m` be the set of cubics
 `W(z) = ∑ᵢ Re zᵢ³ + ∑_{i<j<k} T_{ijk}(zᵢ,zⱼ,z_k)` on `ℂ^m = ℝ^{2m}`, each `T_{ijk}` real trilinear
@@ -17,11 +17,12 @@ For frames `p¹,…,pᵏ` of `H₃(ℍ)`, `μ = max_{i<j} max_{a,b} |tr(pⁱ_a �
 (ii) `δ₇ ≤ 3/4`, with `def W = 3/4` for `W = W₄(z₁,…,z₄) + Re z₅³ + Re z₆³ + Re z₇³`.
 (iii) `μ` attains a positive minimum `ε₆` on `𝓕⁶`, and `μ ≥ ε₆` on `𝓕ᵏ` for every `k ≥ 6`.
 
-Carriers. `ℂ^m` is `EuclideanSpace ℂ (Fin m)`, whose real structure is `ℝ^{2m}` with its Euclidean
+Spaces. `ℂ^m` is `EuclideanSpace ℂ (Fin m)`, whose real structure is `ℝ^{2m}` with its Euclidean
 norm; `∇W` is Mathlib's `gradient` for that real inner product, so `‖∇W z‖` is the length of the
 real gradient. The trilinear forms are arbitrary real multilinear maps `ℂ × ℂ × ℂ → ℝ`. The frames
-are the native quaternionic frames `QuaternionicMUB.Frame` of the quaternionic five-basis bound development,
-with `tr(p • q)` its `traceForm`. The field-count hypothesis `Section6.FieldsCount` is the count clause of the radial field classification. -/
+are the quaternionic frames `QuaternionicMUB.Frame` used for Corollary 5.7 (Theorem B) of the paper,
+with `tr(p • q)` its `traceForm`. The hypothesis `FieldClassification.FieldsCount` on the number of
+fields is the count clause of Theorem 7.2 of the paper. -/
 
 noncomputable section
 
@@ -41,7 +42,7 @@ instance (m : ℕ) : Fintype (Triple m) := by unfold Triple; infer_instance
 
 instance (m : ℕ) : DecidableEq (Triple m) := by unfold Triple; infer_instance
 
-/-- Real trilinear forms `ℂ × ℂ × ℂ → ℝ`, linear over `ℝ` in each slot. -/
+/-- Real trilinear forms `ℂ × ℂ × ℂ → ℝ`, linear over `ℝ` in each argument. -/
 abbrev TriForm := MultilinearMap (RingHom.id ℝ) (fun _ : Fin 3 => ℂ) ℝ
 
 /-- The diagonal part `∑ᵢ Re zᵢ³`. -/
@@ -65,14 +66,14 @@ def defect {m : ℕ} (W : Field m → ℝ) : ℝ :=
 /-- `δ_m = inf_{W ∈ 𝒲_m} def W`. -/
 def delta (m : ℕ) : ℝ := sInf (defect '' cubicClass m)
 
-/-- Example four-field model, equation four-field polynomial:
+/-- Example 2.6, equation (2.5), of the paper:
 `W₄(z) = Re[z₀³+z₁³+z₂³+z₃³ − 3z₁z₂z₃ − 3z₀(z̄₁z₂ + z̄₂z₃ + z̄₃z₁)]`. -/
 def W4 (z₀ z₁ z₂ z₃ : ℂ) : ℝ :=
   (z₀ ^ 3 + z₁ ^ 3 + z₂ ^ 3 + z₃ ^ 3 - 3 * z₁ * z₂ * z₃
     - 3 * z₀ * ((starRingEnd ℂ) z₁ * z₂ + (starRingEnd ℂ) z₂ * z₃ + (starRingEnd ℂ) z₃ * z₁)).re
 
-/-- The seven-field cubic of (ii): `W₄` on the first four fields plus three uncoupled planes
-(fields are indexed `0,…,6`; the manuscript's `z₁,…,z₇`). -/
+/-- The seven-field cubic of (ii): `W₄` on the first four fields plus three decoupled planes
+(fields are indexed `0,…,6`; the companion's `z₁,…,z₇`). -/
 def sevenCubic (z : Field 7) : ℝ :=
   W4 (z 0) (z 1) (z 2) (z 3) + ((z 4) ^ 3).re + ((z 5) ^ 3).re + ((z 6) ^ 3).re
 
@@ -87,24 +88,24 @@ end Defect
 
 open Defect
 
-/-- Hypothesis from the radial field classification (Theorem A(i)), first sentence:
-for a cubic `W` as in radial field count and model (an element of `𝒲_m`, `m ≥ 1`) whose real gradient has length
-depending only on `‖z‖`, `m` is `1`, `4` or `13`. -/
+/-- Hypothesis from Theorem 7.2 (Theorem A) of the paper, first sentence:
+for a cubic `W` as in Lemma 7.1 of the paper (an element of `𝒲_m`, `m ≥ 1`) whose real gradient has
+length depending only on `‖z‖`, `m` is `1`, `4` or `13`. -/
 def FieldClassification.FieldsCount : Prop :=
   ∀ m : ℕ, 1 ≤ m → ∀ W ∈ cubicClass m,
     (∃ φ : ℝ → ℝ, ∀ z : Field m, gradNorm W z = φ ‖z‖) → m = 1 ∨ m = 4 ∨ m = 13
 
-/-- Radial field defect (i). -/
+/-- Proposition 2.5(i) of the companion. -/
 def Statements.DefectAttained : Prop :=
   ∀ m : ℕ, 1 ≤ m → m ≠ 1 → m ≠ 4 → m ≠ 13 →
     (∃ W ∈ cubicClass m, defect W = delta m) ∧ 0 < delta m
 
-/-- Radial field defect (ii). -/
+/-- Proposition 2.5(ii) of the companion. -/
 def Statements.DefectSeven : Prop :=
   sevenCubic ∈ cubicClass 7 ∧ defect sevenCubic = 3 / 4 ∧ delta 7 ≤ 3 / 4
 
 open QuaternionicMUB in
-/-- Radial field defect (iii). -/
+/-- Proposition 2.5(iii) of the companion. -/
 def Statements.SixFramesGap : Prop :=
   ∃ ε₆ : ℝ, 0 < ε₆ ∧ (∃ F : Fin 6 → Frame, mu F = ε₆) ∧ (∀ F : Fin 6 → Frame, ε₆ ≤ mu F) ∧
     ∀ k : ℕ, 6 ≤ k → ∀ F : Fin k → Frame, ε₆ ≤ mu F

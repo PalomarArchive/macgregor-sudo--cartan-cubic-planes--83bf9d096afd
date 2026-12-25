@@ -116,13 +116,13 @@ def coefficientCubic {m : ℕ} (T : IncreasingTriple m → RealTrilinear) :
   · exact Finset.sum_congr rfl (fun _ _ => by rw [pow_succ, pow_two])
   · exact Finset.sum_congr rfl (fun _ _ => by ring)
 
-/-- The trilinear routes to the manuscript polynomial give the same symmetric cubic. -/
+/-- A symmetric cubic is determined by its polynomial. -/
 theorem coefficientCubic_unique {m : ℕ} (T : IncreasingTriple m → RealTrilinear)
     (h : SymmetricCubic (FieldSpace m)) (hh : ∀ z, h.apply z z z = polynomial T z) :
     h = coefficientCubic T :=
   Peirce.cubic_eq_of_diagonal_eq fun z => (hh z).trans (coefficientCubic_diagonal T z).symm
 
-/-- Lemma 6-fields, quantified directly over the manuscript's coefficients. -/
+/-- Lemma 7.1 of the paper, stated directly for the coefficients of the polynomial. -/
 theorem radial_polynomial_isRound {m : ℕ} (hm : 1 ≤ m) (T : IncreasingTriple m → RealTrilinear)
     (radial : ∀ x y : FieldSpace m, ‖x‖ = ‖y‖ →
       ‖gradient (polynomial T) x‖ = ‖gradient (polynomial T) y‖) :

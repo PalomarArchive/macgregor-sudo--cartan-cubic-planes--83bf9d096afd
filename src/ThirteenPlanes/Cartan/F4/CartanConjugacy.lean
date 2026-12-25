@@ -12,7 +12,8 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 set_option backward.privateInPublic true
 
-/-! Ordinary compact Albert Cartans are conjugate by actual Jordan automorphisms. -/
+/-! The Cartan subalgebras of the compact Albert derivations are conjugate by Jordan
+automorphisms. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -111,7 +112,7 @@ private theorem hasDerivAt_nativePairing (Z D Y : NativeAlbertDerivations) :
   simp only [tracePairing_clm, exp_conjugation_clm, derivationCLM_lie]
   exact hasDerivAt_trace_conjugation albertOperatorTrace _ _ _
 
-/-- An actual native Jordan automorphism moves a chosen Albert derivation so that it
+/-- A Jordan automorphism moves a chosen Albert derivation so that it
 commutes with another chosen derivation. -/
 theorem exists_nativeAlbertLieAction_commutes (X Y : NativeAlbertDerivations) :
     ∃ g : Glennie.CompactAutomorphism, ⁅nativeAlbertLieAction g X, Y⁆ = 0 := by
@@ -133,10 +134,11 @@ theorem exists_nativeAlbertLieAction_commutes (X Y : NativeAlbertDerivations) :
   rw [← nativeAlbertTracePairing_invariant]
   exact hzero ⁅D, Y⁆
 
-/-- Any two ordinary compact Albert Cartans are conjugate by an actual real Jordan automorphism. -/
-/- This proves the native compact Albert case of Cartan conjugacy, cited in the paper
+/-- Any two Cartan subalgebras of the compact Albert derivations are conjugate by a real Jordan
+automorphism. -/
+/- This proves the compact Albert case of the conjugacy of Cartan subalgebras, cited in the paper
 from Anthony Knapp (1997, Theorem 3.6, p. 16). The proof uses regular centralizers
-and maximizes an invariant pairing over actual Albert automorphisms. -/
+and maximizes an invariant pairing over Albert automorphisms. -/
 theorem nativeAlbertCartans_conjugate (T U : LieSubalgebra ℝ NativeAlbertDerivations)
     (hT : T.IsCartanSubalgebra) (hU : U.IsCartanSubalgebra) :
     ∃ g : Glennie.CompactAutomorphism, T.map (nativeAlbertLieAction g).toLieHom = U := by

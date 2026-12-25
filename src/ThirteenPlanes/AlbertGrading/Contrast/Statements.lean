@@ -8,15 +8,16 @@ public import Mathlib.LinearAlgebra.UnitaryGroup
 @[expose] public section
 
 /-!
-# Targets for Fourier contrast identities and qutrit contrast table (Section 5)
+# Statements of Lemmas 3.1 and 3.2 of the companion (Section 3)
 
-Carriers. `J = Glennie.Albert` with `Glennie.jordan`, `Glennie.trace`; a Jordan frame is
+Notation. `J = Glennie.Albert` with `Glennie.jordan`, `Glennie.trace`; a Jordan frame is
 `Glennie.Frame` (ordered trace-one orthogonal idempotents with sum `1`). `J_ℂ` is `AlbertC`
 (pairs `x + i y`, product and trace form extended complex-bilinearly, `conj` fixing `J`).
 `ω = e^{2πi/3}` is the `chargeRoot = (-1 + i√3)/2`, and `ω^a` for `a ∈ 𝔽₃ = ZMod 3`
-is `chargePhase a`. The Hermitian complex three-by-three Jordan algebra is the accepted
-`Graded.FullHermitian3` with `Graded.fullHermitianProduct` (`½(XY+YX)`), and `D_v` is the accepted
+is `chargePhase a`. The Jordan algebra `H₃(ℂ)`, also written `Herm₃(ℂ)` here, is
+`Graded.FullHermitian3` with `Graded.fullHermitianProduct` (`½(XY+YX)`), and `D_v` is
 `weylMatrix v` (`D_v e_j = ω^{-ab+bj} e_{j+a}`, i.e. `ω^{-ab} X^a Z^b`).
+Here `∘` is the Jordan product, written • in the paper.
 -/
 
 open scoped Matrix
@@ -35,11 +36,11 @@ def mu3 : Set ℂ := {1, chargeRoot, chargeRoot ^ 2}
 /-- The outcome label `a : Fin 3` read in `𝔽₃ = ZMod 3` (the identity map). -/
 def outcome (a : Fin 3) : ZMod 3 := a
 
-/-- The contrast `u_f = ∑_{a ∈ 𝔽₃} ω^a p_{fa} ∈ J_ℂ` of an ordered frame. -/
+/-- The clock element `u_f = ∑_{a ∈ 𝔽₃} ω^a p_{fa} ∈ J_ℂ` of an ordered frame. -/
 def contrast (p : Fin 3 → Glennie.Albert) : AlbertC :=
   ∑ a : Fin 3, chargePhase (outcome a) • ofReal (p a)
 
-/-- The plane `U_F = ℝ q₁ + ℝ q₂ + ℝ q₃`, `q_a = p_a - e/3`, of a frame (Section 3). -/
+/-- The plane `U_F = ℝ q₁ + ℝ q₂ + ℝ q₃`, `q_a = p_a - e/3`, of a frame (Section 4 of the paper). -/
 def framePlane (p : Fin 3 → Glennie.Albert) : Submodule ℝ Glennie.Albert :=
   Submodule.span ℝ (Set.range fun a => p a - (1 / 3 : ℝ) • (1 : Glennie.Albert))
 
@@ -89,9 +90,10 @@ end Contrast
 
 namespace FrameProperties
 
-/-- The four-plane theorem (iii) in frame form (with Jordan frame and closed-plane correspondence, planes determine frames): any four
-pairwise unbiased frames of `Herm₃(ℂ)` are carried by conjugation with a unitary matrix to the
-four eigenframes of the `D_v`, after relabelling the frames and the outcomes of each frame. -/
+/-- Theorem 4.9(iii) of the paper in frame form (by Proposition 4.1 of the paper, planes determine
+frames): any four pairwise unbiased frames of `Herm₃(ℂ)` are carried by conjugation with a unitary
+matrix to the four eigenframes of the `D_v`, after relabelling the frames and the outcomes of each
+frame. -/
 def QutritFourFrames : Prop :=
   ∀ F : Fin 4 → Fin 3 → FullHermitian3, (∀ i, HermFrame (F i)) →
     (∀ i j, i ≠ j → HermUnbiased (F i) (F j)) →
@@ -103,7 +105,7 @@ end FrameProperties
 
 namespace Statements
 
-/-- Fourier contrast identities. (i) For every ordered Jordan frame `p`: `u∘u = ū`, `u∘ū = e`,
+/-- Lemma 3.1 of the companion. (i) For every ordered Jordan frame `p`: `u∘u = ū`, `u∘ū = e`,
 `⟨u,u⟩ = 0`, `⟨u,ū⟩ = 3`, `p_a = (e + ω^{-a} u + ω^a ū)/3`; the complexified plane
 `U_F ⊗ ℂ = {x + i y : x, y ∈ U_F}` is the complex span of `u, ū`; every outcome permutation
 replaces `u` by `ζ u` or `ζ ū`, `ζ ∈ μ₃`. (ii) Two frames are unbiased iff
@@ -124,10 +126,10 @@ def FrameContrast : Prop :=
     (Unbiased p q ↔
       pair (contrast p) (contrast q) = 0 ∧ pair (contrast p) (conj (contrast q)) = 0))
 
-/-- Qutrit contrast table. Let `Q ⊆ J` be a unital subalgebra isomorphic to `Herm₃(ℂ)` containing four
-pairwise unbiased frames. Their contrasts and conjugate contrasts can be labelled `u_v`,
-`v ∈ 𝔽₃² ∖ 0`, with `u_{-v} = ū_v` and `u_0 = e`, so that `u_v ∘ u_w` is a nonzero multiple of
-`u_{v+w}` for all `v, w`: `1` if `v, w` are dependent, in `-½ μ₃` if independent. -/
+/-- Lemma 3.2 of the companion. Let `Q ⊆ J` be a unital subalgebra isomorphic to `Herm₃(ℂ)`
+containing four pairwise unbiased frames. Their clock elements and conjugate clock elements can be
+labelled `u_v`, `v ∈ 𝔽₃² ∖ 0`, with `u_{-v} = ū_v` and `u_0 = e`, so that `u_v ∘ u_w` is a nonzero
+multiple of `u_{v+w}` for all `v, w`: `1` if `v, w` are dependent, in `-½ μ₃` if independent. -/
 def QutritContrastTable : Prop :=
   ∀ Q : Submodule ℝ Glennie.Albert, (1 : Glennie.Albert) ∈ Q →
     (∀ x y, x ∈ Q → y ∈ Q → Glennie.jordan x y ∈ Q) →

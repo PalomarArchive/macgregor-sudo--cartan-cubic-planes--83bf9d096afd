@@ -9,7 +9,7 @@ set_option backward.privateInPublic true
 
 /-! # The reference grading is a ternary grading group
 
-The accepted real signed coordinates `Graded.nativeSignedCoordinates : J ≃ SignedUnital` identify
+The real coordinates `Graded.nativeSignedCoordinates : J ≃ SignedUnital` identify
 `J` with the real form `{z : G → ℂ | z(-q) = conj (z q)}` of `ℂ^G`, intertwining the reference action
 `Graded.nativeCharacterAction s` with multiplication by `ω^{s·q}` on the coordinate `q`.
 Extending them complex-linearly gives a complex-linear bijection `J_ℂ ≃ ℂ^G`
@@ -110,8 +110,7 @@ theorem coords_act (s : Charge) (z : JC) :
     characterAction_apply, characterAction_apply, characterAction_apply, coords_apply]
   ring
 
-/-- Under the coordinates, the character space `A_g` of the reference action is the accepted
-character line `ℂ · δ_g`. -/
+/-- Under the coordinates, the character space `A_g` of the reference action is `ℂ · δ_g`. -/
 theorem charSpace_native_eq (g : Charge) :
     charSpace nativeGradingHom g = (characterLine g).comap coords.toLinearMap := by
   ext z

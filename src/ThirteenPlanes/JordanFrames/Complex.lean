@@ -6,7 +6,8 @@ public import ThirteenPlanes.PilotContractions
 
 @[expose] public section
 
-/-! The frame-plane correspondence and capacity on the complex Hermitian trace carrier. -/
+/-! The correspondence between frames and planes, and orthogonality of planes, for complex Hermitian
+matrices. -/
 
 open scoped BigOperators Matrix RealInnerProductSpace
 
@@ -16,7 +17,7 @@ open RoundCubics
 
 noncomputable section
 
-/-- Centering a complex matrix frame point in the actual Hermitian trace-zero model. -/
+/-- The traceless part of an idempotent of a complex matrix frame. -/
 def complexCenterPoint (F : ComplexTraceFrame3) (i : Fin 3) : TracelessHermitian3 :=
   TracelessHermitian3.ofMatrix (traceFreePart (F.point i))
     (traceFreePart_hermitian (F.hermitian i)) (trace_traceFreePart _)
@@ -43,7 +44,7 @@ theorem complexJordan_apply (X Y : ComplexMatrix3) :
   push_cast
   rfl
 
-/-- Complex frame planes agree if and only if their actual idempotents agree after a permutation. -/
+/-- Complex frame planes agree if and only if their idempotents agree after a permutation. -/
 theorem complex_framePlane_eq_iff_relabel (F G : ComplexTraceFrame3) :
     F.plane = G.plane ↔ ∃ σ : Equiv.Perm (Fin 3), ∀ i, G.point i = F.point (σ i) := by
   rw [complex_plane_eq_centered_span F, complex_plane_eq_centered_span G]
@@ -98,7 +99,7 @@ theorem complex_frame_centered_inner (F G : ComplexTraceFrame3) (i j : Fin 3) :
   rw [h]
   norm_num [smul_eq_mul, Complex.sub_re, Complex.div_re, Complex.mul_re]
 
-/-- Two complex trace-zero frame planes are orthogonal exactly when their frames are unbiased. -/
+/-- Two complex frame planes are orthogonal exactly when their frames are unbiased. -/
 theorem complex_framePlane_orthogonal_iff (F G : ComplexTraceFrame3) :
     Submodule.IsOrtho (𝕜 := ℝ) (E := TracelessHermitian3) F.plane G.plane ↔ ∀ i j, tracePairing (F.point i) (G.point j) = 1 / 3 := by
   rw [complex_plane_eq_centered_span, complex_plane_eq_centered_span,

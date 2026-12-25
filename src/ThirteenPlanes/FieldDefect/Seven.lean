@@ -4,12 +4,13 @@ public import ThirteenPlanes.FieldDefect.Calculus
 
 @[expose] public section
 
-/-! Radial field defect (ii): the cubic `W₄(z₁,…,z₄) + Re z₅³ + Re z₆³ + Re z₇³` lies in `𝒲₇` and has
-defect exactly `3/4`; hence `δ₇ ≤ 3/4`.
+/-! Proposition 2.5(ii) of the companion: the cubic `W₄(z₁,…,z₄) + Re z₅³ + Re z₆³ + Re z₇³` lies in
+`𝒲₇` and has defect exactly `3/4`; hence `δ₇ ≤ 3/4`.
 
-Route: as printed. The real gradient is computed in closed form (Wirtinger form of each monomial),
-`(1/9)‖∇W‖² = (∑_{p<4}|z_p|²)² + |z₄|⁴ + |z₅|⁴ + |z₆|⁴` is checked as a polynomial identity (this is
-`‖∇W₄‖² = 9‖z'‖⁴` of the four-field model plus the three planes), and the four masses lie in the simplex. -/
+Route: as in the companion. The real gradient is computed in closed form (Wirtinger form of each
+monomial), `(1/9)‖∇W‖² = (∑_{p<4}|z_p|²)² + |z₄|⁴ + |z₅|⁴ + |z₆|⁴` is checked as a polynomial
+identity (this is `‖∇W₄‖² = 9‖z'‖⁴` of the four-field model plus the three planes), and the four
+masses lie in the simplex. -/
 
 noncomputable section
 
@@ -163,7 +164,7 @@ lemma defect_nonneg {m : ℕ} (W : Field m → ℝ) : 0 ≤ defect W := by
   rintro _ ⟨z, _, rfl⟩
   exact abs_nonneg _
 
-/-- Radial field defect (ii). -/
+/-- Proposition 2.5(ii) of the companion. -/
 theorem defectSeven : Statements.DefectSeven := by
   refine ⟨sevenCubic_mem, defect_sevenCubic, ?_⟩
   rw [← defect_sevenCubic]

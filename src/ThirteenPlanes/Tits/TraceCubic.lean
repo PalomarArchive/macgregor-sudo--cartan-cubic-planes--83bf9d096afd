@@ -13,7 +13,7 @@ namespace ThirteenPlanes.Tits
 open AlbertLean.Generic.C1Coordinates AlbertLean.Generic.TitsLinear AlbertLean.Generic.TitsSquare
 variable {R : Type*} [CommRing R] [Invertible (2 : R)]
 
-/-- The full first component of the polarized first-Tits square. -/
+/-- The full first component of the polarized square of Tits's first construction. -/
 theorem polarProduct_firstComponent_full
     (A B C D E F : Mat3 R) :
     (polarProduct firstTitsSquare (A, B, C) (D, E, F)).1 =
@@ -31,7 +31,7 @@ theorem polarProduct_firstComponent_full
   congr 1
   abel
 
-/-- The trace pairing of two arbitrary transported first-Tits triples. -/
+/-- The trace pairing of two arbitrary transported triples of Tits's first construction. -/
 theorem tauTrace_toTau_mul_toTau
     (A B C D E F : Mat3 R) :
     TauCeti.AlbertAlgebra.trace
@@ -85,7 +85,7 @@ theorem trace_cube_traceless (A : Mat3 ℂ) (hA : Matrix.trace A = 0) :
     Matrix.det_fin_three, hd]
   ring
 
-/-- Full cubic in the three matrix slots, specialized to the traceless space. -/
+/-- Full cubic in the three matrix components, specialized to the traceless space. -/
 theorem traceless_traceCube_eq_three_norm (A B C : Mat3 ℂ) (hA : Matrix.trace A = 0) :
     let x := toTau (R := ℂ) (A, B, C)
     TauCeti.AlbertAlgebra.trace (x * (x * x)) =

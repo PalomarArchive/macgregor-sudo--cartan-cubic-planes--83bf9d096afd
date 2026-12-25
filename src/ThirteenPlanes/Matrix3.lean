@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 
-/-! The real trace metric and the traceless square on complex three-by-three matrices. -/
+/-! The real trace form and the traceless square on complex three-by-three matrices. -/
 
 @[expose] public section
 noncomputable section
@@ -75,7 +75,8 @@ private theorem trace_square_traceFreePart (Y : ComplexMatrix3) :
     one_mul, Matrix.trace_sub, Matrix.trace_smul, trace_one_matrix3, smul_eq_mul]
   ring
 
-/-- The Jordan member's energy identity for every traceless Hermitian matrix. -/
+/-- The eikonal identity for the traceless square of a traceless Hermitian matrix, with constant
+1/6. -/
 theorem tracelessSquare_tracePairing (X : ComplexMatrix3) (hX : X.IsHermitian)
     (htr : Matrix.trace X = 0) :
     tracePairing (tracelessSquare X) (tracelessSquare X) = (tracePairing X X) ^ 2 / 6 := by

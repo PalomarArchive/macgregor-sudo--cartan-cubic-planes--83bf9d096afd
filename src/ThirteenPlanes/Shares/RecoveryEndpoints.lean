@@ -65,7 +65,8 @@ theorem cubic_negate_three_inputs (h : SymmetricCubic V) (x y z : V) :
     h.apply (-x) (-y) (-z) = -(h.apply x y z) := by
   simp only [← SymmetricCubic.trilinear_apply, map_neg, LinearMap.neg_apply, neg_neg]
 
-/-- The full endpoint counterexample in energy recovery theorem (ii), using the original complete planes. -/
+/-- The counterexample at `t = 0` and `t = 1` in Theorem 7.10(ii) of the companion, with the same
+complete system of planes. -/
 theorem planePencil_endpoint_nonunique (round : IsRound h c)
     (closed : IsClosedPlaneSystem h planes) (m : 1 < Fintype.card ι) (t : ℝ)
     (ht : t = 0 ∨ t = 1) :

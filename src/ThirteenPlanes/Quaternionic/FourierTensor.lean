@@ -6,10 +6,10 @@ public import ThirteenPlanes.Quaternionic.FourierTensorScale
 @[expose] public section
 
 /-!
-# The 27 native cubic entries from three cyclic edge traces
+# The 27 cubic entries from three cyclic edge traces
 
 The real cross term is symmetric in its two coordinate indices. Its three
-oriented edges are the three complex characters. This derivation uses native
+oriented edges are the three complex characters. This derivation uses
 quaternion multiplication throughout and never expands one large quartic term.
 -/
 noncomputable section
@@ -121,7 +121,7 @@ lemma fourier_tensor_sum_cross (p : Outcome → Q) (a b c : Outcome) :
   rw [hsum, quaternion_re_sum]
   rfl
 
-/-- Every literal centered cubic entry is the corresponding pair of edge characters. -/
+/-- Every centered cubic entry is the corresponding pair of edge characters. -/
 theorem phased_fourier_tensor_entry (p : Outcome → Q) (a b c : Outcome) :
     centeredTensor QBasis.coordinate.point fourierBasis.point
       (fun j => projector (phasedFourierColumn p j)) a b c =

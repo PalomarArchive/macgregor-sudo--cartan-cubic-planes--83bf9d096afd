@@ -9,7 +9,8 @@ public import ThirteenPlanes.Quaternionic.BasisReduction
 
 set_option backward.privateInPublic true
 
-/-! The frame-plane dictionary and pair normal form on actual quaternionic matrices. -/
+/-! The correspondence between frames and planes, and the normal form of a pair, for quaternionic
+matrices. -/
 
 open scoped BigOperators Matrix RealInnerProductSpace
 
@@ -33,7 +34,7 @@ private theorem quaternionicFrame_mul (F : Frame) (i j : Outcome) :
     exact F.idempotent i
   · exact F.orthogonal i j h
 
-/-- Equality of centered quaternionic planes is equality of their actual projectors up to permutation. -/
+/-- Equality of centered quaternionic planes is equality of their projections up to permutation. -/
 theorem quaternionic_framePlane_eq_iff_relabel (F G : Frame) :
     F.centeredPlane = G.centeredPlane ↔
       ∃ σ : Equiv.Perm Outcome, ∀ i, G.point i = F.point (σ i) := by
@@ -60,7 +61,8 @@ theorem quaternionic_framePlane_eq_iff_relabel (F G : Frame) :
     · rintro _ ⟨i, rfl⟩
       exact ⟨σ i, (hc i).symm⟩
 
-/-- A closed two-plane of the quaternionic trace-zero space has a unique frame up to relabeling. -/
+/-- A two-dimensional subspace of the traceless quaternionic Hermitian matrices is closed exactly
+when it is the plane of a frame, unique up to relabelling. -/
 theorem quaternionic_closedPlane_iff_frame (S : Submodule ℝ TracelessHilbert)
     (dim : Module.finrank ℝ S = 2) :
     IsClosedPiece quaternionTraceCubic S ↔
@@ -80,7 +82,7 @@ theorem quaternionic_frameSet_capacity (S : Set Frame) (orth : S.Pairwise Frame.
     Frame.centeredPlane_dimension S
     (fun f hf g hg hfg => (f.centeredPlane_orthogonal_iff g).mpr (orth hf hg hfg))
 
-/-- A complete system of closed quaternionic planes would have seven planes. -/
+/-- A complete system of quaternionic planes would have seven planes. -/
 theorem quaternionic_completePlane_count {ι : Type*} [Fintype ι]
     (P : PlaneDecomposition TracelessHilbert ι) :
     Fintype.card ι = 7 :=
@@ -88,7 +90,7 @@ theorem quaternionic_completePlane_count {ι : Type*} [Fintype ι]
     P.pairwise_orthogonal).2.mp P.exhaustive
 
 /-- A single unitary conjugation carries an arbitrary pair of unbiased quaternionic
-frames to the coordinate and Fourier projectors. -/
+frames to the coordinate and Fourier projections. -/
 theorem quaternionic_normalize_unbiased_pair (F G : Frame) (h : F.MutuallyUnbiased G) :
     ∃ U : QBasis, (∀ i, unitaryConjugate U (F.point i) = QBasis.coordinate.point i) ∧
       (∀ i, unitaryConjugate U (G.point i) = fourierBasis.point i) := by

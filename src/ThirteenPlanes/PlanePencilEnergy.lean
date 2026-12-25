@@ -8,7 +8,7 @@ public import ThirteenPlanes.Energy
 
 set_option backward.privateInPublic true
 
-/-! The directional energy identity for the closed-plane pencil. -/
+/-! The normalized energy of the members of the pencil. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -20,7 +20,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] {h : SymmetricCubic V} {c : ℝ}
   {ι : Type*} [Fintype ι] {planes : PlaneDecomposition V ι}
 
-/-- The energy of the intrinsic pencil in single-plane units. -/
+/-- The normalized energy of the member of ratio `t` of the pencil. -/
 noncomputable def normalizedPencilEnergy (h : SymmetricCubic V) (planes : PlaneDecomposition V ι)
     (c t : ℝ) (x : V) : ℝ :=
   ‖(interactionCubic (planePencil h planes) t).squareMap x‖ ^ 2 / c
@@ -39,7 +39,7 @@ private theorem diagonal_sq_norm (round : IsRound h c) (closed : IsClosedPlaneSy
   rw [hfam.norm_sum, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => round.square_norm (planes.proj i x)
 
-/-- The directional identity in plane-pencil energy formula, at arbitrary positive round strength. -/
+/-- The formula of Theorem 7.5 of the companion, for any eikonal constant. -/
 theorem planePencil_directional_energy (round : IsRound h c) (closed : IsClosedPlaneSystem h planes)
     (t : ℝ) (x : V) (hx : ‖x‖ = 1) :
     normalizedPencilEnergy h planes c t x - 1 =
@@ -149,7 +149,8 @@ private theorem plane_projection_eq_zero (i : ι) {w : V} (hw : w ∈ (planes.pl
   Submodule.orthogonalProjectionOnto_eq_zero_iff.mpr hw
 
 set_option maxHeartbeats 500000 in
-/-- The strict constancy conclusion in plane-pencil energy formula for a system of at least two planes. -/
+/-- The normalized energy is constant on the unit sphere exactly when `t = 1` (Theorem 7.5 of the
+companion), for a system of at least two planes. -/
 theorem planePencil_energy_constant_iff (round : IsRound h c) (closed : IsClosedPlaneSystem h planes)
     (hm : 1 < Fintype.card ι) (t : ℝ) :
     (∃ value, ConstantOnSphere (normalizedPencilEnergy h planes c t) value) ↔ t = 1 := by
@@ -240,7 +241,8 @@ theorem planePencil_energy_constant_iff (round : IsRound h c) (closed : IsClosed
     refine ⟨1, fun x hx => ?_⟩
     exact sub_eq_zero.mp (by simpa using planePencil_directional_energy round closed 1 x hx)
 
-/-- Both assertions of the plane-pencil energy formula for a complete system with at least two planes. -/
+/-- Both assertions of Theorem 7.5 of the companion for a complete system with at least two
+planes. -/
 theorem planePencilEnergy (round : IsRound h c) (closed : IsClosedPlaneSystem h planes)
     (hm : 1 < Fintype.card ι) :
     (∀ (t : ℝ) (x : V), ‖x‖ = 1 →

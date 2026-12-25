@@ -5,9 +5,9 @@ public import ThirteenPlanes.Quaternionic.FourierCoordinates
 @[expose] public section
 
 /-!
-# Exact polynomial bridges assembled from small native coordinate identities
+# Exact polynomial identities assembled from small coordinate identities
 
-The finite native entry formulas are quadratic. Their complete sums of squares
+The finite entry formulas are quadratic. Their complete sums of squares
 are evaluated by the separate first/second Fourier moments. This avoids a large
 quartic coordinate expansion while retaining all nine overlaps and 27 entries.
 -/
@@ -80,7 +80,7 @@ lemma phased_fourier_tensor_row_square (p : Outcome → Q) (a : Outcome) :
       ring
     _ = _ := by rw [mixedFourierRe_affine_sum_sq]; ring
 
-/-- The actual complete centered triple weight, including the precise norm and
+/-- The complete centered triple weight, six times the sum of the 27 squares, with the norm and
 correlation corrections outside the unbiased unit-phase locus. -/
 theorem rawPhasedFourierS_identity (p : Outcome → Q) :
     rawPhasedFourierS p = (2/3:ℝ)*(∑ i, (Quaternion.normSq (p i)-1)^2) +

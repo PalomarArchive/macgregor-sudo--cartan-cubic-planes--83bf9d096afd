@@ -5,12 +5,13 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 @[expose] public section
 
-/-! Charges and coefficient sectors for the thirteen-plane product fixed point. -/
+/-! Grades and coefficients for the thirteen-plane product fixed point. One projective line is
+chosen, and the exterior planes are the nine planes off it. A grade is an element of `(ℤ/3)³`. -/
 
 namespace ThirteenPlanes
 namespace ChargeFixed
 
-/-- The marked projective line is the locus of zero third charge. -/
+/-- The chosen projective line consists of the points whose grade has third coordinate zero. -/
 def onMarkedLine (p : SignedPlaneIndex) : Prop := p.val.val 2 = 0
 
 instance (p : SignedPlaneIndex) : Decidable (onMarkedLine p) :=
@@ -20,7 +21,7 @@ def markedPlanes : Finset SignedPlaneIndex := Finset.univ.filter onMarkedLine
 
 def outsidePlanes : Finset SignedPlaneIndex := Finset.univ.filter (fun p => ¬ onMarkedLine p)
 
-/-- The number of marked planes in a three-plane interaction. -/
+/-- The number of planes on the chosen projective line in a triple of planes. -/
 def markedCount (s : Finset SignedPlaneIndex) : ℕ := (s.filter onMarkedLine).card
 
 def sectorTriples (n : ℕ) : Finset (Finset SignedPlaneIndex) :=
@@ -35,7 +36,7 @@ abbrev OutsideTriple := ↥(sectorTriples 0)
 abbrev ReconnectingTriple := ↥(sectorTriples 1)
 
 /-- Real cubics have one complex coefficient per plane and per distinct
-collinear triple after taking conjugate pairs of signed grades. -/
+collinear triple after taking conjugate pairs of opposite grades. -/
 abbrev RealCoefficientSpace := (PlaneCoefficient ⊕ TripleCoefficient) → ℂ
 abbrev MarkedCoefficients := (MarkedPlane ⊕ MarkedTriple) → ℂ
 abbrev OutsideCoefficients := (OutsidePlane ⊕ OutsideTriple) → ℂ

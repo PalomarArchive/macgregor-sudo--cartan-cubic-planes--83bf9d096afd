@@ -1,13 +1,15 @@
 cff-version: 1.2.0
-message: If you use this formalization, please cite it as below. The paper of the
-  same title is published on Hexagon as 2611.01171 (https://hexagonmath.org/abs/2611.01171),
-  and the releases of this repository
-  (https://github.com/macgregor-sudo/cartan-cubic-planes/releases) attach it as a PDF
-  with its TeX source.
+message: If you use this formalization, please cite it as below. It formalizes
+  version 4 of the paper of the same title and its companion (https://hexagonmath.org/abs/2611.01171v4),
+  and the v1.0.3 release of this repository
+  (https://github.com/macgregor-sudo/cartan-cubic-planes/releases) attaches both as PDFs
+  with their TeX sources.
 title: On the planes of Cartan's cubics and the missing seven — Lean 4 formalization
 type: software
 authors:
 - family-names: MacGregor
   given-names: Robert R.
   orcid: https://orcid.org/0009-0003-1734-8054
+version: 1.0.3
+date-released: 2026-12-25
 license: Apache-2.0

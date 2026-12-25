@@ -48,7 +48,7 @@ private theorem nativeTracelessCompactEquiv_product (x y : NativeTraceless) :
   rw [← nativeCompactTitsEquiv_product, nativeCompactTitsEquiv_trace]
   simp only [Glennie.traceless, map_sub, map_smul, nativeCompactTitsEquiv_one]
 
-/-- Unmarked identification of the signed trace-free fields with the native octonionic fields. -/
+/-- The isometry of the graded model onto the traceless part of the octonionic Albert algebra. -/
 def signedNativeEquiv : SignedField ≃ₗᵢ[ℝ] NativeTraceless :=
   gradedTitsEquiv.trans nativeTracelessCompactEquiv.symm
 
@@ -64,7 +64,8 @@ theorem signedNativeEquiv_product (x y : SignedField) :
     nativeTracelessCompactEquiv_signedNativeEquiv, gradedTitsEquiv_signedProduct,
     nativeTracelessCompactEquiv_product]
 
-/-- The full-strength signed trilinear tensor is the actual native Albert trace tensor. -/
+/-- The isometry carries the trilinear form of the graded cubic itself to the trace form of three
+arguments on the Albert algebra. -/
 theorem signedEqualCubic_eq_native (x y z : SignedField) :
     signedEqualCubic.apply x y z =
       nativeEqualCubic.apply (signedNativeEquiv x) (signedNativeEquiv y) (signedNativeEquiv z) := by

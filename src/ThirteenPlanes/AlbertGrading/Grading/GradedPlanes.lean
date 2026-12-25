@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 @[expose] public section
 
-/-! # ternary grading theorem (ii)–(iii): planes of the graded frames
+/-! # Proposition 3.3(ii)–(iii) of the companion: planes of the graded frames
 
 The plane of the frame of a normalized `u ∈ A_g` is `J ∩ (A_g ⊕ A_{-g})`, which lies in `V`;
 planes of different points are orthogonal, frames of different points are unbiased, and the
@@ -182,7 +182,7 @@ theorem gradedPlane_closed (hρ : IsTernaryGrading ρ) {g : Charge} (hg : g ≠ 
   intro x y hx hy
   exact nativeFramePlane_closed (isFrameOf_framePointReal hρ hg hu hun).1 hx hy
 
-/-- Ternary grading theorem (ii). -/
+/-- Proposition 3.3(ii) of the companion. -/
 theorem graded_part_two (hρ : IsTernaryGrading ρ) (g : Charge) (hg : g ≠ 0) :
     (∃ u ∈ charSpace ρ g, IsNormalized u) ∧
     (∀ u ∈ charSpace ρ g, IsNormalized u → ∀ v ∈ charSpace ρ g, IsNormalized v →
@@ -255,7 +255,7 @@ theorem pointUnit_spec (hρ : IsTernaryGrading ρ) (p : SignedPlaneIndex) :
     pointUnit hρ p ∈ charSpace ρ p.val.val ∧ IsNormalized (pointUnit hρ p) :=
   Classical.choose_spec (exists_normalized hρ (rep_ne_zero p))
 
-/-- The thirteen graded frames as an accepted tight native code. -/
+/-- The thirteen graded frames as a thirteen-plane system. -/
 def gradedCode (hρ : IsTernaryGrading ρ) : TightNativeCode := by
   let e := (Fintype.equivFinOfCardEq signedPlaneIndex_card).symm
   exact ⟨fun i => framePointReal (pointUnit hρ (e i)),
@@ -293,7 +293,7 @@ def gradedDecomposition (hρ : IsTernaryGrading ρ) :
     PlaneDecomposition NativeTraceless SignedPlaneIndex :=
   ⟨pointPlane ρ, pointPlane_finrank hρ, pointPlane_orthogonal hρ, pointPlanes_fill hρ⟩
 
-/-- Ternary grading theorem (iii). -/
+/-- Proposition 3.3(iii) of the companion. -/
 theorem graded_part_three (hρ : IsTernaryGrading ρ) :
     (∀ (u : Charge → JC) (P : Charge → Fin 3 → Glennie.Albert),
       (∀ g, g ≠ 0 → u g ∈ charSpace ρ g ∧ IsNormalized (u g) ∧ IsFrameOf (u g) (P g)) →

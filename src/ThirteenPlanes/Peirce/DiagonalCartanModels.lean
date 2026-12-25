@@ -7,7 +7,7 @@ public import ThirteenPlanes.PeirceDecomposition
 
 set_option backward.privateInPublic true
 
-/-! The diagonal marks and their literal joint eigenspaces in the four Cartan models. -/
+/-! The two chosen diagonal vectors and their joint eigenspaces in the four Cartan models. -/
 
 open scoped Quaternion InnerProductSpace RealInnerProductSpace
 open scoped ThirteenPlanes.MarkedPlane.NativeOctonionEuclidean
@@ -28,7 +28,8 @@ def ModelCoordinateNormalForm (h : SymmetricCubic V) (e : CartanCoordinates K �
       (3 * Real.sqrt 3 / 2) * β * (‖q‖ ^ 2 - ‖p‖ ^ 2) +
       3 * Real.sqrt 3 * ⟪φ u p, q⟫
 
-/-- Hermitian slot models with the slots described by their joint actions and literal matrix coordinates. -/
+/-- Hermitian models with the joint eigenspaces of the two diagonal vectors described by matrix
+coordinates. -/
 structure CartanModelAtDiagonal (h : SymmetricCubic V) (e : CartanCoordinates K ≃ₗ[ℝ] V)
     (φ : K →ₗ[ℝ] K →ₗ[ℝ] K) : Prop where
   unitIdempotent : IsUnitIdempotent h (e (1, 0, 0, 0, 0))
@@ -55,7 +56,8 @@ private theorem smul_tuple (s α β : ℝ) (p q r : K) :
     s • (α, β, p, q, r) = (s * α, s * β, s • p, s • q, s • r) := rfl
 
 set_option maxHeartbeats 1200000 in
-/-- The full coefficient formula determines the diagonal multiplication actions and slot product. -/
+/-- The full coefficient formula determines the diagonal multiplication actions and the
+orthogonal multiplication. -/
 theorem CartanCoordinateConditions.modelAtDiagonal {h : SymmetricCubic V}
     {e : CartanCoordinates K ≃ₗ[ℝ] V} {φ : K →ₗ[ℝ] K →ₗ[ℝ] K}
     (hc : CartanCoordinateConditions h e φ) (hn : ModelCoordinateNormalForm h e φ) :

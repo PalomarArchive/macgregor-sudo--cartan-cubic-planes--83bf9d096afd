@@ -7,8 +7,9 @@ public import ThirteenPlanes.AlbertGrading.Recognition.Systems
 /-!
 # A frame unbiased to the four eigenframes is orthogonal to `Q₀⁰`
 
-The step "`U_H ⊥ Q₀⁰`" of the proof of the recognition of systems with 52 positive shares, obtained here from unbiasedness of `H`
-with the four eigenframes of the `ι₀(D_v)` (planes spanning `Q₀⁰`), and facts on graded frames.
+The step `U_H ⊥ Q₀⁰` of the proof of Theorem 5.4 of the companion, obtained here from
+unbiasedness of `H` with the four eigenframes of the `ι₀(D_v)` (planes spanning `Q₀⁰`), and facts on
+graded frames.
 -/
 
 open scoped Matrix BigOperators RealInnerProductSpace
@@ -67,7 +68,7 @@ theorem exterior_orthogonal {p : ZMod 3 → CompactTits} (hp : IsTitsFrame p)
     (h : ∀ v : WeylLabel, v ≠ 0 → ∀ a b,
       CompactTits.trace (CompactTits.product (p a) (gradedFrame (chargeFrom v 0) b)) = 1 / 3) :
     (titsFramePlane p).IsOrtho visibleTraceless := by
-  -- the visible block of each `p a` is `1/3`
+  -- the first matrix coordinate of each `p a` is `1/3`
   have hA : ∀ a, (CompactTits.coordinates (p a)).1 = (1 / 3 : ℂ) • (1 : Mat3 ℂ) := by
     intro a
     have hcoef : ∀ v : WeylLabel, v ≠ 0 → coef (chargeFrom v 0) (CompactTits.coordinates (p a)) = 0 := by

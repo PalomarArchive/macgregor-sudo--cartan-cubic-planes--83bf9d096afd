@@ -14,8 +14,8 @@ noncomputable section
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {c : ℝ} {h : SymmetricCubic V}
 
-/-- Binary shares are equivalent to each pair lying in an actual closed quartet.
-The forward implication uses the slice-based proof of genuine pair-octet closure. -/
+/-- Every share is 0 or 1 exactly when each pair of planes lies in a quartet. The forward
+implication uses that the octet of a pair is closed. -/
 theorem planeShare_binary_iff_quartet_cover {m : ℕ} {system : PlaneDecomposition V (Fin m)}
     (round : IsRound h c) (closed : IsClosedPlaneSystem h system) :
     (∀ i j k : Fin m, i ≠ j → k ≠ i → k ≠ j →
@@ -31,8 +31,9 @@ theorem planeShare_binary_iff_quartet_cover {m : ℕ} {system : PlaneDecompositi
     rw [planeShare_binary_of_quartet_cover round closed cover hij hki hkj]
     split <;> simp
 
-/-- The thirteen-plane support and incidence theorem, with its count, four equivalences, unique quartet through each pair,
-and the standard projective incidence and 0/1 collinearity formula. -/
+/-- Theorem 5.1 of the companion: the count, the four equivalent conditions, the unique quartet
+through each pair, and the standard projective incidence with the 0/1 formula for collinear
+triples. -/
 theorem thirteenPlane_shareSupport_and_incidence {system : PlaneDecomposition V (Fin 13)}
     (round : IsRound h c) (closed : IsClosedPlaneSystem h system) :
     let sparse := (positivePlaneTriples h system).card = 52

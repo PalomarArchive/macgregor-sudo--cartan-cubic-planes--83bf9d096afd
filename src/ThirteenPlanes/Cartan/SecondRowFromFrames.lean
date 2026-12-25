@@ -15,7 +15,7 @@ noncomputable section
 
 variable {J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℝ J] [FiniteDimensional ℝ J]
 
-/-- Proposition 7.9(a) with the dimension-two premise on the actual fixed plane. -/
+/-- Proposition A.1(a) of the companion, assuming that the common kernel has dimension two. -/
 theorem secondRow_centralizer_of_fixedDimension (M : TraceJordanData J)
     (K : Submodule ℝ (SkewOperator J)) (hK : K ≤ M.skewDerivations) (T : Submodule ℝ K)
     (hT : ∀ A B : T, Commute A.val.val.val B.val.val.val)
@@ -39,7 +39,8 @@ theorem secondRow_centralizer_of_fixedDimension (M : TraceJordanData J)
   obtain ⟨F, hF⟩ := (M.fixedSubalgebra_and_framePlane frames _ hder).2.2.2.2 hDim
   exact secondRow_operatorCentralizer M K hK T hT hMax F hF
 
-/-- Proposition 7.9(b) using the actual trace-normalized Casimirs and a scalar commutant. -/
+/-- Proposition A.1(b) of the companion, using the trace-normalized Casimirs and a scalar
+commutant. -/
 theorem secondRow_of_frameTypeSplitting {ι : Type*} [Fintype ι] [DecidableEq ι]
     (M : TraceJordanData J) (K : Submodule ℝ (SkewOperator J)) (hK : K ≤ M.skewDerivations)
     (T : ι → Submodule ℝ K) (hT : OrthogonalSplit T)

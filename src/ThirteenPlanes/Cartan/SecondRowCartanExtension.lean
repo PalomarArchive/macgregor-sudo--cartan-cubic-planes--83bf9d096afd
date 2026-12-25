@@ -4,7 +4,7 @@ public import ThirteenPlanes.Cartan.NativeSecondRow
 
 @[expose] public section
 
-/-! Maximal commuting subspaces and unique Cartan extensions in the native second row. -/
+/-! Maximal commuting subspaces and unique extensions of Cartan subalgebras in the second row. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -50,7 +50,7 @@ end Maximal
 
 variable {J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℝ J]
 
-/-- The faithful inclusion of the marked skew operators in the full native endomorphism space. -/
+/-- The faithful inclusion of a space of skew operators in the space of all real endomorphisms. -/
 def representedOperatorMap (K : Submodule ℝ (SkewOperator J)) : K →ₗ[ℝ] Module.End ℝ J where
   toFun x := x.val.val
   map_add' _ _ := rfl
@@ -86,7 +86,7 @@ abbrev IsSecondRowOperatorCartan (M : TraceJordanData J) (K : Submodule ℝ (Ske
     (C : Submodule ℝ (secondRowSpace M K)) : Prop :=
   IsOperatorCartanFor (E := ↥(secondRowSpace M K)) (secondRowSpace M K).subtype C
 
-/-- Embed an operator in the real summand of the actual second-row operator space. -/
+/-- Embed an operator in the real summand of the second-row operator space. -/
 def secondRowRealInclusion (M : TraceJordanData J) (K : Submodule ℝ (SkewOperator J)) :
     K →ₗ[ℝ] secondRowSpace M K :=
   (secondRowCoordinates M K).toLinearMap.comp (LinearMap.inl ℝ K M.traceFree)
@@ -107,7 +107,8 @@ theorem secondRowRealInclusion_mem_piece (M : TraceJordanData J)
   change realImagOperator D.val.val (M.L (0 : J)) = _
   simp [realImagOperator]
 
-/-- The Cartan extension of a real operator Cartan in the second row. -/
+/-- The extension of a real Cartan subalgebra of operators to a Cartan subalgebra of the second
+row. -/
 structure SecondRowCartanExtension (M : TraceJordanData J) (K : Submodule ℝ (SkewOperator J))
     (T : Submodule ℝ K) (rank : ℕ) : Prop where
   isCartan : IsSecondRowOperatorCartan M K (secondRowPieceInSpace M T)

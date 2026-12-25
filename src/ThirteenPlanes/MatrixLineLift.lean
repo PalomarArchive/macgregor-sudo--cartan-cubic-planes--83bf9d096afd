@@ -13,7 +13,7 @@ namespace ThirteenPlanes
 
 noncomputable section
 
-/-- A relabeling and odd phase that preserve the signed grade multiplication. -/
+/-- A relabelling of the grades and an odd phase that preserve the product of the graded model. -/
 structure GradeLift where
   relabel : Charge ≃+ Charge
   phase : Charge → ZMod 3
@@ -40,7 +40,7 @@ def trans (g h : GradeLift) : GradeLift where
     rw [map_add]
     linear_combination g.cocycle x y + h.cocycle (g.relabel x) (g.relabel y)
 
-/-- Forgetting the zero coordinate restricts the grade relabeling to a permutation. -/
+/-- Leaving out the zero grade restricts the relabelling of the grades to a permutation. -/
 def nonzeroEquiv (g : GradeLift) : NonzeroCharge ≃ NonzeroCharge where
   toFun x := ⟨g.relabel x.val, fun h => x.property (g.relabel.injective (h.trans (map_zero _).symm))⟩
   invFun x := ⟨g.relabel.symm x.val, fun h => x.property
@@ -88,7 +88,7 @@ private theorem fieldLinear_norm (g : GradeLift) (x : SignedField) :
   congr 1
   exact Equiv.sum_comp g.nonzeroEquiv.symm (fun q => ‖signedCoordinates x q‖ ^ 2)
 
-/-- The lifted grade relabeling acts by a real orthogonal equivalence. -/
+/-- The lifted relabelling of the grades acts by a real orthogonal equivalence. -/
 def action (g : GradeLift) : SignedField ≃ₗᵢ[ℝ] SignedField := by
   let f : SignedField →ₗᵢ[ℝ] SignedField := ⟨g.fieldLinear, g.fieldLinear_norm⟩
   let e := LinearEquiv.ofBijective g.fieldLinear

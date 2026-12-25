@@ -5,7 +5,7 @@ public import ThirteenPlanes.Fields.Realization
 
 @[expose] public section
 
-/-! Classification and realizations in terms of the prescribed field polynomial. -/
+/-! Classification and realizations in terms of the field polynomial. -/
 
 namespace ThirteenPlanes.Fields
 
@@ -13,12 +13,12 @@ noncomputable section
 
 open Peirce
 
-/-- The radiality of the squared norm of the real gradient. -/
+/-- The squared norm of the real gradient depends only on the norm. -/
 def HasRadialFieldEnergy {m : ℕ} (T : IncreasingTriple m → RealTrilinear) : Prop :=
   ∀ x y : FieldSpace m, ‖x‖ = ‖y‖ →
     ‖gradient (polynomial T) x‖ ^ 2 = ‖gradient (polynomial T) y‖ ^ 2
 
-/-- Theorem 6-fields, with the actual polynomial and literal trace cubes. -/
+/-- Theorem 7.2 of the paper, with the cubic written as a polynomial and as the trace of a cube. -/
 theorem field_polynomial_count_and_model {m : ℕ} (hm : 1 ≤ m)
     (T : IncreasingTriple m → RealTrilinear) (radial : HasRadialFieldEnergy T) :
     m = 1 ∨
@@ -42,7 +42,7 @@ theorem field_polynomial_count_and_model {m : ℕ} (hm : 1 ≤ m)
     rw [← coefficientCubic_diagonal, hI, SymmetricCubic.pullback_apply, nativeCartanCubic_apply]
     rfl
 
-/-- Both proper field counts occur for genuine coefficient families with radial energy. -/
+/-- Four and thirteen fields both occur, for cubics whose energy depends only on the norm. -/
 theorem four_and_thirteen_radial_field_polynomials :
     (∃ T : IncreasingTriple 4 → RealTrilinear, HasRadialFieldEnergy T) ∧
       (∃ T : IncreasingTriple 13 → RealTrilinear, HasRadialFieldEnergy T) := by

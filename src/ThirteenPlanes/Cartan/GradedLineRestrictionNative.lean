@@ -8,7 +8,7 @@ public import ThirteenPlanes.Cartan.GradeRealAlbertCore
 
 set_option backward.privateInPublic true
 
-/-! Real descent for restriction to the actual compact Albert line algebra. -/
+/-! Real descent for restriction to the subalgebra J_ℓ of a projective line ℓ. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -72,8 +72,8 @@ theorem realLineDerivations_preserve_nativeLine {D : Module.End ℝ Glennie.Albe
   rw [mapC_of] at hy
   exact (of_mem_gradedLineSubspace_iff hρ l _).mp hy
 
-/-- Every real derivation of the actual line algebra restricts from a compact Albert derivation
-in the sum of the grades of that line. -/
+/-- Every real derivation of J_ℓ restricts from a compact Albert derivation
+in the sum of the grades of ℓ. -/
 theorem nativeGradedLineRestriction_surjective (B : Module.End ℝ Q)
     (hB : ∀ x y : Q, (B (realLineProduct hρ l x y)).val =
       Glennie.jordan (B x).val y.val + Glennie.jordan x.val (B y).val) :

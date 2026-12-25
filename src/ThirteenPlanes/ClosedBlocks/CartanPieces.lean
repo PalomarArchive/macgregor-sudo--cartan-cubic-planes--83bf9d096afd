@@ -4,7 +4,8 @@ public import ThirteenPlanes.ClosedBlocks.Dimensions
 
 @[expose] public section
 
-/-! Actual metric Cartan comparisons for closed harmonic pieces. -/
+/-! Harmonic eikonal cubics in dimensions 5, 8 and 26 are Cartan's cubics, up to scale and isometry.
+-/
 
 open scoped InnerProductSpace
 
@@ -17,7 +18,8 @@ open Peirce RoundCubics
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {h : SymmetricCubic V} {c : ℝ}
 
-/-- An eight-dimensional harmonic round cubic is the positive scaled complex trace cubic. -/
+/-- An eight-dimensional harmonic eikonal cubic is, up to isometry, a positive multiple of Cartan's
+complex cubic. -/
 theorem harmonic_round_eight_cartan (round : IsRound h c) (tf : h.TraceFree)
     (dim : Module.finrank ℝ V = 8) :
     ∃ I : V ≃ₗᵢ[ℝ] TracelessHermitian3, h = Real.sqrt c • complexCartanCubic.pullback I.toLinearMap := by
@@ -35,7 +37,8 @@ theorem harmonic_round_eight_cartan (round : IsRound h c) (tf : h.TraceFree)
   obtain ⟨I, _, _, hI⟩ := markedRoundCubic_complex gr ha hb htrace dim
   exact ⟨I, (eq_smul_unitNormalize round).trans (congrArg (Real.sqrt c • ·) hI)⟩
 
-/-- The actual restriction to an eight-dimensional block is a complex Cartan octet. -/
+/-- An eight-dimensional closed summand of a harmonic eikonal cubic is an octet: up to isometry its
+cubic is `√c` times Cartan's complex cubic rescaled to constant one. -/
 theorem Decomposition.octet_isometry {ι : Type*} [Fintype ι] (d : Decomposition h ι)
     (round : IsRound h c) (tf : h.TraceFree) (i : ι) (hd : Module.finrank ℝ (d.piece i) = 8) :
     ∃ I : d.piece i ≃ₗᵢ[ℝ] TracelessHermitian3,
@@ -44,7 +47,8 @@ theorem Decomposition.octet_isometry {ι : Type*} [Fintype ι] (d : Decompositio
     ((closedPieces_traceFree_iff d.orthogonal d.exhaustive d.closed).mp tf i) hd
 
 
-/-- A harmonic round five-space is the actual real Cartan cubic at the ambient strength. -/
+/-- A five-dimensional harmonic eikonal cubic with eikonal constant `c` is, up to isometry,
+`√c` times Cartan's real cubic rescaled to constant one. -/
 theorem harmonic_round_five_cartan (round : IsRound h c) (tf : h.TraceFree)
     (dim : Module.finrank ℝ V = 5) :
     ∃ I : V ≃ₗᵢ[ℝ] RealTracelessSymmetric3,
@@ -63,7 +67,8 @@ theorem harmonic_round_five_cartan (round : IsRound h c) (tf : h.TraceFree)
   obtain ⟨I, _, _, hI⟩ := markedRoundCubic_real gr ha hb htrace dim
   exact ⟨I, (eq_smul_unitNormalize round).trans (congrArg (Real.sqrt c • ·) hI)⟩
 
-/-- A harmonic round twenty-six-space is the actual Albert trace cubic at its strength. -/
+/-- A twenty-six-dimensional harmonic eikonal cubic with eikonal constant `c` is, up to
+isometry, `√c · √6` times the Albert trace cubic, whose eikonal constant is `1/6`. -/
 theorem harmonic_round_twentySix_albert (round : IsRound h c) (tf : h.TraceFree)
     (dim : Module.finrank ℝ V = 26) :
     ∃ I : V ≃ₗᵢ[ℝ] NativeTraceless,

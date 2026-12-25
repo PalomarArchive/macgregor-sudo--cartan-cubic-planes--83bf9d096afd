@@ -12,7 +12,7 @@ public import Mathlib.Tactic
 
 set_option backward.privateInPublic true
 
-/-! The thirteen real coordinate planes of the signed ternary carrier. -/
+/-! The thirteen real coordinate planes of the graded model. -/
 
 namespace ThirteenPlanes
 
@@ -26,7 +26,7 @@ instance : DecidablePred isChargeRepresentative := fun x ↦
   inferInstanceAs (Decidable
     (x 0 = 1 ∨ (x 0 = 0 ∧ x 1 = 1) ∨ (x 0 = 0 ∧ x 1 = 0 ∧ x 2 = 1)))
 
-/-- An index of one of the real two-planes. -/
+/-- An index of one of the planes. -/
 abbrev SignedPlaneIndex := {x : NonzeroCharge // isChargeRepresentative x.val}
 
 private theorem charge_rep_of_neg_iff :
@@ -114,7 +114,7 @@ theorem signedField_finrank : Module.finrank ℝ SignedField = 26 := by
   rw [signedPlaneCoordinates.finrank_eq, Module.finrank_pi_fintype]
   simp [Complex.finrank_real_complex, signedPlaneIndex_card]
 
-/-- The kinetic norm gives weight six to each representative complex coordinate. -/
+/-- The norm gives weight six to each representative complex coordinate. -/
 theorem signedField_norm_sq_representatives (x : SignedField) :
     ‖x‖ ^ 2 = 6 * ∑ p, ‖signedPlaneCoordinates x p‖ ^ 2 := by
   rw [signedField_norm_sq,
@@ -125,7 +125,8 @@ theorem signedField_norm_sq_representatives (x : SignedField) :
     ← Finset.mul_sum]
   ring
 
-/-- A complex coordinate included as a real field on its opposite pair of grades. -/
+/-- A complex coordinate included as a vector of the graded model, supported on its opposite pair of
+grades. -/
 def signedPlaneInclusion (p : SignedPlaneIndex) : ℂ →ₗ[ℝ] SignedField :=
   signedPlaneCoordinates.symm.toLinearMap.comp (LinearMap.single ℝ (fun _ ↦ ℂ) p)
 
@@ -148,7 +149,7 @@ theorem signedPlaneInclusion_injective (p : SignedPlaneIndex) :
   have hcoord := congrArg (fun x ↦ signedPlaneCoordinates x p) h
   simpa only [signedPlaneCoordinates_inclusion, Pi.single_eq_same] using hcoord
 
-/-- The coordinate plane as a real submodule of the actual signed carrier. -/
+/-- The coordinate plane as a real subspace of the graded model. -/
 def signedPlane (p : SignedPlaneIndex) : Submodule ℝ SignedField :=
   LinearMap.range (signedPlaneInclusion p)
 
@@ -166,7 +167,7 @@ theorem mem_signedPlane_iff {p : SignedPlaneIndex} {x : SignedField} :
       rw [Pi.single_eq_same]
     · rw [Pi.single_eq_of_ne hq, h q hq]
 
-/-- A signed plane is a complex coordinate viewed as a real vector space. -/
+/-- A plane of the graded model is a complex coordinate viewed as a real vector space. -/
 def signedPlaneEquiv (p : SignedPlaneIndex) : ℂ ≃ₗ[ℝ] signedPlane p :=
   LinearEquiv.ofInjective (signedPlaneInclusion p) (signedPlaneInclusion_injective p)
 
@@ -204,7 +205,8 @@ theorem signedPlane_iSup_eq_top : (⨆ p, signedPlane p) = ⊤ := by
   rw [← signedPlane_sum x]
   exact Submodule.sum_mem _ (fun p _ ↦ (le_iSup signedPlane p) ⟨_, rfl⟩)
 
-/-- The orthogonal projection onto a signed plane keeps exactly that complex coordinate. -/
+/-- The orthogonal projection onto a plane of the graded model keeps exactly that complex
+coordinate. -/
 theorem signedPlane_starProjection_apply (p : SignedPlaneIndex) (x : SignedField) :
     (signedPlane p).starProjection x = signedPlaneInclusion p (signedPlaneCoordinates x p) := by
   apply (signedPlane p).eq_starProjection_of_mem_orthogonal

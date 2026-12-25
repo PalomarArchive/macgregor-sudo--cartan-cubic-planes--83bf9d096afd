@@ -102,7 +102,7 @@ theorem chargeAction_preserves_diagonal (χ : Charge) (x y z : SignedField) :
   linear_combination (signedCoordinates x i * signedCoordinates y i * signedCoordinates z i) *
     (chargePhase_triple_of_sum_zero χ h)
 
-/-- The charge symmetry preserves the entire homogeneous family, including pure mixing. -/
+/-- The grading group preserves every cubic of the pencil, including the mixed part alone. -/
 theorem chargeAction_preserves_coupling (χ : Charge) (u : ℝ × ℝ) (x y z : SignedField) :
     (coupling signedPair u).apply (chargeAction χ x) (chargeAction χ y) (chargeAction χ z) =
     (coupling signedPair u).apply x y z := by

@@ -5,7 +5,7 @@ public import ThirteenPlanes.ClosedPieces
 
 @[expose] public section
 
-/-! Rescaling and isometric transport of genuine cubic products and closed subspaces. -/
+/-! Rescaling and isometric transport of cubic products and closed subspaces. -/
 
 open scoped InnerProductSpace RealInnerProductSpace
 
@@ -17,11 +17,12 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] [NormedAddCommGroup W] [InnerProductSpace ℝ W]
   {h : SymmetricCubic V} {k : SymmetricCubic W} {c : ℝ}
 
-/-- Normalize a positive round strength without changing products' invariant subspaces. -/
+/-- Rescale a cubic with positive eikonal constant `c` to eikonal constant one; its closed subspaces
+do not change. -/
 def unitNormalize (h : SymmetricCubic V) (c : ℝ) : SymmetricCubic V := (Real.sqrt c)⁻¹ • h
 
 omit [FiniteDimensional ℝ V] in
-/-- Square law at the exact unit normalization. -/
+/-- The rescaled cubic has eikonal constant one. -/
 theorem unitNormalize_isRound (round : IsRound h c) : IsRound (unitNormalize h c) 1 := by
   let s := Real.sqrt c
   have hs : 0 < s := Real.sqrt_pos.mpr round.positive
@@ -56,7 +57,7 @@ theorem unitNormalize_traceFree (tf : h.TraceFree) : (unitNormalize h c).TraceFr
   rw [map_smul, LinearMap.smul_apply, map_smul, tf x, smul_zero]
 
 omit [FiniteDimensional ℝ V] in
-/-- An onto isometry transports the actual orthogonality of subspaces. -/
+/-- An onto isometry transports orthogonality of subspaces. -/
 theorem isOrtho_map_isometry (I : V ≃ₗᵢ[ℝ] W) {U S : Submodule ℝ V} (ho : U.IsOrtho S) :
     (U.map I.toLinearMap).IsOrtho (S.map I.toLinearMap) := by
   apply Submodule.isOrtho_iff_inner_eq.mpr
@@ -64,14 +65,14 @@ theorem isOrtho_map_isometry (I : V ≃ₗᵢ[ℝ] W) {U S : Submodule ℝ V} (h
   change ⟪I x, I y⟫ = 0
   rw [I.inner_map_map, ho.inner_eq hx hy]
 
-/-- An onto cubic isometry transports closure under the actual product. -/
+/-- An onto cubic isometry transports closure under the product. -/
 theorem isClosedPiece_map_isometry (I : V ≃ₗᵢ[ℝ] W) (hI : h = k.pullback I.toLinearMap)
     {U : Submodule ℝ V} (closed : IsClosedPiece h U) : IsClosedPiece k (U.map I.toLinearMap) := by
   rintro _ _ ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩
   refine ⟨h.L x y, closed hx hy, ?_⟩
   exact Peirce.pullback_intertwines_product I hI x y
 
-/-- The induced isometry between a block and its image under an ambient isometry. -/
+/-- The induced isometry between a subspace and its image under an ambient isometry. -/
 def mapBlockIsometry (I : V ≃ₗᵢ[ℝ] W) (U : Submodule ℝ V) : U ≃ₗᵢ[ℝ] U.map I.toLinearMap :=
   ⟨Submodule.equivMapOfInjective I.toLinearMap I.injective U, fun x => I.norm_map x⟩
 
@@ -88,7 +89,7 @@ theorem pullback_smul_cubic (g : SymmetricCubic W) (f : V →ₗ[ℝ] W) (t : �
   simp only [SymmetricCubic.pullback_apply, SymmetricCubic.apply_smul]
 
 omit [FiniteDimensional ℝ V] in
-/-- Any nonzero scaling preserves trace-freeness. -/
+/-- A nonzero multiple of a cubic is harmonic exactly when the cubic is. -/
 theorem traceFree_smul_iff (g : SymmetricCubic V) {t : ℝ} (ht : t ≠ 0) :
     (t • g).TraceFree ↔ g.TraceFree := by
   constructor
@@ -99,7 +100,8 @@ theorem traceFree_smul_iff (g : SymmetricCubic V) {t : ℝ} (ht : t ≠ 0) :
   · intro h x
     rw [map_smul, LinearMap.smul_apply, map_smul, h x, smul_zero]
 
-/-- An onto cubic isometry preserves trace-freeness by conjugating the multiplication maps. -/
+/-- A pullback along an onto isometry is harmonic exactly when the cubic is; the multiplication maps
+are conjugate. -/
 theorem traceFree_pullback_iff (g : SymmetricCubic W) (I : V ≃ₗᵢ[ℝ] W) :
     (g.pullback I.toLinearMap).TraceFree ↔ g.TraceFree := by
   have ht (x : V) :
@@ -117,7 +119,7 @@ theorem traceFree_pullback_iff (g : SymmetricCubic W) (I : V ≃ₗᵢ[ℝ] W) :
     exact h x,
     fun h x => (ht x).trans (h (I x))⟩
 
-/-- Restricting and then transporting gives the restriction to the actual image block. -/
+/-- Restricting and then transporting gives the restriction to the image subspace. -/
 theorem pullback_block_map (g : SymmetricCubic W) (I : V ≃ₗᵢ[ℝ] W) (U : Submodule ℝ V) :
     (g.pullback I.toLinearMap).pullback U.subtype =
       (g.pullback (U.map I.toLinearMap).subtype).pullback (mapBlockIsometry I U).toLinearMap := by

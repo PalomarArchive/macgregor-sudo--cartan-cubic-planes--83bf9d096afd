@@ -4,7 +4,8 @@ public import ThirteenPlanes.Quartic.Square
 
 @[expose] public section
 
-/-! Coordinate contractions for the Hessian at a floor cubic.
+/-! Coordinate contractions for the Hessian at a cubic attaining the minimum of the A-function.
+`M` is the double contraction, written `K` in the companion; `K(d)` is the mixed contraction.
 
 With `K(d)_ij = c_iab d_jab`: `Q(k,d,c,c) = m⟨k,d⟩` when `M = m δ`, `Q(k,c,d,c) = K(k)_ji K(d)_ij`,
 `Q(k,c,c,d) = K(k)_ji K(d)_ji`, and the contraction of `S` with `d_ijn k_kln` is
@@ -22,8 +23,8 @@ open Coords
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- Algebraic floor data: a symmetric cubic array with zero trace vector, `M = m δ` and
-`S = λ Π`. -/
+/-- The algebraic conditions used at a cubic attaining the minimum: a symmetric cubic array with
+zero trace vector, `M = m δ` and `S = λ Π`. -/
 structure FloorData (c : ι → ι → ι → ℝ) (m lam : ℝ) : Prop where
   symm : Symm c
   tr : trVec c = 0

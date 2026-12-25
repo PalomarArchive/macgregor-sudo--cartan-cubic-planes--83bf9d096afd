@@ -7,7 +7,7 @@ public import ThirteenPlanes.Cartan.SecondRow.Involution
 
 set_option backward.privateInPublic true
 
-/-! Compare the actual second-row operator metric with its negative Killing form. -/
+/-! Compare the second-row operator metric with its negative Killing form. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -19,7 +19,7 @@ set_option autoImplicit false
 
 variable {J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℝ J]
 
-/-- The real form of the literal complex trace pairing on the Lie operators. -/
+/-- The real form of the complex trace pairing on the Lie operators. -/
 def secondRowOperatorBeta (D : LieSubalgebra ℝ (Module.End ℂ (Complexified J))) : LinearMap.BilinForm ℝ D :=
   ((LinearMap.mul ℝ (Module.End ℂ (Complexified J))).compl₁₂ D.toSubmodule.subtype D.toSubmodule.subtype).compr₂
     (Complex.reCLM.toLinearMap.comp ((-LinearMap.trace ℂ (Complexified J)).restrictScalars ℝ))
@@ -98,7 +98,7 @@ theorem secondRow_beta_eq_mul_negKilling_simple (compact : CompactKilling D) (e 
     a * (-killingForm ℝ D (e.symm (e X)) (e.symm (e Y))) at h
   simpa only [LieEquiv.symm_apply_apply] using h
 
-/-- In the simple rows the native operator algebra itself can supply the simple type. -/
+/-- In the simple rows the operator algebra itself can supply the simple type. -/
 theorem secondRow_beta_eq_mul_negKilling_of_simple
     [LieAlgebra.IsSimple ℝ ↥D] (compact : CompactKilling D) :
     ∃ a : ℝ, 0 < a ∧ ∀ X Y : D,

@@ -8,14 +8,15 @@ public import Mathlib.Tactic.FinCases
 
 @[expose] public section
 
-/-! The planes of an arbitrary tight 39-point code in the native compact Albert algebra.
-The labelled code data are the frame formulation in Appendix `app:further-support`. -/
+/-! The planes of a thirteen-plane system in the compact Albert algebra, given by its thirteen
+pairwise unbiased Jordan frames with their idempotents labelled. -/
 
 noncomputable section
 
 namespace ThirteenPlanes
 
-/-- Thirteen native Jordan frames whose cross-frame point overlaps are (1/3). -/
+/-- Thirteen pairwise unbiased Jordan frames of the compact Albert algebra: idempotents of
+different frames have trace pairing 1/3. -/
 structure TightNativeCode where
   point : Fin 13 → Fin 3 → Glennie.Albert
   frame : ∀ f, Glennie.Frame (point f)

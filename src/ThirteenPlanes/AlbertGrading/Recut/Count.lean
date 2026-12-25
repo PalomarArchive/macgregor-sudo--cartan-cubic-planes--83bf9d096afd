@@ -4,7 +4,7 @@ public import ThirteenPlanes.AlbertGrading.Recut.Shares
 
 @[expose] public section
 
-/-! # A re-cut system has 52 positive shares iff `φ` permutes the four planes of `ℓ` -/
+/-! # A rotated system has 52 positive shares iff `φ` permutes the four planes of `ℓ` -/
 
 namespace ThirteenPlanes.AlbertGrading.Recut
 
@@ -46,7 +46,7 @@ theorem permutesG_iff : PermutesG P l φ ↔
     exact ⟨σ, fun p => (key σ p).mpr (hσ p)⟩
 
 include hF hU hclosed hφ hmix hshare in
-/-- Rotation of four planes on a graded line (ii), first sentence, for the generic re-cut. -/
+/-- Proposition 5.5(ii) of the companion, first sentence, for the rotated system `recutG`. -/
 theorem recutG_card_iff (c : TightNativeCode) (e : Fin 13 ≃ SignedPlaneIndex)
     (hc : ∀ i, c.point i = recutG (lineQ P l) φ P l (e i)) :
     (positivePlaneTriples nativeEqualCubic c.decomposition).card = 52 ↔ PermutesG P l φ := by
@@ -59,7 +59,7 @@ theorem recutG_card_iff (c : TightNativeCode) (e : Fin 13 ≃ SignedPlaneIndex)
   rw [hsparse, permutesG_iff hF hφ]
   constructor
   · intro binary
-    -- for every point `r` of `l` some re-cut plane on `l` equals `P_r`
+    -- for every point `r` of `l` some rotated plane on `l` equals `P_r`
     have claim : ∀ r : {r : SignedPlaneIndex // signedPointOnLine r l},
         ∃ k : {k : SignedPlaneIndex // signedPointOnLine k l},
           nativeFramePlane (R k.val) = nativeFramePlane (P r.val) := by

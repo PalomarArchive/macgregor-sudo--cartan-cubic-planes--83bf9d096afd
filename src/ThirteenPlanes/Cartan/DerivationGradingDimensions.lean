@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 @[expose] public section
 
-/-! The nonzero homogeneous derivation grades of a rank-52 ternary grading have dimension two. -/
+/-! The nonzero grades of the derivations have dimension two when the total dimension is 52. -/
 
 open scoped BigOperators
 open Module
@@ -19,7 +19,7 @@ theorem charge_finrank : Module.finrank (ZMod 3) Charge = 3 := by
   change Module.finrank (ZMod 3) (Fin 3 → ZMod 3) = 3
   rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
 
-/-- Extend any two independent ternary directions to a charge basis in the given order. -/
+/-- Extend any two independent grades to a basis of the group of grades, in the given order. -/
 theorem exists_chargeBasis_extending_two {g h : Charge} (indep : IndependentDirections g h) :
     ∃ B : Basis (Fin 3) (ZMod 3) Charge, B 0 = g ∧ B 1 = h := by
   let v : Fin 2 → Charge := ![g, h]
@@ -49,7 +49,7 @@ theorem exists_chargeBasis_extending_two {g h : Charge} (indep : IndependentDire
     rw [Basis.mk_apply]
     rfl
 
-/-- Every nonzero direction can be the first vector of a charge basis. -/
+/-- Every nonzero grade can be the first vector of a basis of the group of grades. -/
 theorem exists_chargeBasis_starting_at {g : Charge} (hg : g ≠ 0) :
     ∃ B : Basis (Fin 3) (ZMod 3) Charge, B 0 = g := by
   let S := Submodule.span (ZMod 3) {g}
@@ -88,7 +88,7 @@ theorem derivationGrades_finrank_sum :
   change Module.finrank ℂ (DirectSum Charge fun g => ↥(M.derivationGrade g)) = _
   rw [Module.finrank_directSum]
 
-/-- The total rank 52 forces two complex dimensions in each of the 26 nonzero grades. -/
+/-- The total dimension 52 forces two complex dimensions in each of the 26 nonzero grades. -/
 theorem derivationGrade_finrank_eq_two (hRank : Module.finrank ℂ M.derivations = 52)
     {γ : Charge} (hγ : γ ≠ 0) :
     Module.finrank ℂ (M.derivationGrade γ) = 2 := by
@@ -122,7 +122,7 @@ theorem derivationGrade_finrank_eq_two (hRank : Module.finrank ℂ M.derivations
     exact (lt_irrefl _ hlt)
   simpa only [b, ite_eq_right hγ] using heq
 
-/-- For every charge basis starting at a nonzero grade, the two coefficients
+/-- For every basis of the group of grades starting at a nonzero grade, the two coefficients
 parametrize the homogeneous derivation space. -/
 theorem gradeEvaluation_bijective_of_rank
     (hRank : Module.finrank ℂ M.derivations = 52)

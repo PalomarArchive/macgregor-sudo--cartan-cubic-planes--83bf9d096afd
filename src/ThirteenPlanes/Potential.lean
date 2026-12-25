@@ -4,16 +4,17 @@ public import ThirteenPlanes.Potential.Contractions
 
 @[expose] public section
 
-/-! The one-loop tensor field is a gradient.
+/-! The one-loop vector field on cubics is a gradient. It is `dh/dℓ`, minus the beta function of the
+companion.
 
 With `M_h` the double contraction, `T(h)` the triangle and `P(h) = ⟨h, T(h)⟩` the tetrahedron, the
 directional derivatives along `h + s k` are `d⟨h,h⟩[k] = 2⟨k,h⟩`, `d tr M_h²[k] = (4/3)⟨k, ins_h M_h⟩`
-and `dP[k] = 4⟨k,T(h)⟩`. Hence the tensor one-loop field `oneLoopBeta ε` is the gradient, for the
+and `dP[k] = 4⟨k,T(h)⟩`. Hence the one-loop vector field `oneLoopBeta ε` is the gradient, for the
 coefficient pairing, of
 
   `Φ_ε(h) = (16π²)⁻¹ (4π²ε ⟨h,h⟩ - (3/8) tr M_h² - (1/2) P(h))`,
 
-and the paper's A-function `A(κ) = -¼⟨κ,κ⟩ + (3/8) tr M_κ² + ½ P(κ)` has gradient
+and the companion's A-function `A(κ) = -¼⟨κ,κ⟩ + (3/8) tr M_κ² + ½ P(κ)` has gradient
 `-16π² · oneLoopBeta (1/(16π²))`. -/
 
 open scoped RealInnerProductSpace BigOperators
@@ -66,7 +67,7 @@ theorem hasDerivAt_tensorPairing_self (h k : SymmetricCubic V) :
   exact Finset.sum_congr rfl fun _ _ => by ring
 
 /-- Directional derivative of `tr M_h²`: `d tr M_h²[k] = (4/3)⟨k, ins_h M_h⟩`, where `ins_h A` inserts
-the endomorphism `A` in each of the three slots of `h` and sums. -/
+the endomorphism `A` in each of the three arguments of `h` and sums. -/
 theorem hasDerivAt_doubleTraceSq (h k : SymmetricCubic V) :
     HasDerivAt (fun s : ℝ => (h + s • k).doubleTraceSq)
       (4 / 3 * k.tensorPairing (h.insert h.doubleContraction)) 0 := by
@@ -111,8 +112,9 @@ def oneLoopPotential (ε : ℝ) (h : SymmetricCubic V) : ℝ :=
 def aFunction (κ : SymmetricCubic V) : ℝ :=
   -(1 / 4) * κ.tensorPairing κ + 3 / 8 * κ.doubleTraceSq + 1 / 2 * κ.tetrahedron
 
-/-- The one-loop tensor field is the gradient of the one-loop potential for the coefficient pairing:
-the derivative of `Φ_ε` at `h` in direction `k` is `⟨k, β_ε(h)⟩`. -/
+/-- The one-loop vector field is the gradient of the one-loop potential for the coefficient pairing:
+the derivative of `Φ_ε` at `h` in direction `k` is `⟨k, β_ε(h)⟩`.
+Here `β_ε` is `oneLoopBeta ε`, minus the beta function of the companion. -/
 theorem oneLoopPotential_hasDerivAt (ε : ℝ) (h k : SymmetricCubic V) :
     HasDerivAt (fun s : ℝ => oneLoopPotential ε (h + s • k))
       (k.tensorPairing (oneLoopBeta ε h)) 0 := by
@@ -125,7 +127,8 @@ theorem oneLoopPotential_hasDerivAt (ε : ℝ) (h k : SymmetricCubic V) :
   ring
 
 /-- The A-function has gradient `-16π² β` at `ε = 1/(16π²)`: the derivative of `A` at `κ` in direction
-`k` is `-⟨k, ½κ - ½ ins_κ M_κ - 2T(κ)⟩`. -/
+`k` is `-⟨k, ½κ - ½ ins_κ M_κ - 2T(κ)⟩`. Here `β` is `oneLoopBeta`, minus the beta function of the
+companion. -/
 theorem aFunction_hasDerivAt (κ k : SymmetricCubic V) :
     HasDerivAt (fun s : ℝ => aFunction (κ + s • k))
       (-(16 * Real.pi ^ 2) * k.tensorPairing (oneLoopBeta (16 * Real.pi ^ 2)⁻¹ κ)) 0 := by

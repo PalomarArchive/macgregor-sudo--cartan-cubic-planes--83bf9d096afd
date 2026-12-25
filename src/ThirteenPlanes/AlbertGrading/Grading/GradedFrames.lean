@@ -6,10 +6,10 @@ public import ThirteenPlanes.AlbertGrading.Grading.Normalization
 
 set_option backward.privateInPublic true
 
-/-! # ternary grading theorem (ii)–(iii): the frame of a normalized element and its plane
+/-! # Proposition 3.3(ii)–(iii) of the companion: the frame of a normalized element and its plane
 
 For normalized `u ∈ A_g`, `g ≠ 0`, the elements `p_a = ⅓(e + ω^{-a} u + ω^a ū)` are real, multiply
-as the primitive idempotents of the group algebra of `ℤ/3`, and form a frame with contrast `u`;
+as the primitive idempotents of the group algebra of `ℤ/3`, and form a frame with clock element `u`;
 its plane is `J ∩ (A_g ⊕ A_{-g})`. Frames of different points are unbiased. -/
 
 namespace ThirteenPlanes.AlbertGrading.Grading
@@ -73,7 +73,7 @@ theorem framePoint_conj (a : Fin 3) : conj (framePoint u a) = framePoint u a := 
   have h3 : star (1 / 3 : ℂ) = 1 / 3 := by simp
   rw [h3, add_assoc, add_assoc, add_comm (chargePhase (outcome a) • conj u)]
 
-/-- The real frame point. -/
+/-- The idempotent `p_a` of the frame, as an element of `J`. -/
 def framePointReal (u : JC) (a : Fin 3) : Glennie.Albert := (framePoint u a).re
 
 theorem of_framePointReal (a : Fin 3) : of (framePointReal u a) = framePoint u a :=

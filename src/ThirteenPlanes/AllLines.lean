@@ -95,7 +95,7 @@ theorem lineLift_exists (n : NonzeroCharge) :
   · exact ⟨liftWord (lineWord i), by
       simpa only [he, chargeDot_neg_left, neg_eq_zero] using lineWords_relabelToCoordinateLine i⟩
 
-/-- Obtain the matrix embedding after transporting its charge line by the given lift. -/
+/-- Obtain the matrix embedding after transporting its projective line by the given lift. -/
 def liftedMatrixLine (g : GradeLift) : TracelessHermitian3 →ₗᵢ[ℝ] SignedField :=
   g.action.toLinearIsometry.comp matrixLineEmbed
 
@@ -137,7 +137,8 @@ theorem liftedMatrixLine_range (n : NonzeroCharge) (g : GradeLift)
     obtain ⟨x, rfl⟩ := hx
     exact ⟨x, rfl⟩
 
-/-- Every projective charge line has the identified four-plane model, with its full ambient square. -/
+/-- On every projective line the diagonal and mixed parts restrict to those of the four-plane model,
+and squares computed in the larger space agree with squares in the model. -/
 theorem matrixLine_over_any_normal (n : NonzeroCharge) :
     ∃ j : TracelessHermitian3 →ₗᵢ[ℝ] SignedField,
       (∀ (u : ℝ × ℝ) (x : TracelessHermitian3),

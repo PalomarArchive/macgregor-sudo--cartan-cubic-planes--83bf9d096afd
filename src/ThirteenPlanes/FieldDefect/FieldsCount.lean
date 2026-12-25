@@ -9,7 +9,7 @@ public import ThirteenPlanes.Fields.RadialClassification
 
 set_option backward.privateInPublic true
 
-/-! The field count used in the positive-defect proposition. -/
+/-! The number of fields, used in Proposition 2.5 of the companion. -/
 
 open scoped BigOperators
 
@@ -57,7 +57,8 @@ private theorem fieldCubic_eq_polynomial {m : ℕ} (T : Triple m → TriForm) :
   funext i
   fin_cases i <;> rfl
 
-/-- The closed-plane classification supplies the exact field-count input for the defect theorem. -/
+/-- The classification of systems of planes supplies the number of fields for Proposition 2.5 of the
+companion. -/
 theorem fieldsCount : FieldClassification.FieldsCount := by
   intro m hm W hW hRadial
   obtain ⟨T, rfl⟩ := hW

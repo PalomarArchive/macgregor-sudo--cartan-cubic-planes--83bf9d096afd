@@ -6,7 +6,7 @@ public import ThirteenPlanes.Peirce.Slots
 
 set_option backward.privateInPublic true
 
-/-! The cubic coefficients and diagonal normal form of the three Peirce slots. -/
+/-! The cubic coefficients and diagonal normal form on the three joint eigenspaces. -/
 
 open scoped InnerProductSpace RealInnerProductSpace
 
@@ -51,7 +51,11 @@ abbrev SlotCoordinates.minusSpan : Submodule ℝ V := (ℝ ∙ F.b) ⊔ F.first.
 abbrev SlotCoordinates.halfSpan : Submodule ℝ V :=
   F.second.toLinearMap.range ⊔ F.third.toLinearMap.range
 
-/-- Conditions (N1)–(N3) on a metric symmetric cubic and its bilinear slot product. -/
+/-- The conditions on a cubic and its orthogonal multiplication `φ` that give the normal form of
+Lemma A.1 of the paper. First, multiplication by `a` fixes `a`, is `-1` on the span of `b` and the
+first space, and is `1/2` on the sum of the second and third. Next, the cubic vanishes on three
+vectors of these two eigenspaces unless exactly one is in the `-1` eigenspace. Last, `b` and the
+vectors of the first space pair the second and third spaces as in Lemma 3.3 of the paper. -/
 structure SlotNormalConditions (h : SymmetricCubic V) (φ : S₁ →ₗ[ℝ] S₂ →ₗ[ℝ] S₃) : Prop where
   idempotent : h.L F.a F.a = F.a
   minus_action : ∀ x ∈ F.minusSpan, h.L F.a x = -x
@@ -82,7 +86,7 @@ private theorem diagonal_add (h : SymmetricCubic V) (x y : V) :
   simp only [apply_add₁, apply_add₂, apply_add₃, h₁, h₂, h₃, h₄]
   ring
 
-/-- Lemma 2b-normal, for any cubic satisfying the stated slot conditions. -/
+/-- Lemma A.1 of the paper, for any cubic satisfying the stated conditions. -/
 theorem slotCubic_normalForm (h : SymmetricCubic V) (φ : S₁ →ₗ[ℝ] S₂ →ₗ[ℝ] S₃)
     (H : SlotNormalConditions F h φ) (α β : ℝ) (u : S₁) (p : S₂) (q : S₃) :
     let x := α • F.a + β • F.b + F.first u + F.second p + F.third q
@@ -169,7 +173,7 @@ private theorem ambient_half_eq (hb : ‖b‖ = 1) :
   rw [← Submodule.map_sup, slotTwo_slotThree_sup round ha hb, Submodule.map_top,
     Submodule.range_subtype]
 
-/-- The coordinates furnished by the actual round Peirce slots. -/
+/-- The coordinates given by the joint eigenspaces of an eikonal cubic. -/
 def roundSlotCoordinates (hb : ‖b‖ = 1) :
     SlotCoordinates V (slotOne b) (slotTwo round ha b) (slotThree round ha b) := by
   have hs := spectralSplit round ha
@@ -209,7 +213,7 @@ theorem roundSlotCoordinates_halfSpan (hb : ‖b‖ = 1) :
   rw [range_subtype_comp, range_subtype_comp]
   exact ambient_half_eq round ha hb
 
-/-- All the polarized conditions (N1)–(N3) for the actual round Peirce slots. -/
+/-- The joint eigenspaces of an eikonal cubic satisfy all of `SlotNormalConditions`. -/
 theorem roundSlot_normalConditions (hb : ‖b‖ = 1) :
     SlotNormalConditions (roundSlotCoordinates round ha hb) h (slotProduct round ha (b := b)) := by
   let R := roundSlotCoordinates round ha hb
@@ -269,7 +273,7 @@ theorem roundSlot_normalConditions (hb : ‖b‖ = 1) :
     have hscale : (Real.sqrt 3 / 2 : ℝ) * (2 / Real.sqrt 3) = 1 := by field_simp
     rw [hscale, one_mul]
 
-/-- Lemma 2b-abstract, including the full cubic on the actual marked slots. -/
+/-- Lemma A.1 of the paper, including the full cubic on the joint eigenspaces. -/
 theorem roundSlot_normalForm (hb : ‖b‖ = 1) :
     let R := roundSlotCoordinates round ha hb
     let φ := slotProduct round ha (b := b)

@@ -6,7 +6,7 @@ public import ThirteenPlanes.AlbertGrading.Tits.Maps
 
 set_option backward.privateInPublic true
 
-/-! # first-Tits grading and Weyl basis (i) for the three families -/
+/-! # Lemma 3.4(i) of the companion for the three families -/
 
 open scoped Matrix
 open AlbertLean.Generic.C1Coordinates

@@ -8,7 +8,7 @@ public import ThirteenPlanes.ClosedBlocks.Transport
 
 set_option backward.privateInPublic true
 
-/-! Normalize a scalar Casimir on the complement of one native graded plane. -/
+/-! Normalize a scalar Casimir on the complement of one graded plane. -/
 
 open scoped BigOperators
 

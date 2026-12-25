@@ -25,7 +25,7 @@ theorem closedSubspace_restriction_product {U : Submodule ℝ V}
   change (h.pullback U.subtype).apply x y w = h.apply (x : V) (y : V) (w : V)
   exact h.pullback_apply U.subtype x y w
 
-/-- A closed subspace inherits the round identity at the ambient strength. -/
+/-- A closed subspace inherits the eikonal identity, with the same eikonal constant. -/
 theorem closedSubspace_restriction_isRound {U : Submodule ℝ V}
     (round : IsRound h c) (closed : IsClosedPiece h U) :
     IsRound (h.pullback U.subtype) c := by
@@ -46,7 +46,7 @@ section OrthogonalDecomposition
 
 variable {ι : Type*} [Fintype ι] {U : ι → Submodule ℝ V}
 
-/-- Each block contributes the trace of its restricted cubic at the corresponding projection. -/
+/-- Each summand contributes the trace of its restricted cubic at the corresponding projection. -/
 theorem trace_eq_sum_restriction_traces
     (orth : Pairwise fun i j => (U i).IsOrtho (U j)) (exhaustive : ⨆ i, U i = ⊤)
     (closed : ∀ i, IsClosedPiece h (U i)) (x : V) :
@@ -70,8 +70,8 @@ theorem trace_eq_sum_restriction_traces
     (U i).inner_orthogonalProjectionOnto_eq_of_mem_right,
     closedSubspace_restriction_product (closed i)]
 
-/-- A cubic is trace free exactly when each member of an exhaustive orthogonal
-family of closed subspaces has trace-free restriction. -/
+/-- A cubic is harmonic exactly when each member of an exhaustive orthogonal
+family of closed subspaces has harmonic restriction. -/
 theorem closedPieces_traceFree_iff
     (orth : Pairwise fun i j => (U i).IsOrtho (U j)) (exhaustive : ⨆ i, U i = ⊤)
     (closed : ∀ i, IsClosedPiece h (U i)) :
@@ -93,7 +93,7 @@ theorem closedPieces_traceFree_iff
 
 end OrthogonalDecomposition
 
-/-- A round trace-free cubic cannot have a one-dimensional domain. -/
+/-- A harmonic eikonal cubic cannot have a one-dimensional domain. -/
 theorem finrank_ne_one_of_round_traceFree (round : IsRound h c) (tf : h.TraceFree) :
     Module.finrank ℝ V ≠ 1 := by
   intro hdim
@@ -111,7 +111,8 @@ theorem finrank_ne_one_of_round_traceFree (round : IsRound h c) (tf : h.TraceFre
   rw [hzero, norm_zero, hx] at hn
   exact round.positive.ne' (by simpa using hn.symm)
 
-/-- The roundness on closed subspaces for closed subspaces of arbitrary dimensions. -/
+/-- Restriction of an eikonal cubic to closed subspaces: product, eikonal constant and trace
+condition. -/
 theorem closedPieces_round (round : IsRound h c) :
     (∀ U : Submodule ℝ V, IsClosedPiece h U →
       (∀ x y : U, ((h.pullback U.subtype).L x y : V) = h.L (x : V) (y : V)) ∧

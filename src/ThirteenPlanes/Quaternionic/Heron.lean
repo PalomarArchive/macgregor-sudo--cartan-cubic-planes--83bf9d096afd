@@ -11,12 +11,10 @@ public import Mathlib.Tactic.LinearCombination
 /-!
 # The sharp scalar consequence of two complex autocorrelations
 
-This is the algebraic inequality in the quaternionic MUB proof. Its inputs are
-literal complex coefficients, their two zero autocorrelations and unit row
-norms. Connecting them to an arbitrary native MUB triple and its actual
-27-entry cubic weight is a separate theorem obligation. No MUB cardinality or
-normal-form conclusion is asserted by this supporting module.
--/
+This is the algebraic inequality in the proof for quaternionic mutually unbiased bases (MUB). Its
+inputs are complex coefficients, their two zero autocorrelations and unit row norms. They are
+connected to an arbitrary MUB triple and its 27-entry cubic weight in `triple_lower_bound`. No MUB
+cardinality or normal-form conclusion is asserted by this supporting module. -/
 
 @[expose] public section
 
@@ -28,7 +26,7 @@ noncomputable section
 def sideDiscriminant (u v w : ℝ) : ℝ :=
   2 * (u*v + v*w + w*u) - (u^2 + v^2 + w^2)
 
-/-- The source discriminant when the squared sides are pairwise products. -/
+/-- The discriminant of the paper when the squared sides are pairwise products. -/
 def discriminant (x y z : ℝ) : ℝ :=
   2*x*y*z*(x+y+z) - (x^2*y^2 + y^2*z^2 + z^2*x^2)
 
@@ -72,7 +70,7 @@ theorem product_le_abs_sum (P R : ℝ) (hR : |R| ≤ 1) : P*R ≤ |P+3*R| := by
       have ha := neg_le_abs (P+3*R)
       nlinarith
 
-/-- The sharp lower root, using both source discriminants. -/
+/-- The sharp lower root, using both discriminants. -/
 theorem quadratic_lower_bound (x y z : ℝ)
     (hx : |x| ≤ 1) (hy : |y| ≤ 1) (hz : |z| ≤ 1)
     (hp : 0 ≤ discriminant ((1+x)/2) ((1+y)/2) ((1+z)/2))
@@ -107,7 +105,8 @@ theorem quadratic_lower_bound (x y z : ℝ)
     mul_pos (by linarith) (by linarith)
   nlinarith
 
-/-- Exactly the source normalization `s=(3+Q)/6`. -/
+/-- The bound in the normalization of the paper, where the share is `(3 + Q) / 6` with
+`Q = xy + yz + zx`. -/
 theorem normalized_lower_bound (x y z : ℝ)
     (hx : |x| ≤ 1) (hy : |y| ≤ 1) (hz : |z| ≤ 1)
     (hp : 0 ≤ discriminant ((1+x)/2) ((1+y)/2) ((1+z)/2))
@@ -126,7 +125,7 @@ theorem normalized_lower_bound (x y z : ℝ)
 def correlation (a : Fin 3 → ℂ) : ℂ :=
   a 1 * star (a 0) + a 0 * star (a 2) + a 2 * star (a 1)
 
-/-- Closed scalar result for the actual complex row coefficients, including zeros. -/
+/-- The scalar bound for complex row coefficients, zeros included. -/
 theorem lower_bound_of_autocorrelations (a b : Fin 3 → ℂ)
     (hu : ∀ i, Complex.normSq (a i)+Complex.normSq (b i)=1)
     (ha : correlation a=0) (hb : correlation b=0) :

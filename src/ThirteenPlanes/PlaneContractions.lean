@@ -4,8 +4,9 @@ public import ThirteenPlanes.PlaneContractions.Identities
 
 @[expose] public section
 
-/-! The plane theorem: an exhaustive orthogonal decomposition into trace-free planes and the
-square law of the equal-strength cubic give the contraction laws of the whole coupling pencil. -/
+/-! The plane theorem: an exhaustive orthogonal decomposition into planes on which the cubic
+`D + C` is harmonic, together with `HasSquareLaw` for `D + C` (eikonal constant 1/6), gives the
+contraction laws of the whole pencil. Here `C` is the mixed part, written `M` in the companion. -/
 
 open scoped BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -23,9 +24,11 @@ theorem PlaneContractions.coupling_eq_diag_interaction (P : CubicPair V) (u : �
   rw [coupling_apply, interactionCubic_one]
   module
 
-/-- Plane theorem: orthogonal trace-free planes with no repeated-plane mixing and the square law
-give scalar double contraction `a²/3 + λb²` and closed triangle contraction on the pencil
-`aD + bC`, with `λ = (dim V - 2)/12`. -/
+/-- Plane theorem. Let `D` be the sum of the restrictions of the cubic `D + C` to the planes.
+Suppose `D + C` is eikonal with constant 1/6 (`HasSquareLaw`), its restrictions to the planes are
+harmonic, and it vanishes on two arguments in a plane and one orthogonal to it. Then on the pencil
+`aD + bC` the double contraction is the scalar `a²/3 + λb²` and the triangle contraction stays in
+the pencil, with `λ = (dim V - 2)/12`. -/
 theorem planeContractionLaws {ι : Type*} [Fintype ι] (P : CubicPair V)
     (planes : PlaneDecomposition V ι) (hP : HasPlaneData P planes)
     (hsq : HasSquareLaw (interactionCubic P 1)) :

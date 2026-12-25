@@ -5,7 +5,7 @@ public import ThirteenPlanes.Matrix3Metric
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Tactic.FinCases
 
-/-! A coordinate bound for the dimension of the traceless Hermitian carrier. -/
+/-! A coordinate bound for the dimension of the space of traceless Hermitian matrices. -/
 
 @[expose] public section
 noncomputable section

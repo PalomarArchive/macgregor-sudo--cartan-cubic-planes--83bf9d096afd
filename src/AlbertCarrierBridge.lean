@@ -12,7 +12,8 @@ noncomputable section
 
 namespace Challenge
 
-/-- The same real diagonal and upper entries in the independently defined and native carriers. -/
+/-- The same real diagonal and upper entries in the Challenge's Albert algebra and in the proof
+library's. -/
 def glennieAlbertEquiv : Hermitian3 ≃ₗ[ℝ] Glennie.Albert where
   toFun x := ⟨x.1 0, x.1 1, x.1 2, x.2 0, x.2 1, x.2 2⟩
   invFun x := (![x.d0, x.d1, x.d2], ![x.o01, x.o02, x.o12])
@@ -47,7 +48,7 @@ private theorem glennie_fromMatrix_eq (A : Matrix (Fin 3) (Fin 3) Octonion) :
   simp only [jordanTrace, Fin.sum_univ_three, Glennie.trace]
   rfl
 
-/-- The coordinate equivalence restricted to the trace kernels. -/
+/-- The coordinate equivalence restricted to the traceless elements. -/
 def glennieTracelessEquiv : TracelessHermitian3 ≃ₗ[ℝ] ThirteenPlanes.NativeTraceless where
   toFun x := ⟨glennieAlbertEquiv x, by
     change Glennie.trace (glennieAlbertEquiv x) = 0

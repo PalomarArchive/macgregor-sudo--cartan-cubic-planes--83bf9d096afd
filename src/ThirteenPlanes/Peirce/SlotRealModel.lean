@@ -6,7 +6,7 @@ public import ThirteenPlanes.Peirce.SlotComplexModel
 
 set_option backward.privateInPublic true
 
-/-! The actual real symmetric trace-zero model with its trace metric. -/
+/-! The real symmetric traceless model with its trace form. -/
 
 open scoped Matrix BigOperators InnerProductSpace RealInnerProductSpace
 
@@ -34,7 +34,7 @@ private theorem realCartanCoordinates_injective : Function.Injective realCartanC
 private def realCartanLinear : (ℝ × ℝ × ℝ × ℝ × ℝ) →ₗ[ℝ] TracelessHermitian3 :=
   complexCartanEquiv.toLinearMap.comp realCartanCoordinates
 
-/-- The actual real symmetric traceless matrices realized as the real-entry subspace of the
+/-- The real symmetric traceless matrices realized as the real-entry subspace of the
 complex Hermitian trace Hilbert space. -/
 def realTraceSubmodule : Submodule ℝ TracelessHermitian3 := realCartanLinear.range
 
@@ -43,13 +43,13 @@ abbrev RealTracelessSymmetric3 := realTraceSubmodule
 instance : InnerProductSpace ℝ RealTracelessSymmetric3 :=
   Submodule.innerProductSpace (𝕜 := ℝ) (E := TracelessHermitian3) realTraceSubmodule
 
-/-- Five normalized real coordinates parametrizing the whole real trace carrier. -/
+/-- Five normalized real coordinates parametrizing all traceless real symmetric matrices. -/
 def realCartanEquiv : (ℝ × ℝ × ℝ × ℝ × ℝ) ≃ₗ[ℝ] RealTracelessSymmetric3 :=
   LinearEquiv.ofInjective realCartanLinear (complexCartanEquiv.injective.comp realCartanCoordinates_injective)
 
 instance : FiniteDimensional ℝ RealTracelessSymmetric3 := realCartanEquiv.finiteDimensional
 
-/-- The literal real symmetric matrix of an element. -/
+/-- The real symmetric matrix of an element. -/
 def realTraceMatrix (x : RealTracelessSymmetric3) : RealMatrix3 :=
   fun i j => (TracelessHermitian3.toMatrix x.1 i j).re
 
@@ -75,7 +75,7 @@ theorem realTraceMatrix_coordinates (α β p q r : ℝ) :
   fin_cases i <;> fin_cases j <;>
     simp [complexCartanMatrix, complexSlotMatrix, Complex.real_smul, s₂, s₆, h₂, h₆]
 
-/-- The carrier's literal matrices are exactly the symmetric real matrices of trace zero. -/
+/-- The matrices of the elements are exactly the symmetric real matrices of trace zero. -/
 theorem realTraceMatrix_range (A : RealMatrix3) :
     (∃ x : RealTracelessSymmetric3, realTraceMatrix x = A) ↔ Aᵀ = A ∧ Matrix.trace A = 0 := by
   constructor
@@ -121,14 +121,14 @@ private theorem complexMatrix_realTrace (x : RealTracelessSymmetric3) :
   fin_cases i <;> fin_cases j <;>
     simp [complexCartanMatrix, complexSlotMatrix, Complex.real_smul]
 
-/-- The actual trace form on the real matrices. -/
+/-- The trace form on the real matrices. -/
 theorem realTraceMatrix_inner (x y : RealTracelessSymmetric3) :
     ⟪x, y⟫ = Matrix.trace (realTraceMatrix x * realTraceMatrix y) := by
   change ⟪x.1, y.1⟫ = _
   rw [TracelessHermitian3.inner_eq_tracePairing, complexMatrix_realTrace, complexMatrix_realTrace]
   simp [tracePairing, Matrix.trace, Matrix.mul_apply]
 
-/-- The normalized cubic restricted to the real symmetric trace carrier. -/
+/-- The normalized cubic restricted to the traceless real symmetric matrices. -/
 def realCartanCubic : SymmetricCubic RealTracelessSymmetric3 :=
   complexCartanCubic.pullback realTraceInclusion
 
@@ -146,7 +146,7 @@ theorem realCartanField_norm_sq (α β p q r : ℝ) :
   simpa [Complex.norm_real] using complexCartanField_norm_sq α β p q r
 
 set_option maxHeartbeats 1200000 in
-/-- The complete normalized Cartan polynomial on the actual real matrix carrier. -/
+/-- The complete normalized Cartan polynomial on the traceless real symmetric matrices. -/
 theorem realCartanCubic_normalForm (α β p q r : ℝ) :
     let x := realCartanEquiv (α, β, p, q, r)
     realCartanCubic.apply x x x =

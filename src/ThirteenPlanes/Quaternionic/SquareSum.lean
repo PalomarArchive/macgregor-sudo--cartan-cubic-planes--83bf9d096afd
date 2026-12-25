@@ -7,11 +7,11 @@ public import Mathlib.Analysis.InnerProductSpace.CanonicalTensor
 @[expose] public section
 
 /-!
-# Matrix-valued square sums on the genuine traceless Hilbert space
+# Matrix-valued square sums on the traceless Hilbert space
 
 The canonical covariant tensor supplies basis independence of a bilinear square
-sum. Native coordinate evaluation will use two diagonal vectors and three
-quaternion slots, each with its full four-dimensional real orthonormal basis.
+sum. The coordinate evaluation uses two diagonal vectors and three
+off-diagonal entries, each with its full four-dimensional real orthonormal basis.
 -/
 
 noncomputable section
@@ -58,7 +58,7 @@ def nativeProductBilin : TracelessHilbert →ₗ[ℝ] TracelessHilbert →ₗ[�
 @[simp] lemma nativeProductBilin_apply (x y : TracelessHilbert) :
     nativeProductBilin x y = nativeTracelessMatrix x * nativeTracelessMatrix y := rfl
 
-/-- The sum of native matrix squares is independent of a real orthonormal basis.
+/-- The sum of matrix squares is independent of a real orthonormal basis.
 This is a standard canonical-tensor consequence, with no inner product assumed
 on the matrix-valued codomain and no diagonalization premise. -/
 lemma native_square_sum_basis_invariant {ι κ : Type*} [Fintype ι] [Fintype κ]
@@ -242,7 +242,7 @@ lemma canonicalTracelessBasis_square_sum :
   rw [hd, offSlotVector_square_sum]
   module
 
-/-- The exact total square sum in the actual fourteen-dimensional traceless
+/-- The exact total square sum in the fourteen-dimensional traceless
 Hermitian quaternionic space, for every real orthonormal basis. -/
 theorem nativeTraceless_square_sum {ι : Type*} [Fintype ι]
     (e : OrthonormalBasis ι ℝ TracelessHilbert) :

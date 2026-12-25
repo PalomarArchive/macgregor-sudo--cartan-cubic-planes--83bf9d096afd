@@ -8,7 +8,7 @@ public import Mathlib.Algebra.Star.UnitaryStarAlgAut
 
 set_option backward.privateInPublic true
 
-/-! The frame markings of a generated qutrit transport as actual matrix idempotents. -/
+/-! The two frames of a generated copy of `H₃(ℂ)` are carried to frames of matrix idempotents. -/
 
 open scoped RealInnerProductSpace
 
@@ -86,7 +86,7 @@ theorem traceFrame_inner_of_orthogonal (orthUnit : ∀ x, ⟪e, J x⟫ = 0)
 private def hermitianUnitaryAut (U : unitary ComplexMatrix3) : ComplexMatrix3 ≃⋆ₐ[ℝ] ComplexMatrix3 :=
   Unitary.conjStarAlgAut ℝ ComplexMatrix3 U
 
-/-- Conjugation acts on the actual space of Hermitian matrices by a real linear equivalence. -/
+/-- Conjugation acts on the space of Hermitian matrices by a real-linear equivalence. -/
 def complexQutritConjugation (U : unitary ComplexMatrix3) : Hermitian3 ≃ₗ[ℝ] Hermitian3 where
   toFun x := ⟨hermitianUnitaryAut U x.val, by
     rw [selfAdjoint.mem_iff, ← map_star, (show star x.val = x.val from x.property)]⟩

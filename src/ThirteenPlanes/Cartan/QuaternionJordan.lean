@@ -7,7 +7,7 @@ public import ThirteenPlanes.Quaternionic.NativeTraceModel
 
 set_option backward.privateInPublic true
 
-/-! The skew-operator model on actual quaternionic Hermitian matrices. -/
+/-! The skew-operator model on quaternionic Hermitian matrices. -/
 
 namespace ThirteenPlanes.Cartan
 
@@ -27,7 +27,7 @@ private theorem quaternion_jordan_identity (A B : QMat) :
   simp only [mul_assoc]
   abel
 
-/-- The native quaternionic Hermitian model with its real trace metric. -/
+/-- The quaternionic Hermitian model with its real trace form. -/
 def quaternionJordan : TraceJordanData HermitianHilbert where
   L := quaternionFullCubic.L
   unit := fullUnit
@@ -54,7 +54,8 @@ def quaternionJordan : TraceJordanData HermitianHilbert where
   change traceForm (fullMat fullUnit) (fullMat x) = _
   rw [fullMat_fullUnit, traceForm_eq_rtrace_mul, one_mul]
 
-/-- Identification with the native quaternionic traceless carrier from §4. -/
+/-- Identification of its traceless part with the traceless quaternionic Hermitian matrices of
+Section 5 of the paper. -/
 noncomputable def quaternionTraceEquiv : quaternionJordan.traceFree ≃ₗᵢ[ℝ] TracelessHilbert where
   toFun x := ⟨x.val.val, x.val.property, (quaternionJordan_trace x.val).symm.trans x.property⟩
   invFun x := ⟨traceInclusion x, (quaternionJordan_trace (traceInclusion x)).trans (traceMat_trace x)⟩
@@ -93,7 +94,7 @@ private theorem quaternion_bracket_hermitian (A : quaternionSkewMatrices)
     fullMat_hermitian x |>.eq, A.property, mul_neg, neg_mul]
   abel
 
-/-- The actual commutator action of a skew-Hermitian quaternionic matrix on Hermitian matrices. -/
+/-- The commutator action of a skew-Hermitian quaternionic matrix on Hermitian matrices. -/
 def quaternionCommutator (A : quaternionSkewMatrices) : Module.End ℝ HermitianHilbert where
   toFun x := fullOfMatrix _ (quaternion_bracket_hermitian A x)
   map_add' x y := by
@@ -154,7 +155,7 @@ def quaternionCommutatorLinear : quaternionSkewMatrices →ₗ[ℝ] SkewOperator
     simp only [map_smul, quaternionCommutator_matrix, Submodule.coe_smul,
       smul_mul_assoc, mul_smul_comm, smul_sub]
 
-/-- The literal space of quaternionic commutator operators, on the unital carrier. -/
+/-- The space of quaternionic commutator operators, on all Hermitian matrices. -/
 def quaternionOperatorAlgebra : Submodule ℝ (SkewOperator HermitianHilbert) :=
   LinearMap.range quaternionCommutatorLinear
 

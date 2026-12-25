@@ -6,7 +6,7 @@ public import Glennie.Native.Triality
 
 set_option backward.privateInPublic true
 
-/-! Octonion conjugation cannot occupy the first slot of a multiplication-related triple. -/
+/-! Octonion conjugation cannot be the first component of a multiplication-related triple. -/
 
 namespace ThirteenPlanes.AlbertTriality
 

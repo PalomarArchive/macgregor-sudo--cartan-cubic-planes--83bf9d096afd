@@ -5,14 +5,14 @@ public import ThirteenPlanes.AlbertGrading.Grading.GradedSystem
 
 @[expose] public section
 
-/-! The Hermitian matrix model of each native graded Albert line. -/
+/-! The Hermitian matrix model of the subalgebra J_ℓ of each projective line ℓ. -/
 
 namespace ThirteenPlanes.Cartan
 
 open AlbertGrading.Grading Graded
 
-/-- Each projective line of an actual ternary Albert grading has a unital
-complex Hermitian Jordan model. -/
+/-- For each projective line ℓ of a ternary grading, the subalgebra J_ℓ has a unital complex
+Hermitian Jordan model. -/
 theorem nativeGradedLine_has_hermitianModel {ρ : TernaryAction}
     (hρ : IsTernaryGrading ρ) (l : SignedPlaneIndex) :
     ∃ I : FullHermitian3 ≃ₗ[ℝ] lineAlgebraOf ρ l,

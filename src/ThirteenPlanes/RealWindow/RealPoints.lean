@@ -8,7 +8,7 @@ public import ThirteenPlanes.JordanFrames.ComplexDiagonalization
 
 set_option backward.privateInPublic true
 
-/-! A real Cartan frame and a real rank-one point unbiased to that frame. -/
+/-! A frame of the real symmetric matrices and a real rank-one idempotent unbiased to it. -/
 
 open scoped Matrix RealInnerProductSpace ComplexOrder
 
@@ -145,8 +145,8 @@ private theorem normalizedProjection_inner {x y : RealTracelessSymmetric3} {P Q 
   rw [h]
   simp
 
-/-- The real symmetric Cartan carrier has its diagonal rank-one frame and the centered
-all-ones projector, orthogonal to the three frame directions. -/
+/-- There are unit idempotents `aᵢ` of the cubic product with sum zero, from the diagonal frame, and
+one more, from the all-ones projector, orthogonal to them. -/
 theorem realCartan_has_flat_frame :
     ∃ (a : Fin 3 → RealTracelessSymmetric3) (b : RealTracelessSymmetric3),
       (∀ i, IsUnitIdempotent realCartanCubic (a i)) ∧ ∑ i, a i = 0 ∧

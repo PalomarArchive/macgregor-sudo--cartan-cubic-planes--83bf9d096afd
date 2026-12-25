@@ -76,7 +76,7 @@ private theorem signedTrilinear_swap_last
   congr 1
   ring
 
-/-- A symmetric signed coefficient table induces a real tensor by polarization. -/
+/-- A symmetric table of coefficients on the nonzero grades gives a real cubic by polarization. -/
 def cubicFromTable (c : NonzeroCharge → NonzeroCharge → NonzeroCharge → ℂ)
     (h₁ : ∀ i j k, c i j k = c j i k) (h₂ : ∀ i j k, c i j k = c i k j) :
     SymmetricCubic SignedField :=
@@ -95,7 +95,7 @@ theorem signedCoefficient_swap_last (i j k : NonzeroCharge) :
   (signedCoefficient_cycle i j k).trans
     ((signedCoefficient_swap_first j k i).trans (signedCoefficient_cycle i k j).symm)
 
-/-- The real equal-strength tensor of the signed model. -/
+/-- The graded cubic: the real eikonal cubic of the graded model. -/
 def signedEqualCubic : SymmetricCubic SignedField :=
   cubicFromTable signedCoefficient signedCoefficient_swap_first signedCoefficient_swap_last
 
@@ -112,7 +112,7 @@ theorem signedEqualCubic_re_sum (x y z : SignedField) :
         signedCoordinates y j * signedCoordinates z k).re := by
   simp only [signedEqualCubic_apply, Complex.re_sum]
 
-/-- The diagonal tensor keeps the repeated nonzero charge triples. -/
+/-- The diagonal tensor keeps the repeated nonzero grades. -/
 def signedDiagonalCoefficient (i j k : NonzeroCharge) : ℂ :=
   if i = j ∧ j = k then 3 else 0
 
@@ -128,7 +128,7 @@ private theorem diagonalSwapLast (i j k : NonzeroCharge) :
     constructor <;> rintro ⟨rfl, rfl⟩ <;> simp
   simp only [signedDiagonalCoefficient, h]
 
-/-- The sum of the single-plane cubics in the signed model. -/
+/-- The sum of the single-plane cubics in the graded model. -/
 def signedDiagonalCubic : SymmetricCubic SignedField :=
   cubicFromTable signedDiagonalCoefficient diagonalSwapFirst diagonalSwapLast
 
@@ -163,7 +163,8 @@ theorem signedCoefficient_repeated_first (i k : NonzeroCharge) :
       linear_combination charge_triple i.val - hz
     simp [signedCoefficient_zero_of_grade_sum_ne_zero _ _ _ hn, signedDiagonalCoefficient, h]
 
-/-- The literal off-line phases use the manuscript's root with positive imaginary part. -/
+/-- The coefficient on three pairwise independent grades with sum zero, for the paper's cube root
+with positive imaginary part. -/
 theorem signedCoefficient_offLine :
     signedCoefficient ⟨![1,0,0], by decide⟩ ⟨![2,2,1], by decide⟩ ⟨![0,1,2], by decide⟩ =
       3 * (1 + Complex.I * (Real.sqrt 3 : ℝ)) / 4 := by
@@ -203,7 +204,7 @@ theorem signedDiagonalCubic_normalization (x : SignedField) :
     ← signedPlaneCoordinates_apply, ← two_mul, ← Finset.mul_sum]
   ring
 
-/-- The signed model's homogeneous pair of diagonal and mixing couplings. -/
+/-- The diagonal part and the mixed part of the graded cubic. -/
 def signedPair : CubicPair SignedField where
   diagonalCubic := signedDiagonalCubic
   mixingCubic := signedEqualCubic - signedDiagonalCubic

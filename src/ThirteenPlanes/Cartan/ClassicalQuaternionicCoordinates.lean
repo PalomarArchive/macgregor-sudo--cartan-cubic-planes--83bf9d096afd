@@ -69,7 +69,7 @@ theorem compactSp3_finrank : Module.finrank ℝ compactSp3 = 21 := by
   rw [skewCoordinates.finrank_eq]
   simp [Module.finrank_prod, Quaternion.finrank_eq_four]
 
-/-- The diagonal model of the rank-three compact torus. -/
+/-- The diagonal model of the rank-three Cartan subalgebra. -/
 def compactSp3Diagonal (a : Fin 3 → ℝ) : compactSp3 :=
   ⟨quaternionicStandardDiagonal a, by
     change (Matrix.diagonal (fun k => a k • qi))ᴴ = -(Matrix.diagonal (fun k => a k • qi))

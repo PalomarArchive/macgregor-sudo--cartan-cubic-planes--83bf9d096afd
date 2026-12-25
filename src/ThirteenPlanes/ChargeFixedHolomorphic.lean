@@ -16,8 +16,8 @@ namespace ChargeFixed
 
 noncomputable section
 
-/-- A real cubic which transfers an orthogonal complex structure between its slots has
-zero triangle contraction. Conjugating a product of three slices by the complex
+/-- A real cubic which transfers an orthogonal complex structure between its arguments has
+zero triangle contraction. Conjugating a product of three operators `L_x` by the complex
 structure reverses its sign. -/
 theorem triangle_zero_of_complex_rotation {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (h : SymmetricCubic V) (J : V ≃ₗᵢ[ℝ] V)
@@ -63,7 +63,7 @@ theorem triangle_zero_of_complex_rotation {V : Type*} [NormedAddCommGroup V]
   change LinearMap.trace ℝ V P = 0
   linarith
 
-/-- Multiplication by `i` in a charge representative with third coordinate one. The
+/-- Multiplication by `i` at a representative grade with third coordinate one. The
 opposite representative uses `-i`, and the zero-third-coordinate planes use `i`. -/
 def exteriorRotationFactor (p : SignedPlaneIndex) : ℂ :=
   if p.val.val 2 = -1 then -Complex.I else Complex.I
@@ -104,7 +104,7 @@ private def signedQuarterTurnEquiv : SignedField ≃ₗ[ℝ] SignedField :=
   rw [LinearEquiv.apply_symm_apply]
   rfl
 
-/-- An orthogonal complex structure on the signed fields, oriented by the affine exterior grades. -/
+/-- An orthogonal complex structure on the graded model, oriented by the affine exterior grades. -/
 def signedExteriorRotation : SignedField ≃ₗᵢ[ℝ] SignedField where
   toLinearEquiv := signedQuarterTurnEquiv
   norm_map' x := by
@@ -153,7 +153,7 @@ theorem signedExteriorRotation_at_third_neg_one (x : SignedField) (u : NonzeroCh
   rw [signedCoordinates_opposite, signedCoordinates_opposite] at h
   simpa [Complex.star_def] using congrArg star h
 
-/-- Any actual signed cubic with its grade expansion supported on equal nonzero third
+/-- Any cubic on the graded model whose expansion by grades is supported on equal nonzero third
 coordinates has no triangle term. -/
 theorem triangle_zero_of_exterior_expansion (h : SymmetricCubic SignedField)
     (a : NonzeroCharge → NonzeroCharge → NonzeroCharge → ℂ)
